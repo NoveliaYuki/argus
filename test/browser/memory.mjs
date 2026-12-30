@@ -2254,6 +2254,163 @@ async function authorMarksPinSvgAndMap(ctx) {
   }
 }
 
+function writeLiveMarksFixture({ h, dir, mk }) {
+  const northId = '20261220-live-north-0001';
+  const graphFile = path.join(dir, 'marks-live-graph.json');
+  writeFileSync(
+    graphFile,
+    JSON.stringify({
+      schema: 1,
+      generated_at: '2026-12-20T10:00:00Z',
+      namespaces: [{ name: 'common/policy', count: 3 }],
+      nodes: [
+        mk(northId, 'Live north note', 'decision', 'common/policy', '2026-12-20', { owner: 'North' }),
+        mk('20261219-live-harbor-0002', 'Live harbor note', 'lesson', 'common/policy', '2026-12-19', { owner: 'Harbor' }),
+        mk('20261218-live-north-0003', 'Related north note', 'lesson', 'common/policy', '2026-12-18', { owner: 'North' }),
+      ],
+      edges: [],
+    }),
+  );
+  const noteFile = path.join(dir, 'marks-live-note.json');
+  writeFileSync(
+    noteFile,
+    JSON.stringify({
+      id: northId,
+      title: 'Live north note',
+      kind: 'decision',
+      scope: 'common/policy',
+      namespace: 'common/policy',
+      owner: 'North',
+      date: '2026-12-20',
+      source: 'T-480',
+      quote: 'Live marks stay in sync.',
+      confidence: 'measured',
+      status: 'active',
+      superseded_by: null,
+      review_date: null,
+      expires: null,
+      body: 'Live body for the open reader author mark check.',
+      links: [],
+    }),
+  );
+  const fakeBin = path.join(dir, 'asys-marks-live');
+  writeFileSync(fakeBin, `#!/bin/sh\ncase "$2" in\ngraph) cat '${graphFile}';;\nread) cat '${noteFile}';;\n*) echo '{}';;\nesac\n`);
+  chmodSync(fakeBin, 0o755);
+  const botsDir = path.join(dir, 'marks-live-bots');
+  mkdirSync(botsDir, { recursive: true });
+  const cfgObj = (shape, tone) => ({
+    version: 1,
+    source: { orcaCommand: path.join(dir, 'no-such-orca'), botsDir },
+    bots: [{ id: 'a', name: 'A' }],
+    authorMarks: { North: { shape, tone }, Harbor: { shape: 'star', tone: 'cyan' } },
+    work: { asys: { bin: fakeBin, env: { ASYS_HOME: '/srv/demo-home' } } },
+  });
+  const cfgPath = h.writeConfig('marks-live-' + Math.random().toString(36).slice(2, 6), cfgObj('triangle', 'accent'));
+  return { cfgPath, cfgObj, northId };
+}
+
+const liveShapeOfSrc = `const markShape = (el) => {
+  if (!el) return '';
+  const tone = [...el.classList].find((c) => c.startsWith('t-'))?.slice(2) || '';
+  return (el.getAttribute('data-shape') || '') + ' ' + tone;
+};
+const shapeOf = (sel) => markShape(document.querySelector(sel));
+const shapesOf = (sel) => [...document.querySelectorAll(sel)].map(markShape);`;
+
+function readLiveNorthMarks(E) {
+  return E(`(() => {
+    ${liveShapeOfSrc}
+    const mapMarks = Object.fromEntries(document.querySelector('.mem-c3')._mem3.marks().map((m) => [m.owner, m.shape + ' ' + m.tone]));
+    return {
+      filters: shapeOf('.mem-facets .mem-mark[data-author="North"]'),
+      newest: shapeOf('.mem-recent-list .mem-mark[data-author="North"]'),
+      table: shapeOf('.mem-table .mem-mark[data-author="North"]'),
+      readerHeader: shapeOf('.mem-reader .mem-chips .mem-mark[data-author="North"]'),
+      readerRelated: shapeOf('.mem-reader .mem-links .mem-mark[data-author="North"]'),
+      reader: shapesOf('.mem-reader .mem-mark[data-author="North"]'),
+      map: mapMarks.North || '',
+    };
+  })()`);
+}
+
+function liveOpenDomMatchesExpr(want) {
+  return `(() => {
+    ${liveShapeOfSrc}
+    const readerMarks = shapesOf('.mem-reader .mem-mark[data-author="North"]');
+    return shapeOf('.mem-facets .mem-mark[data-author="North"]') === '${want}' &&
+      shapeOf('.mem-table .mem-mark[data-author="North"]') === '${want}' &&
+      shapeOf('.mem-reader .mem-chips .mem-mark[data-author="North"]') === '${want}' &&
+      shapeOf('.mem-reader .mem-links .mem-mark[data-author="North"]') === '${want}' &&
+      readerMarks.length >= 2 && readerMarks.every((m) => m === '${want}');
+  })()`;
+}
+
+async function authorMarksLiveRefresh(ctx) {
+  const { h, E, bin, settled } = ctx;
+  const { cfgPath, cfgObj, northId } = writeLiveMarksFixture(ctx);
+  const marked = await h.serve(bin, ['-config', cfgPath, '-no-containers']);
+  try {
+    await h.page('Page.navigate', { url: marked.base + '#/memory' });
+    await h.until(`${settled} && document.querySelector('.mem-c3') && document.querySelector('.mem-c3')._mem3.probe().notes === 3`, 20000);
+    await h.until(`!!document.querySelector('.mem-recent-list .mem-mark[data-author="North"]')`, 5000);
+    const newestBefore = await E(`(() => { ${liveShapeOfSrc} return shapeOf('.mem-recent-list .mem-mark[data-author="North"]'); })()`);
+    // Visit Table so rows are built and cached, then open a North note in Reader before editing config.json.
+    await E(`[...document.querySelectorAll('.mem-seg-btn')].find((b) => b.textContent === 'Table').click()`);
+    await h.until(`!!document.querySelector('.mem-table tr[data-id="${northId}"] .mem-mark[data-author="North"]')`, 5000);
+    await E(`document.querySelector('.mem-table tr[data-id="${northId}"]').click()`);
+    await h.until(
+      `!!document.querySelector('.mem-reader .mem-chips .mem-mark[data-author="North"]') && !!document.querySelector('.mem-reader .mem-links .mem-mark[data-author="North"]')`,
+      8000,
+    );
+    await sleep(200);
+    const before = { ...(await readLiveNorthMarks(E)), newest: newestBefore };
+    const wantBefore = 'triangle accent';
+    const initialOk =
+      before.filters === wantBefore &&
+      before.newest === wantBefore &&
+      before.table === wantBefore &&
+      before.readerHeader === wantBefore &&
+      before.readerRelated === wantBefore &&
+      before.reader.length >= 2 &&
+      before.reader.every((m) => m === wantBefore) &&
+      before.map === wantBefore;
+    h.check(
+      'live authorMarks: initial triangle mark appears in Filters, Newest, Table, open Reader, and 3D map',
+      initialOk,
+      JSON.stringify(before),
+    );
+    await checkLiveMarksAfterConfigEdit(ctx, cfgPath, cfgObj);
+  } finally {
+    await h.stopChild(marked.child);
+  }
+}
+
+async function checkLiveMarksAfterConfigEdit(ctx, cfgPath, cfgObj) {
+  const { h, E } = ctx;
+  writeFileSync(cfgPath, JSON.stringify(cfgObj('pentagon', 'pink'), null, 2));
+  const wantAfter = 'pentagon pink';
+  const updatedOpen = await h.until(liveOpenDomMatchesExpr(wantAfter), 12000);
+  const afterOpen = await readLiveNorthMarks(E);
+  // Close the Reader so Newest re-mounts with the reloaded marks.
+  await E(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  const updatedNewest = await h.until(
+    `(() => { ${liveShapeOfSrc} return shapeOf('.mem-recent-list .mem-mark[data-author="North"]') === '${wantAfter}'; })()`,
+    5000,
+  );
+  // Switch back to Map so its canvas redraws S.vis with the reloaded marks.
+  await E(`[...document.querySelectorAll('.mem-seg-btn')].find((b) => b.textContent === 'Map').click()`);
+  const updatedMap = await h.until(
+    `Object.fromEntries(document.querySelector('.mem-c3')._mem3.marks().map((m) => [m.owner, m.shape + ' ' + m.tone])).North === '${wantAfter}'`,
+    5000,
+  );
+  const afterClosed = await readLiveNorthMarks(E);
+  h.check(
+    'live authorMarks: changing config.json updates Filters, Newest, Table, open Reader, and 3D map without restarting',
+    updatedOpen && updatedNewest && updatedMap,
+    JSON.stringify({ afterOpen, newest: afterClosed.newest, map: afterClosed.map }),
+  );
+}
+
 async function aRefreshReadsTheOpenNote(ctx) {
   const { h, E, clickSel, liveGraph, liveNote, graphFile, noteFile } = ctx;
   const openId = '20261220-live-rule-0001';
@@ -2572,6 +2729,7 @@ async function theLiveSetUp(ctx) {
   await aFailingAsys(ctx);
   await authorAliasesMigrateInPlace(ctx);
   await authorMarksPinSvgAndMap(ctx);
+  await authorMarksLiveRefresh(ctx);
 }
 
 Harness.main(async (h) => {

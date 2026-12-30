@@ -4,7 +4,7 @@
 
 import { look, onLookChange } from '../../app/look.js';
 import { sadSlime } from '../../app/shell.js';
-import { KIND, CONFIDENCE, STATUSES, retired, statusOf, authorMark, dateWords, h, svgEl, newestFirst } from './common.js';
+import { KIND, CONFIDENCE, STATUSES, retired, statusOf, authorMark, authorStyle, dateWords, h, svgEl, newestFirst } from './common.js';
 
 // a value not known here sorts after the known ones, by its own text
 const known = (v) => CONFIDENCE.findIndex((c) => c.key === v);
@@ -282,7 +282,8 @@ function noteCells(n) {
 // something else.
 function noteRow(tr, n) {
   const row = tr || h('tr', null, { tabindex: '-1', 'data-id': n.id });
-  const said = JSON.stringify([n.title, n.kind, n.namespace, n.owner, n.date, n.confidence, n.status]);
+  const st = authorStyle(n.owner);
+  const said = JSON.stringify([n.title, n.kind, n.namespace, n.owner, st.shape.name, st.tone, n.date, n.confidence, n.status]);
   if (row.memSaid !== said) {
     row.memSaid = said;
     row.replaceChildren(...noteCells(n));

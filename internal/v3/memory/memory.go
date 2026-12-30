@@ -113,12 +113,12 @@ type AuthorMark struct {
 
 // Service is the Memory data source.
 type Service struct {
-	o       Options
-	demo    *demoStore
-	aliases json.RawMessage // encoded non-empty aliases, nil when none
-	marks   json.RawMessage // encoded non-empty author marks, nil when none
+	o    Options
+	demo *demoStore
 
 	mu      sync.Mutex
+	aliases json.RawMessage // encoded non-empty aliases, nil when none
+	marks   json.RawMessage // encoded non-empty author marks, nil when none
 	graph   []byte
 	graphAt time.Time
 	gen     uint64     // moved by Invalidate: what began before is out of date
@@ -164,6 +164,30 @@ func (s *Service) Invalidate() {
 	s.graph = nil
 	s.gen++
 	s.mu.Unlock()
+}
+
+func (s *Service) authorExtras() (aliases, marks json.RawMessage) {
+	s.mu.Lock()
+	aliases, marks = s.aliases, s.marks
+	s.mu.Unlock()
+	return aliases, marks
+}
+
+// UpdateConfig replaces author aliases and marks together, invalidating any
+// cached graph and reporting whether either setting changed.
+func (s *Service) UpdateConfig(aliases map[string]string, marks map[string]AuthorMark) bool {
+	encAliases := encodeAliases(aliases)
+	encMarks := encodeMarks(marks)
+	s.mu.Lock()
+	changed := !bytes.Equal(s.aliases, encAliases) || !bytes.Equal(s.marks, encMarks)
+	if changed {
+		s.aliases = encAliases
+		s.marks = encMarks
+		s.graph = nil
+		s.gen++
+	}
+	s.mu.Unlock()
+	return changed
 }
 
 // Source is "demo", "live" or "off" (a live setup without work.asys).
@@ -281,7 +305,8 @@ func (s *Service) Graph(ctx context.Context) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		return withGraphExtras(out, s.aliases, s.marks)
+		aliases, marks := s.authorExtras()
+		return withGraphExtras(out, aliases, marks)
 	case "off":
 		return nil, errOff
 	}
@@ -323,7 +348,8 @@ func (s *Service) readGraph(f, prev *graphCall) {
 		out, err = checkGraph(out, s.o.Store)
 	}
 	if err == nil {
-		out, err = withGraphExtras(out, s.aliases, s.marks)
+		aliases, marks := s.authorExtras()
+		out, err = withGraphExtras(out, aliases, marks)
 	}
 	if err != nil {
 		out = nil

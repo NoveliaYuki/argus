@@ -2,6 +2,7 @@ package memory
 
 import (
 	"maps"
+	"sync"
 	"testing"
 )
 
@@ -102,6 +103,99 @@ func TestGraphMarksOmittedWhenEmpty(t *testing.T) {
 			}
 			if _, present := g["marks"]; present {
 				t.Fatalf("expected marks to be omitted, got %v", g["marks"])
+			}
+		})
+	}
+}
+
+func TestUpdateConfigHotReload(t *testing.T) {
+	initialMarks := map[string]AuthorMark{"North": {Shape: "triangle", Tone: "accent"}}
+	nextMarks := map[string]AuthorMark{"North": {Shape: "pentagon", Tone: "pink"}}
+	initialAliases := map[string]string{"OldNorth": "North"}
+	nextAliases := map[string]string{"LegacyNorth": "North"}
+
+	for _, tc := range []struct {
+		name string
+		svc  *Service
+	}{
+		{
+			name: "demo",
+			svc:  New(Options{Demo: true, AuthorAliases: initialAliases, AuthorMarks: initialMarks}),
+		},
+		{
+			name: "live",
+			svc: func() *Service {
+				s, _ := liveService(t, allCases, func(o *Options) {
+					o.AuthorAliases = initialAliases
+					o.AuthorMarks = initialMarks
+				})
+				return s
+			}(),
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ts := serve(tc.svc)
+			defer ts.Close()
+
+			code, g := get(t, ts.URL+"/api/v3/memory/graph")
+			if code != 200 {
+				t.Fatalf("status %d", code)
+			}
+			wantInit := map[string]any{"shape": "triangle", "tone": "accent"}
+			gotMarks, _ := g["marks"].(map[string]any)
+			if gm, _ := gotMarks["North"].(map[string]any); !maps.Equal(gm, wantInit) {
+				t.Fatalf("initial marks[North] = %v, want %v", gotMarks["North"], wantInit)
+			}
+
+			if tc.svc.UpdateConfig(initialAliases, initialMarks) {
+				t.Fatal("UpdateConfig reported change for identical aliases and marks")
+			}
+
+			// Exercise concurrent graph reads and hot config updates under -race.
+			var wg sync.WaitGroup
+			wg.Add(2)
+			go func() {
+				defer wg.Done()
+				for range 8 {
+					_, _ = tc.svc.Graph(t.Context())
+				}
+			}()
+			var changed bool
+			go func() {
+				defer wg.Done()
+				changed = tc.svc.UpdateConfig(nextAliases, nextMarks)
+			}()
+			wg.Wait()
+			if !changed {
+				t.Fatal("UpdateConfig did not report change")
+			}
+
+			code, g = get(t, ts.URL+"/api/v3/memory/graph")
+			if code != 200 {
+				t.Fatalf("status %d", code)
+			}
+			wantNext := map[string]any{"shape": "pentagon", "tone": "pink"}
+			gotMarks, _ = g["marks"].(map[string]any)
+			if gm, _ := gotMarks["North"].(map[string]any); !maps.Equal(gm, wantNext) {
+				t.Fatalf("reloaded marks[North] = %v, want %v", gotMarks["North"], wantNext)
+			}
+			gotAliases, _ := g["aliases"].(map[string]any)
+			if !maps.Equal(gotAliases, map[string]any{"LegacyNorth": "North"}) {
+				t.Fatalf("reloaded aliases = %v", gotAliases)
+			}
+
+			if !tc.svc.UpdateConfig(nil, nil) {
+				t.Fatal("UpdateConfig did not report change when clearing")
+			}
+			code, g = get(t, ts.URL+"/api/v3/memory/graph")
+			if code != 200 {
+				t.Fatalf("status %d", code)
+			}
+			if _, ok := g["marks"]; ok {
+				t.Fatalf("expected marks to be omitted after clear, got %v", g["marks"])
+			}
+			if _, ok := g["aliases"]; ok {
+				t.Fatalf("expected aliases to be omitted after clear, got %v", g["aliases"])
 			}
 		})
 	}

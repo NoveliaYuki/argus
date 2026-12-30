@@ -128,15 +128,14 @@ func TestAuthorMarksWithAliasesAndReload(t *testing.T) {
 
 	a := &Config{Version: Version, Bots: []Bot{{ID: "top"}}, AuthorMarks: map[string]AuthorMark{"North": {Shape: "circle", Tone: "accent"}}}
 	b := &Config{Version: Version, Bots: []Bot{{ID: "top"}}, AuthorMarks: map[string]AuthorMark{"North": {Shape: "diamond", Tone: "pink"}}}
-	_, restart := Merge(a, b)
-	found := false
+	merged, restart := Merge(a, b)
 	for _, r := range restart {
 		if r == "authorMarks" {
-			found = true
+			t.Fatalf("authorMarks should hot-reload without restart, got %v", restart)
 		}
 	}
-	if !found {
-		t.Fatalf("expected authorMarks in restart list, got %v", restart)
+	if !maps.Equal(merged.AuthorMarks, b.AuthorMarks) {
+		t.Fatalf("merged AuthorMarks = %v, want %v", merged.AuthorMarks, b.AuthorMarks)
 	}
 
 	eff := Effective(b, nil)

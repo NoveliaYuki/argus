@@ -157,8 +157,8 @@ func (w *Watcher) checkConfig() (c *Config, changed bool, err error) {
 
 // Merge applies a reloaded configuration to the running one. Bots, teams,
 // projects, mail phrases, the theme, the source's refreshSeconds, the
-// logo's outfits, the page's default appearance (ui), the board and the history
-// file's limits (days, maxMB) change
+// logo's outfits, the page's default appearance (ui), the board, author
+// aliases and marks, and the history file's limits (days, maxMB) change
 // at once; everything else needs a restart.
 // It returns the configuration to use and the names of changed settings that
 // only take effect after a restart.
@@ -192,6 +192,8 @@ func Merge(running, reloaded *Config) (*Config, []string) {
 	// restart.
 	out.ActivityLog.Days = reloaded.ActivityLog.Days
 	out.ActivityLog.MaxMB = reloaded.ActivityLog.MaxMB
+	out.AuthorAliases = reloaded.NormalizedAuthorAliases()
+	out.AuthorMarks = reloaded.NormalizedAuthorMarks()
 	return &out, restartNeeded(running, reloaded)
 }
 
@@ -225,12 +227,6 @@ func restartNeeded(running, reloaded *Config) []string {
 	}
 	if running.ActivityLogRecord() != reloaded.ActivityLogRecord() {
 		restart = append(restart, "activityLog.record")
-	}
-	if !reflect.DeepEqual(running.NormalizedAuthorAliases(), reloaded.NormalizedAuthorAliases()) {
-		restart = append(restart, "authorAliases")
-	}
-	if !reflect.DeepEqual(running.NormalizedAuthorMarks(), reloaded.NormalizedAuthorMarks()) {
-		restart = append(restart, "authorMarks")
 	}
 	return restart
 }

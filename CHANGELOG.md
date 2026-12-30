@@ -3,6 +3,13 @@
 What changed in Argus, newest first, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.6] - 2026-12-30
+
+### Fixed
+
+- Memory author marks update live across the 3D map, Filters, Table, and open
+  panels when `authorMarks` changes in `config.json` without restarting.
+
 ## [0.1.5] - 2026-12-30
 
 ### Added
