@@ -21,6 +21,7 @@ import (
 	"agentmonitor/internal/config"
 	"agentmonitor/internal/entities"
 	"agentmonitor/internal/redact"
+	"agentmonitor/internal/runlimit"
 	"agentmonitor/internal/server"
 	"agentmonitor/internal/source/demo"
 )
@@ -235,12 +236,15 @@ func TestLiveCoalescesAndCaches(t *testing.T) {
 	mu.Lock()
 	clock = clock.Add(2 * time.Second)
 	mu.Unlock()
+	runlimit.Hurry()
 	_, m = get(t, ts.URL+"/api/v3/pipeline")
 	if len(runs(t, argvLog)) != 2 || m["fresh_s"] != float64(0) {
 		t.Errorf("after the ttl: runs %d fresh_s %v", len(runs(t, argvLog)), m["fresh_s"])
 	}
 	// Another task is another run; errors are not cached.
+	runlimit.Hurry()
 	get(t, ts.URL+"/api/v3/task/T-1")
+	runlimit.Hurry()
 	get(t, ts.URL+"/api/v3/task/T-2")
 	if n := len(runs(t, argvLog)); n != 4 {
 		t.Errorf("two tasks: %d runs in all", n)

@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"math/rand/v2"
+	"runtime"
+	"sync"
 	"testing"
 	"time"
 
@@ -77,12 +79,25 @@ func TestDemoAndNamesGolden(t *testing.T) {
 	}
 	work := newWorkFolder("/home/invented/work")
 	r := rand.New(rand.NewPCG(7, 8))
-	var named []any
-	for i := range 4000 {
-		doc := ledger(r, i%10 == 0)
-		out, paths := nameSources(doc, known, work)
-		named = append(named, out, paths)
+	docs := make([]map[string]any, 4000)
+	for i := range docs {
+		docs[i] = ledger(r, i%10 == 0)
 	}
+	named := make([]any, len(docs)*2)
+	workers := min(max(runtime.GOMAXPROCS(0), 1), len(docs))
+	var wg sync.WaitGroup
+	for w := range workers {
+		wg.Add(1)
+		go func(start int) {
+			defer wg.Done()
+			for i := start; i < len(docs); i += workers {
+				out, paths := nameSources(docs[i], known, work)
+				named[i*2] = out
+				named[i*2+1] = paths
+			}
+		}(w)
+	}
+	wg.Wait()
 	got += "names " + hashed(t, named) + "\n"
 	const want = "usage 31e84ebfe8bdbb244bbca309\nusage early 0718a12f97bbbbd3ba2bc925\nweeks b07def9e090abd12e6eb65af\nweek 2b8565449979565ab57c9b23\nfailures 6a740696379572306bc1fc2d\nfailures early 20e6b524ae3385da09f35bb0\nnames 2170c46225bd4facccca4c23\n"
 	if got != want {
