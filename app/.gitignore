@@ -1,0 +1,3 @@
+# What the mygo CLI writes while it builds.
+/build/
+.mygo/

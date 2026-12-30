@@ -1,0 +1,27 @@
+# What a shared slow clock costs once the followers' own loop is out of the
+# way, and whether layers per drawing or the faces' blending change that.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 5
+jsfile fit.js
+jsfile probe-ways.js
+jsfile probe-clock.js
+js return window.__noSprings();
+sleep 2
+measure no-followers 12
+js return window.__clock(10);
+sleep 2
+measure clock-10 15
+js return window.__clock(8);
+sleep 2
+measure clock-8 15
+js window.__clock(10); return window.__style('p-layers', '.ag-box svg.m-svg, .logo-slot svg.m-svg { will-change: transform; }');
+sleep 3
+measure clock-10-layers 15
+js window.__style('p-blend', '.mascot .m-face { mix-blend-mode: normal !important; } .mascot .m-faces { isolation: auto !important; }'); return 1;
+sleep 3
+measure clock-10-layers-noblend 15
+js window.__style('p-layers', ''); window.__style('p-blend', ''); window.__clock(10); return window.__style('p-grid', '.ag-cv, .ag-stage { background: none !important; }');
+sleep 3
+measure clock-10-nogrid 15
+quit

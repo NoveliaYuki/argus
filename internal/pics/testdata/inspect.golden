@@ -1,0 +1,47 @@
+png 0 has no size
+png 1 is cut short (a chunk is longer than the file)
+png 2 has an unknown colour type or bit depth
+png 3 has a bad IHDR chunk
+png 5 is incomplete (no image data or no end)
+png 6 is 20000x9000 pixels; at most 16384 on a side are allowed
+png 8 does not start with an IHDR chunk
+png 11 uses an unknown PNG method
+png 27 is damaged (its image data has 11 bytes; 10 are expected for 3x1 pixels)
+png 31 is interlaced; save it without interlacing
+png 34 is damaged (its image data has 32 bytes; 33 are expected for 8x1 pixels)
+png 37 is 20000x1 pixels; at most 16384 on a side are allowed
+png 45 needs a PNG chunk (ABCD) this program does not know
+png 54 is damaged (its image data has 0 bytes; 45000 are expected for 1x9000 pixels)
+png 55 is damaged (its image data does not start right)
+png 56 is 20000x2 pixels; at most 16384 on a side are allowed
+png 60 is damaged (its image data has 0 bytes; 81000 are expected for 8x9000 pixels)
+png 63 is damaged (the checksum of its IDAT chunk is wrong)
+png 82 is an animated PNG; turn it into a sprite sheet with the pack tool (themetool frames)
+png 146 is damaged (the checksum of its IEND chunk is wrong)
+png 180 is damaged (the checksum of its PLTE chunk is wrong)
+png 213 is cut short (a chunk does not end)
+png 247 is damaged (the checksum of its ABCD chunk is wrong)
+png 294 is damaged (its image data has 3 bytes; 4 are expected for 1x2 pixels)
+png 643 is damaged (its image data has 24 bytes; 25 are expected for 8x1 pixels)
+png 853 is damaged (its image data has 0 bytes; 117000 are expected for 3x9000 pixels)
+png 862 is damaged (the checksum of its tRNS chunk is wrong)
+png 876 has no palette
+png 943 is damaged (the checksum of its IHDR chunk is wrong)
+png 1050 is damaged (its image data has 21 bytes; 20 are expected for 3x2 pixels)
+png 1109 is damaged (its image data has 5 bytes; 4 are expected for 1x2 pixels)
+png 1156 is damaged (the checksum of its tEXt chunk is wrong)
+png 1287 is damaged (its image data has 0 bytes; 36000 are expected for 3x9000 pixels)
+png 1336 is damaged (its image data cannot be read)
+png 1361 is damaged (its image data has 1 bytes; 225000 are expected for 8x9000 pixels)
+webp 0 has a damaged lossless image (no VP8L signature)
+webp 1 has no single still image (a WebP picture holds one image)
+webp 2 is cut short (the WebP header says more than the file holds)
+webp 4 is cut short (a chunk is longer than the file)
+webp 6 has a damaged lossy image (no VP8 start code)
+webp 10 is an animated WebP; turn it into a sprite sheet with the pack tool (it needs PNG frames)
+webp 21 has an image whose size differs from the canvas it declares
+webp 33 has a bad VP8X chunk
+webp 187 is 16384x16384 pixels; at most 120 million pixels are allowed
+webp 383 has no size
+webp 1114 is cut short (a chunk does not end)
+all a9b8ce254d9e31255aa0bbdda54769f7eff1bf4124bc80b3a14c8e6fb1937824

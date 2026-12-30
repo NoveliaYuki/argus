@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "generated_at": "{{0}}",
+  "counts": {"planned": 5, "active": 5, "stalled": 1, "waiting": 2, "needs_owner": 1, "done_24h": 4, "workers_running": 5, "workers_queued": 2, "deaths_24h": 3},
+  "needs_owner": [
+    {"task": "T-41", "title": "{{T-41}}", "coordinator": "North",
+     "question": "Which payment provider should the new checkout use?",
+     "options": ["Provider A", "Provider B", "Postpone until the pricing review"], "recommendation": "Provider A", "since": "{{asked}}"}
+  ],
+  "coordinators": [
+    {"name": "North", "projects": ["atlas-web", "docs-site"],
+     "active": [
+       {"task": "T-52", "title": "{{T-52}}", "project": "atlas-web", "priority": "important", "code_red": false, "since": "{{-7200}}",
+        "criteria": {"met": 2, "total": 4}, "review": {"badge": "STALE", "review": "R-6"},
+        "workers": [{"job": "J-88", "kind": "build", "agent": "claude", "model": "sonnet", "status": "running", "since": "{{-1200}}", "last_beat_age_s": 35, "last_note": "retry tests pass locally, wiring the settings page"}]},
+       {"task": "T-55", "title": "{{T-55}}", "project": "atlas-web", "priority": "urgent", "code_red": true, "since": "{{-1800}}",
+        "criteria": {"met": 0, "total": 2}, "review": {"badge": "NONE", "review": ""},
+        "workers": [
+          {"job": "J-91", "kind": "fix", "agent": "codex", "model": "gpt-large", "status": "running", "since": "{{-600}}", "last_beat_age_s": 12, "last_note": "reproduced the race with a 40 ms delay"},
+          {"job": "J-93", "kind": "research", "agent": "local", "model": "local-27b", "status": "running", "since": "{{-300}}", "last_beat_age_s": 80, "last_note": "listing every test that shares the session store"}]}
+     ],
+     "stalled": [
+       {"task": "T-49", "title": "{{T-49}}", "since": "{{-2700}}", "reason": "no live worker for 45 min; the last worker J-80 died: exit 1: out of disk space"}
+     ],
+     "waiting": [
+       {"task": "T-44", "title": "{{T-44}}", "kind": "ci", "detail": "waiting for the CI run of pull request 212", "wake": "event: ci-finished 212", "since": "{{-3600}}"}
+     ],
+     "planned": [
+       {"task": "T-62", "title": "{{T-62}}", "priority": "important", "effective_priority": "urgent", "code_red": false, "ready": false, "blocked_by": ["T-55"]},
+       {"task": "T-63", "title": "{{T-63}}", "priority": "routine", "effective_priority": "routine", "code_red": false, "ready": true, "blocked_by": []}
+     ],
+     "done_recent": [
+       {"task": "T-40", "title": "{{T-40}}", "done_at": "{{-10800}}", "delivered": "a1b2c3d", "no_review_reason": null},
+       {"task": "T-39", "title": "{{T-39}}", "done_at": "{{-30000}}", "delivered": "docs/handbook/retries.md", "no_review_reason": "documentation only"}
+     ]},
+    {"name": "Harbor", "projects": ["ledger"],
+     "active": [
+       {"task": "T-57", "title": "{{T-57}}", "project": "ledger", "priority": "important", "code_red": false, "since": "{{-4000}}",
+        "criteria": {"met": 3, "total": 3}, "review": {"badge": "VERIFIED", "review": "R-7"},
+        "workers": [{"job": "J-90", "kind": "build", "agent": "claude", "model": "sonnet", "status": "running", "since": "{{-500}}", "last_beat_age_s": 20, "last_note": "writing the summary for the owner"}]},
+       {"task": "T-56", "title": "{{T-56}}", "project": "ledger", "priority": "routine", "code_red": false, "since": "{{-14400}}",
+        "criteria": {"met": 1, "total": 5}, "review": {"badge": "FIX_NEEDED", "review": "R-5"},
+        "workers": []}
+     ],
+     "stalled": [],
+     "waiting": [
+       {"task": "T-46", "title": "{{T-46}}", "kind": "quota", "detail": "the model quota is used up until the next reset", "wake": "date: {{+7200}}", "since": "{{-1500}}"}
+     ],
+     "planned": [
+       {"task": "T-64", "title": "{{T-64}}", "priority": "routine", "effective_priority": "important", "code_red": false, "ready": false, "blocked_by": ["T-56", "T-57"]}
+     ],
+     "done_recent": [
+       {"task": "T-38", "title": "{{T-38}}", "done_at": "{{-18000}}", "delivered": "9f8e7d6", "no_review_reason": null}
+     ]},
+    {"name": "Quill", "projects": ["mobile-app"],
+     "active": [
+       {"task": "T-59", "title": "{{T-59}}", "project": "mobile-app", "priority": "important", "code_red": false, "since": "{{-9000}}",
+        "criteria": {"met": 1, "total": 3}, "review": {"badge": "PROVISIONAL", "review": "R-8"},
+        "workers": [
+          {"job": "J-94", "kind": "build", "agent": "claude", "model": "sonnet", "status": "running", "since": "{{-2000}}", "last_beat_age_s": 61, "last_note": "storing the list in the local database"},
+          {"job": "J-95", "kind": "test", "agent": "shell", "model": "", "status": "running", "since": "{{-100}}", "last_beat_age_s": 5, "last_note": "running the unit tests"}]}
+     ],
+     "stalled": [],
+     "waiting": [],
+     "planned": [
+       {"task": "T-65", "title": "{{T-65}}", "priority": "routine", "effective_priority": "important", "code_red": false, "ready": false, "blocked_by": ["T-59"]},
+       {"task": "T-66", "title": "{{T-66}}", "priority": "routine", "effective_priority": "routine", "code_red": false, "ready": true, "blocked_by": []}
+     ],
+     "done_recent": [
+       {"task": "T-37", "title": "{{T-37}}", "done_at": "{{-3000}}", "delivered": "c0ffee1", "no_review_reason": "one-line fix, covered by the new test"}
+     ]}
+  ],
+  "workers": {
+    "running": [
+      {"job": "J-88", "task": "T-52", "kind": "build", "agent": "claude", "model": "sonnet", "since": "{{-1200}}", "last_beat_age_s": 35, "last_note": "retry tests pass locally, wiring the settings page"},
+      {"job": "J-91", "task": "T-55", "kind": "fix", "agent": "codex", "model": "gpt-large", "since": "{{-600}}", "last_beat_age_s": 12, "last_note": "reproduced the race with a 40 ms delay"},
+      {"job": "J-93", "task": "T-55", "kind": "research", "agent": "local", "model": "local-27b", "since": "{{-300}}", "last_beat_age_s": 80, "last_note": "listing every test that shares the session store"},
+      {"job": "J-90", "task": "T-57", "kind": "build", "agent": "claude", "model": "sonnet", "since": "{{-500}}", "last_beat_age_s": 20, "last_note": "writing the summary for the owner"},
+      {"job": "J-94", "task": "T-59", "kind": "build", "agent": "claude", "model": "sonnet", "since": "{{-2000}}", "last_beat_age_s": 61, "last_note": "storing the list in the local database"}
+    ],
+    "queued": [
+      {"job": "J-96", "task": "T-66", "agent": "claude", "since": "{{-60}}"},
+      {"job": "J-97", "task": "T-63", "agent": "codex", "since": "{{-45}}"}
+    ],
+    "recent_deaths": [
+      {"job": "J-80", "task": "T-49", "agent": "claude", "status": "died", "cause": "exit 1: out of disk space", "cause_class": "env", "ended_at": "{{-2700}}", "last_note": "copying the cache to the new store"},
+      {"job": "J-79", "task": "T-52", "agent": "claude", "status": "died", "cause": "killed by signal 9", "cause_class": "killed", "ended_at": "{{-4590}}", "last_note": "installing the test dependencies"},
+      {"job": "J-85", "task": "T-56", "agent": "codex", "status": "failed", "cause": "agent exited without a result", "cause_class": "model", "ended_at": "{{-9510}}", "last_note": "parser handles the old format"}
+    ]
+  },
+  "reviews": [
+    {"review": "R-8", "task": "T-59", "badge": "PROVISIONAL", "verdict": "APPROVE", "reviewer_family": "anthropic", "builder_family": "anthropic", "created_at": "{{-1500}}"},
+    {"review": "R-7", "task": "T-57", "badge": "VERIFIED", "verdict": "APPROVE", "reviewer_family": "openai", "builder_family": "anthropic", "created_at": "{{-2400}}"},
+    {"review": "R-6", "task": "T-52", "badge": "STALE", "verdict": "APPROVE", "reviewer_family": "openai", "builder_family": "anthropic", "created_at": "{{-6000}}"},
+    {"review": "R-5", "task": "T-56", "badge": "FIX_NEEDED", "verdict": "FIX_NEEDED", "reviewer_family": "anthropic", "builder_family": "openai", "created_at": "{{-12000}}"}
+  ],
+  "vault": {
+    "pending": [
+      {"request": "V-12", "role": "repo-write", "tier": 2, "requester": "North", "task": "T-44", "since": "{{-420}}"}
+    ],
+    "passes": [
+      {"pass": "P-9", "role": "storage-read", "requester": "Harbor", "expires_in_s": 540},
+      {"pass": "P-10", "role": "repo-write", "requester": "North", "expires_in_s": 1500}
+    ]
+  },
+  "usage": {"today": {"by_bot": {
+    "North": {"input": 182000, "cache_read": 2410000, "cache_write": 96000, "output": 41000, "calls": 118},
+    "Harbor": {"input": 95000, "cache_read": 1320000, "cache_write": 52000, "output": 22000, "calls": 64},
+    "Quill": {"input": 60000, "cache_read": 840000, "cache_write": 31000, "output": 15000, "calls": 41},
+    "Steward": {"input": 8000, "cache_read": 120000, "cache_write": 6000, "output": 2000, "calls": 9}
+  }}},
+  "memory": {"recent": [
+    {"id": "M-20261219-ab12", "title": "Retries need a ceiling", "kind": "lesson", "scope": "topics/export", "owner": "North", "date": "{{-3000}}"},
+    {"id": "M-20261219-cd34", "title": "Keep the old CSV export for the partners", "kind": "decision", "scope": "tasks/T-47", "owner": "Harbor", "date": "{{-5000}}"},
+    {"id": "M-20261218-ef56", "title": "CI is slow after 18:00", "kind": "state", "scope": "common/handbook", "owner": "Quill", "date": "{{-40000}}"},
+    {"id": "M-20261218-0a78", "title": "Login test shares a session store", "kind": "note", "scope": "tasks/T-55", "owner": "North", "date": "{{-70000}}"}
+  ]}
+}

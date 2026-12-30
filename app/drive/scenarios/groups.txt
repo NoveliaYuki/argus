@@ -1,0 +1,43 @@
+# Which idle movements cost most: each group switched off in turn (the rest
+# running), then the largest ones running alone.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 8
+jsfile animations.js
+jsfile groups.js
+js return [document.querySelectorAll('.mascot').length, document.querySelectorAll('.ag-box').length, document.querySelectorAll('.sl-off').length, document.querySelectorAll('.m-free').length];
+measure all 10
+js return window.__only('breathe', false);
+sleep 1
+measure off-breathe 10
+js return window.__only('float', false);
+sleep 1
+measure off-float 10
+js return window.__only('spin', false);
+sleep 1
+measure off-spin 10
+js return window.__only('orbit', false);
+sleep 1
+measure off-orbit 10
+js return window.__only('zzz', false);
+sleep 1
+measure off-zzz 10
+js return window.__only('outfit', false);
+sleep 1
+measure off-outfit 10
+js return window.__only('other', false);
+sleep 1
+measure off-other 10
+js return window.__only('breathe', true);
+sleep 1
+measure only-breathe 10
+js return window.__only('orbit', true);
+sleep 1
+measure only-orbit 10
+js return window.__only('spin', true);
+sleep 1
+measure only-spin 10
+js return window.__only('outfit', true);
+sleep 1
+measure only-outfit 10
+quit

@@ -1,0 +1,5 @@
+# Commits that only reformat, left out of `git blame`. Once in a clone:
+# git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format all scripts and style sheets with Prettier
+26752cbb80e678de18bc1862546f2a09b396afc0

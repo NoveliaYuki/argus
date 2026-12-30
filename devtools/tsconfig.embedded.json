@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.pages.json",
+  "include": ["argus.d.ts", "embedded.d.ts", "../app/internal/page/shell/*.js", "../internal/prdrafts/frame/*.js"],
+  "owns": ["app/internal/page/shell/", "internal/prdrafts/frame/"]
+}

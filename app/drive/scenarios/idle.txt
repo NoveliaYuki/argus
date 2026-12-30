@@ -1,0 +1,15 @@
+# Idle CPU and memory on the first page, next to another process
+# (ARGUS_COMPARE_PID). Without a server of its own the run only reads.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 15
+report
+jsfile page-state.js
+windows self
+windows other
+shot idle
+measure idle 60
+measure idle-counted 60 counting
+jsfile page-state.js
+windows other
+quit

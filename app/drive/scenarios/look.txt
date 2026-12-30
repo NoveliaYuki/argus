@@ -1,0 +1,8 @@
+# A picture of the first page as it opens, and what is on it.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 6
+report
+jsfile state.js
+shot now
+quit

@@ -1,0 +1,16 @@
+# The start alone: what the page shows as its window is put up and comes to the
+# front. The expectations hold only where the skip link is away and the first Tab
+# then shows it.
+expect 20 document.querySelector('.topbar button')
+place
+sleep 1
+key on
+sleep 0.5
+responder MyGoWebView
+jsfile focus-state.js
+expect 1 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type tab
+sleep 0.5
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+key off

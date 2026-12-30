@@ -1,0 +1,7 @@
+mixed 9 5aca16c84ebfc8c2125cd54dd2eab1bf9d438eea4bc05a19a9df30fa7f2ecabd
+empty error DIR has no .png or .gif files
+bad png error a.png: unexpected EOF
+bad gif error a.gif: gif: reading header: unexpected EOF
+large error a.png is 4097x1 pixels; frames of at most 4096x4096 are read
+many error DIR holds more than 120 frames
+many later error DIR holds more than 120 frames

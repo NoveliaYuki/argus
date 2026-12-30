@@ -1,0 +1,83 @@
+## tail and end
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: lines
+data: {"lines":[{"t":"TIME","s":"stdout","text":"server listening on :80"},{"t":"TIME","s":"stderr","text":"token=[redacted] loaded"}]}
+
+id: 2
+event: end
+data: {"text":"The log ended: the container stopped."}
+
+
+## resumed
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: lines
+data: {"lines":[{"t":"TIME","s":"stdout","text":"server listening on :80"},{"t":"TIME","s":"stderr","text":"token=[redacted] loaded"}]}
+
+id: 2
+event: end
+data: {"text":"The log ended: the container stopped."}
+
+
+## unknown id
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: end
+data: {"text":"That container is not in the list (any more)."}
+
+
+## bad id
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: end
+data: {"text":"That is not a container id."}
+
+
+## empty log
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: end
+data: {"text":"The log ended: the container stopped."}
+
+
+## more than a batch
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: lines
+data: {"lines":[{"t":"TIME","s":"stdout","text":"line 0"},{"t":"TIME","s":"stderr","text":"line 1"},{"t":"TIME","s":"stdout","text":"line 2"},{"t":"TIME","s":"stderr","text":"line 3"},{"t":"TIME","s":"stdout","text":"line 4"},{"t":"TIME","s":"stderr","text":"line 5"},{"t":"TIME","s":"stdout","text":"line 6"},{"t":"TIME","s":"stderr","text":"line 7"},{"t":"TIME","s":"stdout","text":"line 8"},{"t":"TIME","s":"stderr","text":"line 9"},{"t":"TIME","s":"stdout","text":"line 10"},{"t":"TIME","s":"stderr","text":"line 11"},{"t":"TIME","s":"stdout","text":"line 12"},{"t":"TIME","s":"stderr","text":"line 13"},{"t":"TIME","s":"stdout","text":"line 14"},{"t":"TIME","s":"stderr","text":"line 15"},{"t":"TIME","s":"stdout","text":"line 16"},{"t":"TIME","s":"stderr","text":"line 17"},{"t":"TIME","s":"stdout","text":"line 18"},{"t":"TIME","s":"stderr","text":"line 19"},{"t":"TIME","s":"stdout","text":"line 20"},{"t":"TIME","s":"stderr","text":"line 21"},{"t":"TIME","s":"stdout","text":"line 22"},{"t":"TIME","s":"stderr","text":"line 23"},{"t":"TIME","s":"stdout","text":"line 24"},{"t":"TIME","s":"stderr","text":"line 25"},{"t":"TIME","s":"stdout","text":"line 26"},{"t":"TIME","s":"stderr","text":"line 27"},{"t":"TIME","s":"stdout","text":"line 28"},{"t":"TIME","s":"stderr","text":"line 29"},{"t":"TIME","s":"stdout","text":"line 30"},{"t":"TIME","s":"stderr","text":"line 31"},{"t":"TIME","s":"stdout","text":"line 32"},{"t":"TIME","s":"stderr","text":"line 33"},{"t":"TIME","s":"stdout","text":"line 34"},{"t":"TIME","s":"stderr","text":"line 35"},{"t":"TIME","s":"stdout","text":"line 36"},{"t":"TIME","s":"stderr","text":"line 37"},{"t":"TIME","s":"stdout","text":"line 38"},{"t":"TIME","s":"stderr","text":"line 39"},{"t":"TIME","s":"stdout","text":"line 40"},{"t":"TIME","s":"stderr","text":"line 41"},{"t":"TIME","s":"stdout","text":"line 42"},{"t":"TIME","s":"stderr","text":"line 43"},{"t":"TIME","s":"stdout","text":"line 44"},{"t":"TIME","s":"stderr","text":"line 45"},{"t":"TIME","s":"stdout","text":"line 46"},{"t":"TIME","s":"stderr","text":"line 47"},{"t":"TIME","s":"stdout","text":"line 48"},{"t":"TIME","s":"stderr","text":"line 49"},{"t":"TIME","s":"stdout","text":"line 50"},{"t":"TIME","s":"stderr","text":"line 51"},{"t":"TIME","s":"stdout","text":"line 52"},{"t":"TIME","s":"stderr","text":"line 53"},{"t":"TIME","s":"stdout","text":"line 54"},{"t":"TIME","s":"stderr","text":"line 55"},{"t":"TIME","s":"stdout","text":"line 56"},{"t":"TIME","s":"stderr","text":"line 57"},{"t":"TIME","s":"stdout","text":"line 58"},{"t":"TIME","s":"stderr","text":"line 59"},{"t":"TIME","s":"stdout","text":"line 60"},{"t":"TIME","s":"stderr","text":"line 61"},{"t":"TIME","s":"stdout","text":"line 62"},{"t":"TIME","s":"stderr","text":"line 63"},{"t":"TIME","s":"stdout","text":"line 64"},{"t":"TIME","s":"stderr","text":"line 65"},{"t":"TIME","s":"stdout","text":"line 66"},{"t":"TIME","s":"stderr","text":"line 67"},{"t":"TIME","s":"stdout","text":"line 68"},{"t":"TIME","s":"stderr","text":"line 69"},{"t":"TIME","s":"stdout","text":"line 70"},{"t":"TIME","s":"stderr","text":"line 71"},{"t":"TIME","s":"stdout","text":"line 72"},{"t":"TIME","s":"stderr","text":"line 73"},{"t":"TIME","s":"stdout","text":"line 74"},{"t":"TIME","s":"stderr","text":"line 75"},{"t":"TIME","s":"stdout","text":"line 76"},{"t":"TIME","s":"stderr","text":"line 77"},{"t":"TIME","s":"stdout","text":"line 78"},{"t":"TIME","s":"stderr","text":"line 79"},{"t":"TIME","s":"stdout","text":"line 80"},{"t":"TIME","s":"stderr","text":"line 81"},{"t":"TIME","s":"stdout","text":"line 82"},{"t":"TIME","s":"stderr","text":"line 83"},{"t":"TIME","s":"stdout","text":"line 84"},{"t":"TIME","s":"stderr","text":"line 85"},{"t":"TIME","s":"stdout","text":"line 86"},{"t":"TIME","s":"stderr","text":"line 87"},{"t":"TIME","s":"stdout","text":"line 88"},{"t":"TIME","s":"stderr","text":"line 89"},{"t":"TIME","s":"stdout","text":"line 90"},{"t":"TIME","s":"stderr","text":"line 91"},{"t":"TIME","s":"stdout","text":"line 92"},{"t":"TIME","s":"stderr","text":"line 93"},{"t":"TIME","s":"stdout","text":"line 94"},{"t":"TIME","s":"stderr","text":"line 95"},{"t":"TIME","s":"stdout","text":"line 96"},{"t":"TIME","s":"stderr","text":"line 97"},{"t":"TIME","s":"stdout","text":"line 98"},{"t":"TIME","s":"stderr","text":"line 99"},{"t":"TIME","s":"stdout","text":"line 100"},{"t":"TIME","s":"stderr","text":"line 101"},{"t":"TIME","s":"stdout","text":"line 102"},{"t":"TIME","s":"stderr","text":"line 103"},{"t":"TIME","s":"stdout","text":"line 104"},{"t":"TIME","s":"stderr","text":"line 105"},{"t":"TIME","s":"stdout","text":"line 106"},{"t":"TIME","s":"stderr","text":"line 107"},{"t":"TIME","s":"stdout","text":"line 108"},{"t":"TIME","s":"stderr","text":"line 109"},{"t":"TIME","s":"stdout","text":"line 110"},{"t":"TIME","s":"stderr","text":"line 111"},{"t":"TIME","s":"stdout","text":"line 112"},{"t":"TIME","s":"stderr","text":"line 113"},{"t":"TIME","s":"stdout","text":"line 114"},{"t":"TIME","s":"stderr","text":"line 115"},{"t":"TIME","s":"stdout","text":"line 116"},{"t":"TIME","s":"stderr","text":"line 117"},{"t":"TIME","s":"stdout","text":"line 118"},{"t":"TIME","s":"stderr","text":"line 119"},{"t":"TIME","s":"stdout","text":"line 120"},{"t":"TIME","s":"stderr","text":"line 121"},{"t":"TIME","s":"stdout","text":"line 122"},{"t":"TIME","s":"stderr","text":"line 123"},{"t":"TIME","s":"stdout","text":"line 124"},{"t":"TIME","s":"stderr","text":"line 125"},{"t":"TIME","s":"stdout","text":"line 126"},{"t":"TIME","s":"stderr","text":"line 127"},{"t":"TIME","s":"stdout","text":"line 128"},{"t":"TIME","s":"stderr","text":"line 129"},{"t":"TIME","s":"stdout","text":"line 130"},{"t":"TIME","s":"stderr","text":"line 131"},{"t":"TIME","s":"stdout","text":"line 132"},{"t":"TIME","s":"stderr","text":"line 133"},{"t":"TIME","s":"stdout","text":"line 134"},{"t":"TIME","s":"stderr","text":"line 135"},{"t":"TIME","s":"stdout","text":"line 136"},{"t":"TIME","s":"stderr","text":"line 137"},{"t":"TIME","s":"stdout","text":"line 138"},{"t":"TIME","s":"stderr","text":"line 139"},{"t":"TIME","s":"stdout","text":"line 140"},{"t":"TIME","s":"stderr","text":"line 141"},{"t":"TIME","s":"stdout","text":"line 142"},{"t":"TIME","s":"stderr","text":"line 143"},{"t":"TIME","s":"stdout","text":"line 144"},{"t":"TIME","s":"stderr","text":"line 145"},{"t":"TIME","s":"stdout","text":"line 146"},{"t":"TIME","s":"stderr","text":"line 147"},{"t":"TIME","s":"stdout","text":"line 148"},{"t":"TIME","s":"stderr","text":"line 149"},{"t":"TIME","s":"stdout","text":"line 150"},{"t":"TIME","s":"stderr","text":"line 151"},{"t":"TIME","s":"stdout","text":"line 152"},{"t":"TIME","s":"stderr","text":"line 153"},{"t":"TIME","s":"stdout","text":"line 154"},{"t":"TIME","s":"stderr","text":"line 155"},{"t":"TIME","s":"stdout","text":"line 156"},{"t":"TIME","s":"stderr","text":"line 157"},{"t":"TIME","s":"stdout","text":"line 158"},{"t":"TIME","s":"stderr","text":"line 159"},{"t":"TIME","s":"stdout","text":"line 160"},{"t":"TIME","s":"stderr","text":"line 161"},{"t":"TIME","s":"stdout","text":"line 162"},{"t":"TIME","s":"stderr","text":"line 163"},{"t":"TIME","s":"stdout","text":"line 164"},{"t":"TIME","s":"stderr","text":"line 165"},{"t":"TIME","s":"stdout","text":"line 166"},{"t":"TIME","s":"stderr","text":"line 167"},{"t":"TIME","s":"stdout","text":"line 168"},{"t":"TIME","s":"stderr","text":"line 169"},{"t":"TIME","s":"stdout","text":"line 170"},{"t":"TIME","s":"stderr","text":"line 171"},{"t":"TIME","s":"stdout","text":"line 172"},{"t":"TIME","s":"stderr","text":"line 173"},{"t":"TIME","s":"stdout","text":"line 174"},{"t":"TIME","s":"stderr","text":"line 175"},{"t":"TIME","s":"stdout","text":"line 176"},{"t":"TIME","s":"stderr","text":"line 177"},{"t":"TIME","s":"stdout","text":"line 178"},{"t":"TIME","s":"stderr","text":"line 179"},{"t":"TIME","s":"stdout","text":"line 180"},{"t":"TIME","s":"stderr","text":"line 181"},{"t":"TIME","s":"stdout","text":"line 182"},{"t":"TIME","s":"stderr","text":"line 183"},{"t":"TIME","s":"stdout","text":"line 184"},{"t":"TIME","s":"stderr","text":"line 185"},{"t":"TIME","s":"stdout","text":"line 186"},{"t":"TIME","s":"stderr","text":"line 187"},{"t":"TIME","s":"stdout","text":"line 188"},{"t":"TIME","s":"stderr","text":"line 189"},{"t":"TIME","s":"stdout","text":"line 190"},{"t":"TIME","s":"stderr","text":"line 191"},{"t":"TIME","s":"stdout","text":"line 192"},{"t":"TIME","s":"stderr","text":"line 193"},{"t":"TIME","s":"stdout","text":"line 194"},{"t":"TIME","s":"stderr","text":"line 195"},{"t":"TIME","s":"stdout","text":"line 196"},{"t":"TIME","s":"stderr","text":"line 197"},{"t":"TIME","s":"stdout","text":"line 198"},{"t":"TIME","s":"stderr","text":"line 199"}]}
+
+id: 2
+event: lines
+data: {"lines":[{"t":"TIME","s":"stdout","text":"line 200"},{"t":"TIME","s":"stderr","text":"line 201"},{"t":"TIME","s":"stdout","text":"line 202"}]}
+
+id: 3
+event: end
+data: {"text":"The log ended: the container stopped."}
+
+
+## the runtime refuses
+200 text/event-stream; charset=utf-8
+retry: 600000
+
+id: 1
+event: end
+data: {"text":"The runtime cannot show this log: the log is broken"}
+
+
+## too many streams
+503 application/json; charset=utf-8
+{"error":"too many open log streams"}
+tails asked ["200" "201" "200" "200"]

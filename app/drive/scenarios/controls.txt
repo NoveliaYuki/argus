@@ -1,0 +1,22 @@
+# Where the cost of standing slimes lies, before anything is drawn elsewhere:
+# the page as it is, the drawings not painted while their movements run (two
+# ways of hiding them), and every movement held. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 4
+jsfile fit.js
+sleep 3
+measure as-is 15
+js const s = window.__s = new CSSStyleSheet(); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; s.replaceSync('.mascot > svg { opacity: 0 !important }'); return 'opacity 0';
+sleep 2
+measure not-painted-opacity 15
+js window.__s.replaceSync('.mascot > svg { visibility: hidden !important }'); return 'visibility hidden';
+sleep 2
+measure not-painted-visibility 15
+js window.__s.replaceSync('.mascot, .mascot * { animation-play-state: paused !important }'); return 'paused';
+sleep 2
+measure paused 15
+js window.__s.replaceSync('.mascot > svg { opacity: 0 !important } .mascot, .mascot * { animation: none !important }'); return 'hidden, no animations';
+sleep 2
+measure hidden-no-animations 15
+quit

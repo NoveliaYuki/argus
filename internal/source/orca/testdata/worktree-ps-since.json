@@ -1,0 +1,210 @@
+{
+  "id": "00000000-0000-4000-8000-00000000b001",
+  "ok": true,
+  "result": {
+    "worktrees": [
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:conductor",
+        "bot": "Conductor",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772370000000,
+        "status": "inactive",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-cond-home",
+            "address": "orca_session_id:ses-cond-home",
+            "orcaSessionId": "ses-cond-home",
+            "parentPaneKey": null,
+            "conversationName": "Conductor",
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "Getting set up",
+            "lastAssistantMessage": "INVENTED ready",
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772287200000 },
+            "stateStartedAt": 1772287200000,
+            "updatedAt": 1772370000000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "listed": true }
+          },
+          {
+            "paneKey": "structured-agent-session:ses-cond-work",
+            "address": "orca_session_id:ses-cond-work",
+            "orcaSessionId": "ses-cond-work",
+            "parentPaneKey": null,
+            "conversationName": "Conductor",
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "From: Tide INVENTED request",
+            "lastAssistantMessage": "INVENTED done",
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772294400000 },
+            "stateStartedAt": 1772294400000,
+            "updatedAt": 1772294400000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "done", "title": "INVENTED title", "listed": true, "unread": false, "clearable": true, "sortAt": 1772294400000 }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:lumen",
+        "bot": "Lumen",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772445580000,
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-lumen-home",
+            "address": "orca_session_id:ses-lumen-home",
+            "orcaSessionId": "ses-lumen-home",
+            "parentPaneKey": null,
+            "conversationName": "Lumen",
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "Getting set up",
+            "lastAssistantMessage": "INVENTED ready",
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772287200000 },
+            "stateStartedAt": 1772287200000,
+            "updatedAt": 1772443500000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "listed": true }
+          },
+          {
+            "paneKey": "structured-agent-session:ses-lumen-look",
+            "address": "orca_session_id:ses-lumen-look",
+            "orcaSessionId": "ses-lumen-look",
+            "parentPaneKey": null,
+            "conversationName": "Lumen",
+            "state": "working",
+            "agentType": "example-agent",
+            "prompt": "Look around INVENTED suggestion request",
+            "lastAssistantMessage": "INVENTED looking",
+            "toolName": "Read",
+            "toolInput": "INVENTED file",
+            "mainAgent": { "state": "working", "stateStartedAt": 1772434800000 },
+            "stateStartedAt": 1772434800000,
+            "updatedAt": 1772445580000,
+            "children": [
+              { "id": "child-look-1", "kind": "agent", "membership": "live", "state": "working", "agentType": "general-purpose",
+                "description": "INVENTED helper of the suggestion run", "firstObservedAt": 1772434900000, "observedAt": 1772445580000 }
+            ],
+            "subagentObservation": "live",
+            "subagents": [ { "id": "sub-look-1", "state": "working", "startedAt": 1772434900000, "agentType": "example-helper", "description": "INVENTED" } ],
+            "activity": { "status": "working", "title": "INVENTED title", "listed": true, "unread": false }
+          },
+          {
+            "paneKey": "structured-agent-session:ses-lumen-work",
+            "address": "orca_session_id:ses-lumen-work",
+            "orcaSessionId": "ses-lumen-work",
+            "parentPaneKey": null,
+            "conversationName": "Lumen",
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "From: Conductor INVENTED task",
+            "lastAssistantMessage": "INVENTED finished",
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772431200000 },
+            "stateStartedAt": 1772431200000,
+            "updatedAt": 1772431200000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "done", "title": "INVENTED title", "listed": true, "unread": false }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:lumen-builder",
+        "bot": "Lumen-Builder",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772445595000,
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-builder-1",
+            "address": "orca_session_id:ses-builder-1",
+            "orcaSessionId": "ses-builder-1",
+            "parentPaneKey": null,
+            "state": "working",
+            "agentType": "example-agent",
+            "prompt": "From: Lumen INVENTED task",
+            "lastAssistantMessage": "INVENTED working",
+            "toolName": "Bash",
+            "toolInput": "go test ./...",
+            "mainAgent": { "state": "working", "stateStartedAt": 1772445300000 },
+            "stateStartedAt": 1772445300000,
+            "updatedAt": 1772445595000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "working", "title": "INVENTED title", "listed": true, "unread": false }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:tide",
+        "bot": "Tide",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772355600000,
+        "status": "inactive",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-tide-home",
+            "address": "orca_session_id:ses-tide-home",
+            "orcaSessionId": "ses-tide-home",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "Getting set up",
+            "lastAssistantMessage": "INVENTED ready",
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772287200000 },
+            "stateStartedAt": 1772287200000,
+            "updatedAt": 1772355600000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "listed": true }
+          },
+          {
+            "paneKey": "structured-agent-session:ses-tide-work",
+            "address": "orca_session_id:ses-tide-work",
+            "orcaSessionId": "ses-tide-work",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "From: Conductor INVENTED task",
+            "lastAssistantMessage": "INVENTED reported",
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772316000000 },
+            "stateStartedAt": 1772316000000,
+            "updatedAt": 1772316000000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "done", "title": "INVENTED title", "listed": true, "unread": false }
+          }
+        ]
+      }
+    ],
+    "otherBots": [
+      { "id": "11111111-1111-4111-8111-000000000001", "name": "Conductor", "agent": "example-agent", "paused": false, "chats": { "count": 2, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000002", "name": "Lumen", "agent": "example-agent", "paused": false, "chats": { "count": 3, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000003", "name": "Lumen-Builder", "agent": "example-agent", "paused": false, "chats": { "count": 1, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000004", "name": "Lumen-Reviewer", "agent": "example-agent", "paused": false, "chats": { "count": 0, "home": false } },
+      { "id": "11111111-1111-4111-8111-000000000005", "name": "Tide", "agent": "example-agent", "paused": false, "chats": { "count": 3, "home": true } }
+    ],
+    "totalCount": 4,
+    "truncated": false
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

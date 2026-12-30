@@ -1,0 +1,13 @@
+# The causes behind the readings above a limit (demo data): the map drag, a
+# long document, the page switch at 200 cards, and the diagram at rest with
+# the usual number of cards, for comparison.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+jsfile perf-lib.js
+measure rest-27-cards 12
+jsfile perf-causes.js
+play
+unseen
+quit

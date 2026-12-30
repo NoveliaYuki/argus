@@ -1,0 +1,9 @@
+# Two fingers on the Agents diagram with real events: a pinch near a corner
+# keeps the point under the fingers, a flick runs on and stops (demo data).
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile trackpad.js
+play
+unseen
+quit

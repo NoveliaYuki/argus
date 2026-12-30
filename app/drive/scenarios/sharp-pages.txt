@@ -1,0 +1,11 @@
+# Every page in both looks, the Memory map zoomed, opened pages, the drawer and
+# the diagram over the whole window: the layers of the web view hold the pixels
+# they cover on the screen.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile sharp-lib.js
+jsfile sharp-pages.js
+play
+unseen
+quit

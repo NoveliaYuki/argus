@@ -1,0 +1,27 @@
+# The server as a systemd user service (Linux). See docs/PLATFORMS.md.
+#
+#   install -D -m 755 bin/agent-monitor ~/.local/bin/agent-monitor
+#   install -D -m 644 packaging/linux/agent-monitor.service ~/.config/systemd/user/agent-monitor.service
+#   ~/.local/bin/agent-monitor check          # validate ~/.config/agent-monitor/config.json first
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now agent-monitor
+#   journalctl --user -u agent-monitor -f     # its log
+#
+# The monitor reads ~/.config/agent-monitor/config.json (or shows an
+# invented demo team while there is none) and listens on 127.0.0.1 only.
+
+[Unit]
+Description=Argus: a live, local view of a team of AI bots
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/agent-monitor
+# orca and the container tools are looked up on this PATH.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=10
+# The monitor never needs new privileges.
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

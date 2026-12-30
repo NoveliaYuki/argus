@@ -1,0 +1,13 @@
+# A drag from a card, a slime, a text or a chip pans the diagram all the way in
+# the web view itself and opens nothing; a press without movement still opens
+# the card. Both looks. Then Memory: the reader over the table and over the map
+# is widened and narrowed by its edge. Wants a server of the run's own with demo data.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile play-lib.js
+jsfile drag.js
+play
+expectopened []
+unseen
+quit

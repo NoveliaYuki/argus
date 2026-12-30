@@ -1,0 +1,32 @@
+{
+  "id": "00000000-0000-4000-8000-00000000a005",
+  "ok": true,
+  "result": {
+    "bot": "Tide",
+    "chats": [
+      {
+        "id": "ses-tide-1",
+        "title": "Home chat",
+        "lastActivityAt": 1772444400000,
+        "lastAsked": "INVENTED question",
+        "lastSaid": "Asked about the branch.",
+        "home": true,
+        "homeOf": "owner",
+        "self": false,
+        "closed": false
+      },
+      {
+        "id": "ses-tide-0",
+        "title": "Older chat",
+        "lastActivityAt": 1772368200000,
+        "lastAsked": "INVENTED older question",
+        "lastSaid": "Older answer.",
+        "home": false,
+        "homeOf": null,
+        "self": false,
+        "closed": false
+      }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

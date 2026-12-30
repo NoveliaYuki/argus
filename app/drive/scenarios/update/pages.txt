@@ -1,0 +1,261 @@
+# The popup on every page, at both window sizes, dark and light: it lies over no
+# control that a scroll or a drag of the diagram would not bring out, and it
+# stands beside the Agents details and the Memory reader. For the demo server of
+# the update run.
+place
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.0 is ready'
+resize 1100 720
+js location.hash = '#/agents'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot agents-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot agents-1100-light
+click #prefs-button
+sleep 1
+click #look-professional
+sleep 1
+click .prefs-close
+sleep 2
+js document.querySelector('a.ag-open[aria-label^="Worker"]').click(); return 1
+sleep 2
+expect 5 document.querySelector('#argus-update').getBoundingClientRect().right <= document.querySelector('#ag-drawer').getBoundingClientRect().left
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot details-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot details-1100-light
+click .ag-dr-close
+sleep 1
+expect 5 document.querySelector('#argus-update').getBoundingClientRect().right > window.innerWidth - 20
+click #prefs-button
+sleep 1
+click #look-slimes
+sleep 1
+click .prefs-close
+sleep 2
+js location.hash = '#/memory'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot memory-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot memory-1100-light
+expect 5 document.querySelector('#argus-update').getBoundingClientRect().right <= document.querySelector('#mem-side').getBoundingClientRect().left
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot memory-1100-end
+js location.hash = '#/usage'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot usage-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot usage-1100-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot usage-1100-end
+js location.hash = '#/system'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot system-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot system-1100-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot system-1100-end
+js location.hash = '#/containers'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot containers-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot containers-1100-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot containers-1100-end
+js location.hash = '#/pr-previews'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot pr-previews-1100-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot pr-previews-1100-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot pr-previews-1100-end
+resize 1440 900
+js location.hash = '#/agents'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot agents-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot agents-1440-light
+click #prefs-button
+sleep 1
+click #look-professional
+sleep 1
+click .prefs-close
+sleep 2
+js document.querySelector('a.ag-open[aria-label^="Worker"]').click(); return 1
+sleep 2
+expect 5 document.querySelector('#argus-update').getBoundingClientRect().right <= document.querySelector('#ag-drawer').getBoundingClientRect().left
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot details-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot details-1440-light
+click .ag-dr-close
+sleep 1
+expect 5 document.querySelector('#argus-update').getBoundingClientRect().right > window.innerWidth - 20
+click #prefs-button
+sleep 1
+click #look-slimes
+sleep 1
+click .prefs-close
+sleep 2
+js location.hash = '#/memory'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot memory-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot memory-1440-light
+expect 5 document.querySelector('#argus-update').getBoundingClientRect().right <= document.querySelector('#mem-side').getBoundingClientRect().left
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot memory-1440-end
+js location.hash = '#/usage'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot usage-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot usage-1440-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot usage-1440-end
+js location.hash = '#/system'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot system-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot system-1440-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot system-1440-end
+js location.hash = '#/containers'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot containers-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot containers-1440-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot containers-1440-end
+js location.hash = '#/pr-previews'; return 1
+sleep 4
+js document.documentElement.setAttribute('data-theme', 'dark'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot pr-previews-1440-dark
+js document.documentElement.setAttribute('data-theme', 'light'); return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot pr-previews-1440-light
+js for (const e of [document.documentElement, ...document.querySelectorAll('*')]) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = e.scrollHeight; return 1
+sleep 0.5
+jsfile covers.js
+expect 1 window.__covered === 0
+shot pr-previews-1440-end
+quit

@@ -1,0 +1,11 @@
+# Start to the first live page (the time from "read only" to "wait ok"),
+# then page switches, Preferences, theme, look, Refresh and filling the screen.
+# Wants a server of the run's own with demo data.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile perf-lib.js
+jsfile perf-pages.js
+play
+unseen
+quit

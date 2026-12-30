@@ -1,0 +1,61 @@
+# The logo of the default pack in its four outfits, on the canvas and by its
+# own drawing at the same moment, dark and light; compare the pairs with
+# ../imgdiff. Run against a server of its own with the built-in theme and
+# logo.outfits on.
+place
+wait 30 document.querySelector('.mascot.logo') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile diagram-input.js
+jsfile compare-lib.js
+js const wear = MascotOutfits.wear; MascotOutfits.wear = () => null; window.__wear = (o) => wear(document.querySelector('.mascot.logo'), o, { animate: false }); return 'held';
+js window.__cmp.theme('dark'); return 'dark';
+js window.__wear('sunny'); return 'sunny';
+js return await window.__cmp.canvas();
+js return 'BOXES dark-logo-sunny ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot dark-logo-sunny-canvas
+js return await window.__cmp.drawings();
+shot dark-logo-sunny-drawings
+js window.__wear('night'); return 'night';
+js return await window.__cmp.canvas();
+js return 'BOXES dark-logo-night ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot dark-logo-night-canvas
+js return await window.__cmp.drawings();
+shot dark-logo-night-drawings
+js window.__wear('cloudy'); return 'cloudy';
+js return await window.__cmp.canvas();
+js return 'BOXES dark-logo-cloudy ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot dark-logo-cloudy-canvas
+js return await window.__cmp.drawings();
+shot dark-logo-cloudy-drawings
+js window.__wear('rain'); return 'rain';
+js return await window.__cmp.canvas();
+js return 'BOXES dark-logo-rain ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot dark-logo-rain-canvas
+js return await window.__cmp.drawings();
+shot dark-logo-rain-drawings
+js window.__cmp.theme('light'); return 'light';
+js window.__wear('sunny'); return 'sunny';
+js return await window.__cmp.canvas();
+js return 'BOXES light-logo-sunny ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot light-logo-sunny-canvas
+js return await window.__cmp.drawings();
+shot light-logo-sunny-drawings
+js window.__wear('night'); return 'night';
+js return await window.__cmp.canvas();
+js return 'BOXES light-logo-night ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot light-logo-night-canvas
+js return await window.__cmp.drawings();
+shot light-logo-night-drawings
+js window.__wear('cloudy'); return 'cloudy';
+js return await window.__cmp.canvas();
+js return 'BOXES light-logo-cloudy ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot light-logo-cloudy-canvas
+js return await window.__cmp.drawings();
+shot light-logo-cloudy-drawings
+js window.__wear('rain'); return 'rain';
+js return await window.__cmp.canvas();
+js return 'BOXES light-logo-rain ' + JSON.stringify(window.__cmp.boxes().filter((b) => b.name.startsWith('logo')));
+shot light-logo-rain-canvas
+js return await window.__cmp.drawings();
+shot light-logo-rain-drawings
+quit

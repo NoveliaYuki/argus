@@ -1,0 +1,16 @@
+# The window put up before its page is built.
+place
+expect 20 document.querySelector('.topbar button')
+sleep 1
+responder MyGoWebView
+key on
+sleep 0.5
+jsfile focus-state.js
+expect 1 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+# And it takes keys: a Tab moves the focus.
+js window.__held = document.activeElement; return 1;
+type tab
+sleep 0.5
+jsfile focus-state.js
+expect 2 document.activeElement !== window.__held && document.activeElement !== document.body
+key off

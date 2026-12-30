@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.pages.json",
+  "compilerOptions": {
+    "paths": { "/app/*": ["../web/app/*"], "/v3/*": ["../web/v3/*"] }
+  },
+  "include": ["argus.d.ts", "drive.d.ts", "../app/drive/scenarios/**/*.js"],
+  "owns": ["app/drive/scenarios/"],
+  "functionBodies": true
+}

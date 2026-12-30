@@ -1,0 +1,359 @@
+{
+ "composes": [
+  {
+   "path": "docker-compose.yml",
+   "best": true,
+   "project": "shop",
+   "services": [
+    {
+     "name": "db",
+     "image": "postgres:16",
+     "ports": [
+      {
+       "service": "db",
+       "index": 0,
+       "host": 5433,
+       "container": 5432,
+       "raw": "${DB_PORT:-5432}:5432",
+       "editable": false
+      }
+     ]
+    },
+    {
+     "name": "web",
+     "image": "invented/web",
+     "build": true,
+     "profiles": [
+      "debug"
+     ],
+     "ports": [
+      {
+       "service": "web",
+       "index": 0,
+       "host": 8080,
+       "container": 80,
+       "raw": "8080:80",
+       "editable": true
+      },
+      {
+       "service": "web",
+       "index": 1,
+       "host": 9090,
+       "container": 90,
+       "proto": "tcp",
+       "ip": "127.0.0.1",
+       "raw": "127.0.0.1:9090:90/tcp",
+       "editable": true
+      }
+     ]
+    }
+   ],
+   "profiles": [
+    "debug"
+   ],
+   "vars": [
+    {
+     "name": "API_KEY",
+     "secret": true,
+     "hasDefault": true
+    },
+    {
+     "name": "DB_PASSWORD",
+     "secret": true,
+     "required": true
+    },
+    {
+     "name": "DB_PORT",
+     "default": "5433"
+    },
+    {
+     "name": "MODE",
+     "default": "slow"
+    }
+   ],
+   "envFile": ".env.example"
+  },
+  {
+   "path": "named/compose.yml",
+   "project": "my-stack",
+   "services": [
+    {
+     "name": "s",
+     "image": "s"
+    }
+   ],
+   "profiles": [],
+   "vars": [
+    {
+     "name": "A"
+    },
+    {
+     "name": "C",
+     "default": "d"
+    },
+    {
+     "name": "TOKEN",
+     "secret": true,
+     "hasDefault": true
+    }
+   ]
+  },
+  {
+   "path": "odd/compose.yaml",
+   "project": "odd",
+   "services": [
+    {
+     "name": "a"
+    },
+    {
+     "name": "b",
+     "image": "b",
+     "build": true,
+     "profiles": [
+      "z",
+      "a",
+      "z"
+     ],
+     "ports": [
+      {
+       "service": "b",
+       "index": 0,
+       "host": 0,
+       "container": 80,
+       "raw": "80",
+       "editable": false
+      },
+      {
+       "service": "b",
+       "index": 1,
+       "host": 0,
+       "container": 0,
+       "raw": "x:y",
+       "editable": false
+      },
+      {
+       "service": "b",
+       "index": 2,
+       "host": 8100,
+       "container": 81,
+       "proto": "udp",
+       "ip": "127.0.0.1",
+       "raw": "8100:81",
+       "editable": false,
+       "long": true
+      },
+      {
+       "service": "b",
+       "index": 3,
+       "host": 0,
+       "container": 0,
+       "raw": "",
+       "editable": false
+      },
+      {
+       "service": "b",
+       "index": 4,
+       "host": 0,
+       "container": 0,
+       "raw": "1.2.3.4:5:6:7",
+       "editable": false
+      }
+     ]
+    }
+   ],
+   "profiles": [
+    "a",
+    "z"
+   ],
+   "vars": [
+    {
+     "name": "N"
+    }
+   ]
+  }
+ ],
+ "dockerfile": null
+}
+{
+ "composes": [
+  {
+   "path": "docker-compose.yml",
+   "best": true,
+   "project": "shop",
+   "services": [
+    {
+     "name": "db",
+     "image": "postgres:16",
+     "ports": [
+      {
+       "service": "db",
+       "index": 0,
+       "host": 5433,
+       "container": 5432,
+       "raw": "${DB_PORT:-5432}:5432",
+       "editable": false
+      }
+     ]
+    },
+    {
+     "name": "web",
+     "image": "invented/web",
+     "build": true,
+     "profiles": [
+      "debug"
+     ],
+     "ports": [
+      {
+       "service": "web",
+       "index": 0,
+       "host": 8080,
+       "container": 80,
+       "raw": "8080:80",
+       "editable": true,
+       "busy": true
+      },
+      {
+       "service": "web",
+       "index": 1,
+       "host": 9090,
+       "container": 90,
+       "proto": "tcp",
+       "ip": "127.0.0.1",
+       "raw": "127.0.0.1:9090:90/tcp",
+       "editable": true,
+       "busy": true
+      }
+     ]
+    }
+   ],
+   "profiles": [
+    "debug"
+   ],
+   "vars": [
+    {
+     "name": "API_KEY",
+     "secret": true,
+     "hasDefault": true
+    },
+    {
+     "name": "DB_PASSWORD",
+     "secret": true,
+     "required": true
+    },
+    {
+     "name": "DB_PORT",
+     "default": "5433"
+    },
+    {
+     "name": "MODE",
+     "default": "slow"
+    }
+   ],
+   "envFile": ".env.example"
+  },
+  {
+   "path": "named/compose.yml",
+   "project": "my-stack",
+   "services": [
+    {
+     "name": "s",
+     "image": "s"
+    }
+   ],
+   "profiles": [],
+   "vars": [
+    {
+     "name": "A"
+    },
+    {
+     "name": "C",
+     "default": "d"
+    },
+    {
+     "name": "TOKEN",
+     "secret": true,
+     "hasDefault": true
+    }
+   ]
+  },
+  {
+   "path": "odd/compose.yaml",
+   "project": "odd",
+   "services": [
+    {
+     "name": "a"
+    },
+    {
+     "name": "b",
+     "image": "b",
+     "build": true,
+     "profiles": [
+      "z",
+      "a",
+      "z"
+     ],
+     "ports": [
+      {
+       "service": "b",
+       "index": 0,
+       "host": 0,
+       "container": 80,
+       "raw": "80",
+       "editable": false
+      },
+      {
+       "service": "b",
+       "index": 1,
+       "host": 0,
+       "container": 0,
+       "raw": "x:y",
+       "editable": false
+      },
+      {
+       "service": "b",
+       "index": 2,
+       "host": 8100,
+       "container": 81,
+       "proto": "udp",
+       "ip": "127.0.0.1",
+       "raw": "8100:81",
+       "editable": false,
+       "long": true,
+       "busy": true
+      },
+      {
+       "service": "b",
+       "index": 3,
+       "host": 0,
+       "container": 0,
+       "raw": "",
+       "editable": false
+      },
+      {
+       "service": "b",
+       "index": 4,
+       "host": 0,
+       "container": 0,
+       "raw": "1.2.3.4:5:6:7",
+       "editable": false
+      }
+     ]
+    }
+   ],
+   "profiles": [
+    "a",
+    "z"
+   ],
+   "vars": [
+    {
+     "name": "N"
+    }
+   ]
+  }
+ ],
+ "dockerfile": null
+}
+empty/compose.yml: false {Path: Best:false Project: Services:[] Profiles:[] Vars:[] EnvFile: Key: ProjectKey: ProfileKeys:[]}
+broken/compose.yml: false {Path: Best:false Project: Services:[] Profiles:[] Vars:[] EnvFile: Key: ProjectKey: ProfileKeys:[]}
+nothing/compose.yml: false {Path: Best:false Project: Services:[] Profiles:[] Vars:[] EnvFile: Key: ProjectKey: ProfileKeys:[]}
+missing.yml: false {Path: Best:false Project: Services:[] Profiles:[] Vars:[] EnvFile: Key: ProjectKey: ProfileKeys:[]}

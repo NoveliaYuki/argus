@@ -1,0 +1,909 @@
+## card 0 ""
+error "it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"
+## card 1 "just text"
+error "it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"
+## card 2 "---\nid: X\n"
+error "the front matter block is never closed (no second line of three dashes)"
+## card 3 "---\n- item\n---\n"
+error "front matter line 1 is a list item with no field before it"
+## card 4 "---\nid PND-9\n---\n"
+error "front matter line 1 is not \"field: value\""
+## card 5 "---\n Id: x\n---\n"
+error "front matter line 1 is not \"field: value\""
+## card 6 "---\nbad name: x\n---\n"
+error "front matter line 1 has a field name that is not a plain word"
+## card 7 "---\narea: [a, b\n---\n"
+error "front matter field \"area\": a list that starts with [ must end with ]"
+## card 8 "---\nid: PND-9\n  - x\n---\n"
+error "front matter field \"id\" has a value and also list items"
+## card 9 "\ufeff---\r\nid: PND-9\r\ntitle: Windows\r\nstatus: todo\r\n---\r\n"
+card {"id":"PND-9","project":"pond","title":"Windows","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 10 "---\nid: PND-9\ntitle: T\nstatus: todo\n\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 11 "---\nid: PND-9\ntitle: T\nstatus: todo\nid: PND-10\n---\n"
+error "the id \"PND-10\" does not match the file name \"PND-9\""
+## card 12 "---\nid: PND-9\ntitle: T\nstatus: todo\nid:\n---\n"
+error "the front matter has no id"
+## card 13 "---\nid: PND-9\ntitle: T\nstatus: todo\nproject: other\n---\n"
+error "the project \"other\" does not match its folder \"pond\""
+## card 14 "---\nid: PND-9\ntitle: T\nstatus: todo\nproject: POND\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 15 "---\nid: PND-9\ntitle: T\nstatus: todo\ntitle:\n---\n"
+error "the front matter has no title"
+## card 16 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus:\n---\n"
+error "the front matter has no status"
+## card 17 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: flying\n---\n"
+error "the status \"flying\" is none of todo, in-progress, on-hold, done, canceled"
+## card 18 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: In_Progress\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"in-progress","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 19 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: cancelled\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"canceled","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 20 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: canceled\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"canceled","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 21 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: doing\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"in-progress","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 22 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: done\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 23 "---\nid: PND-9\ntitle: T\nstatus: todo\nstatus: on hold\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"on-hold","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 24 "---\nid: PND-9\ntitle: T\nstatus: todo\nstage: In-Review\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"in-review","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 25 "---\nid: PND-9\ntitle: T\nstatus: todo\nstage: 9x\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 26 "---\nid: PND-9\ntitle: T\nstatus: todo\npriority: 0\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 27 "---\nid: PND-9\ntitle: T\nstatus: todo\npriority: 9\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":9,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 28 "---\nid: PND-9\ntitle: T\nstatus: todo\npriority: x\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 29 "---\nid: PND-9\ntitle: T\nstatus: todo\ncode_red: TRUE\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":true,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 30 "---\nid: PND-9\ntitle: T\nstatus: todo\ncode_red: yes\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 31 "---\nid: PND-9\ntitle: T\nstatus: todo\nbacklog: true\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":true}
+parts [null,[],"",null,null,null]
+## card 32 "---\nid: PND-9\ntitle: T\nstatus: todo\nbacklog: true\ncode_red: true\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":true,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 33 "---\nid: PND-9\ntitle: T\nstatus: todo\norder: -2.5\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":-2.5,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 34 "---\nid: PND-9\ntitle: T\nstatus: todo\norder: NaN\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 35 "---\nid: PND-9\ntitle: T\nstatus: todo\norder: 1e99\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 36 "---\nid: PND-9\ntitle: T\nstatus: todo\nrevision: 3\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":3,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 37 "---\nid: PND-9\ntitle: T\nstatus: todo\nrevision: 0\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 38 "---\nid: PND-9\ntitle: T\nstatus: todo\nlead: Ferret\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"Ferret","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 39 "---\nid: PND-9\ntitle: T\nstatus: todo\ncoordinator: Heron\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"Heron","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 40 "---\nid: PND-9\ntitle: T\nstatus: todo\nsubagents: [a, \"b c\", 'd']\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":["a","b c","d"],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 41 "---\nid: PND-9\ntitle: T\nstatus: todo\narea:\n- one\n- two # why\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":["one","two"],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 42 "---\nid: PND-9\ntitle: T\nstatus: todo\ndepends_on: [PND-1]\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":["PND-1"],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 43 "---\nid: PND-9\ntitle: T\nstatus: todo\nhold_reason: \"waiting\"\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"waiting","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 44 "---\nid: PND-9\ntitle: T\nstatus: todo\norigin: suites\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"suites","raisedBy":"suites","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 45 "---\nid: PND-9\ntitle: T\nstatus: todo\nraised_by: Ferret via nightwatch\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"Ferret via nightwatch","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 46 "---\nid: PND-9\ntitle: T\nstatus: todo\ncreated: 2026-12-01T10:00:00Z\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":"2026-12-01T10:00:00Z","updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 47 "---\nid: PND-9\ntitle: T\nstatus: todo\nupdated: yesterday\n---\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 48 "---\nid: PND-9\ntitle: T\nstatus: todo\ntitle: \"a # b\"\n---\n"
+card {"id":"PND-9","project":"pond","title":"a # b","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 49 "---\nid: PND-9\ntitle: T\nstatus: todo\ntitle: token=sk-abcdefghijklmnopqrstuvwxyz123456\n---\n"
+card {"id":"PND-9","project":"pond","title":"token=[redacted]","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[],"",null,null,null]
+## card 50 "---\nid: PND-9\ntitle: T\nstatus: todo\n---\n## Owner's words\n### 2026-12-11T21:40:00Z | sha256:3f1c9ab2\n> hi\n## Acceptance\n- [x] C1: a\n- [!] C2 (rev 2): b\n- [ ] c (replaced)\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":1,"total":3},"codeRed":false,"backlog":false}
+parts [[{"time":"2026-12-11T21:40:00Z","hash":"3f1c9ab2","text":"hi"}],[],"",[{"id":"C1","state":"pass","rev":0,"text":"a"},{"id":"C2","state":"fail","rev":2,"text":"b"},{"id":"","state":"open","rev":0,"text":"c (replaced)"}],null,null]
+## card 51 "---\nid: PND-9\ntitle: T\nstatus: todo\n---\n## Summary\nOne line.\n## First step\nGo.\n## Raised\nRaised by: Heron\n## Notes\n- n\n## Out of scope\n- s\n## Other\n- o\n"
+card {"id":"PND-9","project":"pond","title":"T","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":"2026-12-11T22:00:00Z","entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}
+parts [null,[{"id":"first-step","title":"First step","text":"Go."}],"One line.",null,["n"],["s"]]
+verbs  fb36b886b8c2b9b63f23853b34b46b2fd065f55e4462e9a2b15389ae0df678f4
+verbs wake d35251776bfdcd8609d6721a4ab4b9df8d10da18ab6d6e8e941654f37fd4f270
+verbs create 5dc524ad634f898fe757a1a3f11b6d26dac71e53a37e73fb14b6bb8b8a235f22
+verbs created 5dc524ad634f898fe757a1a3f11b6d26dac71e53a37e73fb14b6bb8b8a235f22
+verbs pick 5cf8345dca687448eed537a336a478910f2635ffb2a0fd6270bae23d15101c3d
+verbs picked 5cf8345dca687448eed537a336a478910f2635ffb2a0fd6270bae23d15101c3d
+verbs amend 2a25730b843124d7f2779c8d90e8484524bbc42d9cc87f319fc3ffa7f9afdb48
+verbs amended 2a25730b843124d7f2779c8d90e8484524bbc42d9cc87f319fc3ffa7f9afdb48
+verbs split ef4b345ac92d74df95c34ef225b89528acde10a59bedc976fea75bc246ed8aad
+verbs followup 59f9a345005d23a2b649efabf641958e23051ac639804636d6115981edd250df
+verbs reopen e810a60e22fe4130c860db12daac9d23c63b003c59d5f4939ab0301d4bbd1702
+verbs reopened e810a60e22fe4130c860db12daac9d23c63b003c59d5f4939ab0301d4bbd1702
+verbs cancel 47d07ec2821b778bdc8d2444c0a91823e2d8ac2e32a5f6ba761c1bb2b89fc2ff
+verbs canceled 47d07ec2821b778bdc8d2444c0a91823e2d8ac2e32a5f6ba761c1bb2b89fc2ff
+verbs cancelled 47d07ec2821b778bdc8d2444c0a91823e2d8ac2e32a5f6ba761c1bb2b89fc2ff
+verbs hold 2766449503689f3df18a70a325fc40916f9757041648a9b021d5c58236092e05
+verbs held 2766449503689f3df18a70a325fc40916f9757041648a9b021d5c58236092e05
+verbs release fa16b9ba8ee09dc1f923cb46fe34bd019563dce82005bdc620c2e5ac0432b037
+verbs released fa16b9ba8ee09dc1f923cb46fe34bd019563dce82005bdc620c2e5ac0432b037
+verbs reorder 60cfe8171246a0ec1bfced44d783077decc63dcc41d9e2d1bf0bb1f698e9b204
+verbs reordered 60cfe8171246a0ec1bfced44d783077decc63dcc41d9e2d1bf0bb1f698e9b204
+verbs move f09d5fc0d8158d0337aca2da1dc2d7ada0898634e998a879d2dd61b450c555d2
+verbs done 9af2a9f8682336c7abc0c7008fad2b7727ba9c47c4f11e4cf9351c4dd61bc3fa
+verbs finish 9af2a9f8682336c7abc0c7008fad2b7727ba9c47c4f11e4cf9351c4dd61bc3fa
+verbs finished 9af2a9f8682336c7abc0c7008fad2b7727ba9c47c4f11e4cf9351c4dd61bc3fa
+verbs review 2b35976d18c7c2dd1dd6c16c7e09226dcbc83ed48cfea6ce3815320e9e0135c9
+verbs reviewed 2b35976d18c7c2dd1dd6c16c7e09226dcbc83ed48cfea6ce3815320e9e0135c9
+verbs approve c9542c16193340aefb9fbf194f59bdb985cf22e1bafcb5b4f72baa53501455c4
+verbs approved c9542c16193340aefb9fbf194f59bdb985cf22e1bafcb5b4f72baa53501455c4
+verbs reject ef346a7252ef0f20824d07e01ff937f1004e43f05b9acef0a3972f20c53cacc6
+verbs rejected ef346a7252ef0f20824d07e01ff937f1004e43f05b9acef0a3972f20c53cacc6
+verbs edit 02516bfcaeb9e8526134b74db26257cfcdc628e844a34d46b6054f810164c6df
+verbs edited 02516bfcaeb9e8526134b74db26257cfcdc628e844a34d46b6054f810164c6df
+verbs review-approve c9542c16193340aefb9fbf194f59bdb985cf22e1bafcb5b4f72baa53501455c4
+verbs review-reject ef346a7252ef0f20824d07e01ff937f1004e43f05b9acef0a3972f20c53cacc6
+verbs stage 81a9cdaa17552274ca12c60cd653264ede6b5338e1fd5ab3a757fbb89cd1b32b
+verbs note 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs proof 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs subagent 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs subagent-add 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs subagent-done 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs area 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs checkpoint 8c6e1ca9adf3c2d0c59551403c22cca1a0566a74f8340c87d4021b87f560dabb
+verbs unheard fb36b886b8c2b9b63f23853b34b46b2fd065f55e4462e9a2b15389ae0df678f4
+ "" b94d64b932fef447474389cd288a7d4c17bbd73467aa2e14446cba0f8764b7d6, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" ""]
+ "../x" bb48c480d58b9c212491aaf095947d0a649bd99a9edb04c9af38fb8b36827cf7, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "../x"]
+ "pnd-1" 47e80748579512bbee095095dddd17d1e76c2315bd657bff992ff76ea35c6c41, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "pnd-1"]
+ "PND-1" 4e9f5146fde5b0fee86cce8a317bb4c7cbc31038448e6a6933db281da5edf05a, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-1"]
+ "PND-8" 163c6dbf2210eb4c7ef13f5a7e3471c566ce2337cbe3eba15c887e43ff0db72f, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-8"]
+ "PND-2" 776ca87f53726f9d798c4afbd2d2dc822a986f04a4f0edfa1c44eae51bb681b8, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-2"]
+ "PND-3" 3c21614104a4dfaba2c986ee0c03657d9f1614501ace4661195e4c7f71ba666b, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-3"]
+ "PND-4" b826ff583f14c790a80ae292dc6b11a873f14a694721aedeed857de3a0bf7d81, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-4"]
+ "PND-5" 57b2afa299df05097b9133d65bb25aa25a39633855b341e51b7bbddc64488f8e, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-5"]
+ "PND-6" d123335fba9b667907f6fb93ba5f89315ab27d030c951acac9b25f81d5302d89, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-6"]
+ "PND-7" 3929fe3ad6b10db4e3744e3ea03aa3c30182a4bfe3d62ed9faa5f25e809c5e09, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-7"]
+ "PND-99" b1f530c7ad4ad003740cf94259b8baf652d1063135adc855a225fd556f4c2d97, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "" "PND-99"]
+reorder "" ad357e56bdbdaa59e35c02c69eac7d781c27ac0084f2376d6b8f8e02ed48c1c6, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "reorder" "" "--last"]
+reorder "../x" 1c1ec3da756eb7037ee0f0cd2f981fce344ee9a463434ad75b00f3c22d1d5945, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "reorder" "../x" "--last"]
+reorder "pnd-1" 288ddbcc559baf616245ced8e151f1dcc83f0e50adfd172256e2d5181a80fbcd, first: 0: 404 The board does not hold the card pnd-1 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "reorder" "pnd-1" "--last"]
+reorder "PND-1" fc827295d42d35463e1d067725e74177fe6c2265151fe0cf59486a3813a04fce, first: 0: 400 A reorder names exactly one place: before a card, after a card, first or last. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-1" "--last"]
+reorder "PND-8" 34de1e83cd50c9d8a79b8be5a96221e547f0f805bf67666a0115f0014f118df7, first: 0: 400 A reorder names exactly one place: before a card, after a card, first or last. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-8" "--last"]
+reorder "PND-2" c6ff5b55280a553a80741b193b82b56dea68ba62194455f5002ee455462ce869, first: 0: 409 PND-2 is not in To do, so it cannot be reordered. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-2" "--last"]
+reorder "PND-3" 0e243334e79bcda12f9204e2d622233101a9b3353301a2736dfdbf52e7d6885d, first: 0: 409 PND-3 is not in To do, so it cannot be reordered. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-3" "--last"]
+reorder "PND-4" cd209a6f5e6e958e349efa4a600ef33368ea955629ff0039176005614246c77a, first: 0: 409 PND-4 is not in To do, so it cannot be reordered. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-4" "--last"]
+reorder "PND-5" bad31fd58fe1e12cf1a5c3d78bed3cf9b80e996f06d878035bc3e32614c69ab7, first: 0: 409 PND-5 is not in To do, so it cannot be reordered. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-5" "--last"]
+reorder "PND-6" 6d8cf53e9339cc1daf4e11aa9b9507ba15e8b3662ab8060e6af0c347f5270af2, first: 0: 400 A reorder names exactly one place: before a card, after a card, first or last. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-6" "--last"]
+reorder "PND-7" 7dcf15b31db9ee9571c45ddb7cad36ec59383695099f615ccd846b35e695bef8, first: 0: 400 A reorder names exactly one place: before a card, after a card, first or last. ["--board" "d" "--as" "owner" "--json" "reorder" "PND-7" "--last"]
+reorder "PND-99" d520111b9d548577f747bd04787d672be573d8e962ebe870af70cdd94f75292c, first: 0: 404 The board does not hold the card PND-99 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "reorder" "PND-99" "--last"]
+hold "" 07001d96f42cb1df148f1e30a104085b1bd76dabe7424a416f4e1e820e86da02, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "hold" "" "--reason="]
+hold "../x" a427290429005744c119a8dca7add30b0ed219b15490698d04f6ead1318105e7, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "hold" "../x" "--reason="]
+hold "pnd-1" 9f22d12126640e89c734a752ba0020af2d399daf971ff471c2c6897848c25dc3, first: 0: 404 The board does not hold the card pnd-1 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "hold" "pnd-1" "--reason="]
+hold "PND-1" 403331553a5ca43222e9eb93cafe629e00bad7f0cbecbdaf77316837d0540277, first: 0: 409 Put a To do card in progress first. ["--board" "d" "--as" "owner" "--json" "hold" "PND-1" "--reason="]
+hold "PND-8" a53a87e93a85df8132532717a332dd79c5ddc547671ed212e815286c0058e44f, first: 0: 409 Put a To do card in progress first. ["--board" "d" "--as" "owner" "--json" "hold" "PND-8" "--reason="]
+hold "PND-2" 1bd0202b1ae72dbdab45f00f151104e3dc66fbbd0a06132ccab1879aba8ae270, first: 0: 400 A hold needs a reason. ["--board" "d" "--as" "owner" "--json" "hold" "PND-2" "--reason="]
+hold "PND-3" 54e53972b6d90689d6a7f9a393ff56bee64ca3d2a09ade3932867523272ce1d5, first: 0: 409 The card is already there. ["--board" "d" "--as" "owner" "--json" "hold" "PND-3" "--reason="]
+hold "PND-4" 4a9056452cebd461c3d2b2eda354e627771b362871026562ed732c988f4206c7, first: 0: 409 Done is final. ["--board" "d" "--as" "owner" "--json" "hold" "PND-4" "--reason="]
+hold "PND-5" 15b29c2d75a48fefcfbef9b1f6b9177d948c965c1083ca0bea521c13b87b9b5f, first: 0: 400 A hold needs a reason. ["--board" "d" "--as" "owner" "--json" "hold" "PND-5" "--reason="]
+hold "PND-6" b2485d6b27839615153a7a053af922087fb74e0b24f15a2778c9221f45cbded0, first: 0: 409 Put a To do card in progress first. ["--board" "d" "--as" "owner" "--json" "hold" "PND-6" "--reason="]
+hold "PND-7" 54eaf2a80341d85f32b00775dbf16444980820086844c3ce7db606ca7afdf1f7, first: 0: 409 Put a To do card in progress first. ["--board" "d" "--as" "owner" "--json" "hold" "PND-7" "--reason="]
+hold "PND-99" 643e3e3ce871849941b57421f634a14373ffbe42fe6cd3d65902e7623afbe287, first: 0: 404 The board does not hold the card PND-99 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "hold" "PND-99" "--reason="]
+release "" d3a39e91e00814bff15744a06d4f0c282a201eaee7fbd10868ef6a1ddb6b34c6, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "release" ""]
+release "../x" 1bf5f5f204237777fba7349ed0e36f67121ede97d0b021e2b327ccb682350736, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "release" "../x"]
+release "pnd-1" 1645303bfb519521169bf482d2d80f2c5d1b9be75db0c5973b7ae0bb74b1d5c2, first: 0: 404 The board does not hold the card pnd-1 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "release" "pnd-1"]
+release "PND-1" 0138521410d07548ee6c178caf75cdf9022621c81404484ef63ff3a8d2f441b9, first: 0: 409 PND-1 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-1"]
+release "PND-8" 0b4cbcc79d7cb7c6c1542231628dfe4b6c2f4899e7b6e3612e8544de8d131f16, first: 0: 409 PND-8 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-8"]
+release "PND-2" 73ebd5726203d37f79516ca90491afda8e61161536fd45e71b71970358d18919, first: 0: 409 PND-2 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-2"]
+release "PND-3" 3320c6c5bed3ae015ffced56ad866603353ca31f8809b00fb7752ad4f46c6ee3, first: 0: ok ["--board" "d" "--as" "owner" "--json" "release" "PND-3"]
+release "PND-4" de0f49b04b56cf20f0e427ca3e38cebd11a24ece1c066e01e5b51e5afe439b47, first: 0: 409 PND-4 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-4"]
+release "PND-5" 836198e6739b410d001c7bef670ead3d13738003cf96a7c2d0a18c7d74fb8b3e, first: 0: 409 PND-5 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-5"]
+release "PND-6" 4d73897c33255e998fbe43d1eb41c7867acc1266b6c014adcb4476168ae7eb4d, first: 0: 409 PND-6 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-6"]
+release "PND-7" 92f0b69f9ad7c3b80b54bae8b4527eb6058aa1c279cf22b92885c7e16592bf82, first: 0: 409 PND-7 is not on hold. ["--board" "d" "--as" "owner" "--json" "release" "PND-7"]
+release "PND-99" c24e9d1a16f73e86075a6ea83a8fb2f0687c606e17b5818bb3355e212cb1299e, first: 0: 404 The board does not hold the card PND-99 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "release" "PND-99"]
+move "" bf4237455c3e4ca037f45c7d099cc0ae2233cd27ba35198fea5ea66f1bb541f4, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "move" "" ""]
+move "../x" f0049f6825e87d8bd749babc32e616c5032dfdb9a4c4d8acc5c7d7237cdfa1b5, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "move" "../x" ""]
+move "pnd-1" ef6fe2fe37625eccde6d6293f80a12bd7f84138106ec6aa987e11c50c7d4586f, first: 0: 404 The board does not hold the card pnd-1 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "move" "pnd-1" ""]
+move "PND-1" e2af66c37b839f99b263741d1e8c645e57166225e3e3c045bd65de8fd1e03a21, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-1" ""]
+move "PND-8" 11cbde70e780a85ddc9731bdd297b5dac580dba3937d4ef9184d87a1468c42b6, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-8" ""]
+move "PND-2" 9c74dd86e1aa77dd486264f5fe21ccc41fb709e1350245f9f2e2275c8d51cace, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-2" ""]
+move "PND-3" d418327a964bc6226007146b6a2f8745759a1d91088449eb310c1baf12a055a3, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-3" ""]
+move "PND-4" 5acbb321b6478d75b9e312ae63ab1d6e3213ff49ce2a078e733d4887d99922fe, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-4" ""]
+move "PND-5" b0117ddeecb6bdd16b2ddab7d156a717f804f42a5b8bd3ecfc3b38b6f4c69cae, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-5" ""]
+move "PND-6" 0f6c5c78ffe668002047200a96c1fdcea6fd49dc6fec2a9fd91102aa98cc39bc, first: 0: 409 PND-6 is in the backlog: move it to To do first. ["--board" "d" "--as" "owner" "--json" "move" "PND-6" ""]
+move "PND-7" 14fd17aa3601362348bdb1d06a9be417de69d0ed241c26b1d5050b1a14c4befa, first: 0: 409 That is not a column of the board. ["--board" "d" "--as" "owner" "--json" "move" "PND-7" ""]
+move "PND-99" 74f25a04b45ac59bfbc7c291cd929465abe0992664734c8095cb83c5fe233b09, first: 0: 404 The board does not hold the card PND-99 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "move" "PND-99" ""]
+reject "" a7def80cdfbf73985ddc408c16de48f6e491f72fc12bab068844d3fb4b010e58, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "reject" "" "--reason="]
+reject "../x" cbf73e3766e72b4008fb57bbecffd948a78a44ffaf0962c902944c87cdf14cfe, first: 0: 400 That is not a card id. ["--board" "d" "--as" "owner" "--json" "reject" "../x" "--reason="]
+reject "pnd-1" 606734a8809f5cba73de0d5a507d99b4a850f183f0dc7d83102fb1bde78e6bd5, first: 0: 404 The board does not hold the card pnd-1 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "reject" "pnd-1" "--reason="]
+reject "PND-1" a33354bb10dee937431480aa05c17a8509e3ecd56c48b19dfb3b02d01dcde7b9, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-1" "--reason="]
+reject "PND-8" 6f3ee5dfc9f1b68a401e58fe9a493715ceaa444d43f5a697748be0fe2c8bc069, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-8" "--reason="]
+reject "PND-2" 358add6d7f10d192b8d7c19493c799f23d4e455cf1ba94aa0047e50c2ab5c706, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-2" "--reason="]
+reject "PND-3" 2598ed83aaeff155057d048e6abb25bfa76588ccff9a62efb5a60236c701e984, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-3" "--reason="]
+reject "PND-4" 25cab9ed9d1445d71895ea7a245b73d537a2c0094372e69dd03c57f99690d2ca, first: 0: 409 Done is final. ["--board" "d" "--as" "owner" "--json" "reject" "PND-4" "--reason="]
+reject "PND-5" ac8d4135e241a4392b93eb22341cdda664d1830b4b914412c48bb08d138ef1a3, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-5" "--reason="]
+reject "PND-6" 8569e6a077c8f0f3b66a1224014d7877fb9bc7b4fa8b94c268cdddb29706ffdb, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-6" "--reason="]
+reject "PND-7" 1eed69c8192a92eac4f0c01435766a4b7bb4dbe72286275e00f35953e6860b22, first: 0: 400 A rejection needs a reason. ["--board" "d" "--as" "owner" "--json" "reject" "PND-7" "--reason="]
+reject "PND-99" cb7a48e18d28a14f8c82fc9ea1d401724513877a9205b6c389acea1215546db5, first: 0: 404 The board does not hold the card PND-99 (it may have just moved; the board is shown again). ["--board" "d" "--as" "owner" "--json" "reject" "PND-99" "--reason="]
+delete "" ab916755cacaf63395afdf76eb8147825fac1bf5f7a545904a0095a9beccdf31, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" ""]
+delete "../x" 6de90af80f14ef66c25e3a4dd336d34629b19326d5abd4e7407ee57b1ad8a1c4, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "../x"]
+delete "pnd-1" abd577dd005b36aa1ca3f0497e3294294b9b5183e86562e99320e254eebbe0ed, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "pnd-1"]
+delete "PND-1" 1b9d94dadea357648c0834fdb5e717ded86183fa45a48527aca748c6995d65b7, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-1"]
+delete "PND-8" 523658d2421f7dae49adf68b0df54feed8c1060e4a5f958f51b41744085f774a, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-8"]
+delete "PND-2" 559193d8f3eb4bc7487149c8bfa441d58a7c63bd5407bb994ef0d85f9bcf0a74, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-2"]
+delete "PND-3" 000e95bcb4ce95ad59869677b26ff1e40b20424cb5e7dfcbda1ccf9a76789f3b, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-3"]
+delete "PND-4" e3a5d6612e468229711bef0630299d9fcfcaff3d0f59bab78ab65974ceabb79e, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-4"]
+delete "PND-5" b2719d3ce463ce8da1e302318a8049e34624987dc71f2741208f7774d22a80bd, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-5"]
+delete "PND-6" b36e548fd7d94773b8f36d8866705dabd121b98885cdd39c0fba3b72d7b1f1c8, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-6"]
+delete "PND-7" bfd87b9a5d4ec478c2eb1ea84c5f05f5bb7752d69a3aa527eaff6c6581447f0c, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-7"]
+delete "PND-99" dd76dc59eacdd551a21fcdfca1cc2c7e6d53fc69dfe6f874f7f09b57a50e5bf1, first: 0: 400 The action must be reorder, hold, release, move or reject. ["--board" "d" "--as" "owner" "--json" "delete" "PND-99"]
+another project "The board does not hold the card PND-2 (it may have just moved; the board is shown again)."
+watch only "The board is watch-only: no board command is configured (board.command)."
+demo view 0cf9436f5e3e73e301d43fe0ff63a08822c98b143d87191d12e2a744bb547be2
+demo detail ee1b466c22288e8ce56655ed9f651a44e31c0082c1b286391b3235c83bfcea7a
+demo detail 1871392b8c75fb6a3df8259fed2b2566731609a2b51cb969ca730199292f49d8
+demo detail f1cd7ef57d4d49cd780218e0fabc18ece3258fe66b434bdcf8b47a9b4081dd80
+demo detail 0b719dffebda9d00c8d49b9d49d36f0a41ea2d3bedeaabb8fe63b9bc6f0db85e
+demo detail 67213e64d53f027fff5fa8898cc5fc85d8df24234f0f426942fb58ac38b11766
+demo detail 1adb556fd4b3fcf18b2b05bbe3a73802d88fc7301088753d236ad580acbc5592
+demo detail d665a1e5fd9c35fb0dce4e1e9ee86785f7753422ee30a45cbfad8784b4e7d420
+demo detail 4c74aef3d3a0941e37be6da3cec4fd2dbd36227d90faa34f719fa72003749a1f
+demo detail a31f66e17fe51a1f445bf9d8a6aa47fbf88a396d8271c480a33e22c6a2115ed3
+demo detail 8184dd425804b21f454ce6180bd90b5428cc684e2accc6dab422454b8729970c
+demo detail c884d918300eb5fb642283bfe2408974d424bacfed7fa012bf882167f5c905e5
+demo detail 890586aa6846c10c088cae88a81623ed9263e19bf74e376e5997e73be0303e1c
+demo detail 90dc56c25b7f13ec266cb46b54ec3aba23e9401a18dfd32a3eeb35958a37ab3b
+demo detail 5879f459fc467de80f623c62bcdf0264f70f7b22f9b1b7c5fb8adfc73d33a241
+demo detail bb9244ced6dcfbb8e391f7ef8c4324f94ca66daa8f0ca00561c7d984aae03616
+demo detail 1e20f3537b8a245c2768b5fa6a01c19bc3e20457d1b263e50b53f7467d5a1d0b
+demo detail bbd4d33a3701026876077c0c5cdd1c8dfebb0029fb6d77bfc05ffe33b0f2956e
+demo detail 534a2f7c4c808ee47665672705ebd768363477276c4714bac7152374ddbf9000
+demo detail 8680b7521c933b6f1d368dfacbe817c68a11c5bb76ea26d8c1c06d4ba89ee764
+demo detail dd07609eeea222456fe81faa31beb55dca548f6c97df598dfc4f206878b4c535
+demo detail 93d90d5b6971f36bf4119ec2078d006de62b7c107b4c8b17cedf56f29fd9513a
+demo detail 0961418492a028aeda4506b659901f4004499517b66eaf8609d9f8c70a9a55dd
+demo news db18250e6c409177f311f8d316fc14c64b84652ada54a00d08fe9cc657edb1cd
+demo news 91e47949d43d1961b206eae44e61cbcacfdf67135d249c43e9f0319baaf08628
+demo news 2344cdc03f8043d463ccc516907495cd5b3f19d6bf49dd6685b5d72466bd9be3
+demo news 51ed105fe9de5b14511b367ff9a4c997eeb4a5982171838a890943aba983b2ba
+demo news 3773cb29fac3be1fdfbde3aa06f17ec2d9801170eaa02f9d07d4966ecb879f3d
+demo news 468dcd3c52d13a653ea2f4bac563ebb4425a05397f115e7568512e64b73bc0ee
+demo news f35c83f99816e9da1c7a764d93592459d833564cc5c53886e4f11a7669b820c1
+demo news 4078536d4b7d1201dff3bbb4636aeaca0ddb357546722b533e099f5ab080f0a1
+demo view 580f399a00a3f46e8c7080ebf474a18c0f3a7daac67a3500e39a50640914b506
+demo detail ee1b466c22288e8ce56655ed9f651a44e31c0082c1b286391b3235c83bfcea7a
+demo detail 1871392b8c75fb6a3df8259fed2b2566731609a2b51cb969ca730199292f49d8
+demo detail f1cd7ef57d4d49cd780218e0fabc18ece3258fe66b434bdcf8b47a9b4081dd80
+demo detail 0b719dffebda9d00c8d49b9d49d36f0a41ea2d3bedeaabb8fe63b9bc6f0db85e
+demo detail 67213e64d53f027fff5fa8898cc5fc85d8df24234f0f426942fb58ac38b11766
+demo detail 296b70e37a6d35731aefe3194fdbd9b85ed5767a22d72d96b2ee5c11e9681783
+demo detail d665a1e5fd9c35fb0dce4e1e9ee86785f7753422ee30a45cbfad8784b4e7d420
+demo detail 4c74aef3d3a0941e37be6da3cec4fd2dbd36227d90faa34f719fa72003749a1f
+demo detail a31f66e17fe51a1f445bf9d8a6aa47fbf88a396d8271c480a33e22c6a2115ed3
+demo detail 8184dd425804b21f454ce6180bd90b5428cc684e2accc6dab422454b8729970c
+demo detail c884d918300eb5fb642283bfe2408974d424bacfed7fa012bf882167f5c905e5
+demo detail 90dc56c25b7f13ec266cb46b54ec3aba23e9401a18dfd32a3eeb35958a37ab3b
+demo detail 5879f459fc467de80f623c62bcdf0264f70f7b22f9b1b7c5fb8adfc73d33a241
+demo detail bb9244ced6dcfbb8e391f7ef8c4324f94ca66daa8f0ca00561c7d984aae03616
+demo detail 1e20f3537b8a245c2768b5fa6a01c19bc3e20457d1b263e50b53f7467d5a1d0b
+demo detail 7fdaabaa0cc440c059a2f80d00a103c7c422dfbf75ca10f0a723209415aca506
+demo detail 313b275aae02660c7b5fe25629bfec3abe2869afb05c1d556198ff4cc82dfce9
+demo detail 8680b7521c933b6f1d368dfacbe817c68a11c5bb76ea26d8c1c06d4ba89ee764
+demo detail dd07609eeea222456fe81faa31beb55dca548f6c97df598dfc4f206878b4c535
+demo detail 93d90d5b6971f36bf4119ec2078d006de62b7c107b4c8b17cedf56f29fd9513a
+demo detail 0961418492a028aeda4506b659901f4004499517b66eaf8609d9f8c70a9a55dd
+demo detail d75d0a5d944fc8eb70d2f69a078ecb6e0ed2f57bcac43f0250e052d972e50fa2
+demo news df835c6f91db85b2b61696018e983c6574ae2770b513cb7bb8409d52bf23e285
+demo news ba84c88f7b5d635e2dce7caddce7898b8b44ee909ee2af9d1427291c9142cdda
+demo news 4563a6ea74489b57b51a558304d325714a3e5a99aa35bf95171ed75d07b18f3b
+demo news bf12f7fb20dea236ae9a9258728e26f2c3ef04911db899203508b66231eb5177
+demo news 79b1523e0868831bd3b53c9136dd071410d99e1f7a255332ce5aaa8492bb24d4
+demo news a6b0f9afe5554a8f00b62076acc41d0e98752dbd4eee3214af938b72006e962d
+demo news 6b0cc7f17ecf6af43e7a447cfbf7184a8b0b80b61c74b359b542332e8491851f
+demo news ff8e9aefa8c6015f1f1a36244cf2690dce49ab2845ef73bc7338ec8f53ad6633
+demo view d4d40037d525077b872b9b3c082225519f04e76bcc11a3e2dad64cb62b58ad83
+demo detail 1871392b8c75fb6a3df8259fed2b2566731609a2b51cb969ca730199292f49d8
+demo detail f1cd7ef57d4d49cd780218e0fabc18ece3258fe66b434bdcf8b47a9b4081dd80
+demo detail 0b719dffebda9d00c8d49b9d49d36f0a41ea2d3bedeaabb8fe63b9bc6f0db85e
+demo detail 67213e64d53f027fff5fa8898cc5fc85d8df24234f0f426942fb58ac38b11766
+demo detail f8d413baa2cf509ad3e8a08145652763041263ad16c6c97893e0cf90d287178e
+demo detail 7503a207836fd970199d37f6238e280938983d4219d2fbbb5fa68a19555ed4be
+demo detail 4c74aef3d3a0941e37be6da3cec4fd2dbd36227d90faa34f719fa72003749a1f
+demo detail a31f66e17fe51a1f445bf9d8a6aa47fbf88a396d8271c480a33e22c6a2115ed3
+demo detail 8184dd425804b21f454ce6180bd90b5428cc684e2accc6dab422454b8729970c
+demo detail c884d918300eb5fb642283bfe2408974d424bacfed7fa012bf882167f5c905e5
+demo detail 11bd0a8efffa5a5b696a5974e564a157c410f24b5c59f275c4163967a5b49703
+demo detail 5879f459fc467de80f623c62bcdf0264f70f7b22f9b1b7c5fb8adfc73d33a241
+demo detail bb9244ced6dcfbb8e391f7ef8c4324f94ca66daa8f0ca00561c7d984aae03616
+demo detail 1e20f3537b8a245c2768b5fa6a01c19bc3e20457d1b263e50b53f7467d5a1d0b
+demo detail 7fdaabaa0cc440c059a2f80d00a103c7c422dfbf75ca10f0a723209415aca506
+demo detail 4fa5113c78fc4208ca85320e8e7ac9ba5e52d3f5c55e01d76381b80b33ed225f
+demo detail 04632d44b9caaf60417394f9e74cbfeaa62bd69ff8eceef45dc3e97621454920
+demo detail dd07609eeea222456fe81faa31beb55dca548f6c97df598dfc4f206878b4c535
+demo detail 93d90d5b6971f36bf4119ec2078d006de62b7c107b4c8b17cedf56f29fd9513a
+demo detail 0961418492a028aeda4506b659901f4004499517b66eaf8609d9f8c70a9a55dd
+demo detail d75d0a5d944fc8eb70d2f69a078ecb6e0ed2f57bcac43f0250e052d972e50fa2
+demo detail 06e0a298eecbcf012bed447fc2b02f0a45540ad95be953a10d98e63337955bdb
+demo news 73aa56e76a57a810b80c81d7f65d59aeeb55c01e48f8937923ae8f85a6df9dda
+demo news cfc231d862585c7090295316eda05d719996424a9393528f046048fe070c5730
+demo news a90d3fa3639ec150f2725c3516f71977110232590f7b1a7ba8656e50683c913c
+demo news 2c96d8c47c4743f5a817a7935bd053b7814b77b49e07b65ac6b11b0073d2a8b4
+demo news 703815763f5da5ec2e49fb9e3208c5b754c5fbd7d2f7ecfd6a018482ecd2dea9
+demo news a1d6572a0fe13d670f29fbf2374e03b5991a355190e69abeca1eff29428d1d25
+demo news b2f2a7d653afad02f9847e659d36181a77a18aebc0b6a355fd081eb7aa922c80
+demo news 2bee3faf22fb821f78762c68112c6a31dd72337634b8849ba09494152c36ad80
+demo view 0ac8aa66a8284121601066541ab98e5c20bf0c3be7212790f1a78da6eb09c6e8
+demo detail f1cd7ef57d4d49cd780218e0fabc18ece3258fe66b434bdcf8b47a9b4081dd80
+demo detail 0b719dffebda9d00c8d49b9d49d36f0a41ea2d3bedeaabb8fe63b9bc6f0db85e
+demo detail 67213e64d53f027fff5fa8898cc5fc85d8df24234f0f426942fb58ac38b11766
+demo detail f8d413baa2cf509ad3e8a08145652763041263ad16c6c97893e0cf90d287178e
+demo detail e8fe596438bf68fea5878b551140f4954ebd92780b63f3bfeb9115881cc8cfda
+demo detail b55ad1d04ad633205fd78a7824502ece7722291b0aa79cb1a53f6007f7c24591
+demo detail a31f66e17fe51a1f445bf9d8a6aa47fbf88a396d8271c480a33e22c6a2115ed3
+demo detail 8184dd425804b21f454ce6180bd90b5428cc684e2accc6dab422454b8729970c
+demo detail c884d918300eb5fb642283bfe2408974d424bacfed7fa012bf882167f5c905e5
+demo detail 11bd0a8efffa5a5b696a5974e564a157c410f24b5c59f275c4163967a5b49703
+demo detail 3ff3fbdbacbba5ddb73df5278990be3553a7e08e6a01f216102975b1ab696318
+demo detail bb9244ced6dcfbb8e391f7ef8c4324f94ca66daa8f0ca00561c7d984aae03616
+demo detail 1e20f3537b8a245c2768b5fa6a01c19bc3e20457d1b263e50b53f7467d5a1d0b
+demo detail 7fdaabaa0cc440c059a2f80d00a103c7c422dfbf75ca10f0a723209415aca506
+demo detail 4fa5113c78fc4208ca85320e8e7ac9ba5e52d3f5c55e01d76381b80b33ed225f
+demo detail 38632c69e5d4057b6607063eaf104ca4464ca7bbafea6c1c855d7a58b21b3d38
+demo detail f52101dea5ca57a694ed97512ee36ba06abdf200bb0d1e31d769ab6d13da94f6
+demo detail 93d90d5b6971f36bf4119ec2078d006de62b7c107b4c8b17cedf56f29fd9513a
+demo detail 0961418492a028aeda4506b659901f4004499517b66eaf8609d9f8c70a9a55dd
+demo detail d75d0a5d944fc8eb70d2f69a078ecb6e0ed2f57bcac43f0250e052d972e50fa2
+demo detail 06e0a298eecbcf012bed447fc2b02f0a45540ad95be953a10d98e63337955bdb
+demo detail 589f717d3d730c941eb85ae8380f6d58d57385fe3fec93197a461172f9908dc9
+demo news 4a3318093873c9f69ed0e2f78e844e46aa86a23aed61eefaa60ce0801fc91294
+demo news f7dc04d33ccd0a4f7558b7f6017a40126419850ef79b6a3a3cfb6bce909c8150
+demo news 220a2bfa279f6e971b4823537d37ac4d9e84ce16a75669a75ccb86daa296b546
+demo news b3a7e801cd0bc52930fc522b6adcadbd675d183e7bcb600ff26d958f547ee86c
+demo news 78fbc55ec4bc7d73c9aa2a863a3c6b39087af9d8f248232be8bd0719cb920bfb
+demo news c9a50e5cfd6220706cfbe95de0c5c9f61a410a008beedcc6787f259577a729ed
+demo news 5e3d5380592382f583ec311dac335ffebb638438fec8964c89a0ae5a318f4c6d
+demo news 1226823403207bf3dbb1380a4faae0e946eeeba9f93a674c0bce33c07cb62c4a
+demo view 6cc374e42e9bfa0dd376a6b27a66480c6ad694845ee3a6b44e438ad7dea5fd6b
+demo detail 0b719dffebda9d00c8d49b9d49d36f0a41ea2d3bedeaabb8fe63b9bc6f0db85e
+demo detail 67213e64d53f027fff5fa8898cc5fc85d8df24234f0f426942fb58ac38b11766
+demo detail f8d413baa2cf509ad3e8a08145652763041263ad16c6c97893e0cf90d287178e
+demo detail e8fe596438bf68fea5878b551140f4954ebd92780b63f3bfeb9115881cc8cfda
+demo detail 4c373f1e490933870d88fa79c49e558432f9f3481ccc845dfa5dd42b6603dd19
+demo detail 17328dfdcbcd74aa5ba7302dd1cb6ba11e773d50abd89d23ff0483fd8fe48b8a
+demo detail 8184dd425804b21f454ce6180bd90b5428cc684e2accc6dab422454b8729970c
+demo detail c884d918300eb5fb642283bfe2408974d424bacfed7fa012bf882167f5c905e5
+demo detail 11bd0a8efffa5a5b696a5974e564a157c410f24b5c59f275c4163967a5b49703
+demo detail 3ff3fbdbacbba5ddb73df5278990be3553a7e08e6a01f216102975b1ab696318
+demo detail 7dde004debc3ee0d2a3ebed4d0673e7fd928278d519f34965ed9d9a3597d8a54
+demo detail 1e20f3537b8a245c2768b5fa6a01c19bc3e20457d1b263e50b53f7467d5a1d0b
+demo detail 7fdaabaa0cc440c059a2f80d00a103c7c422dfbf75ca10f0a723209415aca506
+demo detail 4fa5113c78fc4208ca85320e8e7ac9ba5e52d3f5c55e01d76381b80b33ed225f
+demo detail 38632c69e5d4057b6607063eaf104ca4464ca7bbafea6c1c855d7a58b21b3d38
+demo detail 9ab771de0462b24a0900a5178df06628b60566276d2369aef26830f16d3b7b88
+demo detail c443653dcd1c309993734e66fd2079d873e0ad8f1d1484f52c3631cefa65e479
+demo detail 0961418492a028aeda4506b659901f4004499517b66eaf8609d9f8c70a9a55dd
+demo detail d75d0a5d944fc8eb70d2f69a078ecb6e0ed2f57bcac43f0250e052d972e50fa2
+demo detail 06e0a298eecbcf012bed447fc2b02f0a45540ad95be953a10d98e63337955bdb
+demo detail 589f717d3d730c941eb85ae8380f6d58d57385fe3fec93197a461172f9908dc9
+demo detail 2dcf40c207dc994f521ada8ba1e5f76458dfa7ace608224291059f44673ed93c
+demo news 047abf2d21835eb5a4be03d67678d7b7404471217d177728091e89991513d4e1
+demo news be5f012d97729c3921dfba7efe115c0c44b8c007c90ebef63687f4a0d23cd648
+demo news 9142ebfe89a00b5155f8075f508addcc30b8c65e787c18d580746b293801e6df
+demo news 360f81e6e895e5acb4b47ac6f9f0094dead0c1aa13b88583ddb86185737f8e1d
+demo news 0b2351e0c1c2a78b46212730e4b8e73db1ad863ce319434d7bbf4916c5b81429
+demo news 367b055cb35d4a713c10fe572a59bc92beeafe2b76df0d108a4295a50c15370f
+demo news a73fbb2ecef0e01ea3503581306d70e85e7333763031397b29cb1b6561a3ace5
+demo news 1753b2645247d32142880c9c87a59611b3de8ac1ca4527fde1ae4e317d6511aa
+## no folder
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"The board folder was not found. It may not exist yet, or its drive is not mounted; the board fills in by itself once it is there.","notice":"","viewRev":1,"cards":[],"malformed":[],"moves":0}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"The board folder was not found. It may not exist yet, or its drive is not mounted; the board fills in by itself once it is there.","notice":"","viewRev":1,"cards":[],"malformed":[],"moves":0},"Moves":null,"Quiet":true,"ViewChanged":true,"Acts":null,"Reads":null}]
+## a file for a folder
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"The board path is not a folder.","notice":"","viewRev":2,"cards":[],"malformed":[],"moves":0}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"The board path is not a folder.","notice":"","viewRev":2,"cards":[],"malformed":[],"moves":0},"Moves":null,"Quiet":false,"ViewChanged":true,"Acts":null,"Reads":null}]
+## first look
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":3,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"in-review","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":7}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":3,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"in-review","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":7},"Moves":[{"ID":"b8a385b244f104ef4","Time":"2026-11-01T10:00:00Z","Bot":"ferret","Lead":"ferret","Project":"pond","Text":"Ferret created PND-001","Subject":"Make the lily pads greener","Owner":false},{"ID":"b63a40697ee3f53f2","Time":"2026-12-11T21:00:00Z","Bot":"ferret","Lead":"ferret","Project":"pond","Text":"Ferret picked PND-001","Subject":"Make the lily pads greener","Owner":false},{"ID":"bfa164f09528acbda","Time":"2025-12-11T21:00:00Z","Bot":"ferret","Lead":"ferret","Project":"pond","Text":"Ferret sent PND-001 to review","Subject":"Make the lily pads greener","Owner":false},{"ID":"bd969daa2202ef8a0","Time":"2025-12-11T21:00:00Z","Bot":"heron","Lead":"ferret","Project":"pond","Text":"Heron reviewed PND-001","Subject":"Make the lily pads greener","Owner":false},{"ID":"bf95cb4c0f7c4c4de","Time":"2026-12-11T21:45:00Z","Bot":"","Lead":"ferret","Project":"pond","Text":"The owner amended PND-001","Subject":"Make the lily pads greener","Owner":true},{"ID":"b1039b48e35612581","Time":"2026-12-11T21:46:00Z","Bot":"mole","Lead":"","Project":"","Text":"Mole was woken","Subject":"","Owner":false}],"Quiet":false,"ViewChanged":true,"Acts":null,"Reads":null}]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+## nothing new
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":3,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"in-review","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":7}
+changes null
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+## moves and reads
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":4,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":9}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":4,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":9},"Moves":[{"ID":"b5eaefc84c8e06615","Time":"2026-12-11T21:49:00Z","Bot":"mole","Lead":"ferret","Project":"pond","Text":"Mole picked PND-002","Subject":"Twice","Owner":false},{"ID":"bcd5ee5dd4f6c225c","Time":"2026-12-11T22:00:00Z","Bot":"heron","Lead":"ferret","Project":"pond","Text":"Heron approved PND-001","Subject":"Make the lily pads greener","Owner":false}],"Quiet":false,"ViewChanged":true,"Acts":[{"id":"bcd5ee5dd4f6c225c","time":"2026-12-11T22:00:00Z","bot":"heron","owner":false,"card":"PND-001","project":"","action":"stage"}],"Reads":[{"id":"r2026-12-11T22:00:00ZHeron\u0000List\u0000\u0000pond\u0000","time":"2026-12-11T22:00:00Z","bot":"heron","cmd":"list","project":"pond"},{"id":"r2026-12-11T22:00:00ZMole\u0000show\u0000BUR-1\u0000\u0000","time":"2026-12-11T22:00:00Z","bot":"mole","cmd":"show","card":"BUR-1"}]}]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+## the torn read ends
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":4,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":9}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":4,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":true,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":9},"Moves":null,"Quiet":false,"ViewChanged":false,"Acts":null,"Reads":[{"id":"r2026-12-11T22:00:02ZMole\u0000\u0000\u0000\u0000a.md","time":"2026-12-11T22:00:02Z","bot":"mole","cmd":"","spec":"a.md"}]}]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+## both files replaced
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":5,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:52:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":1}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":5,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:52:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":1},"Moves":[{"ID":"b2a4362fb5158b22f","Time":"2026-12-11T22:00:03Z","Bot":"","Lead":"ferret","Project":"pond","Text":"The owner finished PND-002","Subject":"Twice","Owner":true}],"Quiet":false,"ViewChanged":true,"Acts":null,"Reads":null}]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+## the logs are gone
+view {"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":6,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:52:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":0}
+changes [{"View":{"kind":"folder","name":"board","watchOnly":false,"problem":"","notice":"","viewRev":6,"cards":[{"id":"BUR-1","project":"burrow","title":"Dig","status":"done","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},{"id":"PND-001","project":"pond","title":"Make the lily pads greener","status":"in-progress","stage":"approved","priority":1,"order":10,"lead":"Ferret","bot":"ferret","reviewer":"heron","subagents":["scout one","scout-two"],"area":["pads/","water.css"],"dependsOn":[],"revision":2,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":"2026-12-11T21:40:00Z","updated":"2026-12-11T21:52:00Z","entered":"2026-12-11T21:52:00Z","criteria":{"done":1,"total":2},"codeRed":false,"backlog":false},{"id":"PND-002","project":"pond","title":"Twice","status":"todo","stage":"","priority":2,"order":0,"lead":"","bot":"","reviewer":"","subagents":[],"area":[],"dependsOn":[],"revision":1,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"You","originKind":"owner","created":null,"updated":"2026-12-11T21:00:00Z","entered":"2026-12-11T21:00:00Z","criteria":{"done":0,"total":0},"codeRed":false,"backlog":false}],"malformed":[{"file":"pond/PND-003.md","reason":"it does not start with a front matter block (a line of three dashes, the fields, a line of three dashes)"},{"file":"pond/PND-004.md","reason":"the file is larger than 256 KiB"},{"file":"pond/bad name.md","reason":"the file name is not a card id (letters, digits, dots, dashes and underscores)"}],"moves":0},"Moves":null,"Quiet":false,"ViewChanged":true,"Acts":null,"Reads":null}]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+detail [{"card":{"id":"","project":"","title":"","status":"","stage":"","priority":0,"order":0,"lead":"","bot":"","reviewer":"","subagents":null,"area":null,"dependsOn":null,"revision":0,"changed":false,"holdReason":"","origin":"","raisedBy":"","raisedByBot":"","auto":false,"originName":"","originKind":"","created":null,"updated":null,"entered":null,"criteria":{"done":0,"total":0},"codeRed":false,"backlog":false},"words":null,"sections":null,"summary":"","criteria":null,"outOfScope":null,"notes":null,"proof":null,"review":null,"history":null,"moves":null},"the board does not hold that card"]
+## step 0
+view dee44a2d4bb664ad0a8c196ab9fbe0ddf85a646f5fc2b55bdebd0b0b62cd8039
+changes 5d9da6995a3b66b4afd00bc1f7fae8ebd9c61fc773be097fa1832de7f69fc35d
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 1
+view 3d285ddb7296b0813576e0843d987811d0d98d761eb4637ddb31f761b2aad759
+changes 46da4fff185311956ba517196b9d2e400a5fd9fddb3e389a48a32efefe286d31
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 2
+view 2ae9fdf637c1c7785733e7b7ab616d825725b9ef9a7d2956e9f4258a71aa9f33
+changes 65d3a22590dfcbce0af0ecc779e32339e0da9f3832a3d4d6c0b87e92bb0cac05
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 3
+view 4bceda4d03c33f6afb4391cb6052cd978c73b503f57fb3b399debc0bf5b38a5f
+changes 5a6151d829147e4533c0af2381aacfc999920e880199a55c3de845d233ab4ba2
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 4
+view e66e8e23acab73246a7315ac945c60f0f4cd1d3ec1928c495fce607a7b954cba
+changes 4b265f4eb3683103ed5299045d7d21f45c15c4ea06c3116d32d995578998d48f
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 5
+view a0e4022c92c1c33abdbb35a5579b3c8239c6c29f550e65788d92a43b4907b3d7
+changes d8ad40f0fd017a2b9eb180d191b41b264e4f7bf4d10350f20f9a570e2e81cbf8
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 6
+view edd240809f83db70221d5f2752239556cf016f5bf5a265289d00339e4517b763
+changes eaaa67f2f2832f927f9089347482478dc20c999bce854ac6a48cbe9dd852745c
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 7
+view c723bfae46394a42e17941c9d8b07b2677290606b63954d13c1555604e6d97eb
+changes 5355ae6c0e39dff21b91071a0edf1199f0fd5afede3c7da2a348e02960394f14
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 8
+view f8557c11251b926c2182670eb6b9dc7a6a4728140d95688c3630f42401c289a5
+changes f71380256b851cd070314d06d58e594ce84367cdbe08e63dcea7959034330772
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 9
+view 91341128618dd10cac4a3eb5f37be8eb6e9f72e03548f856fc78b4d17120a8fd
+changes 4655c19db200a172efe4e109104c7ea24c107f944b45d585cc34fe7c81f93192
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 10
+view ded90a61074649e9bb970fa850c3efb0196c89ac64653402b3328e66e55159c7
+changes fe76c47dba5e27c875d48bcc38791daa1f6ac0fcfde733efeea0b303521e961f
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 11
+view 487e57d5644daa32783119c176268dae44e020a8eca3f1b501cd5209f3fceed4
+changes 82112caefa380fe7c5f3aeb89fca972a3c5f1e7cb5f06c57e684125ee4a23757
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 12
+view f7cb5d6ec854d2c4b9207ba2dd5c629c869632c83ccd1ec515b14cf1a235808d
+changes 26661443be0f1b77d24ebc404c7c3e160b046e17dab34ccf284fdeea1318a9a5
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 13
+view 3c822b6fc3dae20db729fc6c5ebf536435d7e883e4e24fd269edd8f4615d7b37
+changes ccc5a29e1dc689783ba9b2a9ac9887102560d58a857202cb96cfd6878a21a4de
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 14
+view 2d333f3ae3109cbb756878cd1838c866ce5d3e876cf7cbc2f42dee6357a4ff54
+changes 90869d613c969caa8e1f952835e07ca96c95ecbe64ea3b1bde7994d7a30c50d3
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 15
+view f65427b4da98bdcb1af69cdea5ad4085af339cbdfe507720aad15879dccb0783
+changes 5c550b27df9aa5f6f35115b560b6a713ba0b8b2a6a6dcf515e3126600f29d7ce
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 16
+view 16db08b89ad2124596c948aecee33c75658f81a704322882094c21b500768cf7
+changes 51aec6129fd512c4788297daf7d5e2f6c22b499f386f788d32c17cc5b10c6e04
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 17
+view cd1c46f6d7c6b17600ed87ad1f1a0c2cdc1f0aef8b73680211e8b6e62a818680
+changes 2355f485681438d97fb15098822f91a7d38a5e5cf8ed37befb92a6bc7c11ab01
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 18
+view 4d7c68ddc3109b4c95fb7556c3c40d23f1f782031cdddd29f4772dbde711289d
+changes 234193241d0cc300f02eeb9865042ce4a207e8747bda23f6ee8db9d49a3f0607
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 19
+view 377ce31c947d6f320a0eddd528c9472e52cf283b76100065ac6bfe2b0608e26b
+changes 093c647083b37a9ef67075b0f6e5ae359496c27314004dd466f2ea18275c7c2b
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 20
+view a1f0e93386e804cb666ea72187aee6ca56299a836e9dc4904025dff5b4a8d3c1
+changes 394024db16a813d6c0610291864ad4a4aaf9f27b0184b84954c784b6ac494fc2
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 21
+view a3613eb5d77914282ed8499baa8c7063d5eeeb984eb23a03157a50051efe43a2
+changes 891aec1bf515ae7c46da9a279ea3d334fca1eac7a22be3c488df5b8820607c05
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 22
+view 15b4591bcd172dfacdec3572deb11ab9adb7eb8c3406a24876b046561020e81b
+changes 895ee6661b7cbb4f5b710fdb22a24d564ba6ebaf0f0a9cee4e76091dd6b09d19
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 23
+view 254a2c074b40390359bedae04dfcde2266edf0889bc42185739f1687c55e939e
+changes b51f0b6d6e7bdbf2dd5fc6b5dec413f4c3c142f06650b9bf413f2f2a5c565452
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 24
+view a9eb31d643dc61bc7b733fdc0af37f7e110d24b783fc8b08b27af2b285800d2d
+changes e0d6358a6e7d72d7cd28f2bf41327968fe47ada066934748c5ce307eda17694d
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 25
+view 47e9b7ac2b1084c0ddea44a76c6ed867830cd533f91e650ccd8221245ffda83c
+changes a06c03e4ebe2ea21c97c12af3bba836a007526e47e892a50a8566e203dcce07b
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 26
+view bc15fd048776c9021e430fdba560ea4bda95986c638b4f58345b643e8032202e
+changes 777dc8136d17923a81dab39b53d96fe8fa6a1d3b7368f94c74ab3ba75e645619
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 27
+view 5f35a04c3f75f0b1e2c045abbcccfd468395fb9654bbf1f2ea3dbe663a94816b
+changes 10d7733bee2494f723d07b2a91985e864f821d7ccb20bd5986ebab05ee225ddd
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 28
+view ede4b001c43da1458993b299b87b5535482406708c8c7a8182d44662ef7efc3f
+changes 54148dd5fa69df9c086577f0baa216f51359cf16c777ad8cc5a34a431ae4235f
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 29
+view f43e196c7beb9ea1fd6d74988421e7242cb4aaabfef9fcbf2eb707c2a9d2ec13
+changes 76c1082d1a576cb942670e61f9da3dc853ba5e15425860fedabf86e3ba821633
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 30
+view 0a7f4e318147e5e601b63837b467e2fe7ad11913f8f0a116c6b6539a4072ee24
+changes 29ed0bf79633665093a91355df0a22a8214cfe9cd9fa670bd1704edaa7db70b1
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 31
+view c586d0f8ef74094a51ecca32f5d45ea0c65941773e808fa0126a469161e2cc9b
+changes 74c9a05f357015174f401859f8ffca3fcfd37a60f39e068ff71c9e028add61fb
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 32
+view 89a74befce5cc96a01615a6fb057b74d64ca71a2a91e73c184d0564476a3af37
+changes a53885e26c4205a669e4939fb1871a0c5b10425314a2f42f7464bdcefec726e0
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 33
+view 5dbcef7dc94dfa7622acccd84d11bdd4fc6248c9e12481ccdc0d55adb6cff917
+changes c929097a700f6236331c655d8b20d294494f08b7d49a95a737882f955eb55ee4
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 34
+view 12ef19cb4b45c91eb5e09169334595cdcebc634ca85f0dec9bcb6ad77ec9d48d
+changes 08dcec58954289e188dfdba0a338b43711cd292c80584dd3b8de24650964fb36
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 35
+view 8ed4c3a502427e80f28fe5d25c8a5c287443273945291c93754ba70cc37b3d28
+changes a297c016412c05923c708113d864af19936f9c40e129127ab068709673d8d7bc
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 36
+view ae0fb05c3b0d0e351a821314dad8c269e8b627adab9842b761b5b2c3b9120b7e
+changes 9c845373d0319809ae67b71c2360842093f27ad8225bd080f32bf0d9da8c0966
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 37
+view e4de2bfa2b7238479e3adb5266fa6ea1e0eefe56449b5d13588ac62f1d5615e8
+changes 579652c745e9510db0fe9353cf04c940a2bd9e82f0aeabca427f24f9412c56a5
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 38
+view f699360197bc5558036bd7f3918b1eeb8e45560c159d552916fc27470a662522
+changes 0452c32f60f4d71bb68f2f9e06a38a4f54b678ceb6bdbcd9948a4b4d98e23555
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+## step 39
+view 692da2a234b64c193c5eebfe14086f3afa1fff72d87ede76771876ea6e2593ce
+changes 6285c1217b2922389b9cbe30e04e1616ce0e7cd264a7d9a8e5c7310e1a0eb08b
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955
+detail 48fa332b63002989981430bb8d7e4e71986155c136e7968f86fa678ed16ce955

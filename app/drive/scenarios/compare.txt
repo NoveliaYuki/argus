@@ -1,0 +1,108 @@
+# The same moment pictured twice, on the canvas and by the page's own drawings,
+# at 100 and 220 %, dark and light, for the slimes of the diagram. Compare the
+# pairs with ../imgdiff (the log names the slimes and their places). Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile diagram-input.js
+jsfile compare-lib.js
+js const seen = new Set(); window.__designs = []; [...document.querySelectorAll('.ag-box')].forEach((c, i) => { const m = c.querySelector('.mascot'); const k = m.dataset.item + ' ' + m.dataset.face + ' ' + m.classList.contains('m-paused'); if (!seen.has(k)) { seen.add(k); window.__designs.push(i); } }); return [...seen];
+js window.__cmp.theme('dark'); return 'dark';
+js return await window.__cmp.view(100, 1);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-100-0 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-100-0-canvas
+js return await window.__cmp.drawings();
+shot dark-100-0-drawings
+js return await window.__cmp.view(100, 5);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-100-1 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-100-1-canvas
+js return await window.__cmp.drawings();
+shot dark-100-1-drawings
+js return await window.__cmp.view(220, window.__designs[0 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-0 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-0-canvas
+js return await window.__cmp.drawings();
+shot dark-220-0-drawings
+js return await window.__cmp.view(220, window.__designs[1 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-1 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-1-canvas
+js return await window.__cmp.drawings();
+shot dark-220-1-drawings
+js return await window.__cmp.view(220, window.__designs[2 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-2 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-2-canvas
+js return await window.__cmp.drawings();
+shot dark-220-2-drawings
+js return await window.__cmp.view(220, window.__designs[3 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-3 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-3-canvas
+js return await window.__cmp.drawings();
+shot dark-220-3-drawings
+js return await window.__cmp.view(220, window.__designs[4 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-4 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-4-canvas
+js return await window.__cmp.drawings();
+shot dark-220-4-drawings
+js return await window.__cmp.view(220, window.__designs[5 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-5 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-5-canvas
+js return await window.__cmp.drawings();
+shot dark-220-5-drawings
+js return await window.__cmp.view(220, window.__designs[6 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-6 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-6-canvas
+js return await window.__cmp.drawings();
+shot dark-220-6-drawings
+js return await window.__cmp.view(220, window.__designs[7 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES dark-220-7 ' + JSON.stringify(window.__cmp.boxes());
+shot dark-220-7-canvas
+js return await window.__cmp.drawings();
+shot dark-220-7-drawings
+js window.__cmp.theme('light'); return 'light';
+js return await window.__cmp.view(100, 1);
+js return await window.__cmp.canvas();
+js return 'BOXES light-100-0 ' + JSON.stringify(window.__cmp.boxes());
+shot light-100-0-canvas
+js return await window.__cmp.drawings();
+shot light-100-0-drawings
+js return await window.__cmp.view(100, 5);
+js return await window.__cmp.canvas();
+js return 'BOXES light-100-1 ' + JSON.stringify(window.__cmp.boxes());
+shot light-100-1-canvas
+js return await window.__cmp.drawings();
+shot light-100-1-drawings
+js return await window.__cmp.view(220, window.__designs[0 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES light-220-0 ' + JSON.stringify(window.__cmp.boxes());
+shot light-220-0-canvas
+js return await window.__cmp.drawings();
+shot light-220-0-drawings
+js return await window.__cmp.view(220, window.__designs[1 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES light-220-1 ' + JSON.stringify(window.__cmp.boxes());
+shot light-220-1-canvas
+js return await window.__cmp.drawings();
+shot light-220-1-drawings
+js return await window.__cmp.view(220, window.__designs[2 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES light-220-2 ' + JSON.stringify(window.__cmp.boxes());
+shot light-220-2-canvas
+js return await window.__cmp.drawings();
+shot light-220-2-drawings
+js return await window.__cmp.view(220, window.__designs[3 % window.__designs.length]);
+js return await window.__cmp.canvas();
+js return 'BOXES light-220-3 ' + JSON.stringify(window.__cmp.boxes());
+shot light-220-3-canvas
+js return await window.__cmp.drawings();
+shot light-220-3-drawings
+quit

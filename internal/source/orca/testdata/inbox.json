@@ -1,0 +1,78 @@
+{
+  "id": "00000000-0000-4000-8000-00000000a002",
+  "ok": true,
+  "result": {
+    "count": 9,
+    "messages": [
+      {
+        "id": "msg_000000000005", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-lumen-1", "to_handle": "orca_session_id:ses-cond-1",
+        "subject": "Re: TASK: tidy the notes", "body": "BODY-TEXT done and dusted.",
+        "type": "status", "priority": "normal", "thread_id": "msg_000000000001",
+        "payload": "{\"requestId\":\"msg_000000000001\",\"botAnswer\":{\"from\":\"Lumen\",\"answers\":\"your question\",\"next\":\"Finish the job.\"}}",
+        "read": 1, "sequence": 9, "created_at": "2026-03-02T09:58:00Z", "delivered_at": "2026-03-02T09:58:01Z"
+      },
+      {
+        "id": "msg_000000000004", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-sent-1", "to_handle": "orca_session_id:ses-lumen-1",
+        "subject": "Re: REVIEW: notes change", "body": "BODY-TEXT looks fine.\n\n**Verdict:** APPROVE",
+        "type": "status", "priority": "normal", "thread_id": "msg_000000000003",
+        "payload": "{\"requestId\":\"msg_000000000003\",\"botAnswer\":{\"from\":\"Lumen-Reviewer\"}}",
+        "read": 1, "sequence": 8, "created_at": "2026-03-02T09:57:00Z", "delivered_at": null
+      },
+      {
+        "id": "msg_000000000003", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-lumen-1", "to_handle": "orca_session_id:ses-sent-1",
+        "subject": "REVIEW: notes change", "body": "BODY-TEXT please review.",
+        "type": "question", "priority": "normal", "thread_id": null,
+        "payload": "{\"botRequest\":{\"from\":\"Lumen\",\"for\":\"your owner\",\"kind\":\"question\"}}",
+        "read": 1, "sequence": 7, "created_at": "2026-03-02T09:56:00Z", "delivered_at": "2026-03-02T09:56:00Z"
+      },
+      {
+        "id": "msg_000000000002", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "bot:Tide", "to_handle": "bot:Conductor",
+        "subject": "QUESTION: which branch?", "body": "BODY-TEXT which one?",
+        "type": "question", "priority": "normal", "thread_id": null, "payload": null,
+        "read": 0, "sequence": 6, "created_at": "2026-03-02T09:55:00Z", "delivered_at": null
+      },
+      {
+        "id": "msg_000000000001", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-cond-1", "to_handle": "orca_session_id:ses-lumen-1",
+        "subject": "TASK: tidy the notes", "body": "BODY-TEXT please tidy.",
+        "type": "question", "priority": "normal", "thread_id": null,
+        "payload": "{\"botRequest\":{\"from\":\"Conductor\",\"for\":\"your owner\"}}",
+        "read": 1, "sequence": 5, "created_at": "2026-03-02T09:50:00Z", "delivered_at": "2026-03-02T09:50:00Z"
+      },
+      {
+        "id": "msg_000000000006", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-old-9", "to_handle": "orca_session_id:ses-lumen-1",
+        "subject": "Re: TASK: earlier job", "body": "BODY-TEXT earlier.",
+        "type": "status", "priority": "normal", "thread_id": "msg_00000000dead",
+        "payload": "{\"requestId\":\"msg_00000000dead\",\"botAnswer\":{\"from\":\"Lumen-Builder\"}}",
+        "read": 1, "sequence": 4, "created_at": "2026-03-02T09:40:00Z", "delivered_at": null
+      },
+      {
+        "id": "msg_000000000007", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-gone-1", "to_handle": "orca_session_id:ses-tide-1",
+        "subject": "FYI: heads up", "body": "BODY-TEXT fyi.",
+        "type": "handoff", "priority": "normal", "thread_id": null, "payload": null,
+        "read": 1, "sequence": 3, "created_at": "2026-03-02T09:35:00Z", "delivered_at": null
+      },
+      {
+        "id": "msg_000000000008", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-owner-0001", "to_handle": "orca_session_id:ses-cond-1",
+        "subject": "OWNER-PRIVATE subject", "body": "OWNER-PRIVATE body",
+        "type": "handoff", "priority": "normal", "thread_id": null, "payload": null,
+        "read": 1, "sequence": 2, "created_at": "2026-03-02T09:32:00Z", "delivered_at": null
+      },
+      {
+        "id": "msg_000000000009", "run_id": "run_unbound", "delivery_contract": "current_delivery",
+        "from_handle": "orca_session_id:ses-sent-1", "to_handle": "orca_session_id:ses-lumen-1",
+        "subject": "Re: REVIEW: first try", "body": "BODY-TEXT not yet.\nVerdict: SEND BACK",
+        "type": "status", "priority": "normal", "thread_id": "msg_00000000beef", "payload": null,
+        "read": 1, "sequence": 1, "created_at": "2026-03-02T09:30:00Z", "delivered_at": null
+      }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

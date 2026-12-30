@@ -1,0 +1,14 @@
+# Two pictures a moment apart (they must differ), then frame times.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+sleep 3
+shot moving-1
+sleep 1.4
+shot moving-2
+jsfile fit.js
+jsfile perf-diagram.js
+sleep 39
+jsfile perf-result.js
+quit

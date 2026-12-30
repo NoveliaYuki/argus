@@ -1,0 +1,16 @@
+{
+  "format": "agent-monitor-theme/1",
+  "name": "Default",
+  "about": "An empty built-in theme with no slime designs. Supply an external theme pack via theme.dir to enable the Slimes look.",
+  "stylesheet": "theme.css",
+  "items": {},
+  "aliases": {},
+  "looks": {
+    "roles": [],
+    "markers": []
+  },
+  "logo": {
+    "item": "",
+    "outfits": {}
+  }
+}

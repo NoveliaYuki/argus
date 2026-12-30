@@ -1,0 +1,21 @@
+# What the slimes' two ways of moving hold in memory. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+js MascotGL.tune({ on: false }); return 'drawings';
+sleep 20
+say --- drawings
+jsfile painted.js
+memory
+js MascotGL.tune({ on: true, limit: 1 }); return 'canvas, one slime';
+sleep 10
+say --- canvas, one slime
+jsfile painted.js
+memory
+js MascotGL.tune({ limit: 0 }); return 'canvas, all';
+sleep 25
+say --- canvas, all
+jsfile painted.js
+memory
+quit

@@ -1,0 +1,44 @@
+# The page's own clicks, and the top bar as a title bar. Read only: nothing
+# here changes anything on the server.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 4
+report
+jsfile topbar.js
+shot topbar
+
+say a click on a slime
+jsfile watch-click.js
+press slime-point.js
+sleep 0.35
+jsfile slime-state.js
+shot slime-click
+sleep 2.5
+jsfile slime-state.js
+
+say a click on the card opens its details
+press card-point.js
+wait 15 location.hash.startsWith('#/agents/') && !!document.querySelector('.ag-doc') && !document.querySelector('.ag-doc').hidden
+sleep 3
+jsfile opened.js
+shot coordinator-opened
+js location.hash = '#/agents'; return 1;
+sleep 2
+
+say the logo's glass
+# The glass is part of the sunny outfit, which only the weather picks: the
+# logo is put in it here and kept there.
+js const wear = MascotOutfits.wear; MascotOutfits.wear = () => null; wear(document.querySelector('#logo-slot .mascot'), 'sunny', { animate: false }); return 'sunny';
+sleep 1
+jsfile logo.js
+press glass-point.js
+wait 6 window.MascotOutfits.info(document.querySelector('#logo-slot .mascot')).drink && window.MascotOutfits.info(document.querySelector('#logo-slot .mascot')).drink.sipping
+jsfile logo.js
+shot glass-sip
+sleep 3
+jsfile logo.js
+
+say Refresh in the top bar is still a button
+click #tb-refresh
+js return { busy: document.getElementById('tb-refresh').getAttribute('aria-busy') };
+quit

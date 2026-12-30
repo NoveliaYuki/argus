@@ -1,0 +1,35 @@
+plain crop (0,0)-(32,24) frame [80 60] size [40 30] at [60 70] anchor [0.5 0.5] fps 12
+plain clip fly {Sheet:fly.png Frames:5 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:open From: To: Exit:[2]} rate 7 sheet (400,60)
+plain clip land {Sheet:wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:true Breathe:false Pose: From:open To:curled Exit:[]} rate - sheet (240,60)
+plain clip sleep {Sheet:sleep.png Frames:2 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:curled From: To: Exit:[]} rate - sheet (160,60)
+plain clip wake {Sheet:wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:false Breathe:false Pose: From:curled To:open Exit:[]} rate - sheet (240,60)
+cols crop (0,0)-(32,24) frame [30 23] size [10 7.67] at [1 2] anchor [0 1] fps 5
+cols clip fly {Sheet:pics/x-fly.png Frames:5 Cols:2 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:open From: To: Exit:[2]} rate 7 sheet (60,69)
+cols clip land {Sheet:pics/x-wake.png Frames:3 Cols:2 Fps:<nil> Loop:false Reverse:true Breathe:false Pose: From:open To:curled Exit:[]} rate - sheet (60,46)
+cols clip sleep {Sheet:pics/x-sleep.png Frames:2 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:curled From: To: Exit:[]} rate - sheet (60,23)
+cols clip wake {Sheet:pics/x-wake.png Frames:3 Cols:2 Fps:<nil> Loop:false Reverse:false Breathe:false Pose: From:curled To:open Exit:[]} rate - sheet (60,46)
+nokey crop (0,0)-(32,24) frame [16 12] size [8 6] at [60 70] anchor [0.5 0.5] fps 12
+nokey clip fly {Sheet:d/fly.png Frames:5 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:open From: To: Exit:[2]} rate 7 sheet (80,12)
+nokey clip land {Sheet:d/wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:true Breathe:false Pose: From:open To:curled Exit:[]} rate - sheet (48,12)
+nokey clip sleep {Sheet:d/sleep.png Frames:2 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:curled From: To: Exit:[]} rate - sheet (32,12)
+nokey clip wake {Sheet:d/wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:false Breathe:false Pose: From:curled To:open Exit:[]} rate - sheet (48,12)
+colour crop (0,0)-(32,24) frame [16 12] size [8 6] at [60 70] anchor [0.5 0.5] fps 12
+colour clip fly {Sheet:fly.png Frames:5 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:open From: To: Exit:[2]} rate 7 sheet (80,12)
+colour clip land {Sheet:wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:true Breathe:false Pose: From:open To:curled Exit:[]} rate - sheet (48,12)
+colour clip sleep {Sheet:sleep.png Frames:2 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:curled From: To: Exit:[]} rate - sheet (32,12)
+colour clip wake {Sheet:wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:false Breathe:false Pose: From:curled To:open Exit:[]} rate - sheet (48,12)
+edge crop (8,6)-(25,19) frame [16 12] size [8 6] at [60 70] anchor [0.5 0.5] fps 12
+edge clip fly {Sheet:fly.png Frames:5 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:open From: To: Exit:[2]} rate 7 sheet (80,12)
+edge clip land {Sheet:wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:true Breathe:false Pose: From:open To:curled Exit:[]} rate - sheet (48,12)
+edge clip sleep {Sheet:sleep.png Frames:2 Cols:0 Fps:<nil> Loop:true Reverse:false Breathe:false Pose:curled From: To: Exit:[]} rate - sheet (32,12)
+edge clip wake {Sheet:wake.png Frames:3 Cols:0 Fps:<nil> Loop:false Reverse:false Breathe:false Pose: From:curled To:open Exit:[]} rate - sheet (48,12)
+none error there are no clips
+orphan first error clip "b" is the reverse of "z", which is not a clip with frames
+reverse of reverse error clip "a" is the reverse of "b", which is not a clip with frames
+no frames error clip "a" has no frames
+too many error clip "a" has 121 frames; at most 120 are allowed
+sizes error clip "a" frame 2 is 5x4; every frame must be 4x4 like the first
+empty error nothing is left of the pictures after the key colour was removed (is the key colour right?)
+wide error the frames would be 1200x900 pixels after scaling; each side must be from 1 to 1024 (lower the width)
+thin error the frames would be 0x0 pixels after scaling; each side must be from 1 to 1024 (lower the width)
+only reversed error clip "a" is the reverse of "a", which is not a clip with frames

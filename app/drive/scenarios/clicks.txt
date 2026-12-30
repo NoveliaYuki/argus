@@ -1,0 +1,16 @@
+# Mouse events sent to the web view, on slimes while the canvas paints them
+# (each design at 100 and 220 %), on the card beside each, and on the logo, its
+# glass and its lamp. Wants a server of the run's own: demo data, logo.outfits
+# on, and a theme pack with slime designs. The designs clicked are those the
+# theme in use has.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 4
+jsfile play-lib.js
+jsfile diagram-input.js
+jsfile clicks-lib.js
+jsfile clicks.js
+play
+expectopened []
+unseen
+quit

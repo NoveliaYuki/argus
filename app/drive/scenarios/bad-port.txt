@@ -1,0 +1,15 @@
+# A port setting that cannot be used: the window says so in one line and stays.
+# Start with ARGUS_UPSTREAM_PORT=x and no server of the run's own.
+expect 20 document.querySelector('p') && document.querySelector('p').textContent === 'The port setting cannot be used'
+place
+sleep 2
+unseen
+expect 1 document.body.innerText.trim() === 'The port setting cannot be used'
+shot bad-port
+say -- its empty bar drags the window
+drags 0
+press empty-bar.js
+sleep 1
+drags 1
+files
+quit

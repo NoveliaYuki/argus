@@ -1,0 +1,300 @@
+## no file
+notice "" ""
+writing true, started 2026-05-04T09:00:00Z
+lines []
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-05-04T09:00:00Z
+lines []
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-05-04T09:00:00Z\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## empty file
+notice "warn" "The history file log.jsonl could not be read (its first line is not the header); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 0)."
+writing true, started 2026-05-04T09:00:00Z
+lines []
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-05-04T09:00:00Z
+lines []
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-05-04T09:00:00Z\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "\n"
+file log.jsonl.lock: ""
+## good
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## torn tail
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## garbage line
+notice "warn" "The history file log.jsonl could not be read (line 4 is not a history line); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 3)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"},{"id":"m3","time":"2026-05-04T08:30:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"three","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"},{"id":"m3","time":"2026-05-04T08:30:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"three","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"m3\",\"time\":\"2026-05-04T08:30:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"three\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n\x00not json\n\n{\"id\":\"m3\",\"time\":\"2026-05-04T08:30:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"three\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## no header
+notice "warn" "The history file log.jsonl could not be read (its first line is not the header); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 2)."
+writing true, started 2026-05-03T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-05-03T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-05-03T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## no header, with a lock
+notice "warn" "The history file log.jsonl could not be read (its first line is not the header); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-30T05:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-30T05:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-30T05:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## header without start
+notice "" ""
+writing true, started 2026-05-03T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-05-03T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-05-03T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## header without start, with a lock
+notice "" ""
+writing true, started 2026-05-04T08:00:00Z
+lines []
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-05-04T08:00:00Z
+lines []
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-05-04T08:00:00Z\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## header without start or lines
+notice "" ""
+writing true, started 2026-05-04T09:00:00Z
+lines []
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-05-04T09:00:00Z
+lines []
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-05-04T09:00:00Z\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## newer format
+notice "warn" "The history file log.jsonl was written by a newer version of the server; it is left as it is and new activity will not be kept."
+writing false, started 0001-01-01T00:00:00Z
+lines null
+second server
+notice "warn" "The history file log.jsonl was written by a newer version of the server; it is left as it is and new activity will not be kept."
+writing false, started 0001-01-01T00:00:00Z
+lines null
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":9}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## too long a line
+notice "warn" "The history file log.jsonl could not be read (line 4 is too long); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 3)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"},{"id":"m3","time":"2026-05-04T08:30:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"three","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"},{"id":"m3","time":"2026-05-04T08:30:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"three","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"m3\",\"time\":\"2026-05-04T08:30:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"three\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "66162 bytes, starting {\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\""
+file log.jsonl.lock: ""
+## too long a tail
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## bad id
+notice "warn" "The history file log.jsonl could not be read (line 2 has an id that is not one); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"../x\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## no time
+notice "warn" "The history file log.jsonl could not be read (line 2 has no time); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"0001-01-01T00:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## bad kind
+notice "warn" "The history file log.jsonl could not be read (line 2 has an unknown kind); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"TASK!\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## bad bot
+notice "warn" "The history file log.jsonl could not be read (line 2 has a bot id that is not one); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"a b\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## no text
+notice "warn" "The history file log.jsonl could not be read (line 2 has no sentence); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## bad receiver
+notice "warn" "The history file log.jsonl could not be read (line 2 has a bot id that is not one); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"../dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## too many receivers
+notice "warn" "The history file log.jsonl could not be read (line 2 has too many bots); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\",\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## bad team
+notice "warn" "The history file log.jsonl could not be read (line 2 has a team key that is not one); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"ALPHA\"],\"mail\":true,\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## unknown field
+notice "warn" "The history file log.jsonl could not be read (line 2 is not a history line); it was set aside as log.jsonl.corrupt-20260504T090000Z and a new one started (lines kept: 1)."
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.corrupt-20260504T090000Z: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m9\",\"time\":\"2026-05-04T07:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"run\":\"rm\",\"text\":\"nine\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## a secret and control bytes
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"token=[redacted] \u001b[31m red","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"token=[redacted] \u001b[31m red","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"token=sk-abcdefghijklmnopqrstuvwxyz123456 \\u001b[31m red\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## newer versions of a line
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"},{"id":"m1","time":"2026-05-04T08:10:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one again","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"},{"id":"m1","time":"2026-05-04T08:10:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one again","subject":"the dock"}]
+older {"events":[],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"m1\",\"time\":\"2026-05-04T08:10:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one again\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## past the retention
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"},{"id":"m2","time":"2026-05-04T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"two","subject":"the dock"}]
+older {"events":[{"id":"m1","time":"2026-05-03T08:00:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"one","subject":"the dock"}],"next":null,"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m1\",\"time\":\"2026-05-03T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"one\",\"subject\":\"the dock\"}\n{\"id\":\"m2\",\"time\":\"2026-05-04T08:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"two\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""
+## past the size
+notice "" ""
+writing true, started 2026-04-01T08:00:00Z
+lines [{"id":"m30","time":"2026-04-03T08:30:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m31","time":"2026-04-04T08:31:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m32","time":"2026-04-05T08:32:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m33","time":"2026-04-06T08:33:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m34","time":"2026-04-07T08:34:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m35","time":"2026-04-08T08:35:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m36","time":"2026-04-09T08:36:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m37","time":"2026-04-10T08:37:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m38","time":"2026-04-11T08:38:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m39","time":"2026-04-12T08:39:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"}]
+second server
+notice "info" "Another server writes the history file log.jsonl; this one adds nothing to it."
+writing false, started 2026-04-01T08:00:00Z
+lines [{"id":"m30","time":"2026-04-03T08:30:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m31","time":"2026-04-04T08:31:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m32","time":"2026-04-05T08:32:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m33","time":"2026-04-06T08:33:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m34","time":"2026-04-07T08:34:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m35","time":"2026-04-08T08:35:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m36","time":"2026-04-09T08:36:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m37","time":"2026-04-10T08:37:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m38","time":"2026-04-11T08:38:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m39","time":"2026-04-12T08:39:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"}]
+older {"events":[{"id":"m39","time":"2026-04-12T08:39:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m38","time":"2026-04-11T08:38:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m37","time":"2026-04-10T08:37:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m36","time":"2026-04-09T08:36:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m35","time":"2026-04-08T08:35:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m34","time":"2026-04-07T08:34:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"},{"id":"m33","time":"2026-04-06T08:33:00Z","kind":"task","bot":"lead","to":["dev"],"teams":["alpha"],"mail":true,"text":"line","subject":"the dock"}],"next":{"before":"2026-04-06T00:00:00Z","from":"2026-04-05","to":"2026-04-03"},"start":null}
+file log.jsonl: "{\"format\":\"agent-monitor activity log\",\"version\":1,\"started\":\"2026-04-01T08:00:00Z\"}\n{\"id\":\"m30\",\"time\":\"2026-04-03T08:30:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m31\",\"time\":\"2026-04-04T08:31:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m32\",\"time\":\"2026-04-05T08:32:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m33\",\"time\":\"2026-04-06T08:33:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m34\",\"time\":\"2026-04-07T08:34:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m35\",\"time\":\"2026-04-08T08:35:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m36\",\"time\":\"2026-04-09T08:36:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m37\",\"time\":\"2026-04-10T08:37:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m38\",\"time\":\"2026-04-11T08:38:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"m39\",\"time\":\"2026-04-12T08:39:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"line\",\"subject\":\"the dock\"}\n{\"id\":\"n1\",\"time\":\"2026-05-04T09:00:00Z\",\"kind\":\"task\",\"bot\":\"lead\",\"to\":[\"dev\"],\"teams\":[\"alpha\"],\"mail\":true,\"text\":\"added now\",\"subject\":\"the dock\"}\n"
+file log.jsonl.lock: ""

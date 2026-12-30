@@ -1,0 +1,11 @@
+# Update installs 0.2.0 and opens it.
+place
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.0 is ready'
+sleep 1
+# A size of its own, to find again after the update.
+resize 1180 760
+sleep 1
+bounds keep update
+click #argus-update .gh-btn-primary
+# The app quits in here.
+sleep 90

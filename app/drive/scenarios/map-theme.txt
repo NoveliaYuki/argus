@@ -1,0 +1,72 @@
+# Memory in the web view: the time to its first and to a later visit, five of
+# each, then the map's colours after the theme was switched on another page,
+# both ways, against a map first built in that theme. Wants a server of the
+# run's own with demo data. Each step of map-theme.js has a page of its own.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+js localStorage.removeItem('map-theme.at'); (await import('/app/appearance.js')).setChoice('dark'); return 1;
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+js location.hash = '#/agents'; setTimeout(() => location.reload(), 50); return 1;
+sleep 1
+wait 30 !window.__m && document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile perf-lib.js
+jsfile map-theme.js
+play
+unseen
+quit

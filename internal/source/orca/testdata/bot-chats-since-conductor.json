@@ -1,0 +1,14 @@
+{
+  "id": "00000000-0000-4000-8000-00000000b004",
+  "ok": true,
+  "result": {
+    "bot": "Conductor",
+    "chats": [
+      { "id": "ses-cond-work", "title": "INVENTED request", "lastActivityAt": 1772294400000,
+        "lastAsked": "INVENTED", "lastSaid": "INVENTED done", "home": false, "homeOf": null, "self": false, "closed": false },
+      { "id": "ses-cond-home", "title": "Conductor", "lastActivityAt": 1772287200000,
+        "lastAsked": "Getting set up", "lastSaid": "INVENTED ready", "home": true, "homeOf": "owner", "self": false, "closed": false }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

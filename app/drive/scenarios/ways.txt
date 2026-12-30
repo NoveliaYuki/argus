@@ -1,0 +1,24 @@
+# The first page fitted to the window: as it is, then rough trials of one
+# shared slow clock and of moving whole drawings, then everything held still.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 5
+jsfile fit.js
+sleep 3
+report
+jsfile probe-ways.js
+shot fitted
+measure as-it-is 20
+js return window.__clock(10);
+sleep 2
+measure clock-10 20
+js return window.__clock(15);
+sleep 2
+measure clock-15 20
+js window.__clock(0); return window.__boxes();
+sleep 2
+measure whole-drawings 20
+js document.getAnimations().forEach((a) => a.pause()); return 'held';
+sleep 2
+measure held-still 20
+quit

@@ -1,0 +1,16 @@
+{
+  "format": "agent-monitor-theme/1",
+  "name": "Example",
+  "about": "An empty example theme placeholder with no built-in slime designs. Supply an external theme pack via theme.dir to enable the Slimes look.",
+  "stylesheet": "theme.css",
+  "items": {},
+  "aliases": {},
+  "looks": {
+    "roles": [],
+    "markers": []
+  },
+  "logo": {
+    "item": "",
+    "outfits": {}
+  }
+}

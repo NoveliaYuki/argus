@@ -1,0 +1,24 @@
+# What 14 turning spinners cost at rest in the professional look: 30 s each way, twice.
+# Run with ../../scripts/scenarios.sh idle-spin-professional-14, with nothing else at work.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+js const { setLook } = await import('/app/look.js'); await setLook('professional'); return document.documentElement.dataset.look;
+sleep 2
+js window.__spinners = 14; return 'ready';
+jsfile spinners.js
+expect 5 document.querySelectorAll('.ag-box[data-type="worker"][data-state="running"]').length === 14
+sleep 8
+js window.__turn = 'as is'; return 'ready';
+jsfile spinners-turn.js
+measure asis-1 30
+js window.__turn = 'still'; return 'ready';
+jsfile spinners-turn.js
+measure still-1 30
+js window.__turn = 'as is'; return 'ready';
+jsfile spinners-turn.js
+measure asis-2 30
+js window.__turn = 'still'; return 'ready';
+jsfile spinners-turn.js
+measure still-2 30
+unseen
+quit

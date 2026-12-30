@@ -1,0 +1,12 @@
+# Frame times while the diagram is panned and zoomed, with the CPU they cost.
+# The memory map's are perf-map.txt's.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 8
+jsfile page-state.js
+jsfile perf-diagram.js
+measure diagram 30
+wait 30 window.__run.done
+jsfile perf-result.js
+shot after-diagram
+quit

@@ -1,0 +1,21 @@
+{
+  "id": "00000000-0000-4000-8000-00000000a006",
+  "ok": true,
+  "result": {
+    "bot": "Lumen-Builder",
+    "chats": [
+      {
+        "id": "ses-gone-1",
+        "title": "Old job",
+        "lastActivityAt": 1772443200000,
+        "lastAsked": "INVENTED question",
+        "lastSaid": "Old reply.",
+        "home": false,
+        "homeOf": null,
+        "self": false,
+        "closed": false
+      }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

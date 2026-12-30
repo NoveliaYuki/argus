@@ -1,0 +1,6 @@
+# A second start with the same ARGUS_WINDOW_FILE and ARGUS_OUT as
+# shell.txt: the window opens at the size and place that run left it.
+expect 20 document.querySelector('.topbar button')
+sleep 2
+bounds is before
+quit

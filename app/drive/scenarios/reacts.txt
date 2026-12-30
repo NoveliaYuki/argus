@@ -1,0 +1,37 @@
+# What reacts, with the slimes on the canvas: hover, the click's jump, the
+# logo's props and its eyes, a badge over a slime, the Professional look and a
+# lost graphics context. Events are made in the page. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 4
+jsfile reacts-lib.js
+js const a = window.__act, m = (window.__m = a.pick()); const before = [a.state(m), a.ages(m)]; a.point(m, 'pointerenter', ...a.body(m)); a.point(m, 'pointermove', ...a.body(m)); await a.sleep(60); return { step: 'hover', before, now: a.state(m), over: m.classList.contains('m-over'), face: m.dataset.face, ages: a.ages(m), painted: m.classList.contains('m-gl') };
+shot hover
+js const a = window.__act, m = window.__m; a.point(m, 'pointerleave', 2, 2); a.point(document, 'pointermove', 2, 2); const back = await a.until(() => a.state(m) === 'gl', 6000); return { step: 'hover over', state: a.state(m), backAfterMs: back, face: m.dataset.face };
+js const a = window.__act, m = window.__m, [x, y] = a.body(m); m.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y })); await a.sleep(250); return { step: 'click', state: a.state(m), joy: m.classList.contains('m-joy'), face: m.dataset.face, movements: m.getAnimations({ subtree: true }).filter((n) => n.playState === 'running').length };
+shot click
+js const a = window.__act, m = window.__m; const back = await a.until(() => a.state(m) === 'gl', 9000); return { step: 'click over', state: a.state(m), backAfterMs: back, joy: m.classList.contains('m-joy') };
+js const a = window.__act, m = a.logo(); a.wear('sunny'); await a.sleep(2500); return { step: 'logo, sunny', state: a.state(m), eyesFollow: !!m.querySelector('[data-follow]') };
+js const a = window.__act, m = a.logo(), props = m.nextElementSibling, b = [...props.querySelectorAll('.mo-btn')].find((n) => n.offsetWidth); if (!b) return { step: 'sip', button: 'none shown' }; window.__b = b.dataset.prop; b.click(); await a.sleep(500); return { step: 'sip', prop: window.__b, state: a.state(m), drinking: props.classList.contains('mo-drinking'), face: m.dataset.face };
+shot sip
+js const a = window.__act, m = a.logo(); const back = await a.until(() => a.state(m) === 'gl', 12000); return { step: 'sip over', state: a.state(m), backAfterMs: back };
+js const a = window.__act, m = a.logo(); a.wear('night'); await a.sleep(2500); const props = m.nextElementSibling, b = [...props.querySelectorAll('.mo-btn')].find((n) => n.offsetWidth); if (!b) return { step: 'lamp', button: 'none shown', state: a.state(m) }; const was = a.state(m); b.click(); await a.sleep(150); const mid = a.state(m); const back = await a.until(() => a.state(m) === 'gl', 9000); return { step: 'lamp', prop: b.dataset.prop, was, mid, state: a.state(m), backAfterMs: back, switched: [...props.attributes].map((n) => n.name).filter((n) => n.startsWith('data-switch')) };
+js const a = window.__act, m = a.logo(); a.wear('cloudy'); await a.sleep(2500); const look = () => { const e = m.querySelector('.m-look'); return e ? e.style.getPropertyValue('--m-lx') + ' ' + e.style.getPropertyValue('--m-ly') : 'no eyes'; }; const was = [a.state(m), m.dataset.face, look()]; a.point(document, 'pointermove', 900, 600); await a.sleep(60); const mid = [a.state(m), look()]; const back = await a.until(() => a.state(m) === 'gl', 6000); return { step: 'eyes', was, mid, rest: [a.state(m), look()], backAfterMs: back };
+shot eyes
+js const a = window.__act, m = a.logo(); a.point(document, 'pointerleave', -1, -1); await a.sleep(60); const mid = a.state(m); await a.until(() => a.state(m) === 'gl', 6000); a.wear('sunny'); return { step: 'pointer gone', mid, state: a.state(m) };
+js const a = window.__act, m = window.__m, card = m.closest('.ag-box'), b = document.createElement('a'); b.className = 'ag-need'; b.textContent = '9 need you'; card.append(b); const s = m.getBoundingClientRect(), c = card.getBoundingClientRect(), k = c.width / card.offsetWidth; b.style.cssText = 'right:auto;left:' + ((s.x - c.x) / k + 4) + 'px;top:' + ((s.y - c.y + s.height * 0.6) / k) + 'px'; await a.sleep(1500); const r = b.getBoundingClientRect(); window.__badge = b; return { step: 'badge over a slime', state: a.state(m), punched: MascotGL.state().punched > 0, box: [r.x, r.y, r.width, r.height].map((v) => Math.round(v * devicePixelRatio)) };
+shot badge
+js window.__badge.remove(); const l = await import('/app/look.js'); l.setLook('professional'); await window.__act.sleep(2500); return { step: 'professional', onCanvas: MascotGL.state().painted, slimes: MascotGL.state().slimes, frames: MascotGL.state().frames };
+js const n = MascotGL.state().frames; await window.__act.sleep(2000); return { step: 'professional, two seconds on', framesDrawn: MascotGL.state().frames - n };
+shot professional
+js const l = await import('/app/look.js'); l.setLook('slimes'); return 'slimes';
+sleep 2
+jsfile fit.js
+sleep 6
+js const a = window.__act, list = a.inView(); return { step: 'slimes again', onCanvas: list.filter((m) => a.state(m) === 'gl').length, inView: list.length, logo: a.state(a.logo()), failed: MascotGL.state().failed };
+shot again
+js const a = window.__act, c = document.querySelector('.ag-cv .m-gl-canvas'), x = (window.__x = c.getContext('webgl2').getExtension('WEBGL_lose_context')); x.loseContext(); await a.sleep(1500); const list = a.inView(); return { step: 'context lost', lost: MascotGL.state().lost, onCanvas: list.filter((m) => a.state(m) === 'gl').length, hidden: list.filter((m) => m.classList.contains('m-gl')).length };
+shot lost
+js window.__x.restoreContext(); await window.__act.sleep(6000); const s = MascotGL.state(), a = window.__act; const list = a.inView(); return { step: 'context back', onCanvas: list.filter((m) => a.state(m) === 'gl').length, inView: list.length, failed: s.failed };
+shot back
+quit

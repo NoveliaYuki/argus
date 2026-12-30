@@ -1,0 +1,55 @@
+# 0.1.0 sees 0.2.0: one popup that takes no focus; Later leaves it, a newer one asks at once.
+place
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.0 is ready'
+expect 1 document.querySelectorAll('#argus-update').length === 1
+expect 1 document.querySelector('.argus-update-notes').textContent.includes('A second thing')
+expect 1 !document.querySelector('#argus-update').contains(document.activeElement)
+expect 1 document.querySelector('.skip-link').nextElementSibling.id === 'argus-update'
+js document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-look', 'slimes'); return 1
+sleep 1
+shot popup-dark
+js document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.setAttribute('data-look', 'slimes'); return 1
+sleep 1
+shot popup-light
+js document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.setAttribute('data-look', 'professional'); return 1
+sleep 1
+shot popup-light-professional
+js document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-look', 'professional'); return 1
+sleep 1
+shot popup-dark-professional
+# Tab reaches it after the skip link, and Escape inside it is Later. (The script's
+# focus only says where Tab starts: the app gives that focus back.)
+key on
+sleep 0.5
+js document.querySelector('.skip-link').focus(); return 1
+type tab
+expect 5 document.activeElement.matches('.skip-link')
+type tab
+expect 5 document.activeElement.textContent === 'Later' && !!document.activeElement.closest('#argus-update')
+type tab
+expect 5 document.activeElement.textContent === 'Update' && !!document.activeElement.closest('#argus-update')
+type esc
+expect 10 !document.querySelector('#argus-update')
+key off
+menu Check for Updates…
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.0 is ready'
+# Another page has the same popup.
+js window.__popup = document.querySelector('#argus-update'); window.__at = location.hash; document.querySelectorAll('#rail-list a, #rail-list button')[2].click(); return location.hash
+expect 10 location.hash !== window.__at && window.__popup === document.querySelector('#argus-update') && window.__popup.getBoundingClientRect().height > 0
+shot popup-other-page
+sleep 1
+click #argus-update .gh-btn:not(.gh-btn-primary)
+expect 10 !document.querySelector('#argus-update')
+# The monitor comes back with the same version: still put away.
+server stop
+sleep 2
+server start
+sleep 6
+expect 1 !document.querySelector('#argus-update')
+publish 0.2.1
+server stop
+sleep 2
+server start
+expect 30 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.1 is ready'
+expect 1 document.querySelectorAll('#argus-update').length === 1
+quit

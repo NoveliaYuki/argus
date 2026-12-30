@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.pages.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["argus.d.ts", "*.mjs", "../test/**/*.mjs", "../scripts/**/*.mjs", "../app/internal/**/testdata/*.mjs"],
+  "owns": ["test/", "devtools/", "scripts/", "app/internal/page/testdata/"]
+}

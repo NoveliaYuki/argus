@@ -1,0 +1,26 @@
+{
+  "name": "Argus",
+  "slug": "argus",
+  "identifier": "io.github.noveliayuki.argus",
+  "version": "0.0.0",
+  "out": "../build/argus.noindex",
+  "icon": "resources/icon.png",
+  "resourcesExclude": ["AppIcon.icns"],
+  "updates": {
+    "publicKey": "qoSUeC5WFQDpuxGFiK1G9M/Wvamx7JGb3JNK6aBQ2B8=",
+    "url": "https://127.0.0.1:7850/updates",
+    "changelog": "../CHANGELOG.md",
+    "deltas": 0
+  },
+  "macos": {
+    "icon": "resources/AppIcon.icns",
+    "minimumSystemVersion": "13.0",
+    "signCommand": "sh scripts/finish.sh %1",
+    "infoPlist": {
+      "CFBundleIconFile": "AppIcon",
+      "LSApplicationCategoryType": "public.app-category.developer-tools",
+      "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
+      "LSUIElement": false
+    }
+  }
+}

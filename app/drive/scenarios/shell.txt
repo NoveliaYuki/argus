@@ -1,0 +1,302 @@
+# The window's own behaviour: the theme on the first paint, the bar's drag areas,
+# filling the screen and putting the window back, the menu items and their keys,
+# the links, what the window refuses to leave for, downloads, the place it
+# keeps, closing and the ways back, and a second start. Wants a server of its
+# own, with ui.theme "light", ARGUS_WINDOW_FILE for the window's memory,
+# ARGUS_DOWNLOADS, a folder named Downloads that holds one file named
+# "health", and ARGUS_INSTANCE, a name of the run's own. Every "expect" line
+# must hold. scripts/scenarios.sh sets this up.
+expect 20 document.querySelector('.topbar button')
+place
+sleep 2
+unseen
+asked 1
+report
+expect 1 location.href.startsWith('mygo://localhost/')
+say -- a page cannot take an element full screen: it would be a window on a real screen
+expect 1 !document.fullscreenEnabled && !document.webkitFullscreenEnabled && !Element.prototype.requestFullscreen && !Element.prototype.webkitRequestFullscreen
+expect 1 document.documentElement.getAttribute('data-ui-theme') === 'light' && document.documentElement.getAttribute('data-theme') === 'light'
+shot shell
+say -- the window's start leaves nothing shown; Tab shows the skip link beside the window's buttons
+key on
+sleep 0.5
+responder MyGoWebView
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type tab
+expect 2 document.activeElement.matches('.skip-link:focus') && document.activeElement.getBoundingClientRect().top >= 0 && document.activeElement.getBoundingClientRect().left - 4 >= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mygo-titlebar-inset-left'))
+shot skip-link
+type enter
+expect 2 document.activeElement.id === 'main'
+say -- a press on the shown link goes to the content too
+# The key view loop hands the link the focus, which is given back, so the next
+# Tab shows it again.
+js document.activeElement.blur(); return 1;
+keyview
+sleep 1
+type tab
+expect 2 document.activeElement.matches('.skip-link:focus') && document.activeElement.getBoundingClientRect().top >= 0
+click .skip-link
+expect 2 document.activeElement.id === 'main'
+key off
+resize 1300 800
+sleep 1
+bounds size 1300 800
+bounds keep before
+# Written once the window has come to rest, not only at closing: an app that
+# is killed keeps it too.
+bounds filed
+say -- a drag from the empty bar asks for the window to be dragged
+# An unseen window is not moved by it: what is looked at is that the app asked
+# AppKit for the drag.
+drags 0
+press empty-bar.js
+sleep 1
+drags 1
+say -- from a control of the bar it does not
+press bar-control.js
+sleep 1
+press bar-control.js
+sleep 1
+drags 0
+say -- a dialog's cover leaves the window movable by the bar
+click #prefs-button
+expect 3 document.querySelector('#preferences')?.open === true
+press cover-bar.js
+expect 3 document.querySelector('#preferences').open === false
+sleep 1
+drags 1
+click #prefs-button
+expect 3 document.querySelector('#preferences').open === true
+jsfile cover-drag.js
+play
+sleep 1
+drags 1
+expect 1 document.querySelector('#preferences').open === true
+js document.querySelector('#preferences').close(); return 1;
+bounds is before
+say -- double-click on the empty bar
+# The screen the run fills stands in for a real one and is outside every real
+# one too. With the zoom guard off a zoom asked of the window would act, and a
+# window that then has a screen ends the run: none may be asked for.
+zoomguard off
+zooms 0
+drags 0
+dblpress empty-bar.js
+sleep 1
+bounds size 1900 1000
+# Its first press drags the window, its second one does not.
+drags 1
+dblpress empty-bar.js
+sleep 1
+bounds is before
+say -- double-click on a control
+dblpress bar-control.js
+sleep 1
+bounds is before
+say -- a double-click on the bar's strip over a dialog's cover
+click #prefs-button
+expect 3 document.querySelector('#preferences').open === true
+dblpress cover-bar.js
+sleep 1
+bounds size 1900 1000
+expect 3 document.querySelector('#preferences').open === false
+dblpress empty-bar.js
+sleep 1
+bounds is before
+say -- filled, then resized: it fills again, and that size is the one kept
+dblpress empty-bar.js
+sleep 1
+resize 1200 760
+sleep 1
+bounds keep resized
+dblpress empty-bar.js
+sleep 1
+bounds size 1900 1000
+dblpress empty-bar.js
+sleep 1
+bounds is resized
+resize 1300 800
+sleep 1
+bounds keep before
+zooms 0
+zoomguard on
+say -- menu items
+jsfile shell-setup.js
+# The menu item that opens the panel.
+expectkey cmd , Settings…
+expectkey cmd r Refresh
+expectkey cmd [ Back
+expectkey cmd 0 Actual Size
+expectkey cmd + Zoom In
+expectkey cmd - Zoom Out
+expectkey cmd w Close Window
+menu Settings…
+sleep 1
+expect 3 window.__events['argus:preferences'] === 1 && !window.__events['argus:refresh'] && !window.__events['argus:back']
+# Settings covers the page until it is closed.
+expect 3 !!document.querySelector('#preferences[open]')
+click #preferences .prefs-close
+expect 3 !document.querySelector('dialog[open]')
+menu Refresh
+sleep 1
+expect 3 window.__events['argus:refresh'] === 1 && !window.__events['argus:back']
+menu Back
+expect 3 window.__events['argus:back'] === 1
+say -- links a person clicks
+click #try-pull
+sleep 2
+expectopened ["https://git.example.invalid/example/repo/pull/12?tab=files&x=a%20b#diff-1"]
+click #try-file
+sleep 1
+click #try-script
+sleep 1
+click #try-custom
+sleep 2
+expectopened ["https://git.example.invalid/example/repo/pull/12?tab=files&x=a%20b#diff-1"]
+expect 1 location.href === window.__href && !window.__ran
+say -- what a script starts opens nothing and leaves nothing
+# Script run by the drive counts as a person's gesture for a while, so each
+# attempt is made once that is over.
+js window.__mark = 1; window.__tried = 0; setTimeout(() => { const web = 'https://git.example.invalid/x'; document.querySelector('#try-pull').click(); const a = document.createElement('a'); a.href = web; a.target = '_blank'; document.body.append(a); a.click(); a.remove(); window.open(web); window.open('/'); window.__tried++; }, 2000); return 1;
+sleep 3
+js setTimeout(() => { location.href = 'https://git.example.invalid/y'; window.__tried++; }, 2000); return 1;
+sleep 3
+js setTimeout(() => { location.assign('file:///etc/hosts'); window.__tried++; }, 2000); return 1;
+sleep 3
+js setTimeout(() => { location.href = '/app/tokens.css'; window.__tried++; }, 2000); return 1;
+sleep 3
+js setTimeout(() => { location.href = '/api/health'; window.__tried++; }, 2000); return 1;
+sleep 3
+js setTimeout(async () => { for (const [action, method] of [['https://git.example.invalid/z', 'get'], ['/', 'post']]) { const f = document.createElement('form'); f.action = action; f.method = method; document.body.append(f); f.submit(); f.remove(); await new Promise((r) => setTimeout(r, 300)); } window.__tried++; }, 2000); return 1;
+sleep 4
+# Every attempt ran, and the page it ran in is still here.
+expect 1 window.__tried === 6 && window.__mark === 1 && location.href === window.__href
+expectopened ["https://git.example.invalid/example/repo/pull/12?tab=files&x=a%20b#diff-1"]
+say -- what the page did not start leaves nothing either
+load file:///etc/hosts
+sleep 1
+load https://git.example.invalid/w
+sleep 2
+expect 1 window.__mark === 1 && location.href === window.__href
+say -- the diagram frame still loads
+js const f = document.createElement('iframe'); f.id = 'try-frame'; f.src = '/frames/mermaid.html'; window.__frame = 0; f.onload = () => { window.__frame++; }; document.body.append(f); return 1;
+# The loaded frame is sandboxed, so its document is closed to the page; a
+# refused one would still hold the empty document the page can read.
+sleep 2
+expect 5 window.__frame >= 1 && document.querySelector('#try-frame').contentDocument === null
+say -- downloads
+click #try-data
+saved health|health (2)
+expect 3 document.querySelector('#argus-notice')?.textContent === 'Saved health (2) to Downloads'
+js document.querySelector('#try-data').click(); return 1;
+saved health|health (2)|health (3)
+expect 3 document.querySelector('#argus-notice')?.textContent === 'Saved health (3) to Downloads'
+say -- a download that fails is said, and leaves no file
+js const a = document.createElement('a'); a.href = '/api/nothing-here'; a.setAttribute('download', ''); document.body.append(a); a.click(); a.remove(); return 1;
+expect 5 document.querySelector('#argus-notice')?.textContent === 'The download was not saved'
+shot notice
+saved health|health (2)|health (3)
+expect 8 !document.querySelector('#argus-notice')
+expect 1 window.__mark === 1 && location.href === window.__href
+say -- a second start of the app asks the first to show its window
+# Asked for so far: at the start, by the three menu items and now.
+again
+asked 5
+unseen
+expect 1 window.__mark === 1
+say -- closing hides the window and keeps the page
+# The Close item and Command-W act on the key window only, which an unseen one
+# never is: the red button is used.
+close
+sleep 1
+hidden
+expect 1 window.__mark === 1
+say -- a second start of the app brings it back
+again
+shown
+unseen
+expect 1 window.__mark === 1
+say -- so does a click on the Dock icon, as the app is told of one
+close
+sleep 1
+hidden
+dock
+shown
+unseen
+expect 1 window.__mark === 1
+say -- a menu item that acts on the page shows the window first
+close
+sleep 1
+hidden
+expect 3 document.visibilityState === 'hidden'
+# Long enough for the hidden web view to be slowed down.
+sleep 10
+menu Settings…
+shown
+unseen
+expect 3 window.__events['argus:preferences'] === 2 && document.visibilityState === 'visible'
+expect 3 !!document.querySelector('#preferences[open]')
+click #preferences .prefs-close
+expect 3 !document.querySelector('dialog[open]')
+close
+sleep 1
+hidden
+menu Refresh
+shown
+expect 3 window.__events['argus:refresh'] === 2
+close
+sleep 1
+hidden
+menu Back
+shown
+expect 3 window.__events['argus:back'] === 2
+js window.__width = window.innerWidth; return window.__width;
+close
+sleep 1
+hidden
+menu Zoom In
+shown
+unseen
+expect 3 window.innerWidth < window.__width
+close
+sleep 1
+hidden
+menu Actual Size
+shown
+expect 3 window.innerWidth === window.__width
+expect 1 window.__mark === 1
+# Not tried, as the person would see it: a real full screen or minimised window.
+bounds is before
+say -- a page only just loaded again hears the menus and fills
+js window.__old = 1; setTimeout(() => location.reload(), 0); return 1;
+expect 10 !window.__old && !!document.querySelector('.topbar button')
+menu Settings…
+expect 3 !!document.querySelector('#preferences[open]')
+click #preferences .prefs-close
+expect 3 !document.querySelector('dialog[open]')
+zoomguard off
+dblpress empty-bar.js
+sleep 1
+bounds size 1900 1000
+dblpress empty-bar.js
+sleep 1
+bounds is before
+zooms 0
+zoomguard on
+say -- left filled: the window before filling is what is kept
+js document.querySelectorAll('[id^="try-"]').forEach((e) => e.remove()); return 1;
+press bar-control.js
+press bar-control.js
+zoomguard off
+dblpress empty-bar.js
+sleep 2
+bounds size 1900 1000
+zooms 0
+zoomguard on
+unseen
+say -- nothing of the person's own is open
+files
+say -- quitting during a download gives it up
+# The server's event stream never ends, so its download stays under way.
+js const a = document.createElement('a'); a.href = '/api/stream'; a.setAttribute('download', ''); document.body.append(a); a.click(); a.remove(); return 1;
+quitdownloading health|health (2)|health (3)

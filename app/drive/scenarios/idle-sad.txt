@@ -1,0 +1,29 @@
+# What the small sad slimes of the System page cost at rest in the slimes look, each way, twice (A B C A B C).
+# Run with ../../scripts/scenarios.sh idle-sad, with nothing else at work.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+js const { setLook } = await import('/app/look.js'); await setLook('slimes'); return document.documentElement.dataset.look;
+sleep 2
+jsfile sad-lines.js
+sleep 6
+js window.__sad = 'rest'; return 'ready';
+jsfile sad-variant.js
+measure rest-1 8
+js window.__sad = 'norest'; return 'ready';
+jsfile sad-variant.js
+measure norest-1 8
+js window.__sad = 'off'; return 'ready';
+jsfile sad-variant.js
+measure off-1 8
+js window.__sad = 'rest'; return 'ready';
+jsfile sad-variant.js
+measure rest-2 8
+js window.__sad = 'norest'; return 'ready';
+jsfile sad-variant.js
+measure norest-2 8
+js window.__sad = 'off'; return 'ready';
+jsfile sad-variant.js
+measure off-2 8
+shot sad-lines
+unseen
+quit

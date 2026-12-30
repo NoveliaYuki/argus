@@ -1,0 +1,50 @@
+## nothing said
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## an unknown folder
+relist true all true
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a listed name, rewritten
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a listed name that went
+relist true all false
+files [db/i.db:1 store/ store/b.md:1] subs [store=sub/]
+## a new name
+relist true all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1 store/c.md:1] subs [store=sub/]
+## a hidden name
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a folder under a name
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a link
+relist true all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1 store/l.md:1] subs [store=sub/]
+## an empty wal
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## an unlisted name of a named folder
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a named folder itself
+relist true all true
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a whole folder, nothing new
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a whole folder, a file came
+relist true all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1 store/d.md:1] subs [store=sub/]
+## a whole folder, a file went
+relist true all false
+files [db/i.db:1 store/ store/a.md:1] subs [store=sub/]
+## a whole folder, a folder came
+relist false all false
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## a whole folder that went
+relist true all true
+files [db/i.db:1 store/ store/a.md:1 store/b.md:1] subs [store=sub/]
+## past the bound
+relist false all false changed 1

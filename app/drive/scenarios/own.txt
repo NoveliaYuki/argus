@@ -1,0 +1,77 @@
+# On a server of this run's own (ARGUS_OWN_SERVER, with a demo source):
+# streams, changes, what a restart does, and the diagram frame.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+report
+sockets
+
+say ten streams at once
+jsfile streams.js
+sleep 1
+sockets
+
+say a diagram in a pull request draft
+js location.hash = '#/pr-previews'; return 1;
+sleep 4
+jsfile draft-open.js
+sleep 6
+jsfile draft-state.js
+shot diagram
+
+say answer a question
+js location.hash = '#/agents'; return 1;
+sleep 2
+jsfile find-question.js
+wait 15 !!document.querySelector('.dc-answer input[type=radio]')
+sleep 1
+click .dc-answer .dc-options label
+sleep 0.5
+click .dc-answer .dc-send
+sleep 2
+jsfile answer-state.js
+shot answered
+
+say a change with a wrong token is still refused by the server
+jsfile wrong-token.js
+
+say restart of the server
+js location.hash = '#/pr-previews'; return 1;
+sleep 3
+jsfile watch-connection.js
+server stop
+sleep 9
+jsfile connection.js
+shot server-down
+server start
+wait 45 (await import('/app/store.js')).store.connected
+sleep 20
+jsfile connection.js
+shot server-back
+
+say a second change after the restart
+js location.hash = '#/agents'; return 1;
+sleep 2
+jsfile find-question.js
+wait 15 !!document.querySelector('.dc-answer input[type=radio]')
+sleep 1
+click .dc-answer .dc-options label
+sleep 0.5
+click .dc-answer .dc-send
+sleep 2
+jsfile answer-state.js
+# The demo has one question: a restart of the server makes it wait again.
+server stop
+server start
+js location.reload(); return 1;
+sleep 5
+jsfile find-question.js
+wait 15 !!document.querySelector('.dc-answer input[type=radio]')
+sleep 1
+click .dc-answer .dc-options label
+sleep 0.5
+click .dc-answer .dc-send
+sleep 2
+say the same after a reload of the page
+jsfile answer-state.js
+quit

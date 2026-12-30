@@ -1,0 +1,9 @@
+# The memory map and its panels with real events (demo data).
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile perf-lib.js
+jsfile perf-map.js
+play
+unseen
+quit

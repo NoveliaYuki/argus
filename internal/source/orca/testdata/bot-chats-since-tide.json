@@ -1,0 +1,16 @@
+{
+  "id": "00000000-0000-4000-8000-00000000b003",
+  "ok": true,
+  "result": {
+    "bot": "Tide",
+    "chats": [
+      { "id": "ses-tide-run", "title": "INVENTED scheduled run", "lastActivityAt": 1772355600000,
+        "lastAsked": "INVENTED", "lastSaid": "INVENTED report", "home": false, "homeOf": null, "self": false, "closed": false },
+      { "id": "ses-tide-work", "title": "INVENTED task", "lastActivityAt": 1772316000000,
+        "lastAsked": "INVENTED", "lastSaid": "INVENTED reported", "home": false, "homeOf": null, "self": false, "closed": false },
+      { "id": "ses-tide-home", "title": "Tide", "lastActivityAt": 1772287200000,
+        "lastAsked": "Getting set up", "lastSaid": "INVENTED ready", "home": true, "homeOf": "owner", "self": false, "closed": false }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

@@ -1,0 +1,17 @@
+# A real press on a small sad slime of a line of text, while its animations are held: it jumps, keeps its
+# sad face, and is held again once the jump is over.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+js const { setLook } = await import('/app/look.js'); await setLook('slimes'); return document.documentElement.dataset.look;
+sleep 2
+jsfile sad-lines.js
+sleep 4
+expect 5 [...document.querySelectorAll('.v3s .sad-note > .empty-slime')].length === 2 && [...document.querySelectorAll('.v3s .sad-note > .empty-slime')].every((m) => m.getAnimations({ subtree: true }).some((a) => a.playState === 'paused' && /^m-(breathe|tear)/.test(a.animationName)))
+js const m = document.querySelector('.v3s .sad-note > .empty-slime'); const seen = (window.__sadClick = { joy: false, faces: new Set() }); const t0 = performance.now(); const step = () => { seen.joy ||= m.classList.contains('m-joy'); seen.faces.add(m.dataset.face); if (performance.now() - t0 < 3000) requestAnimationFrame(step); }; step(); return 'watching';
+click .v3s .sad-note > .empty-slime
+sleep 4
+expect 5 window.__sadClick.joy === true && [...window.__sadClick.faces].join() === 'sad'
+expect 8 [...document.querySelectorAll('.v3s .sad-note > .empty-slime')].every((m) => !m.classList.contains('m-joy') && m.getAnimations({ subtree: true }).filter((a) => /^m-(breathe|tear)/.test(a.animationName)).every((a) => a.playState === 'paused'))
+shot sad-click
+unseen
+quit

@@ -1,0 +1,10 @@
+# The pointer moves and rests twelve times: the logo's eyes follow, so it goes
+# back to its drawing and is read again each time. The longest frames then,
+# against the same stretch with the pointer still. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 5
+js window.__gaps = async (move) => { const gaps = []; let last = performance.now(), on = true; const tick = (t) => { gaps.push(t - last); last = t; if (on) requestAnimationFrame(tick); }; requestAnimationFrame(tick); const s = MascotGL.state(); for (let i = 0; i < 12; i++) { if (move) for (let j = 0; j < 10; j++) { document.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: 200 + ((i * 331 + j * 17) % 1000), clientY: 150 + ((i * 197 + j * 11) % 600) })); await new Promise((d) => setTimeout(d, 30)); } else await new Promise((d) => setTimeout(d, 300)); await new Promise((d) => setTimeout(d, 1200)); } on = false; const n = MascotGL.state(), sorted = gaps.slice(1).sort((a, b) => a - b); return { pointer: move ? 'moving and resting' : 'still', frames: sorted.length, p99: Math.round(sorted[Math.floor(sorted.length * 0.99)]), worst: Math.round(sorted[sorted.length - 1]), over25: sorted.filter((g) => g > 25).length, reads: n.bakes - s.bakes, holdMs: n.holdMs - s.holdMs }; }; return 'ready';
+js return await window.__gaps(false);
+js return await window.__gaps(true);
+quit

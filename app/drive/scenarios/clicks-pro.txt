@@ -1,0 +1,21 @@
+# Built-in empty theme check under Professional: verifies hasSlimes is false,
+# Professional look is active with no slimes or look switch, and clicking a
+# worker card opens its details drawer cleanly.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+expect 5 document.documentElement.dataset.look === 'professional' && document.querySelector('.ag-cv') && document.querySelector('.ag-cv').dataset.skin === 'professional'
+expect 5 document.querySelectorAll('.mascot').length === 0
+js window.__bundle = await (await fetch('/theme/bundle.json')).json(); return { hasSlimes: window.__bundle.hasSlimes, items: Object.keys(window.__bundle.items || {}) };
+expect 5 window.__bundle && window.__bundle.hasSlimes === false
+click #prefs-button
+expect 5 document.querySelector('#preferences') && document.querySelector('#preferences').open === true
+expect 5 (() => { const w = document.querySelector('#preferences .prefs-look'); return !!w && w.hidden && w.getClientRects().length === 0; })()
+click #preferences .prefs-close
+expect 5 !document.querySelector('dialog[open]')
+click .ag-box[data-type="worker"] .ag-open
+expect 5 !!document.querySelector('#ag-drawer') && !document.querySelector('#ag-drawer').hidden
+expect 5 document.querySelectorAll('.mascot').length === 0
+expectopened []
+unseen
+quit

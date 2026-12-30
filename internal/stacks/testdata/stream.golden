@@ -1,0 +1,34 @@
+## unknown
+404 application/json; charset=utf-8 
+{"error":"That operation is not known (any more)."}
+## not an id
+404 application/json; charset=utf-8 
+{"error":"That operation is not known (any more)."}
+## live
+200 text/event-stream; charset=utf-8 no
+retry: 600000
+
+event: output
+data: {"lines":["one [hidden]","two"]}
+
+event: output
+data: {"lines":["three, later"]}
+
+event: done
+data: {"canceled":false,"kind":"build","ok":false,"stack":"acme-shop","text":"Stopped on [hidden]."}
+
+
+## finished
+200 text/event-stream; charset=utf-8 no
+retry: 600000
+
+event: output
+data: {"lines":["one [hidden]","two","three, later"]}
+
+event: done
+data: {"canceled":false,"kind":"build","ok":false,"stack":"acme-shop","text":"Stopped on [hidden]."}
+
+
+## more than are kept
+200 text/event-stream; charset=utf-8 no
+35067 bytes 80b6ad5af53a4659b675c2d65ccff47a168daec4e33573af017adaf302fbc7fc

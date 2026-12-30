@@ -1,0 +1,12 @@
+# On a server of this run's own: how long the page takes to come back after
+# the server was away for a while.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile watch-connection.js
+server stop
+sleep 45
+server start
+wait 70 (await import('/app/store.js')).store.connected
+jsfile connection.js
+quit

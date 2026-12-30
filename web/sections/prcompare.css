@@ -1,0 +1,443 @@
+/*
+ * PR previews: the base and compare pickers (web/sections/prcompare.js) and
+ * the Commits tab (prcommits.js), in GitHub's layout and the app's look: the
+ * shared select menus, buttons and boxes (app/gh.css) and the app's
+ * tokens only.
+ */
+
+.pr-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.pr-pick {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.pr-pick .gh-menu {
+  display: block;
+}
+.pr-pick-btn {
+  max-width: 100%;
+}
+.pr-pick-label {
+  color: var(--muted);
+}
+.pr-pick-at {
+  margin-left: 4px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.pr-compare-info {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  cursor: help;
+  border-radius: 50%;
+}
+.pr-compare-info:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+}
+.pr-pick-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.pr-pick .gh-menu-pop {
+  width: 380px;
+}
+.pr-pick .gh-menu-detail {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-compare-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pr-compare-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pr-compare-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pr-compare-problem {
+  margin: 0;
+}
+
+.pr-commits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* Instead of the list: in the middle, as the other empty states. */
+.sad-note.pr-instead {
+  justify-content: center;
+  text-align: center;
+}
+.pr-commits-filter {
+  flex: none;
+  max-width: 420px;
+}
+.pr-commit-days {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 2px;
+}
+.pr-commits-day {
+  margin-bottom: 8px;
+}
+.gh-timeline.pr-commit-days > .gh-box {
+  margin-bottom: 18px;
+}
+.pr-commit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-commit-row {
+  align-items: flex-start;
+  padding: 10px 14px;
+}
+.pr-commit-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pr-commit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pr-commit-title {
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a.pr-commit-title:hover {
+  color: var(--accent-fg);
+  text-decoration: underline;
+}
+a.pr-commit-title:focus-visible,
+.pr-commit-more:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.pr-commit-more {
+  flex: none;
+  height: 18px;
+  padding: 0 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--inset-bg);
+  color: var(--muted);
+  font: 700 12px/14px var(--font);
+  cursor: pointer;
+}
+.pr-commit-more:hover,
+.pr-commit-more[aria-expanded="true"] {
+  background: var(--chip-on-bg);
+  color: var(--text);
+}
+.pr-commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.pr-commit-meta strong {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.pr-commit-body {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--inset-bg);
+  color: var(--text-2);
+  font: 12.5px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pr-commit-body[hidden] {
+  display: none;
+}
+.pr-commit-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: none;
+}
+.pr-commit-sha {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-decoration: none;
+}
+a.pr-commit-sha:hover {
+  color: var(--text);
+}
+.pr-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.pr-copy[data-copied="yes"] {
+  color: var(--green);
+}
+.pr-copy[data-copied="no"] {
+  color: var(--danger-fg);
+}
+.pr-copied {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pr-commit-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.pr-commits-back {
+  align-self: flex-start;
+}
+.pr-commit-subject {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.pr-commit-subject:focus {
+  outline: none;
+}
+.pr-commit-subject:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.pr-commit-card-meta {
+  margin-top: 10px;
+}
+.pr-commit-ids {
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.pr-commit-ids code {
+  font-family: var(--mono);
+  color: var(--text-2);
+}
+
+@media (max-width: 600px) {
+  .pr-pick .gh-menu-pop {
+    width: min(380px, calc(100vw - 24px));
+  }
+  .pr-commit-row {
+    flex-wrap: wrap;
+  }
+  .pr-commit-side {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Where the draft page's content comes from, and how fresh it is. */
+.pr-source-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.pr-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.pr-source-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-source-name {
+  color: var(--text);
+  font-weight: 600;
+}
+.pr-source-sha {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+.pr-source-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-size: 12.5px;
+  cursor: help;
+}
+.pr-source-warn svg {
+  flex: none;
+}
+.pr-source-warn-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-source-warn:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .pr-source-text {
+    white-space: normal;
+  }
+}
+
+/* Direct project, repository, worktree, and branch selector. */
+.pr-wt-slot {
+  margin-bottom: 14px;
+}
+.pr-wt-slot[hidden] {
+  display: none;
+}
+.pr-wt-page {
+  width: 100%;
+  padding-bottom: 40px;
+}
+.pr-wt-bar {
+  overflow: visible;
+}
+.pr-wt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+}
+.pr-wt-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.pr-wt-label {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pr-wt-menu {
+  min-width: 0;
+  max-width: 100%;
+}
+.pr-wt-menu .gh-btn {
+  max-width: 100%;
+}
+.pr-wt-menu .gh-btn > span:not(.gh-caret) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-wt-menu .gh-menu-pop {
+  z-index: 45;
+  width: min(380px, calc(100vw - 24px));
+}
+.pr-wt-repo-menu .gh-btn {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.pr-wt-dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--warn-border);
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pr-wt-review {
+  margin-left: auto;
+}
+.pr-wt-branches {
+  margin-top: 0;
+}
+.pr-wt-branches .pr-into,
+.pr-wt-branches .pr-pick,
+.pr-wt-branches .pr-pick-btn {
+  flex: 0 0 auto;
+}
+.pr-wt-branches .pr-pick-value {
+  max-width: 320px;
+}
+@media (max-width: 600px) {
+  .pr-wt-controls {
+    align-items: stretch;
+  }
+  .pr-wt-field {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+  .pr-wt-menu {
+    flex: 1 1 auto;
+  }
+  .pr-wt-review {
+    margin-left: 0;
+  }
+  .pr-wt-branches .pr-pick-value {
+    max-width: 190px;
+  }
+}

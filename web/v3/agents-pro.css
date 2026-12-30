@@ -1,0 +1,590 @@
+/* Professional skin: org-chart cards.
+   A role header (icon, role, status), the name, the current task, the facts. A
+   colour stripe on the left edge carries the status. Square corners, flat, calm
+   tones. Everything is scoped to the Professional skin; Slimes is untouched. */
+.ag-cv[data-skin="professional"] {
+  --pr-line: color-mix(in srgb, var(--v3-text-2) 38%, var(--v3-canvas));
+}
+.ag-cv[data-skin="professional"] .ag-dots {
+  opacity: 0.45;
+}
+.ag-cv[data-skin="professional"] .ag-box {
+  --st: var(--v3-muted);
+  border-radius: 4px;
+  border: 1px solid var(--v3-border);
+  border-left: 4px solid var(--st);
+  background: var(--pr-card);
+  box-shadow: none;
+  overflow: visible;
+}
+.ag-cv[data-skin="professional"] .ag-box[data-state="running"] {
+  --st: var(--v3-ok);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-state="idle"] {
+  --st: var(--v3-muted);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-state="waiting"] {
+  --st: var(--v3-warn);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-state="finished"] {
+  --st: var(--v3-accent);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-state="failed"],
+.ag-cv[data-skin="professional"] .ag-box[data-state="died"] {
+  --st: var(--v3-bad);
+}
+/* worker/job cards are neutral: no coloured edge, no status colour; the icon in the header says the state */
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"],
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"][data-state] {
+  --st: var(--v3-muted);
+  border-left: 1px solid var(--v3-border);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"]:hover,
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"].is-hot,
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"].is-related {
+  border-left-color: var(--pr-line);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"].is-selected {
+  border-left-color: var(--v3-text-2);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"] .ag-open {
+  border-radius: 3px;
+}
+.pr-dot[data-ico="check"],
+.pr-dot[data-ico="clock"] {
+  color: var(--v3-text);
+}
+.pr-dot[data-ico="cross"] {
+  color: var(--v3-bad);
+}
+/* A running worker's spinner, in both looks (canvas-cards.js): its middle at --x, --y of the diagram, --d wide there (its place's size),
+   drawn at the zoom --k. The box is the drawing's own size, so its middle is the ring's middle. */
+.pr-turn {
+  position: absolute;
+  left: calc((var(--x) - var(--d) / 2) * var(--k) * 1px);
+  top: calc((var(--y) - var(--d) / 2) * var(--k) * 1px);
+  width: calc(var(--d) * var(--k) * 1px);
+  height: calc(var(--d) * var(--k) * 1px);
+  color: var(--v3-muted);
+  animation: pr-spin 1s linear infinite;
+}
+.pr-turn > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pr-turn.pr-off {
+  animation-play-state: paused;
+}
+@keyframes pr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+html[data-page-hidden] .pr-turn {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-turn {
+    animation: none;
+  }
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="orchestrator"] {
+  background: var(--pr-head);
+  border-color: var(--pr-line);
+  border-left-color: var(--st);
+}
+.ag-cv[data-skin="professional"] .ag-box:hover,
+.ag-cv[data-skin="professional"] .ag-box.is-hot,
+.ag-cv[data-skin="professional"] .ag-box.is-related {
+  border-color: var(--pr-line);
+  border-left-color: var(--st);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--v3-bg) 60%, transparent);
+}
+.ag-cv[data-skin="professional"] .ag-box.is-selected {
+  border-color: var(--v3-text-2);
+  border-left-color: var(--st);
+  box-shadow: 0 0 0 1px var(--v3-text-2);
+}
+.ag-cv[data-skin="professional"] .ag-box[data-state="finished"] .ag-open,
+.ag-cv[data-skin="professional"] .ag-box[data-state="failed"] .ag-open,
+.ag-cv[data-skin="professional"] .ag-box[data-state="died"] .ag-open {
+  opacity: 0.78;
+}
+.ag-cv[data-skin="professional"] .ag-open,
+.ag-cv[data-skin="professional"] .ag-box[data-type="coordinator"] .ag-open {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  border-radius: 0 3px 3px 0;
+  overflow: hidden;
+}
+
+.pr-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  flex: none;
+  padding: 0 7px 0 6px;
+  min-width: 0;
+  background: var(--pr-head);
+  border-bottom: 1px solid var(--v3-border);
+  color: var(--v3-text-2);
+}
+.pr-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--v3-text-2);
+}
+.pr-ico .v3i {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.4;
+}
+.pr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--st);
+  white-space: nowrap;
+}
+.ag-box {
+  --st: var(--v3-muted);
+}
+.pr-status > span:last-child {
+  color: var(--v3-text-2);
+}
+.pr-dot {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: var(--st);
+}
+.pr-dot .ag-mark-svg {
+  width: 12px;
+  height: 12px;
+}
+.pr-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  padding: 3px 9px 3px 9px;
+  min-width: 0;
+}
+.ag-cv[data-skin="professional"] .ag-name {
+  font-size: 14.5px;
+  line-height: 18px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="worker"] .ag-name {
+  font-size: 14px;
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="coordinator"] .ag-name,
+.ag-cv[data-skin="professional"] .ag-box[data-type="orchestrator"] .ag-name {
+  font-size: 15px;
+}
+.pr-solo {
+  flex: 1;
+  height: auto;
+  border-bottom: 0;
+  background: none;
+}
+/* The title's lines are pro-title.js's: the first stands between the number and the time.
+   The hidden .pr-measure-* spans share the exact font, features, spacing and weight rules so
+   measuring and drawing always come from one source. */
+.pr-measure {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre;
+  contain: layout style;
+}
+.pr-measure > span {
+  display: inline-block;
+}
+.pr-task {
+  flex: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--v3-text-2);
+  line-height: 18px;
+}
+.pr-task,
+.pr-measure-tx {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-variant-numeric: normal;
+}
+.pr-first {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  height: 19px;
+  min-width: 0;
+}
+.pr-ttl {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 18px;
+  line-height: 18px;
+}
+/* Only the last line a card has can be too long: it ends in "...". */
+.pr-tx {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-more {
+  flex: none;
+  height: 18px;
+}
+.pr-tid {
+  flex: none;
+  color: var(--v3-text);
+}
+.pr-tid,
+.pr-measure-tid {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+.pr-meta {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  line-height: 17px;
+  color: var(--ag-quiet);
+  white-space: nowrap;
+}
+.pr-meta,
+.pr-meta .ag-time,
+.pr-measure-time {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+.pr-meta > * {
+  flex: none;
+}
+.pr-meta .ag-time {
+  margin-left: 0;
+  flex: none;
+  min-width: auto;
+}
+.ag-cv[data-skin="professional"] .ag-name {
+  flex: 0 1 auto;
+}
+.ag-cv[data-skin="professional"] .ag-extra {
+  display: none;
+}
+.ag-cv[data-skin="professional"] .ag-box[data-type="orchestrator"] .ag-extra-orch {
+  display: flex;
+  padding: 0 9px 6px;
+  font-size: 12px;
+}
+.ag-cv[data-skin="professional"] .ag-count-text {
+  font-size: 12px;
+}
+/* Without work there is no task line between: the counts stand in the middle of what is left. */
+.ag-cv[data-skin="professional"] .ag-box[data-type="orchestrator"] .pr-head + .ag-extra-orch {
+  padding: 3px 9px 4px;
+}
+.ag-cv[data-skin="professional"] .ag-bar {
+  height: 2px;
+  background: transparent;
+}
+.ag-cv[data-skin="professional"] .ag-bar i {
+  background: var(--st);
+  border-radius: 0;
+}
+.ag-cv[data-skin="professional"] .ag-need {
+  right: 10px;
+  top: -19px;
+  padding: 0 7px 0 5px;
+  border-width: 1px;
+  border-radius: 3px;
+  height: 18px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ag-cv[data-skin="professional"] .ag-link {
+  stroke: var(--pr-line);
+  stroke-width: 1.25;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+/* A worker's line ends at its card's edge: a square end would stick out past it. */
+.ag-cv[data-skin="professional"] .ag-link[data-type="worker"] {
+  stroke: var(--pr-line);
+  stroke-linecap: butt;
+}
+.ag-cv[data-skin="professional"] .ag-link[data-type="order"],
+.ag-cv[data-skin="professional"] .ag-link[data-type="vault"] {
+  stroke: var(--ln-rest);
+  stroke-width: 1.5;
+}
+.ag-cv[data-skin="professional"] .ag-link.on {
+  stroke: var(--v3-text-2);
+  stroke-width: 1.8;
+}
+.ag-cv[data-skin="professional"] .ag-link[data-type="order"].on,
+.ag-cv[data-skin="professional"] .ag-link[data-type="vault"].on {
+  stroke: var(--ln);
+  stroke-width: 2.4;
+}
+.ag-cv[data-skin="professional"] .ag-linkdot:not(.ag-arrow) {
+  display: none;
+}
+
+.ag-drawer {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 92%);
+  display: flex;
+  flex-direction: column;
+  background: var(--v3-panel);
+  border-left: 1px solid var(--v3-border);
+  box-shadow: -8px 0 24px color-mix(in srgb, var(--v3-bg) 55%, transparent);
+}
+.ag-drawer[hidden] {
+  display: none;
+}
+.ag-dr-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+/* The width dragged by its left edge (app/resize.js); a phone keeps the usual one. */
+@property --ag-dw {
+  syntax: "*";
+  inherits: false;
+}
+.ag-dr-resize {
+  left: -6px;
+}
+@media (min-width: 601px) {
+  .ag-drawer.has-dw {
+    width: min(var(--ag-dw), 92%);
+  }
+}
+@media (max-width: 600px) {
+  .ag-dr-resize {
+    display: none;
+  }
+}
+.ag-dr-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--v3-text-2);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ag-dr-close:hover {
+  background: var(--v3-raised);
+  color: var(--v3-text);
+}
+.ag-dr-body {
+  padding: 14px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+}
+.ag-dr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-right: 30px;
+}
+.ag-dr-head h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--v3-text);
+}
+.ag-dr-role {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ag-dr-state {
+  font-size: 12px;
+}
+/* A worker has no colour of its own; only a fault is coloured. */
+.ag-dr-head[data-state="running"]:not([data-type="worker"]) .ag-dr-state {
+  color: var(--v3-ok);
+}
+.ag-dr-head[data-state="failed"] .ag-dr-state,
+.ag-dr-head[data-state="died"] .ag-dr-state {
+  color: var(--v3-bad);
+}
+.ag-dr-doc {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--v3-text);
+}
+.ag-dr-sec h3 {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-text-2);
+}
+.ag-dr-row {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0;
+}
+.ag-dr-k {
+  flex: none;
+  width: 92px;
+  color: var(--ag-quiet);
+}
+.ag-dr-v {
+  color: var(--v3-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ag-dr-task {
+  display: flex;
+  gap: 8px;
+  padding: 3px 0;
+  color: var(--v3-text);
+  text-decoration: none;
+}
+.ag-dr-task b {
+  flex: none;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+}
+.ag-dr-task:hover span {
+  text-decoration: underline;
+}
+.ag-dr-list {
+  display: flex;
+  flex-direction: column;
+}
+.ag-dr-none {
+  margin: 0;
+  color: var(--ag-quiet);
+}
+.ag-dr-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--v3-bad);
+  color: var(--v3-bad);
+}
+.ag-dr-note,
+.ag-dr-prog,
+.ag-dr-vault {
+  margin: 2px 0;
+  color: var(--v3-text);
+  overflow-wrap: anywhere;
+}
+.ag-dr-q {
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--v3-violet);
+  border-radius: 4px;
+}
+.ag-dr-qhead {
+  display: flex;
+  gap: 8px;
+  color: var(--v3-text-2);
+}
+.ag-dr-qhead b {
+  flex: none;
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--v3-text);
+}
+.ag-dr-question {
+  margin: 6px 0;
+  color: var(--v3-text);
+}
+.ag-dr-opt {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 0;
+  color: var(--v3-text);
+  cursor: pointer;
+}
+.ag-dr-words {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--v3-border);
+  border-radius: 3px;
+  background: var(--v3-canvas);
+  color: var(--v3-text);
+  resize: vertical;
+}
+.ag-dr-words:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+.ag-dr-answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.ag-dr-send {
+  padding: 3px 12px;
+  border: 1px solid var(--v3-border);
+  border-radius: 3px;
+  background: var(--v3-raised);
+  color: var(--v3-text);
+  cursor: pointer;
+}
+.ag-dr-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,0 +1,19 @@
+# What two slimes cost on the canvas, what an empty canvas of the same size
+# costs, and what the page costs with nothing painted at all. The other
+# slimes are neither painted nor moving. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+js const s = new CSSStyleSheet(); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; s.replaceSync('.mascot:not(.m-gl) > svg { opacity: 0 !important } .mascot:not(.m-gl), .mascot:not(.m-gl) * { animation: none !important }'); MascotGL.tune({ limit: 2 }); return 'two slimes';
+sleep 8
+js return JSON.stringify(MascotGL.state());
+measure two-slimes 20
+js return JSON.stringify(MascotGL.state());
+js MascotGL.tune({ limit: -1 }); const cv = document.querySelector('.ag-cv'); const c = document.createElement('canvas'); c.className = 'm-gl-canvas'; c.width = cv.clientWidth * 2; c.height = cv.clientHeight * 2; cv.insertBefore(c, cv.querySelector('.ag-world').nextSibling); const gl = c.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }); window.__clear = { n: 0, on: true }; const step = () => { if (!window.__clear.on) return; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); window.__clear.n++; requestAnimationFrame(step); }; step(); return [c.width, c.height];
+sleep 3
+measure clear-only 20
+js window.__clear.on = false; document.querySelector('.ag-cv > canvas.m-gl-canvas').style.display = 'none'; return window.__clear.n;
+sleep 3
+measure nothing 20
+quit

@@ -1,0 +1,24 @@
+# At least 40 worker cards of made-up data on a server of the run's own (demo
+# source), the slimes on the canvas: standing still for 60 s beside another
+# process, then 30 s of panning and zooming. Frames drawn are counted by the
+# canvas itself.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile scale.js
+jsfile fit.js
+sleep 20
+js return [document.querySelectorAll('.ag-box[data-type="worker"]').length + ' worker cards', document.querySelectorAll('.mascot').length + ' slimes', document.querySelectorAll('.sl-off').length + ' out of view', document.querySelector('.ag-zoomword').textContent];
+jsfile painted.js
+windows other
+shot many
+js window.__mark = [performance.now(), MascotGL.state().frames]; return 'marked';
+measure idle-many 60
+js const s = MascotGL.state(); return ((s.frames - window.__mark[1]) / ((performance.now() - window.__mark[0]) / 1000)).toFixed(1) + ' frames drawn a second';
+jsfile painted.js
+js window.__mark = [performance.now(), MascotGL.state().frames]; return 'marked';
+jsfile perf-diagram.js
+sleep 31
+js const s = MascotGL.state(); return ((s.frames - window.__mark[1]) / ((performance.now() - window.__mark[0]) / 1000)).toFixed(1) + ' frames drawn a second while moving';
+jsfile perf-result.js
+quit

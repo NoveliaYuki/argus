@@ -1,0 +1,206 @@
+0s read resume=false: automations list --json | automations runs --id 22222222-2222-4222-8222-000000000001 --json | bot chats --bot Conductor --json | bot chats --bot Lumen --json | bot chats --bot Lumen-Builder --json | bot chats --bot Lumen-Reviewer --json | bot chats --bot Tide --json | bot list --json | orchestration inbox --json --full --limit 60 | worktree ps --json --since 2d
+  bot conductor {"Known":true,"Name":"Conductor","Sessions":[{"ID":"ses-cond-1","Running":false,"Started":"2026-03-02T09:50:00Z","Updated":"2026-03-02T09:50:00Z","Ended":"2026-03-02T09:50:00Z","Activity":"","LastMessage":"Handed the task on.","Helpers":null}],"LastActive":"2026-03-02T09:50:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot ghost {"Known":false,"Name":"","Sessions":null,"LastActive":"0001-01-01T00:00:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-01T12:30:00Z","LastResult":"skipped (nothing to do)","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  bot lumen-builder {"Known":true,"Name":"Lumen-Builder","Sessions":[{"ID":"ses-builder-1","Running":true,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Activity":"Read","LastMessage":"Still on it.","Helpers":null}],"LastActive":"2026-03-02T09:40:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":"Old reply."}
+  bot lumen-reviewer {"Known":true,"Name":"Lumen-Reviewer","Sessions":[{"ID":"ses-sent-1","Running":false,"Started":"2026-03-02T09:56:00Z","Updated":"2026-03-02T09:57:00Z","Ended":"2026-03-02T09:56:00Z","Activity":"","LastMessage":"Approved.","Helpers":[{"ID":"child-1","Kind":"subagent","Type":"example-agent","Description":"Child checker","Started":"2026-03-02T09:56:40Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"structured-agent-session:ses-sent-helper","Kind":"subagent","Type":"example-agent","Description":"Pane helper","Started":"2026-03-02T09:56:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]}],"LastActive":"2026-03-02T09:57:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T09:55:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":null,"LastSaid":"Asked about the branch."}
+  mail {"ID":"msg_000000000005","From":"lumen","To":"conductor","Subject":"Re: TASK: tidy the notes","Type":"status","Time":"2026-03-02T09:58:00Z","ReplyTo":"msg_000000000001","Verdict":""}
+  mail {"ID":"msg_000000000004","From":"lumen-reviewer","To":"lumen","Subject":"Re: REVIEW: notes change","Type":"status","Time":"2026-03-02T09:57:00Z","ReplyTo":"msg_000000000003","Verdict":"approve"}
+  mail {"ID":"msg_000000000003","From":"lumen","To":"lumen-reviewer","Subject":"REVIEW: notes change","Type":"question","Time":"2026-03-02T09:56:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000002","From":"tide","To":"conductor","Subject":"QUESTION: which branch?","Type":"question","Time":"2026-03-02T09:55:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000001","From":"conductor","To":"lumen","Subject":"TASK: tidy the notes","Type":"question","Time":"2026-03-02T09:50:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000006","From":"lumen-builder","To":"lumen","Subject":"Re: TASK: earlier job","Type":"status","Time":"2026-03-02T09:40:00Z","ReplyTo":"msg_00000000dead","Verdict":""}
+  mail {"ID":"msg_000000000007","From":"lumen-builder","To":"tide","Subject":"FYI: heads up","Type":"handoff","Time":"2026-03-02T09:35:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000009","From":"lumen-reviewer","To":"lumen","Subject":"Re: REVIEW: first try","Type":"status","Time":"2026-03-02T09:30:00Z","ReplyTo":"msg_00000000beef","Verdict":"send_back"}
+0s ask again at 1s
+1s ask again at 2s
+2s ask again at 3s
+3s ask again at 4s
+4s ask again at 5s
+5s ask again at 6s
+6s ask again at 7s
+7s ask again at 8s
+8s ask again at 9s
+9s ask again at 10s
+10s ask again at 11s
+11s ask again at 12s
+12s ask again at 13s
+13s ask again at 14s
+14s ask again at 15s
+15s read resume=false: orchestration inbox --json --full --limit 60
+15s ask again at 16s
+16s ask again at 17s
+17s ask again at 18s
+18s ask again at 19s
+19s ask again at 20s
+20s ask again at 21s
+21s ask again at 22s
+22s ask again at 23s
+23s ask again at 24s
+24s ask again at 25s
+25s ask again at 26s
+26s ask again at 27s
+27s ask again at 28s
+28s ask again at 29s
+29s ask again at 30s
+30s read resume=false: worktree ps --json --since 2d
+30s ask again at 31s
+31s ask again at 32s
+32s ask again at 33s
+33s ask again at 34s
+34s ask again at 35s
+35s ask again at 36s
+36s ask again at 37s
+37s ask again at 38s
+38s ask again at 39s
+39s ask again at 40s
+40s ask again at 41s
+41s ask again at 42s
+42s ask again at 43s
+43s ask again at 44s
+44s ask again at 45s
+45s read resume=false: orchestration inbox --json --full --limit 60
+45s ask again at 46s
+46s ask again at 47s
+47s ask again at 48s
+48s ask again at 49s
+49s ask again at 50s
+50s ask again at 51s
+51s ask again at 52s
+52s ask again at 53s
+53s ask again at 54s
+54s ask again at 55s
+55s ask again at 56s
+56s ask again at 57s
+57s ask again at 58s
+58s ask again at 59s
+59s ask again at 1m0s
+1m0s read resume=false: worktree ps --json --since 2d
+1m0s ask again at 1m1s
+1m1s ask again at 1m2s
+1m2s ask again at 1m3s
+1m3s ask again at 1m4s
+1m4s ask again at 1m5s
+1m5s ask again at 1m6s
+1m6s ask again at 1m7s
+1m7s ask again at 1m8s
+1m8s ask again at 1m9s
+1m9s ask again at 1m10s
+1m10s ask again at 1m11s
+1m11s ask again at 1m12s
+1m12s ask again at 1m13s
+1m13s ask again at 1m14s
+1m14s ask again at 1m15s
+1m15s read resume=false: orchestration inbox --json --full --limit 60
+1m15s ask again at 1m16s
+1m16s ask again at 1m17s
+1m17s ask again at 1m18s
+1m18s ask again at 1m19s
+1m19s ask again at 1m20s
+1m20s ask again at 1m21s
+1m21s ask again at 1m22s
+1m22s ask again at 1m23s
+1m23s ask again at 1m24s
+1m24s ask again at 1m25s
+1m25s ask again at 1m26s
+1m26s ask again at 1m27s
+1m27s ask again at 1m28s
+1m28s ask again at 1m29s
+1m29s ask again at 1m30s
+1m30s read resume=false: worktree ps --json --since 2d
+1m30s ask again at 1m31s
+1m31s ask again at 1m32s
+1m32s ask again at 1m33s
+1m33s ask again at 1m34s
+1m34s ask again at 1m35s
+1m35s ask again at 1m36s
+1m36s ask again at 1m37s
+1m37s ask again at 1m38s
+1m38s ask again at 1m39s
+1m39s ask again at 1m40s
+1m40s ask again at 1m41s
+1m41s ask again at 1m42s
+1m42s ask again at 1m43s
+1m43s ask again at 1m44s
+1m44s ask again at 1m45s
+1m45s read resume=false: orchestration inbox --json --full --limit 60
+1m45s ask again at 1m46s
+1m46s ask again at 1m47s
+1m47s ask again at 1m48s
+1m48s ask again at 1m49s
+1m49s ask again at 1m50s
+1m50s ask again at 1m51s
+1m51s ask again at 1m52s
+1m52s ask again at 1m53s
+1m53s ask again at 1m54s
+1m54s ask again at 1m55s
+1m55s ask again at 1m56s
+1m56s ask again at 1m57s
+1m57s ask again at 1m58s
+1m58s ask again at 1m59s
+1m59s ask again at 2m0s
+2m0s read resume=false: worktree ps --json --since 2d
+2m0s ask again at 2m1s
+2m1s ask again at 2m2s
+2m2s ask again at 2m3s
+2m3s ask again at 2m4s
+2m4s ask again at 2m5s
+2m5s ask again at 2m6s
+2m6s ask again at 2m7s
+2m7s ask again at 2m8s
+2m8s ask again at 2m9s
+2m9s ask again at 2m10s
+2m10s ask again at 2m11s
+2m11s ask again at 2m12s
+2m12s ask again at 2m13s
+2m13s ask again at 2m14s
+2m14s ask again at 2m15s
+2m15s read resume=false: automations list --json
+2m15s ask again at 2m16s
+2m16s ask again at 2m17s
+2m17s ask again at 2m18s
+2m18s ask again at 2m19s
+2m19s ask again at 2m20s
+2m20s ask again at 2m21s
+2m21s ask again at 2m22s
+2m22s ask again at 2m23s
+2m23s ask again at 2m24s
+2m24s ask again at 2m25s
+2m25s ask again at 2m26s
+2m26s ask again at 2m27s
+2m27s ask again at 2m28s
+2m28s ask again at 2m29s
+2m29s ask again at 2m30s
+2m30s read resume=false: orchestration inbox --json --full --limit 60
+2m30s ask again at 2m31s
+2m31s ask again at 2m32s
+2m32s ask again at 2m33s
+2m33s ask again at 2m34s
+2m34s ask again at 2m35s
+2m35s ask again at 2m36s
+2m36s ask again at 2m37s
+2m37s ask again at 2m38s
+2m38s ask again at 2m39s
+2m39s ask again at 2m40s
+2m40s ask again at 2m41s
+2m41s ask again at 2m42s
+2m42s ask again at 2m43s
+2m43s ask again at 2m44s
+2m44s ask again at 2m45s
+2m45s read resume=false: worktree ps --json --since 2d
+2m45s ask again at 2m46s
+2m46s ask again at 2m47s
+2m47s ask again at 2m48s
+2m48s ask again at 2m49s
+2m49s ask again at 2m50s
+2m50s ask again at 2m51s
+2m51s ask again at 2m52s
+2m52s ask again at 2m53s
+2m53s ask again at 2m54s
+2m54s ask again at 2m55s
+2m55s ask again at 2m56s
+2m56s ask again at 2m57s
+2m57s ask again at 2m58s
+2m58s ask again at 2m59s
+2m59s ask again at 3m0s

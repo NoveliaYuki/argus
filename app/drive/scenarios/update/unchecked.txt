@@ -1,0 +1,11 @@
+# The releases folder is not there: the monitor cannot serve releases, so 0.1.0
+# could not check, and no popup comes.
+place
+wait 20 document.querySelector('.topbar')
+sleep 3
+menu Check for Updates…
+expect 10 document.querySelector('#argus-notice')?.textContent === 'Argus could not check for updates'
+expect 1 !document.querySelector('#argus-update')
+js document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-look', 'slimes'); return 1
+shot unchecked
+quit

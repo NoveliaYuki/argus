@@ -1,0 +1,110 @@
+{
+  "id": "00000000-0000-4000-8000-00000000b001",
+  "ok": true,
+  "result": {
+    "worktrees": [
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:lumen-builder",
+        "bot": "Lumen-Builder",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "childWorktreeIds": [],
+        "displayName": "Lumen-Builder",
+        "lastActivityAt": 1772445590000,
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-builder-7",
+            "address": "structured-agent-session:ses-builder-7",
+            "orcaSessionId": "ses-builder-7",
+            "parentPaneKey": null,
+            "state": "working",
+            "agentType": "example-agent",
+            "prompt": "REDACTED prompt",
+            "taskTitle": "Lumen-Builder",
+            "displayName": null,
+            "conversationName": "REDACTED",
+            "lastAssistantMessage": "REDACTED answer",
+            "toolName": "Agent",
+            "toolInput": "REDACTED tool input",
+            "stateStartedAt": 1772445500000,
+            "updatedAt": 1772445590000,
+            "mainAgent": true,
+            "hasLivePty": false,
+            "interrupted": false,
+            "structuredHostOwned": true,
+            "workingMode": "default",
+            "subagentObservation": "unverifiable",
+            "subagents": [],
+            "children": [
+              {
+                "id": "0a1b2c3d-0000-4000-8000-000000000001",
+                "kind": "agent",
+                "membership": "settled",
+                "state": "done",
+                "outcome": "completed",
+                "agentType": "general-purpose",
+                "name": "earlier look",
+                "description": "Look through the old notes",
+                "model": "example-model",
+                "providerId": "example-provider",
+                "invocation": { "invocationId": "inv-0001", "generation": 1 },
+                "lastMessage": "REDACTED",
+                "firstObservedAt": 1772445100000,
+                "observedAt": 1772445300000,
+                "settledAt": 1772445300000,
+                "stoppable": false
+              },
+              {
+                "id": "0a1b2c3d-0000-4000-8000-000000000002",
+                "kind": "agent",
+                "membership": "live",
+                "state": "working",
+                "agentType": "general-purpose",
+                "name": "flaky test hunt",
+                "description": "Find the flaky test in the parser suite",
+                "model": "example-model",
+                "providerId": "example-provider",
+                "parentChildWorkId": "work-0001",
+                "invocation": { "invocationId": "inv-0002", "generation": 1 },
+                "lastMessage": "REDACTED",
+                "firstObservedAt": 1772445560000,
+                "observedAt": 1772445590000,
+                "stoppable": true
+              },
+              {
+                "id": "0a1b2c3d-0000-4000-8000-000000000003",
+                "kind": "command",
+                "membership": "live",
+                "state": "working",
+                "providerId": "example-provider",
+                "invocation": { "invocationId": "inv-0003", "generation": 1 },
+                "description": "REDACTED shell command",
+                "firstObservedAt": 1772445570000,
+                "observedAt": 1772445590000,
+                "stoppable": true
+              },
+              {
+                "id": "0a1b2c3d-0000-4000-8000-000000000004",
+                "kind": "command",
+                "membership": "live",
+                "state": "working",
+                "providerId": "example-provider",
+                "invocation": { "invocationId": "inv-0004", "generation": 1 },
+                "description": "REDACTED shell command",
+                "firstObservedAt": 1772445575000,
+                "observedAt": 1772445590000,
+                "stoppable": true
+              }
+            ],
+            "activity": { "status": "working", "title": "Lumen-Builder" }
+          }
+        ]
+      }
+    ],
+    "otherBots": [
+      { "id": "11111111-1111-4111-8111-000000000003", "name": "Lumen-Builder" }
+    ]
+  }
+}

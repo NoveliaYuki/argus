@@ -1,0 +1,13 @@
+# clicks.txt at 220 % alone, in a page kept busy by long tasks. Before
+# the last design's presses the release is told while a button is down again.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 1
+js window.__busy = true
+jsfile play-lib.js
+jsfile diagram-input.js
+jsfile clicks-lib.js
+jsfile clicks.js
+play
+unseen
+quit

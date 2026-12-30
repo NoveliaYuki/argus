@@ -1,0 +1,13 @@
+# The diagram with 200 worker cards (demo data), then CPU at rest with all of
+# them in view and with most of them out of view.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile perf-lib.js
+jsfile perf-cards.js
+play
+measure rest-200-in-view 12
+js const c = document.querySelector(".ag-cv"), r = c.getBoundingClientRect(); for (let i = 0; i < 6; i++) c.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, metaKey: true, deltaY: -150 })); await new Promise((d) => setTimeout(d, 2000)); return document.querySelectorAll(".sl-off").length + " slimes out of view at " + document.querySelector(".ag-zoomword").textContent;
+measure rest-200-out-of-view 12
+unseen
+quit

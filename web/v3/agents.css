@@ -1,0 +1,2436 @@
+/* The Agents page: the canvas of boxes and connections, and the full-screen
+   documents. Colours are the --v3 tokens only (app/tokens.css). Motion is off
+   under prefers-reduced-motion. */
+
+/* The muted token is for lines and fills; quiet TEXT is a blend of it with
+   the secondary text so that it keeps 4.5:1 on every surface (the contrast
+   audit), in both themes. */
+.section-agents3 {
+  --ag-quiet: color-mix(in srgb, var(--v3-muted) 40%, var(--v3-text-2));
+  --ag-on-violet: color-mix(in srgb, var(--v3-violet) 78%, var(--v3-text));
+}
+
+/* The segmented switch (the Look choice in Preferences uses it) */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-panel);
+}
+.seg-btn {
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 18px;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--v3-text-2);
+  cursor: pointer;
+}
+.seg-btn:hover {
+  color: var(--v3-text);
+  background: var(--v3-raised);
+}
+.seg-btn[aria-checked="true"] {
+  color: var(--v3-text);
+  background: var(--v3-raised);
+  box-shadow: inset 0 0 0 1px var(--v3-border);
+}
+.seg-btn:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+
+.section-agents3 {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.section-agents3 > .section-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+.ag-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--v3-canvas);
+  font-variant-numeric: tabular-nums;
+}
+.ag-spacer {
+  flex: 1;
+}
+.ag-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ag-canvas {
+  position: absolute;
+  inset: 0;
+}
+.ag-doc[hidden] {
+  display: none;
+}
+/* Another page, or a document over the diagram: the diagram is only moved out of sight, still laid out
+   and drawn, so that coming back builds and lays out nothing. agents.js takes it out of the tab order. */
+.section-agents3[hidden] {
+  display: flex !important;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-300vw);
+}
+.ag-canvas[hidden] {
+  display: block !important;
+  transform: translateX(-300vw);
+}
+.ag-doc {
+  position: absolute;
+  inset: 0;
+  background: var(--v3-canvas);
+}
+/* the card of an empty, missing or silent feed, in the middle of the stage */
+.ag-sc {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: min(520px, calc(100% - 48px));
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border: 1px solid var(--v3-border);
+  border-left: 3px solid var(--v3-muted);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--v3-bg) 70%, transparent);
+  color: var(--v3-text-2);
+  font-size: 13.5px;
+}
+.ag-sc[hidden] {
+  display: none;
+}
+.ag-sc[data-tone="muted"] {
+  align-items: center;
+} /* the empty diagram's card is its title alone */
+/* No answer: the state every page shows, with no card of its own. */
+.ag-sc[data-tone="lost"] {
+  justify-content: center;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.ag-sc[data-tone="bad"] {
+  border-left-color: var(--v3-bad);
+}
+.ag-sc[data-tone="warn"] {
+  border-left-color: var(--v3-warn);
+}
+.ag-sc-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--v3-raised);
+  color: var(--ag-quiet);
+}
+.ag-sc[data-tone="bad"] .ag-sc-mark {
+  color: var(--v3-bad);
+}
+.ag-sc[data-tone="warn"] .ag-sc-mark {
+  color: var(--v3-warn);
+}
+.ag-sc-mark.is-slime {
+  width: 56px;
+  height: 56px;
+  border-radius: 0;
+  background: none;
+}
+.ag-sc-mark .v3i {
+  width: 18px;
+  height: 18px;
+}
+.ag-sc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.ag-sc-body b {
+  color: var(--v3-text);
+  font-size: 15px;
+}
+.ag-sc-body p {
+  margin: 0;
+}
+.ag-sc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ag-sc-raw {
+  max-height: 180px;
+  margin-top: 4px;
+}
+
+.ag-count[data-away] {
+  opacity: 0.5;
+}
+
+.ag-cv {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--v3-canvas);
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+.ag-cv.panning {
+  cursor: grabbing;
+}
+/* While a scroll moves the view (canvas-hands.js) nothing of it takes the pointer:
+   what passes under a resting one shows no hover. A sheet over the cards takes it,
+   one element to style: pointer-events taken from the world is inherited by every
+   element of every card, and each scroll of many would start and end with styling
+   them all. */
+.ag-shield {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+.ag-cv.scrolling .ag-shield {
+  display: block;
+}
+.ag-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--v3-border) 70%, transparent) 1px, transparent 1.4px);
+}
+/* The world is moved and scaled; the sheet undoes the zoom the drawing on it is painted at (canvas-view.js).
+   Within the drawing nothing may be a layer of its own: no will-change, no animated transform or opacity. */
+.ag-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+/* Both have the diagram's size: without one box under all the parts of the cards, WebKit pieces together at
+   every painting where they can be pressed, and a zoom of many cards drops frames. */
+.ag-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.ag-drawing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+}
+.ag-turns {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  color: var(--v3-muted);
+}
+/* the slimes' canvas has them (gl-draw.js) */
+.ag-cv[data-skin="slimes"][data-spun] .ag-turns {
+  display: none;
+}
+/* The server is away: what is drawn steps back a little and nothing turns. A veil of the canvas colour lies over it all
+   but the buttons: the cards stay solid under it, so the grid does not shine through them. */
+.ag-cv[data-away]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--v3-canvas);
+  opacity: 0.3;
+  pointer-events: none;
+}
+.ag-cv[data-away] > .ag-controls {
+  z-index: 1;
+}
+.ag-cv[data-away] .pr-turn {
+  animation-play-state: paused;
+}
+.ag-links {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.ag-labels,
+.ag-boxes {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* connections: a worker link is quiet; an order is a solid blue line with a flag, a vault request a dashed violet one with a key.
+   Line, arrow and chip take one colour, quiet at rest and full when lit. */
+.ag-cv [data-type="order"] {
+  --ln: var(--v3-accent);
+  --ln-rest: color-mix(in srgb, var(--ln) 72%, var(--v3-canvas));
+}
+.ag-cv [data-type="vault"] {
+  --ln: var(--v3-violet);
+  --ln-rest: color-mix(in srgb, var(--ln) 72%, var(--v3-canvas));
+}
+.ag-link {
+  fill: none;
+  stroke: var(--v3-border);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition:
+    stroke 0.15s,
+    stroke-width 0.15s,
+    opacity 0.15s;
+}
+.ag-link[data-type="worker"] {
+  stroke: color-mix(in srgb, var(--v3-border) 80%, var(--v3-bg));
+}
+.ag-link[data-type="order"] {
+  stroke: var(--ln-rest);
+  stroke-width: 2;
+}
+.ag-link[data-type="vault"] {
+  stroke: var(--ln-rest);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ag-link.faded {
+  opacity: 0.5;
+}
+.ag-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.ag-linkdot {
+  fill: var(--v3-border);
+}
+.ag-linkdot[data-type="order"],
+.ag-linkdot[data-type="vault"] {
+  fill: var(--ln-rest);
+}
+.ag-link.on {
+  stroke: var(--v3-accent);
+  stroke-width: 2.6;
+  opacity: 1;
+}
+.ag-link[data-type="order"].on,
+.ag-link[data-type="vault"].on {
+  stroke: var(--ln);
+}
+.ag-linkdot.on {
+  fill: var(--v3-accent);
+}
+.ag-linkdot[data-type="order"].on,
+.ag-linkdot[data-type="vault"].on {
+  fill: var(--ln);
+}
+.ag-cv.has-hot .ag-link:not(.on),
+.ag-cv.has-hot .ag-arrow:not(.on) {
+  opacity: 0.45;
+}
+
+.ag-labels {
+  pointer-events: none;
+}
+.ag-llabel {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px 0 6px;
+  box-sizing: border-box;
+  max-width: 210px;
+  border: 1px solid var(--ln-rest, var(--v3-muted));
+  border-radius: 11px;
+  background: var(--v3-panel);
+  color: var(--v3-text-2);
+  font-size: 11.5px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--v3-bg) 60%, transparent);
+}
+.ag-llabel .v3i {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--ln);
+}
+/* a long role is cut; the tip has all of it (layout.js keeps room for this width) */
+.ag-llabel span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ag-cv[data-skin="professional"] .ag-llabel {
+  max-width: 156px;
+  height: 24px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.ag-llabel[data-type="order"] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ag-llabel[data-type="vault"] {
+  color: var(--ag-on-violet);
+  border-style: dashed;
+}
+.ag-llabel:hover,
+.ag-llabel.on {
+  color: var(--v3-text);
+  border-color: var(--ln);
+  border-style: solid;
+}
+.ag-llabel:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 2px;
+}
+
+.ag-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--v3-border);
+  border-radius: 8px;
+  background: var(--v3-panel);
+  color: var(--v3-text);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--v3-bg) 60%, transparent);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.3s;
+  cursor: pointer;
+}
+.ag-box[data-type="orchestrator"] {
+  border-color: var(--v3-muted);
+  background: var(--v3-raised);
+}
+/* a finished, failed or died worker fades its content, not its body (the line behind must not show through) */
+.ag-cv:not([data-skin="slimes"]) .ag-box[data-state="finished"] .ag-open,
+.ag-cv:not([data-skin="slimes"]) .ag-box[data-state="failed"] .ag-open,
+.ag-cv:not([data-skin="slimes"]) .ag-box[data-state="died"] .ag-open {
+  opacity: 0.6;
+}
+.ag-box[data-state="died"],
+.ag-box[data-state="failed"] {
+  border-color: color-mix(in srgb, var(--v3-bad) 70%, var(--v3-border));
+}
+.ag-box:hover,
+.ag-box.is-hot {
+  border-color: var(--v3-accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--v3-bg) 70%, transparent);
+}
+.ag-box.is-related {
+  border-color: var(--v3-accent);
+}
+.ag-box.is-selected {
+  border-color: var(--v3-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--v3-accent) 55%, transparent);
+}
+.ag-open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px 9px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+}
+.ag-open:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 2px;
+}
+.ag-box[data-type="coordinator"] .ag-open {
+  justify-content: space-between;
+  padding-top: 10px;
+}
+.ag-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ag-ident {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.ag-l1,
+.ag-l2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.ag-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ag-box[data-type="worker"] .ag-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+.ag-box[data-type="orchestrator"] .ag-name,
+.ag-box[data-type="coordinator"] .ag-name {
+  font-size: 15px;
+}
+/* the words that the glyph, the ring and the chip already say: for readers and for hover */
+.ag-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ag-time {
+  color: var(--ag-quiet);
+  font-size: 11.5px;
+  min-width: 0;
+  margin-left: auto;
+}
+.ag-task {
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+  line-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ag-note {
+  display: none;
+}
+
+.ag-glyph {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--v3-bg);
+  color: var(--v3-text-2);
+  --ring: var(--v3-muted);
+}
+.ag-box[data-type="coordinator"] .ag-glyph {
+  width: 42px;
+  height: 42px;
+  color: var(--v3-accent);
+}
+.ag-box[data-type="orchestrator"] .ag-glyph {
+  width: 46px;
+  height: 46px;
+  color: var(--v3-text);
+}
+.ag-glyph .v3i {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.5;
+}
+.ag-box[data-type="orchestrator"] .ag-glyph .v3i {
+  width: 22px;
+  height: 22px;
+}
+.ag-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--ring);
+  pointer-events: none;
+}
+.ag-mark {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--v3-panel);
+  border: 1.5px solid var(--ring);
+  color: var(--ring);
+  box-sizing: border-box;
+}
+.ag-box[data-type="orchestrator"] .ag-mark {
+  background: var(--v3-raised);
+}
+.ag-mark-svg {
+  width: 11px;
+  height: 11px;
+}
+.ag-box[data-state="running"] .ag-glyph {
+  --ring: var(--v3-accent);
+}
+.ag-box[data-state="idle"] .ag-glyph {
+  --ring: var(--v3-muted);
+}
+.ag-box[data-state="idle"] .ag-ring {
+  border-style: dashed;
+}
+.ag-box[data-state="waiting"] .ag-glyph {
+  --ring: var(--v3-warn);
+}
+.ag-box[data-state="finished"] .ag-glyph {
+  --ring: var(--v3-ok);
+}
+.ag-box[data-state="failed"] .ag-glyph,
+.ag-box[data-state="died"] .ag-glyph {
+  --ring: var(--v3-bad);
+}
+.ag-box[data-state="running"] .ag-ring {
+  animation: ag-pulse 2.2s ease-in-out infinite;
+}
+@keyframes ag-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--v3-accent) 50%, transparent);
+  }
+  55% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+.ag-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 120px;
+  padding: 0 7px 0 6px;
+  border: 1px solid var(--v3-border);
+  border-radius: 9px;
+  background: var(--v3-bg);
+  color: var(--v3-text-2);
+  font-size: 11px;
+  line-height: 16px;
+}
+.ag-model span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ag-fam {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--v3-muted);
+  border-radius: 50%;
+}
+.ag-model[data-family="claude"] .ag-fam {
+  background: var(--v3-cyan);
+}
+.ag-model[data-family="gpt"] .ag-fam {
+  background: var(--v3-ok);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.ag-model[data-family="local"] .ag-fam {
+  background: var(--v3-accent);
+  border-radius: 1px;
+}
+.ag-model[data-family="other"] .ag-fam {
+  background: var(--v3-muted);
+  height: 2px;
+  border-radius: 1px;
+}
+
+.ag-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--v3-raised);
+}
+.ag-box[data-type="orchestrator"] .ag-bar {
+  background: var(--v3-bg);
+}
+.ag-bar i {
+  display: block;
+  height: 100%;
+  background: var(--v3-accent);
+  border-radius: 0 2px 2px 0;
+}
+.ag-bar[data-hot="1"] i {
+  background: var(--v3-warn);
+}
+
+/* a coordinator's row: projects, open tasks by state, workers */
+.ag-extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 18px;
+}
+.ag-dots-proj {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+.ag-dots-proj i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--v3-muted);
+}
+.ag-dots-proj i[data-c="0"] {
+  background: var(--v3-accent);
+}
+.ag-dots-proj i[data-c="1"] {
+  background: var(--v3-cyan);
+}
+.ag-dots-proj i[data-c="2"] {
+  background: var(--v3-ok);
+}
+.ag-dots-proj i[data-c="3"] {
+  background: var(--v3-warn);
+}
+.ag-dots-proj i[data-c="4"] {
+  background: var(--v3-text-2);
+}
+.ag-dots-proj i[data-c="5"] {
+  background: var(--v3-muted);
+}
+.ag-stack {
+  display: flex;
+  flex: 1;
+  min-width: 24px;
+  height: 6px;
+  gap: 2px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ag-stack.is-none {
+  background: var(--v3-raised);
+}
+.ag-stack i {
+  display: block;
+  min-width: 4px;
+  background: var(--v3-muted);
+  border-radius: 1px;
+}
+.ag-stack i[data-s="needs_owner"] {
+  background: var(--v3-violet);
+}
+.ag-stack i[data-s="stalled"] {
+  background: var(--v3-bad);
+}
+.ag-stack i[data-s="active"] {
+  background: var(--v3-accent);
+}
+.ag-stack i[data-s="waiting"] {
+  background: var(--v3-warn);
+}
+.ag-stack i[data-s="planned"] {
+  background: var(--v3-muted);
+}
+.ag-avatars {
+  display: inline-flex;
+  flex: none;
+}
+.ag-av {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--v3-bg);
+  border: 1.5px solid var(--v3-panel);
+  color: var(--v3-text-2);
+  box-sizing: border-box;
+}
+.ag-av:first-child {
+  margin-left: 0;
+}
+.ag-av .v3i {
+  width: 11px;
+  height: 11px;
+  stroke-width: 1.8;
+}
+.ag-av-more {
+  font-size: 10px;
+  width: auto;
+  min-width: 18px;
+  padding: 0 3px;
+  border-radius: 9px;
+}
+.ag-box[data-type="orchestrator"] .ag-extra {
+  gap: 14px;
+}
+.ag-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+.ag-count-chip .v3i {
+  width: 14px;
+  height: 14px;
+}
+.ag-count-chip[data-t="vault"] {
+  color: var(--ag-on-violet);
+}
+.ag-count-text {
+  color: var(--ag-quiet);
+  font-size: 11.5px;
+  margin-left: 10px;
+}
+.ag-spacer {
+  flex: 1;
+}
+
+.ag-need {
+  position: absolute;
+  z-index: 2;
+  right: -6px;
+  top: -11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px 1px 6px;
+  border: 1.5px solid var(--v3-violet);
+  border-radius: 12px;
+  background: var(--v3-panel);
+  color: var(--v3-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--v3-bg) 60%, transparent);
+}
+.ag-need .v3i {
+  width: 13px;
+  height: 13px;
+  color: var(--v3-violet);
+}
+.ag-need:hover {
+  background: var(--v3-raised);
+}
+.ag-need:focus-visible {
+  outline: 2px solid var(--v3-text);
+  outline-offset: 2px;
+}
+
+.ag-controls {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--v3-border);
+  border-radius: 8px;
+  background: var(--v3-panel);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--v3-bg) 60%, transparent);
+}
+.ag-btn,
+.ag-zoomword {
+  height: 28px;
+  min-width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--v3-text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ag-zoomword {
+  padding: 0 6px;
+  min-width: 46px;
+}
+.ag-btn:hover,
+.ag-zoomword:hover {
+  background: var(--v3-raised);
+  color: var(--v3-text);
+}
+.ag-btn:focus-visible,
+.ag-zoomword:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+/* targets a finger can hit */
+@media (pointer: coarse) {
+  .ag-btn,
+  .ag-zoomword {
+    height: 44px;
+    min-width: 44px;
+  }
+}
+.ag-tip {
+  position: absolute;
+  z-index: 6;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border: 1px solid var(--v3-border);
+  border-radius: 8px;
+  background: var(--v3-raised);
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--v3-bg) 70%, transparent);
+  pointer-events: none;
+}
+.ag-tip[hidden] {
+  display: none;
+}
+.ag-tip b {
+  color: var(--v3-text);
+  font-size: 13px;
+}
+.ag-tip[data-tone="violet"] b {
+  color: var(--ag-on-violet);
+}
+.ag-tip span:first-of-type {
+  color: var(--v3-text);
+}
+.ag-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ag-quiet);
+  pointer-events: none;
+}
+.ag-empty[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-box[data-state="running"] .ag-ring {
+    animation: none;
+  }
+  .ag-box,
+  .ag-link {
+    transition: none;
+  }
+}
+
+.v3-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--v3-border);
+  border-radius: 10px;
+  color: var(--v3-text-2);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.v3-badge .v3i {
+  width: 12px;
+  height: 12px;
+}
+.v3-badge[data-tone="ok"] {
+  color: var(--v3-ok);
+  border-color: var(--v3-ok);
+}
+.v3-badge[data-tone="warn"] {
+  color: var(--v3-warn);
+  border-color: var(--v3-warn);
+}
+.v3-badge[data-tone="bad"] {
+  color: var(--v3-bad);
+  border-color: var(--v3-bad);
+}
+.v3-badge[data-tone="accent"] {
+  color: var(--v3-accent);
+  border-color: var(--v3-accent);
+}
+.v3-badge[data-tone="violet"] {
+  color: var(--v3-violet);
+  border-color: var(--v3-violet);
+}
+.v3-badge[data-tone="cyan"] {
+  color: var(--v3-cyan);
+  border-color: var(--v3-cyan);
+}
+.v3-badge.is-strong {
+  font-weight: 600;
+}
+.v3-badge.is-solid {
+  background: var(--v3-bad);
+  color: var(--v3-canvas);
+}
+
+.dc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--v3-text);
+  font-size: 14px;
+}
+.dc-scroll {
+  flex: 1;
+  overflow: auto;
+}
+/* Focused when a page opens, only for the keys to start there. */
+.dc-scroll:focus,
+.dc-head:focus {
+  outline: none;
+}
+.dc-scroll.is-bare .dc-head {
+  display: none;
+}
+.dc-raw {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  color: var(--v3-text-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.dc-raw:hover {
+  background: var(--v3-raised);
+  color: var(--v3-text);
+}
+.dc-raw[aria-pressed="true"] {
+  background: var(--v3-raised);
+  color: var(--v3-text);
+  border-color: var(--v3-accent);
+}
+.dc-raw:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+/* What the head holds is the first content of its column, on the page's own
+   ground; its first row is level with the back button beside it. */
+.dc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.dc-head > .dc-title + * {
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 5px 0;
+}
+.dc-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.dc-title h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dc-id {
+  color: var(--ag-quiet);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dc-chips,
+.dc-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.dc-prio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+}
+.dc-prio i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--v3-muted);
+}
+.dc-prio[data-tone="bad"] i {
+  background: var(--v3-bad);
+}
+.dc-prio[data-tone="warn"] i {
+  background: var(--v3-warn);
+}
+.dc-prio b {
+  text-transform: capitalize;
+  color: var(--v3-text);
+}
+.dc-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.dc-fl {
+  color: var(--ag-quiet);
+}
+.dc-fv {
+  color: var(--v3-text);
+}
+.dc-fv a,
+.dc-fact a {
+  color: var(--v3-accent);
+  text-decoration: none;
+}
+.dc-fact a:hover {
+  text-decoration: underline;
+}
+.dc-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dc-track {
+  display: block;
+  width: 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--v3-raised);
+  overflow: hidden;
+}
+.dc-track i {
+  display: block;
+  height: 100%;
+  background: var(--v3-accent);
+}
+.dc-meter[data-hot="1"] .dc-track i {
+  background: var(--v3-warn);
+}
+.dc-worker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--v3-border);
+  border-left: 3px solid var(--v3-accent);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  font-size: 12.5px;
+}
+.dc-worker[data-tone="bad"] {
+  border-left-color: var(--v3-bad);
+}
+.dc-worker[data-tone="ok"] {
+  border-left-color: var(--v3-ok);
+}
+.dc-branch {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--v3-raised);
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+.dc-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 28px;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 10px 24px 64px 64px;
+  align-items: start;
+}
+.dc[data-kind="job"] .dc-cols {
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 560px);
+}
+.dc-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+/* It sticks a pixel later than it starts: sticking rounds to whole pixels, and
+   its first card would stand off the one beside it. */
+.dc-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 9px;
+  max-height: calc(100vh - 70px);
+  overflow: auto;
+  padding-right: 4px;
+}
+/* The right column's width, dragged by its left edge (app/resize.js): the handle
+   is in a box over that column, its line in the gap beside it. */
+.dc-cols {
+  position: relative;
+}
+.dc-railbox {
+  position: absolute;
+  inset: 0;
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  pointer-events: none;
+}
+.dc-resize {
+  left: -19px;
+  pointer-events: auto;
+}
+@media (min-width: 1101px) {
+  .dc.has-rw:not([data-kind="job"]) .dc-cols:not(.is-single) {
+    grid-template-columns: minmax(0, 1fr) var(--dc-rw);
+  }
+  .dc.has-jw[data-kind="job"] .dc-cols:not(.is-single) {
+    grid-template-columns: minmax(0, 1fr) var(--dc-jw);
+  }
+}
+.dc[data-kind="job"] .dc-rail {
+  position: relative;
+  top: 0;
+  max-height: none;
+  overflow: visible;
+}
+.dc-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-panel);
+}
+.dc-sech,
+.dc-panehead {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ag-quiet);
+}
+.dc-panehead {
+  color: var(--v3-accent);
+}
+.dc-jobpane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--v3-accent);
+  border-radius: 6px;
+  background: var(--v3-bg);
+}
+.dc-jobbody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dc-md {
+  padding: 22px 28px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  min-height: 160px;
+}
+/* A short text gets a card of its own height. */
+.dc-md:has(> .md) {
+  min-height: 0;
+}
+/* A file that says nothing the cards do not takes no room. */
+.dc-md:has(> .md:empty) {
+  display: none;
+}
+.dc-none,
+.dc-muted {
+  color: var(--ag-quiet);
+  font-size: 12.5px;
+  margin: 0;
+}
+.dc-muted {
+  display: inline;
+}
+.dc-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 64px;
+  color: var(--ag-quiet);
+}
+.dc-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--v3-border);
+  border-top-color: var(--v3-accent);
+  border-radius: 50%;
+  animation: dc-spin 0.9s linear infinite;
+}
+/* The column folded (docs-fold.js): the strip stands at the page's edge and the
+   text takes the room. The button is on the first card's line, in one column
+   there is none. */
+.dc-fold,
+.dc-strip {
+  display: none;
+}
+@media (min-width: 1101px) {
+  .dc-fold {
+    display: inline-flex;
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    right: 16px;
+  }
+  .dc-strip:not([hidden]) {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 34px;
+  }
+  .dc.is-folded {
+    right: 34px;
+  }
+  .dc.is-folded .dc-rail,
+  .dc.is-folded .dc-railbox {
+    display: none;
+  }
+  .dc.is-folded[data-kind] .dc-cols:not(.is-single) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@keyframes dc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-spin {
+    animation: none;
+  }
+}
+.dc-cols.is-single {
+  grid-template-columns: minmax(0, 720px);
+}
+.dc[data-kind="job"] .dc-cols.is-single {
+  grid-template-columns: minmax(0, 720px);
+}
+.dc-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--v3-border);
+  border-left: 3px solid var(--v3-bad);
+  border-radius: 6px;
+  background: var(--v3-panel);
+}
+.dc-error[data-status="404"] {
+  border-left-color: var(--v3-muted);
+}
+.dc-error-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--v3-raised);
+  color: var(--v3-bad);
+}
+.dc-error[data-status="404"] .dc-error-mark {
+  color: var(--ag-quiet);
+}
+.dc-error-mark .v3i {
+  width: 17px;
+  height: 17px;
+}
+.dc-error-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.dc-error-body b {
+  font-size: 15px;
+}
+.dc-error-reason {
+  margin: 0;
+  color: var(--v3-text-2);
+  font-size: 13.5px;
+}
+.dc-error-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 4px;
+}
+.dc-retry {
+  padding: 4px 16px;
+  border: 1px solid var(--v3-accent);
+  border-radius: 6px;
+  background: var(--v3-raised);
+  color: var(--v3-text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dc-retry:hover {
+  background: var(--v3-accent);
+  color: var(--v3-canvas);
+}
+.dc-retry:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.dc-retry:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 2px;
+}
+.dc-error-raw {
+  margin-top: 6px;
+  max-height: 200px;
+}
+
+.dc-tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.dc-tli {
+  position: relative;
+  padding: 0 0 10px 18px;
+}
+.dc-tli:last-child {
+  padding-bottom: 0;
+}
+.dc-tli::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--v3-border);
+}
+.dc-tli:last-child::before {
+  display: none;
+}
+.dc-tlmark {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--v3-muted);
+}
+.dc-tli[data-tone="ok"] .dc-tlmark {
+  background: var(--v3-ok);
+}
+.dc-tli[data-tone="bad"] .dc-tlmark {
+  background: var(--v3-bad);
+}
+.dc-tli[data-tone="accent"] .dc-tlmark {
+  background: var(--v3-accent);
+}
+.dc-tli[data-tone="warn"] .dc-tlmark {
+  background: var(--v3-warn);
+}
+.dc-tlb {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+.dc-jt {
+  color: var(--ag-quiet);
+  font-size: 11.5px;
+}
+.dc-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 8px;
+  margin: -3px -8px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+}
+.dc-step:hover {
+  background: var(--v3-raised);
+}
+.dc-step[aria-current="true"] {
+  background: var(--v3-raised);
+  box-shadow: inset 2px 0 0 var(--v3-accent);
+}
+.dc-steptop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dc-stepic .v3i {
+  width: 13px;
+  height: 13px;
+}
+.dc-step[data-tone="ok"] .dc-stepic {
+  color: var(--v3-ok);
+}
+.dc-step[data-tone="bad"] .dc-stepic {
+  color: var(--v3-bad);
+}
+.dc-step[data-tone="accent"] .dc-stepic {
+  color: var(--v3-accent);
+}
+.dc-stepid,
+.dc-stepdur {
+  color: var(--ag-quiet);
+  font-size: 12px;
+}
+.dc-stepdur {
+  margin-left: auto;
+}
+.dc-stepwho,
+.dc-stepout,
+.dc-stepnote,
+.dc-stepof {
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+.dc-stepcause {
+  color: var(--v3-bad);
+  font-size: 12px;
+}
+.dc-stepof {
+  color: var(--v3-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* done means, receipts, links */
+.dc-dm {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dc-dmi {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 0 8px;
+  font-size: 13px;
+}
+.dc-dmmark {
+  color: var(--ag-quiet);
+}
+.dc-dmi[data-met="1"] .dc-dmmark {
+  color: var(--v3-ok);
+}
+.dc-dme {
+  grid-column: 2;
+  color: var(--ag-quiet);
+  font-size: 12px;
+}
+.dc-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  margin: 0;
+  font-size: 12.5px;
+}
+.dc-kv dt {
+  color: var(--ag-quiet);
+}
+.dc-kv dd {
+  margin: 0;
+  color: var(--v3-text);
+  overflow-wrap: anywhere;
+}
+.dc-warn {
+  margin: 0;
+  color: var(--v3-warn);
+  font-size: 12.5px;
+}
+.dc-receipt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.dc-unseen {
+  margin: 0;
+  color: var(--ag-quiet);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.dc-flag {
+  white-space: nowrap;
+}
+/* A card's own lines are apart by the card's gap alone. */
+.dc-sec > p {
+  margin: 0;
+}
+.dc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dc-linkrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.dc-linklabel {
+  min-width: 74px;
+  color: var(--ag-quiet);
+  font-size: 12px;
+}
+.dc-chiplink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--v3-border);
+  border-radius: 10px;
+  color: var(--v3-accent);
+  font-size: 12px;
+  text-decoration: none;
+  max-width: 100%;
+}
+.dc-chiplink span {
+  color: var(--v3-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-chiplink:hover {
+  background: var(--v3-raised);
+}
+.dc-chiplink[data-tone="ok"] {
+  border-color: var(--v3-ok);
+}
+.dc-chiplink[data-tone="violet"] {
+  border-color: var(--v3-violet);
+}
+.dc-chiplink[data-tone="bad"] {
+  border-color: var(--v3-bad);
+}
+.dc-chiplink[data-tone="warn"] {
+  border-color: var(--v3-warn);
+}
+
+/* the owner's question */
+.dc-needs-host:empty {
+  display: none;
+}
+.dc-needs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--v3-violet);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  box-shadow: inset 3px 0 0 var(--v3-violet);
+}
+.dc-needs-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+.dc-needs-reason {
+  color: var(--v3-text-2);
+}
+.dc-question {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.dc-quote {
+  margin: 0;
+  padding: 4px 12px;
+  border-left: 2px solid var(--v3-border);
+  color: var(--v3-text-2);
+  font-style: italic;
+}
+.dc-recnote {
+  margin: 0;
+  color: var(--v3-text-2);
+  font-size: 13px;
+}
+.dc-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-bg);
+  cursor: pointer;
+  font-size: 14px;
+}
+.dc-option:hover {
+  border-color: var(--v3-muted);
+}
+.dc-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.dc-optmark {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--v3-muted);
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex: none;
+}
+.dc-option:has(input:checked) {
+  border-color: var(--v3-violet);
+  background: var(--v3-raised);
+}
+.dc-option:has(input:checked) .dc-optmark {
+  border-color: var(--v3-violet);
+  background: radial-gradient(var(--v3-violet) 45%, transparent 50%);
+}
+.dc-option:has(input:focus-visible) {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+.dc-rec {
+  margin-left: auto;
+  color: var(--v3-ok);
+  font-size: 12px;
+}
+.dc-words {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  color: var(--v3-text);
+  resize: vertical;
+}
+.dc-words:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+.dc-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dc-send {
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ag-on-violet);
+  color: var(--v3-canvas);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dc-send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dc-send:focus-visible {
+  outline: 2px solid var(--v3-text);
+  outline-offset: 2px;
+}
+.dc-result {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v3-text-2);
+}
+/* With nothing to say it takes no room, and stays there for readers to hear. */
+.dc-result:empty {
+  position: absolute;
+}
+.dc-result[data-tone="ok"] {
+  color: var(--v3-ok);
+}
+.dc-result[data-tone="bad"] {
+  color: var(--v3-bad);
+}
+.dc-needs[data-sent="1"] {
+  opacity: 0.8;
+}
+
+/* a worker's own parts */
+.dc-cause {
+  padding: 10px 12px;
+  border: 1px solid var(--v3-bad);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  font-size: 13px;
+}
+.dc-cause p {
+  margin: 4px 0;
+}
+.dc-summary {
+  margin: 0;
+  font-size: 13.5px;
+}
+.dc-subh {
+  margin: 6px 0 2px;
+  font-size: 12px;
+  color: var(--ag-quiet);
+}
+.dc-commits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+.dc-commits code {
+  margin-right: 8px;
+  color: var(--v3-cyan);
+}
+.dc-checks {
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.dc-checks td {
+  padding: 2px 8px 2px 0;
+  vertical-align: top;
+}
+/* The output takes the room that is left and breaks anywhere; a long command
+   keeps a width it can be read in. */
+.dc-checks td.dc-muted {
+  display: table-cell;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.dc-checks code {
+  display: block;
+  width: max-content;
+  max-width: min(18em, 45vw);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.dc-checks tr[data-tone="ok"] .dc-chk {
+  color: var(--v3-ok);
+}
+.dc-checks tr[data-tone="bad"] .dc-chk {
+  color: var(--v3-bad);
+}
+.dc-tabs {
+  display: flex;
+  gap: 4px;
+}
+.dc-tab {
+  padding: 2px 10px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: none;
+  color: var(--v3-text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dc-tab[aria-selected="true"] {
+  background: var(--v3-raised);
+  color: var(--v3-text);
+}
+.dc-log,
+.dc-rawtext {
+  margin: 0;
+  padding: 10px 12px;
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  color: var(--v3-text-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dc-rawtext {
+  max-height: none;
+}
+
+/* coordinator and Orchestrator documents */
+.dc-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dc-taskrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-bg);
+  color: var(--v3-text);
+  text-decoration: none;
+  font-size: 13px;
+}
+a.dc-taskrow:hover {
+  border-color: var(--v3-accent);
+}
+.dc-taskrow[data-tone="violet"] {
+  border-color: var(--v3-violet);
+}
+.dc-taskrow[data-tone="bad"] {
+  border-left: 3px solid var(--v3-bad);
+}
+.dc-taskrow[data-tone="accent"] {
+  border-left: 3px solid var(--v3-accent);
+}
+.dc-tt {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-tt a {
+  color: var(--v3-accent);
+  text-decoration: none;
+}
+.dc-orderkids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 4px 18px;
+}
+.dc-order {
+  display: flex;
+  flex-direction: column;
+}
+.dc-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dc-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--v3-text);
+  text-decoration: none;
+  font-size: 12.5px;
+}
+.dc-lesson b {
+  color: var(--v3-accent);
+}
+/* the name of a report that can be opened */
+.dc-report {
+  color: var(--v3-accent);
+  text-decoration: none;
+}
+.dc-report:hover {
+  text-decoration: underline;
+}
+
+/* the Markdown of a task file (safe renderer: only these elements) */
+.md {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--v3-text);
+  overflow-wrap: anywhere;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  margin: 1.5em 0 0.5em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.md h1 {
+  font-size: 1.5em;
+}
+.md h2 {
+  font-size: 1.25em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--v3-border);
+}
+.md h3 {
+  font-size: 1.08em;
+}
+.md h4 {
+  font-size: 1em;
+  color: var(--v3-text-2);
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md pre,
+.md table {
+  margin: 0.6em 0;
+}
+.md ul,
+.md ol {
+  padding-left: 1.5em;
+}
+.md li {
+  margin: 0.2em 0;
+}
+.md a {
+  color: var(--v3-accent);
+  text-decoration: none;
+}
+.md a:hover {
+  text-decoration: underline;
+}
+.md code,
+.dc-unseen code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--v3-raised);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+.md pre,
+.md .md-code {
+  padding: 10px 12px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  overflow: auto;
+}
+.md pre code {
+  padding: 0;
+  background: none;
+}
+.md blockquote {
+  margin-left: 0;
+  padding: 2px 14px;
+  border-left: 3px solid var(--v3-border);
+  color: var(--v3-text-2);
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--v3-border);
+  margin: 1.2em 0;
+}
+.md table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+/* Every cell wraps, between words: the text around a table may break anywhere,
+   which in a cell leaves a column one letter wide. A column is never narrower
+   than its longest word; a table that still does not fit scrolls in its box. */
+.md th,
+.md td {
+  padding: 4px 10px;
+  border: 1px solid var(--v3-border);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+/* In a table of up to four columns a long id or path may break anywhere, down to
+   6em, so it does not take the room of its neighbours. A word stays whole. */
+.md table:not(:has(th:nth-child(5))) :is(th, td) {
+  min-width: calc(6em + 22px);
+}
+.md table:not(:has(th:nth-child(5))) .md-long {
+  overflow-wrap: anywhere;
+}
+.md .md-table {
+  overflow-x: auto;
+}
+/* A document in one column that holds a table is as wide as the table needs,
+   where the window has the room. Its text lines keep the 662px they have in a
+   card of 720px, and so does a table of one column. */
+.dc-cols.is-single:has(.md-table),
+.dc[data-kind="job"] .dc-cols.is-single:has(.md-table) {
+  grid-template-columns: minmax(min(720px, 100%), max-content);
+}
+.dc-cols.is-single:has(.md-table) .dc-head {
+  max-width: 720px;
+}
+.dc-cols.is-single .md :not(.md-table, .md-table *, :has(.md-table)) {
+  max-width: 662px;
+}
+.dc-cols.is-single .md li:has(> .md-table) > .md-li {
+  display: block;
+}
+.dc-cols.is-single .md .md-table:has(th:only-child) {
+  max-width: 662px;
+}
+.md th {
+  background: var(--v3-raised);
+}
+.md .md-nolink,
+.md .md-image {
+  color: var(--ag-quiet);
+}
+/* A task's wrapped lines hang under its words, not under its box: the padding
+   is the box with its margins. */
+.md input.md-check {
+  width: 13px;
+  height: 13px;
+  margin: 3px 6px 3px 4px;
+}
+.md .md-task {
+  list-style: none;
+  margin-left: -1.2em;
+  padding-left: 23px;
+  text-indent: -23px;
+}
+.md .md-task > * {
+  text-indent: 0;
+}
+
+@media (max-width: 1100px) {
+  .dc-cols,
+  .dc[data-kind="job"] .dc-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* No bar of its own to leave room for: its cards are as wide as those above. */
+  .dc-rail {
+    position: static;
+    max-height: none;
+    padding-right: 0;
+  }
+  .dc-cols,
+  .dc[data-kind="job"] .dc-cols {
+    row-gap: 18px;
+  }
+  .dc-railbox {
+    display: none;
+  }
+}
+
+/* The Slimes skin of the canvas: the same boxes, links and layout, every agent drawn as its slime */
+.sl-body {
+  display: none;
+}
+.ag-cv[data-skin="slimes"] .ag-open > :not(.sl-body) {
+  display: none;
+}
+.ag-cv[data-skin="slimes"] .sl-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 4px;
+  min-width: 0;
+}
+.ag-cv[data-skin="slimes"] .ag-box {
+  border-color: var(--v3-border);
+  border-top-width: 1px;
+  background: color-mix(in srgb, var(--v3-panel) 85%, var(--v3-canvas));
+  box-shadow: none;
+  border-radius: 18px;
+}
+.ag-cv[data-skin="slimes"] .ag-box[data-type="orchestrator"] {
+  background: color-mix(in srgb, var(--v3-raised) 85%, var(--v3-canvas));
+}
+.ag-cv[data-skin="slimes"] .ag-box:hover,
+.ag-cv[data-skin="slimes"] .ag-box.is-hot,
+.ag-cv[data-skin="slimes"] .ag-box.is-related {
+  border-color: color-mix(in srgb, var(--v3-accent) 45%, var(--v3-border));
+  background: color-mix(in srgb, var(--v3-raised) 85%, var(--v3-canvas));
+  box-shadow: none;
+}
+.ag-cv[data-skin="slimes"] .ag-box.is-selected {
+  border-color: color-mix(in srgb, var(--v3-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--v3-raised) 85%, var(--v3-canvas));
+  box-shadow: none;
+}
+.ag-cv[data-skin="slimes"] .ag-open {
+  border-radius: 18px;
+  overflow: visible;
+} /* the jump and the hearts of a click go above the card */
+/* A finished card is pale, never see-through: a veil of the canvas colour over an opaque card, so no line shows through it. */
+.ag-cv[data-skin="slimes"] .ag-box:is([data-state="finished"], [data-state="failed"], [data-state="died"]) {
+  isolation: isolate;
+}
+.ag-cv[data-skin="slimes"] .ag-box:is([data-state="finished"], [data-state="failed"], [data-state="died"])::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--v3-canvas) 50%, transparent);
+  pointer-events: none;
+}
+/* room beside the slime for what it wears and carries (an emblem to its right, a marker or companion to its left): it scales with the slime, so the text column starts after it at every zoom. --beside: how far that reaches at its right, of the slime's 120 units (the widest wings 47.5, the widest shield 32.5) */
+.sl-body {
+  --beside: 0.22;
+}
+.sl-body[data-type="orchestrator"] {
+  --beside: calc(47.5 / 120);
+}
+.sl-body[data-type="coordinator"] {
+  --beside: calc(32.5 / 120);
+}
+.sl-pic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 0 calc(var(--sl-pic, 60px) * var(--beside)) 0 calc(var(--sl-pic, 60px) * 0.24);
+}
+.sl-pic .mascot {
+  margin: 0;
+}
+/* The slime a still is taken from (slime-still.js): built for that moment only, standing still, unseen. */
+.sl-rest {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sl-rest * {
+  animation: none !important;
+  transition: none !important;
+}
+.sl-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+/* The names of a row of coordinators stand at one height, whatever is under them: each block is as high as the fullest (name, line, three of the task). */
+.ag-cv[data-skin="slimes"] .sl-body[data-type="coordinator"] .sl-text {
+  height: calc(20px + 1px + 18px + 1px + 3 * 18px);
+}
+/* The smallest word of a card is 14px: canvas-fit.js starts no view so far out that it shows under 10px. */
+.sl-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--v3-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sl-body[data-type="worker"] .sl-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+}
+.sl-line {
+  display: flex;
+  height: 18px;
+  line-height: 18px;
+  overflow: hidden;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--v3-text-2);
+  white-space: nowrap;
+}
+.sl-role {
+  display: flex;
+  min-width: 0;
+}
+.sl-rn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sl-state {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sl-when {
+  flex: none;
+  white-space: pre;
+}
+/* A worker's state mark: the Professional look's, neutral (no colour of the worker's own). */
+.sl-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  color: var(--v3-text);
+}
+.sl-mark[data-ico="cross"] {
+  color: var(--v3-bad);
+}
+.sl-mark .ag-mark-svg {
+  width: 100%;
+  height: 100%;
+}
+/* Only workers show a state mark beside their status line. */
+.sl-body:not([data-type="worker"]) .sl-mark {
+  display: none;
+}
+.ag-cv[data-skin="slimes"] .ag-box[data-state="running"] {
+  --st: var(--v3-ok);
+}
+.ag-cv[data-skin="slimes"] .ag-box[data-state="waiting"] {
+  --st: var(--v3-warn);
+}
+.ag-cv[data-skin="slimes"] .ag-box[data-state="finished"] {
+  --st: var(--v3-accent);
+}
+.ag-cv[data-skin="slimes"] .ag-box:is([data-state="failed"], [data-state="died"]) {
+  --st: var(--v3-bad);
+}
+/* A worker has no task line: its kind takes a line of its own, above state and time, so both are whole however long. */
+.sl-body[data-type="worker"] .sl-line {
+  flex-direction: column;
+  height: auto;
+}
+.sl-task {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ag-quiet);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sl-task:empty {
+  display: none;
+}
+.ag-cv[data-skin="slimes"] .ag-link {
+  stroke-width: 2;
+  stroke: color-mix(in srgb, var(--v3-muted) 60%, var(--v3-canvas));
+  stroke-linecap: round;
+}
+.ag-cv[data-skin="slimes"] .ag-link[data-type="order"] {
+  stroke: var(--ln-rest);
+}
+.ag-cv[data-skin="slimes"] .ag-link[data-type="vault"] {
+  stroke: var(--ln-rest);
+  stroke-dasharray: 6 7;
+}
+.ag-cv[data-skin="slimes"] .ag-link.on {
+  stroke: var(--v3-accent);
+  stroke-width: 3;
+}
+.ag-cv[data-skin="slimes"] .ag-link[data-type="order"].on,
+.ag-cv[data-skin="slimes"] .ag-link[data-type="vault"].on {
+  stroke: var(--ln);
+}
+.ag-cv[data-skin="slimes"] .ag-linkdot {
+  r: 4;
+}
+/* Worker lines share their trunk: a quiet one is paler in colour, never see-through, or the shared run would add up. */
+.ag-cv[data-skin="slimes"] .ag-link[data-type="worker"].faded:not(.on),
+.ag-cv[data-skin="slimes"].has-hot .ag-link[data-type="worker"]:not(.on) {
+  opacity: 1;
+  stroke: color-mix(in srgb, var(--v3-muted) 28%, var(--v3-canvas));
+}
+/* The badge and the chips read at the zoom the cards' words do. */
+.ag-cv[data-skin="slimes"] .ag-need {
+  right: 6px;
+  top: -12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ag-cv[data-skin="slimes"] .ag-llabel {
+  height: 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 22px;
+}
+.ag-cv[data-skin="slimes"] .ag-llabel .v3i {
+  width: 15px;
+  height: 15px;
+}
+
+.sl-off .mascot,
+.sl-off .mascot * {
+  animation-play-state: paused !important;
+}
+/* out of sight nothing moves, where no canvas sets the drawings aside (agents.js) */
+.ag-held .mascot,
+.ag-held .mascot * {
+  animation-play-state: paused !important;
+}

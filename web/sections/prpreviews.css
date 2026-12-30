@@ -1,0 +1,1435 @@
+/*
+ * PR previews section: GitHub's pull-request list and page layout in the
+ * look the sections share (docs/STYLE-GUIDE.md). Only the app's tokens
+ * (web/app/tokens.css) and the shared components (app/gh.css, app/gh.js);
+ * the page's dark or light appearance applies to everything. The rendered
+ * markdown keeps GitHub's structure and typography (at the end of this
+ * file) on the app's surfaces. Only transform and opacity animate.
+ */
+
+.pr-view {
+  min-width: 0;
+}
+/* With nothing to list it stands where the other pages' empty states stand. */
+.pr-view:has(> .empty) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pr-loading {
+  margin: 24px;
+  color: var(--muted);
+}
+.pr-none {
+  margin: 0;
+  padding: 18px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.pr-section .empty-title {
+  color: var(--text);
+}
+.pr-section .empty-text {
+  color: var(--muted);
+}
+.pr-section code,
+.pr-section .gh-box code {
+  font-family: var(--mono);
+}
+
+.pr-branch {
+  max-width: 100%;
+}
+.pr-state-ico {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  align-self: flex-start;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.pr-state-ico[data-kind="open"] {
+  color: var(--green);
+}
+.pr-state-ico[data-kind="opened"] {
+  color: var(--violet);
+}
+.pr-state-ico[data-kind="closed"] {
+  color: var(--red);
+}
+.pr-state-ico[data-kind="bad"] {
+  color: var(--danger-fg);
+}
+
+.pr-list-page,
+.pr-draft {
+  width: 100%;
+}
+/* The first card as far from the top as on Usage and System. */
+@media (min-width: 601px) {
+  .gh-page.pr-list-page {
+    padding-top: 20px;
+  }
+}
+.pr-listbox {
+  overflow: visible;
+}
+.pr-listbox > .gh-filterbar {
+  border-radius: 10px 10px 0 0;
+}
+.pr-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-row {
+  align-items: flex-start;
+  padding: 10px 14px;
+}
+.pr-row:last-child {
+  border-radius: 0 0 10px 10px;
+}
+.pr-row .gh-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 14px;
+}
+.pr-row-link {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.pr-row-link:hover {
+  color: var(--accent-fg);
+  text-decoration: underline;
+}
+/* The whole row is the link's target area. */
+.pr-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pr-row-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.pr-row .gh-row-meta {
+  white-space: normal;
+  overflow: visible;
+}
+.pr-row .gh-row-side {
+  position: relative;
+}
+/* "updated … ago" goes to the next line whole. */
+.pr-when {
+  white-space: nowrap;
+}
+.pr-branches {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.pr-branches .gh-branch {
+  min-width: 0;
+}
+.pr-branches .gh-branch:last-child {
+  flex: none;
+  max-width: 45%;
+}
+.pr-to {
+  align-self: center;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--faint);
+}
+.pr-repo {
+  color: var(--text-2);
+}
+.pr-folder {
+  font-size: 13px;
+}
+.pr-problem {
+  color: var(--danger-fg);
+}
+.pr-empty {
+  list-style: none;
+}
+.pr-more {
+  margin: 0;
+}
+.pr-sort .gh-caret {
+  margin-left: 2px;
+}
+.pr-listbox .gh-menu-pop {
+  z-index: 40;
+}
+
+.pr-draft {
+  padding-bottom: 40px;
+}
+.pr-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+.pr-back:hover {
+  color: var(--text);
+  background: var(--hover-bg);
+}
+.pr-back:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+/* The bar shows the title; this heading is for screen readers. */
+.pr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pr-state-line:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* Focus moved there by the page itself is not outlined until the keyboard was used. */
+html:not([data-pr-input="key"]) .pr-state-line:focus-visible {
+  outline: none;
+}
+[data-pr-input="pointer"] .pr-state-line:focus {
+  outline: none;
+}
+.pr-updated {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.pr-state-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: -4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pr-merge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+  line-height: 1.9;
+}
+.pr-merge-what {
+  display: contents;
+}
+.pr-into {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.pr-into .pr-pick {
+  min-width: 0;
+}
+/* (Its own line: nothing to separate it from, and it stays there without the dot.) */
+.pr-updated.is-own-line {
+  flex-basis: 100%;
+}
+.pr-updated.is-own-line .pr-updated-dot {
+  display: none;
+}
+.pr-merge strong {
+  color: var(--text);
+  font-weight: 600;
+}
+/* The pickers are the sentence's branch names, drawn about as small as the plain names; "base" and "compare" stay in the buttons' own names. */
+.pr-merge .pr-pick-btn {
+  gap: 4px;
+  height: 26px;
+  padding: 0 6px 0 8px;
+  border-radius: 6px;
+}
+.pr-merge .pr-pick-btn > .icon:first-child,
+.pr-merge .pr-pick-label {
+  display: none;
+}
+@media (min-width: 601px) {
+  /* The sentence stays on one line and the time gives way; only a name too long for a whole line is cut. With a way back beside it the sentence wraps instead. */
+  .pr-merge:not(:has(.pr-compare-reset)) {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  /* A long head is cut before the base is. */
+  .pr-merge:not(:has(.pr-compare-reset)) .pr-into {
+    max-width: 45%;
+  }
+}
+/* A menu opens under the whole line, which keeps it on the screen. */
+@media (max-width: 900px) {
+  .pr-state-line {
+    position: relative;
+  }
+  .pr-merge .pr-pick,
+  .pr-merge .gh-menu {
+    position: static;
+  }
+  .pr-merge .gh-menu-pop {
+    left: 0;
+    right: auto;
+  }
+}
+.pr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: -6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pr-meta code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--meter-track);
+  color: var(--text-2);
+  font-size: 12px;
+}
+.pr-meta .pr-repo {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.pr-tabs {
+  margin-top: 4px;
+}
+.pr-tab .gh-counter {
+  margin-left: 0;
+}
+.pr-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The conversation: the description as the first comment */
+
+.pr-conv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 24px;
+  align-items: start;
+}
+/* The sidebar's width, dragged by its left edge (app/resize.js); stacked under the description it has none. */
+@property --pr-sw {
+  syntax: "*";
+  inherits: false;
+}
+@media (min-width: 1101px) {
+  .pr-conv-grid.has-sw {
+    grid-template-columns: minmax(0, 1fr) var(--pr-sw);
+  }
+}
+.pr-side-col {
+  position: relative;
+  min-width: 0;
+}
+.pr-side-resize {
+  left: -6px;
+}
+.pr-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+}
+.pr-side-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pr-side-item:last-child {
+  border-bottom: 0;
+}
+.pr-side-item h3 {
+  margin: 0 0 6px;
+}
+.pr-side-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.pr-side-value code {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .pr-conv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pr-side-resize {
+    display: none;
+  }
+}
+.pr-desc {
+  width: 100%;
+}
+/* The box is as wide as its column; its lines stay short enough to read. */
+.pr-desc .markdown-body {
+  max-width: 980px;
+}
+.pr-desc-head {
+  min-height: 44px;
+}
+
+.pr-files {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.pr-files-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -2px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.pr-files-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.pr-files-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.pr-files-summary .gh-diffstat {
+  margin-left: 8px;
+}
+.pr-files-summary .pr-add {
+  margin-left: 6px;
+}
+.pr-files-summary .pr-del {
+  margin-left: 6px;
+}
+.pr-add,
+.pr-del {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pr-add {
+  color: var(--md-tip);
+}
+.pr-del {
+  color: var(--diff-del-fg);
+}
+.pr-viewed-count {
+  font-size: 12.5px;
+}
+.pr-files-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+.pr-truncated {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--warn-border);
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-size: 13.5px;
+}
+.pr-files-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+.pr-files.is-tree-off .pr-files-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pr-files.is-tree-off .pr-tree {
+  display: none;
+}
+.pr-files-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.pr-fit-rule {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0;
+}
+
+.pr-tree {
+  position: sticky;
+  top: calc(var(--pr-bar, 49px) + 9px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 150px);
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+  min-width: 0;
+}
+/* The width dragged by its right edge (app/resize.js); not while the tree is a drawer. The
+   handle stands half outside, clear of the list's scroll bar. */
+@property --pr-tw {
+  syntax: "*";
+  inherits: false;
+}
+.pr-tree-resize {
+  right: -6px;
+}
+@media (min-width: 801px) {
+  .pr-files:not(.is-tree-off) > .pr-files-layout.has-tw {
+    grid-template-columns: var(--pr-tw) minmax(0, 1fr);
+  }
+}
+.pr-tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  padding: 0 2px;
+}
+.pr-tree-close {
+  display: none;
+}
+.pr-tree .gh-search {
+  flex: none;
+}
+.pr-tree-body {
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.pr-tree-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-tree-dir,
+.pr-tree-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding: 2px 6px 2px calc(6px + var(--depth, 0) * 14px);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+.pr-tree-dir:hover,
+.pr-tree-file:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+.pr-tree-dir:focus-visible,
+.pr-tree-file:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.pr-tree-file.is-active {
+  background: var(--accent-bg-subtle);
+  box-shadow: inset 2px 0 0 var(--blue);
+  color: var(--text);
+}
+.pr-tree-dir .icon,
+.pr-tree-file .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--muted);
+}
+.pr-tree-chev {
+  transition: transform 0.12s ease;
+}
+li[aria-expanded="false"] > .pr-tree-dir .pr-tree-chev {
+  transform: rotate(-90deg);
+}
+.pr-tree-name {
+  flex: 1 1 auto;
+}
+.pr-tree-counts {
+  display: inline-flex;
+  gap: 5px;
+  flex: none;
+  font-size: 11.5px;
+}
+.pr-tree-status {
+  display: inline-flex;
+  flex: none;
+}
+.pr-tree-status.is-add .icon {
+  color: var(--green);
+}
+.pr-tree-status.is-del .icon {
+  color: var(--red);
+}
+.pr-tree-status.is-ren .icon {
+  color: var(--blue);
+}
+.pr-tree-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+.pr-tree-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 69;
+  background: var(--backdrop);
+}
+.pr-tree-backdrop[hidden] {
+  display: none;
+}
+
+.pr-file {
+  scroll-margin-top: calc(var(--pr-bar, 49px) + 13px);
+}
+/* The box cuts its corners without being a scroller, so the head can stick to the page's. */
+.pr-file.gh-box {
+  overflow: clip;
+}
+.pr-file-head {
+  position: sticky;
+  top: var(--pr-bar, 49px);
+  z-index: 4;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+}
+.pr-file.is-collapsed .pr-file-head {
+  border-bottom: 0;
+}
+.pr-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pr-caret:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+.pr-caret:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.pr-caret .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.12s ease;
+}
+.pr-caret[aria-expanded="false"] .icon {
+  transform: rotate(-90deg);
+}
+.pr-path {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* A copy is read with the paths as plain text (prfile.js). */
+.pr-copying .pr-path,
+.pr-copying .pr-path * {
+  display: inline !important;
+}
+.pr-oldpath {
+  color: var(--muted);
+  font-weight: 400;
+}
+/* One line: the head's other parts keep their width and the path gives way, its folders first. A phone's head has two lines, the path in as many as it needs. */
+@media (min-width: 601px) {
+  .pr-file-head {
+    flex-wrap: nowrap;
+  }
+  .pr-file-head > :not(.pr-path, .gh-spacer) {
+    flex: none;
+  }
+  /* (So much more than the rest that what is beside them loses no fraction of a pixel, which would show as a cut.) */
+  .pr-file-head > .pr-path {
+    flex: 0 1000000 auto;
+  }
+  .pr-path {
+    display: flex;
+    min-width: 0;
+    white-space: pre;
+  }
+  /* The folders and names of a rename stand side by side: all folders give way before a name. */
+  .pr-path-one {
+    display: contents;
+  }
+  .pr-path-to {
+    flex: none;
+  }
+  .pr-dir,
+  .pr-base {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pr-dir {
+    flex: 0 1000000 auto;
+    min-width: 5ch;
+  }
+  /* Never gone: what has no width at all is left out of a copy. */
+  .pr-base {
+    flex: 0 1 auto;
+    min-width: 2ch;
+  }
+  /* A file of the top folder has no folder to keep room for. */
+  .pr-dir:empty {
+    display: none;
+  }
+  .pr-dir.is-short {
+    flex: none;
+    min-width: 0;
+  }
+  /* What gives way where the line is still too narrow (prfit.js). */
+  .pr-file-head[data-less] > .gh-diffstat,
+  .pr-file-head[data-less="3"] > .pr-file-counts {
+    display: none;
+  }
+  .pr-file-head:is([data-less="2"], [data-less="3"]) > .pr-file-status {
+    position: relative;
+    padding: 0 5px;
+  }
+  .pr-file-head:is([data-less="2"], [data-less="3"]) > .pr-file-status > .icon {
+    display: block;
+  }
+  /* Still there for a screen reader. */
+  .pr-file-head:is([data-less="2"], [data-less="3"]) .pr-kind-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Where even that is too wide, two lines: the path on the first, the rest on the second. */
+  .pr-file-head[data-wrap] {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  .pr-file-head[data-wrap] > .pr-path {
+    flex: 1 1 0;
+  }
+  /* The line is the path's: its folders give all their room before a name is cut. */
+  .pr-file-head[data-wrap] .pr-dir {
+    flex: 0 1000000 auto;
+    min-width: 0;
+  }
+  .pr-file-head[data-wrap] > .gh-spacer {
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
+  }
+  .pr-file-head[data-wrap] > :is(.pr-file-status, .pr-file-counts, .gh-diffstat) {
+    order: 2;
+  }
+  .pr-file-head[data-wrap] > .pr-viewed {
+    order: 3;
+    margin-left: auto;
+  }
+}
+
+/* The kind's icon stands for its words only where there is no room for them. */
+.pr-file-status > .icon {
+  display: none;
+}
+.pr-copy-path {
+  flex: none;
+}
+.pr-file-counts {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 12.5px;
+}
+/* A binary or mode-only file has no lines to count. */
+.pr-nolines {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pr-viewed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.pr-viewed:hover {
+  background: var(--hover-bg);
+}
+.pr-viewed input {
+  margin: 0;
+  --check-accent: var(--blue);
+  --check-accent-hover: var(--check-blue-hover-fill);
+  --check-accent-press: var(--check-blue-press-fill);
+  cursor: pointer;
+}
+.pr-viewed:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.pr-file.is-viewed .pr-path {
+  color: var(--muted);
+}
+.pr-file-body {
+  min-width: 0;
+}
+.pr-file-note {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.pr-file-secret {
+  color: var(--warn-fg);
+}
+.pr-file-large {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 13px;
+}
+.pr-file-large[hidden] {
+  display: none;
+}
+
+.pr-diff-scroll {
+  overflow: auto;
+  background: var(--card);
+}
+.pr-diff-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.pr-diff {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font: 12px/20px var(--mono);
+}
+.pr-diff td {
+  padding: 0;
+  vertical-align: top;
+}
+.pr-num {
+  width: 1%;
+  min-width: 52px;
+  padding: 0 10px !important;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+.pr-code {
+  padding: 0 10px !important;
+  white-space: pre;
+  color: var(--text);
+}
+.pr-sign {
+  display: inline-block;
+  width: 1.4ch;
+  color: var(--muted);
+  user-select: none;
+}
+.pr-hunk td {
+  padding: 4px 10px;
+  background: var(--diff-hunk-bg);
+  color: var(--accent-fg);
+}
+.pr-hunk-text {
+  white-space: pre;
+}
+.pr-l-add .pr-code {
+  background: var(--diff-add-bg);
+}
+.pr-l-add .pr-num {
+  background: var(--diff-add-num);
+  color: var(--diff-add-num-fg);
+}
+.pr-l-del .pr-code {
+  background: var(--diff-del-bg);
+}
+.pr-l-del .pr-num {
+  background: var(--diff-del-num);
+  color: var(--text-2);
+}
+.pr-l-add .pr-sign {
+  color: var(--diff-add-sign);
+}
+.pr-l-del .pr-sign {
+  color: var(--diff-del-sign, var(--md-caution));
+}
+.pr-word {
+  border-radius: 3px;
+}
+.pr-l-add .pr-word,
+.pr-c-add .pr-word {
+  background: var(--diff-add-word);
+}
+.pr-l-del .pr-word,
+.pr-c-del .pr-word {
+  background: var(--diff-del-word);
+}
+.pr-note-line {
+  color: var(--muted);
+  font-style: italic;
+}
+.pr-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.pr-split > .pr-diff-scroll + .pr-diff-scroll {
+  border-left: 1px solid var(--border-strong);
+}
+.pr-diff.is-split {
+  width: max-content;
+  min-width: 100%;
+}
+.pr-diff.is-split .pr-num {
+  width: 52px;
+  min-width: 52px;
+}
+.pr-c-add {
+  background: var(--diff-add-bg);
+}
+.pr-c-del {
+  background: var(--diff-del-bg);
+}
+td.pr-num.pr-c-add {
+  background: var(--diff-add-num);
+  color: var(--diff-add-num-fg);
+}
+td.pr-num.pr-c-del {
+  background: var(--diff-del-num);
+  color: var(--text-2);
+}
+/* The side that has no line: a quiet hatch, so an added file does not look lopsided. */
+.pr-c-empty {
+  background: repeating-linear-gradient(135deg, var(--inset-bg) 0 6px, var(--card) 6px 12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-back,
+  .pr-tree-dir,
+  .pr-tree-file,
+  .pr-tree-chev,
+  .pr-caret .icon {
+    transition: none;
+  }
+}
+
+/* Narrow widths: the tree is a drawer, rows wrap */
+
+@media (max-width: 800px) {
+  .pr-files-layout,
+  .pr-files.is-tree-off .pr-files-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pr-files.is-tree-off .pr-tree {
+    display: flex;
+  }
+  .pr-tree {
+    position: fixed;
+    z-index: 70;
+    top: var(--topbar-h);
+    bottom: 0;
+    left: 0;
+    width: min(86vw, 340px);
+    max-height: none;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 10px 32px var(--shadow-pop);
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+  }
+  .pr-files.is-drawer-open .pr-tree {
+    transform: none;
+  }
+  .pr-tree-close {
+    display: inline-flex;
+  }
+  .pr-tree-resize {
+    display: none;
+  }
+  .gh-seg[aria-label="Diff layout"] {
+    display: none;
+  }
+  /* The squares only picture the two numbers beside them: without them the bar is one line. */
+  .pr-files-summary .gh-diffstat {
+    display: none;
+  }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+  .pr-tree {
+    transition: none;
+  }
+}
+/* The bar lies over everything of the page, so the drawer begins under it; with
+   the rail shown it also stands beside the rail. Shut, it goes on past the rail
+   until none of it is in the window. */
+@media (min-width: 601px) and (max-width: 800px) {
+  .pr-tree {
+    left: var(--rail-w);
+    transform: translateX(calc(-105% - var(--rail-w)));
+  }
+}
+@media (max-width: 600px) {
+  .pr-row .gh-row-side {
+    max-width: none;
+    justify-content: flex-start;
+  }
+  .pr-row {
+    flex-wrap: wrap;
+  }
+  .pr-row .gh-row-main {
+    flex-basis: calc(100% - 40px);
+  }
+  .pr-row .gh-row-side {
+    flex-basis: 100%;
+    padding-left: 30px;
+  }
+  .pr-files-tools {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+  .pr-file-head .gh-spacer {
+    flex-basis: 100%;
+    height: 0;
+  }
+}
+
+/* Markdown: GitHub's markdown look */
+
+.markdown-body {
+  padding: 16px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.markdown-body > :first-child {
+  margin-top: 0 !important;
+}
+.markdown-body > :last-child {
+  margin-bottom: 0 !important;
+}
+.markdown-body p,
+.markdown-body blockquote,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body table,
+.markdown-body pre {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.markdown-body h1 {
+  padding-bottom: 0.3em;
+  font-size: 2em;
+  border-bottom: 1px solid var(--border-strong);
+}
+.markdown-body h2 {
+  padding-bottom: 0.3em;
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--border-strong);
+}
+.markdown-body h3 {
+  font-size: 1.25em;
+}
+.markdown-body h4 {
+  font-size: 1em;
+}
+.markdown-body h5 {
+  font-size: 0.875em;
+}
+.markdown-body h6 {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.markdown-body strong {
+  font-weight: 600;
+}
+.markdown-body a {
+  color: var(--accent-fg);
+  text-decoration: none;
+}
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+.markdown-body hr {
+  box-sizing: content-box;
+  height: 0.25em;
+  margin: 24px 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--border-strong);
+}
+.markdown-body blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 1em;
+  color: var(--muted);
+  border-left: 0.25em solid var(--border-hover);
+}
+.markdown-body blockquote > :first-child {
+  margin-top: 0;
+}
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
+}
+.markdown-body ul ul,
+.markdown-body ul ol,
+.markdown-body ol ol,
+.markdown-body ol ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.markdown-body ol ol,
+.markdown-body ul ol {
+  list-style-type: lower-roman;
+}
+.markdown-body ul ul ol,
+.markdown-body ul ol ol,
+.markdown-body ol ul ol,
+.markdown-body ol ol ol {
+  list-style-type: lower-alpha;
+}
+.markdown-body li + li {
+  margin-top: 0.25em;
+}
+.markdown-body li > p {
+  margin-top: 16px;
+}
+.markdown-body .task-list-item {
+  list-style-type: none;
+}
+.markdown-body .task-list-item + .task-list-item {
+  margin-top: 4px;
+}
+.markdown-body .task-list-item-checkbox {
+  margin: 0 0.2em 0.25em -1.4em;
+  vertical-align: middle;
+}
+.markdown-body .contains-task-list {
+  position: relative;
+}
+.markdown-body code {
+  margin: 0;
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  background: var(--meter-track);
+  font-family: var(--mono);
+  font-size: 85%;
+  white-space: break-spaces;
+}
+.markdown-body pre {
+  padding: 16px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--inset-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 85%;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+/* In the light theme the inset ground is the card's own: a block of code takes
+   the ground of code within a line. */
+[data-theme="light"] .markdown-body pre {
+  background: var(--meter-track);
+}
+.markdown-body pre code {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  font-size: 100%;
+  line-height: inherit;
+  white-space: pre;
+  word-break: normal;
+}
+.markdown-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-variant: tabular-nums;
+}
+.markdown-body table th {
+  font-weight: 600;
+}
+.markdown-body table th,
+.markdown-body table td {
+  padding: 6px 13px;
+  border: 1px solid var(--border-strong);
+}
+.markdown-body table tr {
+  background: var(--card);
+  border-top: 1px solid var(--border-strong);
+}
+.markdown-body table tr:nth-child(2n) {
+  background: var(--inset-bg);
+}
+.markdown-body .md-align-left {
+  text-align: left;
+}
+.markdown-body .md-align-center {
+  text-align: center;
+}
+.markdown-body .md-align-right {
+  text-align: right;
+}
+.markdown-body del {
+  color: inherit;
+}
+.markdown-body .md-image {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 0 0.5em;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 85%;
+  line-height: 1.7;
+  vertical-align: middle;
+}
+/* A tiny picture icon drawn with borders (no image is ever loaded). */
+.markdown-body .md-image::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-shadow: inset -3px -3px 0 -1.5px currentColor;
+}
+.markdown-body .md-cut {
+  color: var(--gold-text);
+  font-style: italic;
+}
+
+/* The pull request link in the sidebar and the header's state line */
+.pr-link {
+  font-weight: 600;
+}
+.pr-link-text {
+  overflow-wrap: anywhere;
+}
+.pr-state-line .pr-link,
+.pr-state-line .pr-link-text {
+  margin-left: 8px;
+}
+
+/* The list's one-row filter bar */
+
+.pr-bar {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.pr-bar [hidden] {
+  display: none !important;
+}
+.pr-bar .pr-search {
+  flex: 0 1 340px;
+  min-width: 120px;
+  width: auto;
+  transition: flex-basis 0.15s ease;
+}
+.pr-bar .pr-search.is-focus {
+  flex-basis: 440px;
+}
+.pr-chips {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow: hidden;
+}
+.pr-bar:not(.has-projects) .pr-chips,
+.pr-bar:not(.has-projects) .pr-menu2[data-menu="project"] {
+  display: none;
+}
+.pr-bar:not(.has-projects) .pr-search {
+  margin-right: auto;
+}
+.pr-chip {
+  flex: none;
+  max-width: 180px;
+}
+.pr-chip .gh-trunc {
+  min-width: 0;
+}
+.pr-pdot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pc);
+}
+:root[data-theme="light"] .pr-pdot {
+  background: var(--pc-light, var(--pc));
+}
+.pr-chipmore {
+  flex: none;
+}
+.pr-seg {
+  flex: none;
+}
+.pr-sort {
+  flex: none;
+}
+.pr-menu2 {
+  display: none;
+  flex: none;
+}
+.pr-bar.is-compact {
+  flex-wrap: nowrap;
+}
+.pr-bar.is-compact .pr-chips,
+.pr-bar.is-compact .pr-seg,
+.pr-bar.is-compact .pr-chipmore {
+  display: none !important;
+}
+.pr-bar.is-compact .pr-menu2 {
+  display: inline-block;
+}
+.pr-bar.is-compact:not(.has-projects) .pr-menu2[data-menu="project"] {
+  display: none;
+}
+.pr-bar.is-compact .pr-search {
+  flex: 1 1 80px;
+  min-width: 70px;
+}
+.pr-bar.is-compact .pr-search.is-focus {
+  flex-basis: 160px;
+}
+@media (max-width: 900px) {
+  .pr-bar .pr-search {
+    flex-basis: 260px;
+    min-width: 100px;
+  }
+  .pr-bar .pr-search.is-focus {
+    flex-basis: 340px;
+  }
+}
+.pr-conversation .gh-avatar {
+  position: relative;
+  overflow: hidden;
+}
+.pr-avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.pr-avatar-img[hidden] {
+  display: none;
+}

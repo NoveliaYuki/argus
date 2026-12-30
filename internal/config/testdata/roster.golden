@@ -1,0 +1,33 @@
+== ""
+added 0 note "the roster file DIR/r0.json has a problem (it is not a JSON object), so its bots are left out"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "[]"
+added 0 note "the roster file DIR/r1.json has a problem (it is not a JSON object), so its bots are left out"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "nonsense"
+added 0 note "the roster file DIR/r2.json has a problem (it is not a JSON object), so its bots are left out"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{}"
+added 0 note "the roster file DIR/r3.json has a problem (it is not a roster (it has no schema_version)), so its bots are left out"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{\"schema_version\":2}"
+added 0 note "the roster file DIR/r4.json has a problem (its schema_version is not 1), so its bots are left out"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{\"schema_version\":\"1\"}"
+added 0 note "the roster file DIR/r5.json has a problem (its schema_version is not 1), so its bots are left out"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{\"schema_version\":1}"
+added 0 note ""
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{\"schema_version\":1,\"bots\":7}"
+added 0 note ""
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{\"schema_version\":1,\"bots\":[1,{},{\"id\":\"../x\"},{\"id\":\"TOP\"},{\"id\":\"lead\",\"name\":\"Other\"}]}"
+added 0 note ""
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]
+== "{\"schema_version\":1,\"bots\":[{\"id\":\"w2\",\"parent\":\"w1\",\"name\":\"  Two\\u0007\\tspaces  \",\"role\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"side\":\"left\",\"folder\":\"../up\"},{\"id\":\"w1\",\"parent\":\"lead\",\"folder\":\"w-one\",\"side\":\"up\",\"model\":\"m\"},{\"id\":\"W1\"},{\"id\":\"g\",\"group\":\"lead\",\"description\":\"d\"},{\"id\":\"g2\",\"group\":\"w1\",\"parent\":\"nobody\"},{\"id\":\"g3\",\"group\":\"nobody\",\"parent\":\"top\",\"side\":\"right\",\"folder\":\"/abs\"},{\"id\":\"own\",\"project\":\"p\",\"part\":\"app\",\"side\":\"left\"},{\"id\":\"own2\",\"project\":\"p\",\"part\":\"app\"},{\"id\":\"solo1\",\"project\":\"solo\"},{\"id\":\"bad\",\"project\":\"p\",\"part\":\"nope\"},{\"id\":\"loop1\",\"parent\":\"loop2\"},{\"id\":\"loop2\",\"parent\":\"loop1\"},{\"id\":\"s…"
+added 14 note ""
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"w1","parent":"top","model":"m","project":"p","part":"web","folder":"w-one"},{"id":"g2","parent":"top","project":"p","part":"web"},{"id":"w2","name":"Two spaces","parent":"top","role":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…","project":"p","part":"web"},{"id":"g","parent":"top","description":"d","project":"p","part":"web"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"solo1","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"},{"id":"own","parent":"top","project":"p","part":"app"},{"id":"own2","parent":"top","project":"p","part":"app"},{"id":"g3","parent":"top","side":"right","folder":"/abs"},{"id":"bad","parent":"top"},{"id":"self","parent":"top"},{"id":"under","parent":"mate"},{"id":"cyc","parent":"under"},{"id":"loop1","parent":"top"},{"id":"loop2","parent":"top"}]
+== "{\"schema_version\":1,\"bots\":[{\"id\":\"r0\"},{\"id\":\"r1\"},{\"id\":\"r2\"},{\"id\":\"r3\"},{\"id\":\"r4\"},{\"id\":\"r5\"},{\"id\":\"r6\"},{\"id\":\"r7\"},{\"id\":\"r8\"},{\"id\":\"r9\"},{\"id\":\"r10\"},{\"id\":\"r11\"},{\"id\":\"r12\"},{\"id\":\"r13\"},{\"id\":\"r14\"},{\"id\":\"r15\"},{\"id\":\"r16\"},{\"id\":\"r17\"},{\"id\":\"r18\"},{\"id\":\"r19\"},{\"id\":\"r20\"},{\"id\":\"r21\"},{\"id\":\"r22\"},{\"id\":\"r23\"},{\"id\":\"r24\"},{\"id\":\"r25\"},{\"id\":\"r26\"},{\"id\":\"r27\"},{\"id\":\"r28\"},{\"id\":\"r29\"},{\"id\":\"r30\"},{\"id\":\"r31\"},{\"id\":\"r32\"},{\"id\":\"r33\"},{\"id\":\"r34\"},{\"id\":\"r35\"},{\"id\":\"r36\"},{\"id\":\"r37\"},{\"id\":\"r38\"},{\"id\":\"r39\"},{\"id\":\"r40\"},{\"id\":\"r41\"},{\"id\":\"r42\"},{\"id\":\"r43\"},{\"id\":\"r44\"},{\"id\":\"r45\"},{\"id\":\"r46\"},{\"id\":\"r47\"},{\"id\":\"r48\"},{\"id\":\"r49\"},{\"id\":\"r50\"},{\"id\":\"r51\"},{\"id\"…"
+added 0 note "the roster's bots could not be added to the setup (bots: has 505 bots; at most 500 are supported)"
+[{"id":"top","name":"Top"},{"id":"lead","parent":"top","project":"p","part":"web","side":"left"},{"id":"mate","parent":"top"},{"id":"lead2","parent":"top","project":"solo"},{"id":"lead3","parent":"top","project":"p","part":"app"}]

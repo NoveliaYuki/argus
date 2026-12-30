@@ -1,0 +1,44 @@
+# A job page and a task page that wait for their answer (held back 2.5 s here), dark and light: the page shows what it
+# knows at once and says it opens, and is whole when the answer is in. Pictures of both states. Run with
+# ../../scripts/scenarios.sh docs-wait.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+js try { localStorage.setItem('agent-monitor.theme', '"dark"'); } catch {} return location.reload(), 'dark';
+sleep 2
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+js window.__page = 'job/J-91'; return 'job';
+jsfile docs-wait.js
+sleep 0.6
+js return JSON.stringify({ head: !!document.querySelector('.dc .dc-head'), waiting: (document.querySelector('.dc .dc-loading') || {}).textContent, timeline: !!document.querySelector('.dc .dc-rail .dc-sec'), seen: window.__seen });
+shot job-waiting-dark
+wait 20 window.__seen.whole !== undefined
+js return JSON.stringify(window.__seen);
+shot job-whole-dark
+js window.__page = 'task/T-41'; return 'task';
+jsfile docs-wait.js
+sleep 0.6
+js return JSON.stringify({ head: !!document.querySelector('.dc .dc-head'), waiting: (document.querySelector('.dc .dc-loading') || {}).textContent, timeline: !!document.querySelector('.dc .dc-rail .dc-sec'), seen: window.__seen });
+shot task-waiting-dark
+wait 20 window.__seen.whole !== undefined
+js return JSON.stringify(window.__seen);
+shot task-whole-dark
+js location.hash = '#/agents'; try { localStorage.setItem('agent-monitor.theme', '"light"'); } catch {} return location.reload(), 'light';
+sleep 2
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+js window.__page = 'job/J-91'; return 'job';
+jsfile docs-wait.js
+sleep 0.6
+js return JSON.stringify({ head: !!document.querySelector('.dc .dc-head'), waiting: (document.querySelector('.dc .dc-loading') || {}).textContent, timeline: !!document.querySelector('.dc .dc-rail .dc-sec'), seen: window.__seen });
+shot job-waiting-light
+wait 20 window.__seen.whole !== undefined
+js return JSON.stringify(window.__seen);
+shot job-whole-light
+js window.__page = 'task/T-41'; return 'task';
+jsfile docs-wait.js
+sleep 0.6
+js return JSON.stringify({ head: !!document.querySelector('.dc .dc-head'), waiting: (document.querySelector('.dc .dc-loading') || {}).textContent, timeline: !!document.querySelector('.dc .dc-rail .dc-sec'), seen: window.__seen });
+shot task-waiting-light
+wait 20 window.__seen.whole !== undefined
+js return JSON.stringify(window.__seen);
+shot task-whole-light

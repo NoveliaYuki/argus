@@ -1,0 +1,16 @@
+{
+  "id": "00000000-0000-4000-8000-00000000b002",
+  "ok": true,
+  "result": {
+    "bot": "Lumen",
+    "chats": [
+      { "id": "ses-lumen-look", "title": "INVENTED suggestions", "lastActivityAt": 1772445540000,
+        "lastAsked": "INVENTED", "lastSaid": "INVENTED suggestion", "home": false, "homeOf": null, "self": false, "closed": false },
+      { "id": "ses-lumen-work", "title": "INVENTED task", "lastActivityAt": 1772431200000,
+        "lastAsked": "INVENTED", "lastSaid": "INVENTED finished", "home": false, "homeOf": null, "self": false, "closed": false },
+      { "id": "ses-lumen-home", "title": "Lumen", "lastActivityAt": 1772287200000,
+        "lastAsked": "Getting set up", "lastSaid": "INVENTED ready", "home": true, "homeOf": "owner", "self": false, "closed": false }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

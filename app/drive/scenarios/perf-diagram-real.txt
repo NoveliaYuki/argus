@@ -1,0 +1,10 @@
+# The diagram with real events: hover, clicks, documents, Back, drag, wheel and
+# pinch. Wants a server of the run's own with demo data.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile perf-lib.js
+jsfile perf-diagram-real.js
+play
+unseen
+quit

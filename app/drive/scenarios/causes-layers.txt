@@ -1,0 +1,17 @@
+# Two things that change the idle cost of the first page: each slime drawn on
+# a layer of its own (a trial stylesheet, not part of the page), and the
+# Professional look, which has no slimes.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 10
+js const s = document.createElement('style'); s.id = 'trial-layers'; s.textContent = '.ag-box svg, .logo-slot svg { will-change: transform; }'; document.head.append(s); return 1;
+sleep 3
+measure own-layers 20
+js document.getElementById('trial-layers').remove(); return 1;
+js (await import('/app/look.js')).setLook('professional'); return 1;
+sleep 5
+jsfile animations.js
+shot professional
+measure professional 20
+js (await import('/app/look.js')).setLook('slimes'); return 1;
+quit

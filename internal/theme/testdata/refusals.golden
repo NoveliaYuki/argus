@@ -1,0 +1,1391 @@
+## "css /* open"
+theme.css: line 1: a comment is not closed with */
+## "css .t-a { \\ }"
+theme.css: line 1: escapes (\) are not allowed in the stylesheet
+## "css .t-a { } \u00e9"
+theme.css: line 1: only plain ASCII characters are allowed outside comments
+## "css .t-a { } \x01"
+theme.css: line 1: control characters are not allowed in the stylesheet
+## "css .t-a { } \x7f"
+theme.css: line 1: control characters are not allowed in the stylesheet
+## "css <"
+theme.css: line 1: the character < is not allowed in the stylesheet
+## "css .t-a { opacity: 1 !important }"
+theme.css: line 1: !important (and any '!') is not allowed in the stylesheet
+## "css \".t-a\n"
+theme.css: line 1: a string must end on its line, without escapes
+## "css \"a\\\""
+theme.css: line 1: a string must end on its line, without escapes
+## "css \"\u00e9\""
+theme.css: line 1: a string may only hold plain ASCII characters
+## "css \"a\tb\""
+theme.css: line 1: a string may only hold plain ASCII characters
+## "css \"open"
+theme.css: line 1: a string is not closed
+## "css .t-a ; {}"
+theme.css: line 1: unexpected ";" in a selector
+## "css .t-a }"
+theme.css: line 1: unexpected "}" in a selector
+## "css .t-a"
+theme.css: line 1: the stylesheet ends inside a selector
+## "css @media (prefers-reduced-motion: reduce) { .t-a { }"
+theme.css: line 1: an @media block is not closed with }
+## "css }"
+theme.css: line 1: a } without its {
+## "css @media (prefers-reduced-motion: reduce) { @keyframes t-a {} }"
+theme.css: line 1: only style rules are allowed inside @media
+## "css @keyframes spin {}"
+theme.css: line 1: @keyframes needs a name of the pack, starting with "t-"
+## "css @keyframes {}"
+theme.css: line 1: @keyframes needs a name of the pack, starting with "t-"
+## "css @keyframes t-a ;"
+theme.css: line 1: @keyframes t-a needs a { block }
+## "css @keyframes t-a {"
+theme.css: line 1: @keyframes t-a is not closed with }
+## "css @keyframes t-a { from }"
+theme.css: line 1: unexpected "}" in a keyframe selector
+## "css @keyframes t-a { , from {} }"
+theme.css: line 1: an empty keyframe selector
+## "css @keyframes t-a { middle {} }"
+theme.css: line 1: a keyframe selector is from, to or a percentage, not "middle"
+## "css @keyframes t-a { from to {} }"
+theme.css: line 1: a keyframe selector is from, to or a percentage, not "to"
+## "css @keyframes t-a { 101% {} }"
+theme.css: line 1: a keyframe percentage is from 0% to 100%, not "101%"
+## "css @keyframes t-a { -1% {} }"
+theme.css: line 1: a keyframe percentage is from 0% to 100%, not "-1%"
+## "css @keyframes t-a { from 5% {} }"
+theme.css: line 1: a keyframe percentage is from 0% to 100%, not "5%"
+## "css @keyframes t-a { 5 {} }"
+theme.css: line 1: a keyframe selector is from, to or a percentage, not "5"
+## "css @keyframes t-a { from, {} }"
+theme.css: line 1: an empty keyframe selector
+## "css @keyframes t-a { {} }"
+theme.css: line 1: an empty keyframe selector
+## "css @keyframes t-a { from { color: red } }"
+theme.css: line 1: the property color is not allowed (allowed: transform, transform-origin, transform-box, opacity, fill, fill-opacity, stroke, stroke-opacity, stroke-width, stroke-dasharray, stroke-dashoffset, visibility, display, the animation and transition properties, and --t-... custom properties)
+## "css @property --x {}"
+theme.css: line 1: @property needs a custom property of the pack, starting with "--t-"
+## "css @property t-a {}"
+theme.css: line 1: @property needs a custom property of the pack, starting with "--t-"
+## "css @property --t-a ;"
+theme.css: line 1: @property --t-a needs a { block }
+## "css @property --t-a {"
+theme.css: line 1: a { block } is not closed with }
+## "css @property --t-a { }"
+theme.css: line 1: @property needs syntax and inherits
+## "css @property --t-a { syntax: \"<number>\"; syntax: \"*\" }"
+theme.css: line 1: @property names syntax twice
+## "css @property --t-a { syntax: \"<url>\" }"
+theme.css: line 1: @property syntax must be one of "<number>", "<integer>", "<length>", "<percentage>", "<length-percentage>", "<angle>", "<time>", "<color>" or "*"
+## "css @property --t-a { syntax: number }"
+theme.css: line 1: @property syntax must be one of "<number>", "<integer>", "<length>", "<percentage>", "<length-percentage>", "<angle>", "<time>", "<color>" or "*"
+## "css @property --t-a { inherits: yes }"
+theme.css: line 1: @property inherits must be true or false
+## "css @property --t-a { inherits: \"true\" }"
+theme.css: line 1: @property inherits must be true or false
+## "css @property --t-a { color: red }"
+theme.css: line 1: @property may only say syntax, inherits and initial-value, not color
+## "css @property --t-a { initial-value: }"
+theme.css: line 1: initial-value has no value
+## "css @media screen {}"
+theme.css: line 1: @media may only ask (prefers-reduced-motion: reduce) or (prefers-reduced-motion: no-preference)
+## "css @media (prefers-reduced-motion: reduce) ;"
+theme.css: line 1: unexpected ";" in an @media rule
+## "css @media (prefers-reduced-motion: reduce)"
+theme.css: line 1: the stylesheet ends inside an @media rule
+## "css @import \"x.css\";"
+theme.css: line 1: @import is not allowed; a pack has one stylesheet
+## "css @font-face {}"
+theme.css: line 1: @font-face is not allowed (allowed: @keyframes t-..., @property --t-..., @media (prefers-reduced-motion: ...))
+## "css @ x {}"
+theme.css: line 1: "@" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css .t-a {"
+theme.css: line 1: a { block } is not closed with }
+## "css .t-a { opacity: 1"
+theme.css: line 1: a { block } is not closed with }
+## "css .t-a { 5: 1 }"
+theme.css: line 1: expected a property name, not "5"
+## "css .t-a { opacity 1 }"
+theme.css: line 1: opacity needs a ':' and a value
+## "css .t-a { opacity: { } }"
+theme.css: line 1: a { inside the value of opacity (nested rules are not allowed)
+## "css .t-a { color: red }"
+theme.css: line 1: the property color is not allowed (allowed: transform, transform-origin, transform-box, opacity, fill, fill-opacity, stroke, stroke-opacity, stroke-width, stroke-dasharray, stroke-dashoffset, visibility, display, the animation and transition properties, and --t-... custom properties)
+## "css .t-a { opacity: }"
+theme.css: line 1: opacity has no value
+## "css .t-a { display: block }"
+theme.css: line 1: display may only be none or inline
+## "css .t-a { fill: expression }"
+theme.css: line 1: fill: "expression" is not allowed
+## "css .t-a { fill: JavaScript }"
+theme.css: line 1: fill: "JavaScript" is not allowed
+## "css .t-a { opacity: 2vw }"
+theme.css: line 1: opacity: the unit of "2vw" is not allowed (px, em, rem, deg, rad, grad, turn, s, ms)
+## "css .t-a { fill: #12 }"
+theme.css: line 1: fill: #12 is not a colour like #4fd1c5
+## "css .t-a { fill: = }"
+theme.css: line 1: fill: the character "=" is not allowed in a value
+## "css .t-a { opacity: calc(1 }"
+theme.css: line 1: a { block } is not closed with }
+## "css .t-a { fill: url(x) }"
+theme.css: line 1: fill: the function url() is not allowed
+## "css .t-a { fill: var(--x) }"
+theme.css: line 1: fill: var() may only use --t-..., --m-..., --project or one of the page's colour tokens (--bg, --bg-main, --panel, --card, --card-hover, --border, --border-strong, --connector, --text, --text-2, --muted, --faint, --gold, --orange, --green, --blue, --sky, --red, --violet, --idle, --focus, --slime-body, --slime-outline, --slime-shadow, --slime-z, --star-core, --star-glow)
+## "css .t-a { fill: var() }"
+theme.css: line 1: fill: var() may only use --t-..., --m-..., --project or one of the page's colour tokens (--bg, --bg-main, --panel, --card, --card-hover, --border, --border-strong, --connector, --text, --text-2, --muted, --faint, --gold, --orange, --green, --blue, --sky, --red, --violet, --idle, --focus, --slime-body, --slime-outline, --slime-shadow, --slime-z, --star-core, --star-glow)
+## "css .t-a { fill: var(1) }"
+theme.css: line 1: fill: var() may only use --t-..., --m-..., --project or one of the page's colour tokens (--bg, --bg-main, --panel, --card, --card-hover, --border, --border-strong, --connector, --text, --text-2, --muted, --faint, --gold, --orange, --green, --blue, --sky, --red, --violet, --idle, --focus, --slime-body, --slime-outline, --slime-shadow, --slime-z, --star-core, --star-glow)
+## "css .t-a { fill: \"red\" }"
+theme.css: line 1: fill: "red" is not allowed in a value
+## "css .t-a { fill: @x }"
+theme.css: line 1: fill: "x" is not allowed in a value
+## "css .t-a { fill: [a] }"
+theme.css: line 1: fill: "[" is not allowed in a value
+## "css .t-a { fill: a:b }"
+theme.css: line 1: fill: ":" is not allowed in a value
+## "css .t-a { fill: rgb(1,=,2) }"
+theme.css: line 1: fill: the character "=" is not allowed in a value
+## "css {}"
+theme.css: line 1: an empty selector
+## "css .t-a, {}"
+theme.css: line 1: an empty selector
+## "css , .t-a {}"
+theme.css: line 1: an empty selector
+## "css .t-a > {}"
+theme.css: line 1: a selector ends with a combinator
+## "css .mascot {}"
+theme.css: line 1: the selector ".mascot" must end with an element of the pack: its last part needs a class starting with "t-"
+## "css .t-a .mascot {}"
+theme.css: line 1: the selector ".t-a .mascot" must end with an element of the pack: its last part needs a class starting with "t-"
+## "css . {}"
+theme.css: line 1: a '.' must be followed by a class name
+## "css .5 {}"
+theme.css: line 1: ".5" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css .other {}"
+theme.css: line 1: the class .other is neither the pack's (t-...) nor one of the slime's hooks
+## "css .t-a[data-mood {}"
+theme.css: line 1: unexpected "{" in a selector
+## "css .t-a: {}"
+theme.css: line 1: a ':' must be followed by a pseudo-class
+## "css .t-a:nth-child(2 {}"
+theme.css: line 1: unexpected "{" in a selector
+## "css .t-a:nth-child(x) {}"
+theme.css: line 1: :nth-child() takes odd, even or a formula like 2n+1
+## "css .t-a:not(:not(.t-b)) {}"
+theme.css: line 1: :not() cannot hold another :not()
+## "css .t-a:not(.t-b .t-c) {}"
+theme.css: line 1: :not() may only hold simple selectors, without combinators
+## "css .t-a:not() {}"
+theme.css: line 1: an empty part in a selector
+## "css .t-a:not(.t-b {}"
+theme.css: line 1: unexpected "{" in a selector
+## "css .t-a:hover {}"
+theme.css: line 1: the pseudo-class :hover is not allowed (allowed: :root, :not(), :first-child, :last-child, :nth-child())
+## "css .t-a::before {}"
+theme.css: line 1: the pseudo-class :: is not allowed (allowed: :root, :not(), :first-child, :last-child, :nth-child())
+## "css div {}"
+theme.css: line 1: "div" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css #id.t-a {}"
+theme.css: line 1: "id" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css * {}"
+theme.css: line 1: "*" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css > .t-a {}"
+theme.css: line 1: an empty part in a selector
+## "css .t-a > > .t-b {}"
+theme.css: line 1: an empty part in a selector
+## "css .t-a[] {}"
+theme.css: line 1: an attribute selector needs a name
+## "css .t-a[=x] {}"
+theme.css: line 1: an attribute selector needs a name
+## "css .t-a[href] {}"
+theme.css: line 1: the attribute [href] is not one of the slime's hooks
+## "css .t-a[data-mood~=x] {}"
+theme.css: line 1: an attribute selector is [name] or [name="value"]
+## "css .t-a[data-mood=1] {}"
+theme.css: line 1: an attribute selector is [name] or [name="value"]
+## "css .t-a[data-mood=\"A\"] {}"
+theme.css: line 1: the value "A" of [data-mood] is not allowed
+## "css .t-a[data-theme=\"blue\"] {}"
+theme.css: line 1: the value "blue" of [data-theme] is not allowed
+## "css .t-a[data-switch-lamp=\"maybe\"] {}"
+theme.css: line 1: the value "maybe" of [data-switch-lamp] is not allowed
+## "css .t-a[data-mood=happy x] {}"
+theme.css: line 1: an attribute selector is [name] or [name="value"]
+## "css /* a\nb */\n\n<"
+theme.css: line 4: the character < is not allowed in the stylesheet
+## "css .t-a[x) {}"
+theme.css: line 1: a [ is not closed
+## "css .t-a:nth-child(2] {}"
+theme.css: line 1: :nth-child( is not closed
+## "css .t-a { opacity: calc(1] }"
+theme.css: line 1: opacity: a ( is not closed
+## "css .t-a { opacity: (1] }"
+theme.css: line 1: opacity: a ( is not closed
+## "css #a.mascot:not([data-mood=\"x\"]) 5% {}"
+theme.css: line 1: "a" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css .mascot:nth-child(2n+1) @x {}"
+theme.css: line 1: "x" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css .mascot \"a\" {}"
+theme.css: line 1: "a" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+## "css \ufeff/* c */\n@keyframes t-k { from, TO { opacity: 0 } 50.5% { transform: translate(1px, -2.5e+1px) rot... (492 bytes)"
+@keyframes t-k {
+  from, to { opacity: 0; }
+  50.5% { transform: translate(1px, -2.5e+1px) rotate(+.5turn); }
+}
+@property --t-p { syntax: "<number>"; inherits: false; initial-value: 1E2; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="dark"] .m-away > .t-a:not(.t-b, [data-mood], :first-child):nth-child(2n+1) ~ .t-c + .t-d, .t-e { fill: var(--bg); stroke: #ABCDEF; opacity: calc((1 + 2) * 3 / 4 - var(--m-x)); display: none; --t-y: max(1em,2rem) 50%; }
+}
+
+## "svg !\xff"
+a.svg: is not UTF-8 text
+## "svg !<svg>&amp;</svg>"
+a.svg: line 1: uses a character reference or an entity (&...;); write the characters themselves
+## "svg !<svg><![CDATA[x]]></svg>"
+a.svg: line 1: CDATA sections are not allowed in a drawing
+## "svg !<svg"
+a.svg: line 1: is not well-formed XML (unexpected EOF)
+## "svg !"
+a.svg: has no <svg> element
+## "svg !<!-- nothing -->"
+a.svg: has no <svg> element
+## "svg <path></g>"
+a.svg: line 1: is not well-formed XML (element <path> closed by </g>)
+## "svg <?php x ?>"
+a.svg: line 1: processing instructions (<?php ...?>) are not allowed in a drawing
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 120... (133 bytes)"
+a.svg: line 1: processing instructions (<?xml ...?>) are not allowed in a drawing
+## "svg <!DOCTYPE x>"
+a.svg: line 1: declarations like <!DOCTYPE> and <!ENTITY> are not allowed in a drawing
+## "svg words"
+a.svg: line 1: text is not allowed in a drawing; it may only hold shapes
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 120... (223 bytes)"
+a.svg: line 1: has more than one root element; everything belongs inside the one <svg>
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 120... (116 bytes)"
+a.svg: line 1: has more than one root element; everything belongs inside the one <svg>
+## "svg <x:g xmlns:x=\"urn:x\"/>"
+a.svg: line 1: <urn:x:g> is not an SVG element; other namespaces are not allowed in a drawing
+## "svg <script/>"
+a.svg: line 1: <script> is not allowed in a drawing (allowed: g, defs, path, circle, ellipse, rect, line, polyline, polygon, linearGradient, radialGradient, stop, clipPath, mask, use)
+## "svg <text/>"
+a.svg: line 1: <text> is not allowed in a drawing (allowed: g, defs, path, circle, ellipse, rect, line, polyline, polygon, linearGradient, radialGradient, stop, clipPath, mask, use)
+## "svg <svg/>"
+a.svg: line 1: <svg> is not allowed in a drawing (allowed: g, defs, path, circle, ellipse, rect, line, polyline, polygon, linearGradient, radialGradient, stop, clipPath, mask, use)
+## "svg <q:g/>"
+a.svg: line 1: <q:g> is not an SVG element; other namespaces are not allowed in a drawing
+## "svg <g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/><g/>... (16004 bytes)"
+a.svg: line 1: has more than 4000 elements
+## "svg <g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><g><... (231 bytes)"
+a.svg: line 1: nests elements more than 32 deep
+## "svg <g  a0=\"\" a1=\"\" a2=\"\" a3=\"\" a4=\"\" a5=\"\" a6=\"\" a7=\"\" a8=\"\" a9=\"\" a10=\"\" a11=\"\" a12=\"\" a13=\"\" a14=\"\" a... (450 bytes)"
+a.svg: line 1: <g> has more than 64 attributes
+## "svg <g id=\"a\"/><g id=\"a\"/>"
+a.svg: line 1: the id "a" is already used on line 1
+## "svg <use href=\"#gone\"/>"
+a.svg: line 1: refers to #gone, which is not an id of this drawing; a drawing may only refer to its own elements
+## "svg <g fill=\"url(#gone)\"/>"
+a.svg: line 1: refers to #gone, which is not an id of this drawing; a drawing may only refer to its own elements
+## "svg <g mask=\"url(#gone)\"/>"
+a.svg: line 1: refers to #gone, which is not an id of this drawing; a drawing may only refer to its own elements
+## "svg <g id=\"a\"><use href=\"#a\"/></g>"
+a.svg: line 1: <use> refers to #a, which holds a <use> itself (or is the <use>'s own ancestor); a <use> may only repeat plain shapes
+## "svg <g id=\"a\"><use href=\"#b\"/></g><g id=\"b\"><g><use href=\"#c\"/></g></g><g id=\"c\"/>"
+a.svg: line 1: <use> refers to #b, which holds a <use> itself (or is the <use>'s own ancestor); a <use> may only repeat plain shapes
+## "svg <use id=\"u\" href=\"#u\"/>"
+a.svg: line 1: <use> refers to #u, which holds a <use> itself (or is the <use>'s own ancestor); a <use> may only repeat plain shapes
+## "svg !<g/>"
+a.svg: line 1: the root element is <g>; it must be <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+## "svg !<svg viewBox=\"0 0 120 120\"/>"
+a.svg: line 1: the root element is <svg>; it must be <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+## "svg !<svg xmlns=\"urn:x\" viewBox=\"0 0 120 120\"/>"
+a.svg: line 1: the root element is <urn:x:svg>; it must be <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+## "svg !<s:svg xmlns:s=\"urn:x\"/>"
+a.svg: line 1: the root element is <urn:x:svg>; it must be <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns=\"urn:x\" viewBox=\"0 0 120 120\"/>"
+a.svg: line 1: the root element is <urn:x:svg>; it must be <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:x=\"urn:x\" viewBox=\"0 0 120 120\"/>"
+a.svg: line 1: the root <svg> declares the namespace xmlns:x; other namespaces are not allowed in a drawing
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"urn:x\" viewBox=\"0 0 120 120\"/>"
+a.svg: line 1: the root <svg> declares the namespace xmlns:xlink; other namespaces are not allowed in a drawing
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"/>"
+a.svg: line 1: the root <svg> has viewBox="0 0 24 24"; every drawing is made in the slime's own box, viewBox="0 0 120 120"
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"a=b\"/>"
+a.svg: line 1: the root <svg>'s width "a=b" must be a plain number
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" onload=\"x\"/>"
+a.svg: line 1: the root <svg> may only carry xmlns, viewBox, width, height and version, not onload; put it on a <g> inside
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" xml:space=\"preserve\"/>"
+a.svg: line 1: the root <svg> may only carry xmlns, viewBox, width, height and version, not xml:space; put it on a <g> inside
+## "svg !<svg xmlns=\"http://www.w3.org/2000/svg\"/>"
+a.svg: line 1: the root <svg> needs viewBox="0 0 120 120"
+## "svg <g xmlns:x=\"urn:x\"/>"
+a.svg: line 1: <g> declares the namespace xmlns:x; other namespaces are not allowed in a drawing
+## "svg <g xml:space=\"preserve\"/>"
+a.svg: line 1: the attribute xml:space on <g> is from another namespace; it is not allowed in a drawing
+## "svg <g xmlns:y=\"urn:y\" y:a=\"1\"/>"
+a.svg: line 1: <g> declares the namespace xmlns:y; other namespaces are not allowed in a drawing
+## "svg <g href=\"#a\"/>"
+a.svg: line 1: href is only allowed on <use> and gradients, not on <g>
+## "svg <path xlink:href=\"#a\"/>"
+a.svg: line 1: xlink:href is only allowed on <use> and gradients, not on <path>
+## "svg <g onclick=\"x\"/>"
+a.svg: line 1: event attributes like onclick are not allowed in a drawing
+## "svg <g OnLoad=\"x\"/>"
+a.svg: line 1: event attributes like OnLoad are not allowed in a drawing
+## "svg <g style=\"x\"/>"
+a.svg: line 1: style attributes are not allowed in a drawing; use attributes like fill="..." or the pack's stylesheet
+## "svg <g data-x=\"1\"/>"
+a.svg: line 1: data-x is not one of the engine's markers (data-hit, data-radius, data-spin, data-follow, data-flies)
+## "svg <g zoom=\"1\"/>"
+a.svg: line 1: the attribute zoom is not allowed in a drawing
+## "svg <g x=\"a(1)\"/>"
+a.svg: line 1: x="a(1)" is not allowed: it may only hold numbers, units, keywords, spaces and commas
+## "svg <g transform=\"url(x)\"/>"
+a.svg: line 1: transform="url(x)" is not allowed: a transform may only use matrix, translate, scale, rotate, skewX and skewY with numbers
+## "svg <g fill=\"url(http://x)\"/>"
+a.svg: line 1: fill="url(http://x)" is not allowed: give a colour, none, url(#id) of this drawing or var(--project)
+## "svg <g stroke=\"var(--x)\"/>"
+a.svg: line 1: stroke="var(--x)" is not allowed: give a colour, none, url(#id) of this drawing or var(--project)
+## "svg <g stop-color=\"url(#a)\"/>"
+a.svg: line 1: stop-color="url(#a)" is not allowed: give a colour or var(--project)
+## "svg <g color=\"var(--project)\"/>"
+a.svg: line 1: color="var(--project)" is not allowed: give a colour
+## "svg <g clip-path=\"x\"/>"
+a.svg: line 1: clip-path="x" is not allowed: give none or url(#id) of an element of this drawing
+## "svg <g id=\"1a\"/>"
+a.svg: line 1: id="1a" is not allowed: an id starts with a letter or '_' and holds letters, digits, '_', '.' and '-' (at most 64)
+## "svg <g class=\"\"/>"
+a.svg: line 1: class="" is not allowed: give one to 16 classes of the pack
+## "svg <g class=\"t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a \"/>"
+a.svg: line 1: class="t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t-a t..." is not allowed: give one to 16 classes of the pack
+## "svg <g class=\"t-a other\"/>"
+a.svg: line 1: the class "other" is not allowed: the pack's classes start with "t-" (letters, digits, '_' and '-')
+## "svg <use href=\"http://x\"/>"
+a.svg: line 1: href="http://x" is not allowed: it may only refer to an element of this drawing, as "#id"
+## "svg <use xlink:href=\"#1\"/>"
+a.svg: line 1: xlink:href="#1" is not allowed: it may only refer to an element of this drawing, as "#id"
+## "svg <g data-hit=\"yes\"/>"
+a.svg: line 1: data-hit="yes" is not allowed: data-hit can only be "no"
+## "svg <g data-radius=\"0\"/>"
+a.svg: line 1: data-radius="0" is not allowed: data-radius is a number above 0, at most 500
+## "svg <g data-radius=\"501\"/>"
+a.svg: line 1: data-radius="501" is not allowed: data-radius is a number above 0, at most 500
+## "svg <g data-radius=\"1e2\"/>"
+a.svg: line 1: data-radius="1e2" is not allowed: data-radius is a number above 0, at most 500
+## "svg <g data-spin=\"a b\"/>"
+a.svg: line 1: data-spin="a b" is not allowed: a marker's value may be empty or a short word
+## "svg <g x=\"======================================================================\"/>"
+a.svg: line 1: x="=========================================================..." is not allowed: it may only hold numbers, units, keywords, spaces and commas
+## "svg !<svg xmlns=\"urn:x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"/>"
+a.svg: line 1: the root <svg> declares the namespace "urn:x"; only "http://www.w3.org/2000/svg" is allowed
+## "svg <xlink:a/>"
+a.svg: line 1: <xlink:a> is not an SVG element; other namespaces are not allowed in a drawing
+## "svg <xml:a/>"
+a.svg: line 1: <xml:a> is not an SVG element; other namespaces are not allowed in a drawing
+## "svg <q:g xmlns:q=\"http://x/y\"/>"
+a.svg: line 1: <g> is not an SVG element; other namespaces are not allowed in a drawing
+## "svg !<?xml version=\"1.0\" encoding=\"latin1\"?><svg/>"
+a.svg: line 1: is not well-formed XML (xml: encoding "latin1" declared but Decoder.CharsetReader is nil)
+## "svg !\ufeff<?xml version=\"1.0\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/199... (586 bytes)"
+accepted <defs><linearGradient id="g"><stop stop-color="var(--project)" offset="0"/></linearGradient></defs><... (337 bytes)
+## "theme items.hat.kind=null"
+theme.json: items.hat.kind: is null; give text or leave the field out
+[files 1]
+## "theme items=null"
+theme.json: items: is null; give an object or leave the field out
+[files 1]
+## "theme items=1"
+theme.json: items: should be an object {...}, not the number 1
+[files 1]
+## "theme items=[]"
+theme.json: items: should be an object {...}, not a list
+[files 1]
+## "theme items.hat=null"
+theme.json: items.hat: is null; give an object or leave the field out
+[files 1]
+## "theme items.hat.parts={}"
+theme.json: items.hat.parts: should be a list [...], not an object
+[files 1]
+## "theme items.hat.parts=\"a\""
+theme.json: items.hat.parts: should be a list [...], not the text "a"
+[files 1]
+## "theme looks=true"
+theme.json: looks: should be an object {...}, not true
+[files 1]
+## "theme aliases=[]"
+theme.json: aliases: should be an object {...}, not a list
+[files 1]
+## "theme aliases.cap=1"
+theme.json: aliases.cap: should be text in quotes, not the number 1
+[files 1]
+## "theme nmae=\"x\""
+theme.json: unknown field "nmae" (did you mean "name"?)
+[files 1]
+## "theme Name=\"x\""
+theme.json: unknown field "Name" (did you mean "name"?)
+[files 1]
+## "theme items.hat.partz=1"
+theme.json: items.hat: unknown field "partz" (did you mean "parts"?)
+[files 1]
+## "theme zzzzzzzzz=1"
+theme.json: unknown field "zzzzzzzzz"
+[files 1]
+## "theme format"
+theme.json: format: is missing
+[files 1]
+## "theme name"
+theme.json: name: is missing
+[files 1]
+## "theme items"
+theme.json: items: is missing
+[files 1]
+## "theme logo"
+theme.json: logo: is missing
+[files 1]
+## "theme logo.item"
+theme.json: logo.item: is missing
+[files 1]
+## "theme items.moth.spring.damping"
+theme.json: items.moth.spring.damping: is missing
+[files 1]
+## "theme items.hat.kind=1"
+theme.json: items.hat.kind: should be text in quotes, not the number 1
+[files 1]
+## "theme name=true"
+theme.json: name: should be text in quotes, not true
+[files 1]
+## "theme items.hat.parts.0.bob=\"x\""
+theme.json: items.hat.parts[0].bob: should be true or false, not the text "x"
+[files 1]
+## "theme items.wheel.parts.1.orbit.max=1.5"
+theme.json: items.wheel.parts[1].orbit.max: should be a small whole number, not 1.5
+[files 1]
+## "theme items.wheel.parts.1.orbit.max=2000000"
+theme.json: items.wheel.parts[1].orbit.max: should be a small whole number, not 2000000
+[files 1]
+## "theme items.wheel.parts.1.orbit.max=\"2\""
+theme.json: items.wheel.parts[1].orbit.max: should be a whole number, not the text "2"
+[files 1]
+## "theme items.hat.parts.0.rise=\"1\""
+theme.json: items.hat.parts[0].rise: should be a number, not the text "1"
+[files 1]
+## "theme items.hat.parts.0.rise=1e999"
+theme.json: items.hat.parts[0].rise: should be a number, not 1e999
+[files 1]
+## "theme items.hat.parts.0.pictures={}"
+theme.json: items.hat.parts[0].pictures.frame: is missing
+theme.json: items.hat.parts[0].pictures.size: is missing
+theme.json: items.hat.parts[0].pictures.at: is missing
+theme.json: items.hat.parts[0].pictures.fps: is missing
+theme.json: items.hat.parts[0].pictures.clips: is missing
+[files 1]
+## "theme name={}"
+theme.json: name: should be text in quotes, not an object
+[files 1]
+## "theme logo.act=[null]"
+theme.json: logo.act[0]: is null; give a number or leave the field out
+[files 1]
+## "theme format=\"other/1\""
+theme.json: format: is "other/1"; this program reads "agent-monitor-theme/1"
+[files 6]
+## "theme name=\" \""
+theme.json: name: is empty
+[files 6]
+## "theme name=\"a\\nb\""
+theme.json: name: must be one line
+[files 6]
+## "theme name=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\""
+theme.json: name: is 61 characters long; keep it to 60
+[files 6]
+## "theme about=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (309 bytes)"
+theme.json: about: is 301 characters long; keep it to 300
+[files 6]
+## "theme stylesheet=\"a.txt\""
+theme.json: stylesheet: "a.txt" must end in .css
+[files 6]
+## "theme stylesheet=\"../a.css\""
+theme.json: stylesheet: "../a.css" must not use ".."; name a file inside the pack
+[files 6]
+## "theme stylesheet=\"gone.css\""
+theme.json: stylesheet: "gone.css" is not in the pack
+[files 7]
+## "theme projectColor=\"red\""
+theme.json: projectColor: "red" must be a colour like "#8b949e"
+[files 6]
+## "theme items={}"
+theme.json: items: is empty; a pack needs at least the logo's item
+theme.json: aliases.cap: "hat" is not an item of the pack
+theme.json: looks.roles[0].item: "hat" is not an item of the pack
+theme.json: looks.top: "hat" is not an item of the pack
+theme.json: looks.top: "moth" is not an item of the pack
+theme.json: looks.emblems[0]: "hat" is not an item of the pack
+theme.json: looks.emblems[1]: "moth" is not an item of the pack
+theme.json: logo.item: "badge" is not an item of the pack
+[files 4]
+## "theme items.Bad={\"kind\":\"worn\",\"parts\":[{\"drawing\":\"logo.svg\"}]}"
+theme.json: items: "Bad" must start with a lower-case letter and hold only lower-case letters, digits and '-' (at most 40)
+[files 6]
+## "theme items.none={\"kind\":\"worn\",\"parts\":[{\"drawing\":\"logo.svg\"}]}"
+theme.json: items: "none" is reserved (it means no item)
+[files 6]
+## "theme aliases.hat=\"moth\""
+theme.json: aliases.hat: is the name of an item; an alias must be another name
+[files 6]
+## "theme aliases.cap=\"gone\""
+theme.json: aliases.cap: "gone" is not an item of the pack
+[files 6]
+## "theme aliases.Cap=\"hat\""
+theme.json: aliases: "Cap" must start with a lower-case letter and hold only lower-case letters, digits and '-' (at most 40)
+[files 6]
+## "theme logo=null"
+theme.json: logo: is null; give an object or leave the field out
+[files 1]
+## "theme looks.roles.0.words=[]"
+theme.json: looks.roles[0].words: needs 1 to 20 role words
+[files 6]
+## "theme looks.roles.0.words=[\"A b\"]"
+theme.json: looks.roles[0].words[0]: "A b" must be a lower-case word (letters, digits and '-')
+[files 6]
+## "theme looks.roles.0.item=\"gone\""
+theme.json: looks.roles[0].item: "gone" is not an item of the pack
+[files 6]
+## "theme looks.markers=[{\"words\":[\"a\"],\"item\":\"gone\"}]"
+theme.json: looks.markers[0].item: "gone" is not an item of the pack
+[files 6]
+## "theme looks.top=\"gone\""
+theme.json: looks.top: "gone" is not an item of the pack
+[files 6]
+## "theme looks.top=\"a+b+c+d\""
+theme.json: looks.top: "a+b+c+d" combines 4 items; at most 3 are allowed
+[files 6]
+## "theme looks.top=\"hat+\""
+theme.json: looks.top: "hat+" has an empty name next to a "+"
+[files 6]
+## "theme looks.top=\"hat+hat\""
+theme.json: looks.top: "hat+hat" names "hat" twice
+[files 6]
+## "theme looks.emblems=[\"hat\",\"moth\",\"gone\",\"hat\"]"
+theme.json: looks.emblems[2]: "gone" is not an item of the pack
+theme.json: looks.emblems[3]: "hat" is listed twice
+[files 6]
+## "theme looks.designs={\"No\":\"hat\"}"
+theme.json: looks.designs.No: the design key must be a lower-case word (letters, digits and '-')
+[files 6]
+## "theme looks.designs.north=\"badge\""
+theme.json: looks.designs.north: "badge" is not one of looks.emblems
+[files 6]
+## "theme looks.designs.north=\"hat+hat\""
+theme.json: looks.designs.north: "hat+hat" names "hat" twice
+[files 6]
+## "theme items.hat.label=\"a\\tb\""
+theme.json: items.hat.label: must be one line
+[files 6]
+## "theme items.hat.kind=\"x\""
+theme.json: items.hat.kind: is "x"; it must be "worn", "held", "ground", "companion" or "independent"
+[files 6]
+## "theme items.hat.parts=[]"
+theme.json: items.hat.parts: needs 1 to 8 parts
+[files 6]
+## "theme items.hat.parts=[{},{},{},{},{},{},{},{},{}]"
+theme.json: items.hat.parts: needs 1 to 8 parts
+theme.json: items.hat.parts[0]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[1]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[2]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[3]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[4]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[5]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[6]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[7]: needs a drawing (or an orbit, or pictures)
+theme.json: items.hat.parts[8]: needs a drawing (or an orbit, or pictures)
+[files 6]
+## "theme items.hat.parts.0={\"drawing\":\"logo.svg\",\"orbit\":{\"cx\":1,\"cy\":1,\"r\":2,\"dot\":\"logo.svg\"}}"
+theme.json: items.hat.parts[0]: has both a drawing and an orbit; give one of them
+[files 6]
+## "theme items.hat.parts.0={}"
+theme.json: items.hat.parts[0]: needs a drawing (or an orbit, or pictures)
+[files 6]
+## "theme items.hat.parts.0.drawing=\"a.png\""
+theme.json: items.hat.parts[0].drawing: "a.png" must end in .svg
+[files 6]
+## "theme items.hat.parts.0.drawing=\"gone.svg\""
+theme.json: items.hat.parts[0].drawing: "gone.svg" is not in the pack
+[files 7]
+## "theme items.hat.parts.0.drawing=\"@default/x.svg\""
+theme.json: items.hat.parts[0].drawing: "@default/x.svg" is not a drawing of the built-in pack this one extends
+[files 6]
+## "theme items.hat.parts.0.layer=\"top\""
+theme.json: items.hat.parts[0].layer: is "top"; it must be "front" or "back"
+[files 6]
+## "theme items.moth.parts.0.bob=true"
+theme.json: items.moth.parts[0].bob: is only for worn and held items
+[files 6]
+## "theme items.hat.parts.0.rise=101"
+theme.json: items.hat.parts[0].rise: is 101; it must be from 0 to 100
+[files 6]
+## "theme items.wheel.parts.1.states={\"happy\":\"logo.svg\"}"
+theme.json: items.wheel.parts[1].states: is only for a part with a drawing
+[files 6]
+## "theme items.wheel.parts.1.still={\"odd\":\"logo.svg\"}"
+theme.json: items.wheel.parts[1].still: is only for a part with a drawing
+theme.json: items.wheel.parts[1].still: "odd" is not a state (working, waiting, sleeping, calm, happy, click, hover)
+[files 6]
+## "theme items.moth.parts.0.states.odd=\"logo.svg\""
+theme.json: items.moth.parts[0].states: "odd" is not a state (working, waiting, sleeping, calm, happy, click, hover)
+[files 6]
+## "theme items.hat.place={\"anchor\":[1],\"at\":[1,2,3],\"scale\":9}"
+theme.json: items.hat.place.anchor: must be a point [x, y] (2 numbers), not 1 numbers
+theme.json: items.hat.place.at: must be a point [x, y] (2 numbers), not 3 numbers
+theme.json: items.hat.place.scale: is 9; it must be from 0.1 to 4
+[files 6]
+## "theme items.hat.place.at=[1001,-1001]"
+theme.json: items.hat.place.at[0]: is 1001; it must be from -1000 to 1000
+theme.json: items.hat.place.at[1]: is -1001; it must be from -1000 to 1000
+[files 6]
+## "theme items.hat.body=\"x\""
+theme.json: items.hat.body: is "x"; it must be "flat" or "round"
+[files 6]
+## "theme items.hat.spring={\"anchor\":[1,1],\"frequency\":0,\"damping\":3,\"keepAbove\":{\"lowest\":2000,\"gap\":61}}"
+theme.json: items.hat.spring: is only for companions ("kind": "companion")
+theme.json: items.hat.spring.frequency: is 0; it must be from 0.2 to 10
+theme.json: items.hat.spring.damping: is 3; it must be from 0.05 to 2
+theme.json: items.hat.spring.keepAbove.lowest: is 2000; it must be from -1000 to 1000
+theme.json: items.hat.spring.keepAbove.gap: is 61; it must be from 0 to 60
+[files 6]
+## "theme items.moth.spring"
+theme.json: items.moth.spring: is missing; a companion follows the body on a spring of its own
+[files 6]
+## "theme items.moth.spring.anchor=[1]"
+theme.json: items.moth.spring.anchor: must be a point [x, y] (2 numbers), not 1 numbers
+[files 6]
+## "theme items.hat.float={\"period\":0,\"delay\":61,\"easing\":\"bounce\",\"path\":[]}"
+theme.json: items.hat.float: is only for companions and independent items
+theme.json: items.hat.float.period: is 0; it must be from 0.5 to 60
+theme.json: items.hat.float.delay: is 61; it must be from -60 to 60
+theme.json: items.hat.float.easing: "bounce" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+theme.json: items.hat.float.path: needs 1 to 32 points
+[files 6]
+## "theme items.moth.float.path=[{\"at\":0.9,\"x\":61,\"y\":-61},{\"at\":0.1,\"x\":0,\"y\":0},{\"at\":2,\"x\":0,\"y\":0}]"
+theme.json: items.moth.float.path[0].x: is 61; it must be from -60 to 60
+theme.json: items.moth.float.path[0].y: is -61; it must be from -60 to 60
+theme.json: items.moth.float.path[1].at: must not be before the point above it
+theme.json: items.moth.float.path[2].at: is 2; it must be from 0 to 1
+[files 6]
+## "theme items.moth.float.easing=\"cubic-bezier(2,0,1,1)\""
+theme.json: items.moth.float.easing: "cubic-bezier(2,0,1,1)" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+[files 6]
+## "theme items.moth.float.easing=\"steps(0)\""
+theme.json: items.moth.float.easing: "steps(0)" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+[files 6]
+## "theme items.wheel.spin={\"origin\":[1],\"period\":0,\"speeds\":{\"odd\":1,\"calm\":21},\"hover\":21,\"ramp\":11}"
+theme.json: items.wheel.spin.origin: must be a point [x, y] (2 numbers), not 1 numbers
+theme.json: items.wheel.spin.period: is 0; it must be from 0.2 to 120
+theme.json: items.wheel.spin.speeds.calm: is 21; it must be from 0 to 20
+theme.json: items.wheel.spin.speeds: "odd" is not a state with a speed (working, waiting, sleeping, calm, happy)
+theme.json: items.wheel.spin.hover: is 21; it must be from 0 to 20
+theme.json: items.wheel.spin.ramp: is 11; it must be from 0 to 10
+[files 6]
+## "theme items.wheel.follow={\"range\":21,\"reach\":0}"
+theme.json: items.wheel.follow.range: is 21; it must be from 0 to 20
+theme.json: items.wheel.follow.reach: is 0; it must be from 0.1 to 20
+[files 6]
+## "theme items.wheel.flash={}"
+theme.json: items.wheel.flash: needs approve, sendBack or both
+[files 6]
+## "theme items.wheel.flash.approve={\"ms\":1,\"animate\":[{\"target\":\"x\",\"ms\":0,\"easing\":\"no\",\"delay\":-1,\"keyframe... (108 bytes)"
+theme.json: items.wheel.flash.approve.ms: is 1; it must be from 100 to 5000
+theme.json: items.wheel.flash.approve.animate[0].target: "x" must be a class of the pack, starting with "t-"
+theme.json: items.wheel.flash.approve.animate[0].ms: is 0; it must be from 1 to 10000
+theme.json: items.wheel.flash.approve.animate[0].easing: "no" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+theme.json: items.wheel.flash.approve.animate[0].delay: is -1; it must be from 0 to 10000
+theme.json: items.wheel.flash.approve.animate[0].keyframes: needs 1 to 32 keyframes
+[files 6]
+## "theme items.wheel.flash.sendBack={\"ms\":500,\"animate\":[{\"target\":\"t-rim\",\"ms\":1,\"keyframes\":[{}]},{\"target\"... (780 bytes)"
+theme.json: items.wheel.flash.sendBack.animate: has more than 16 animations
+[files 6]
+## "theme items.wheel.brighten.animate.0.keyframes=[{\"offset\":2,\"opacity\":-1,\"transform\":\"skew(1deg)\"}]"
+theme.json: items.wheel.brighten.animate[0].keyframes[0].offset: is 2; it must be from 0 to 1
+theme.json: items.wheel.brighten.animate[0].keyframes[0].opacity: is -1; it must be from 0 to 1
+theme.json: items.wheel.brighten.animate[0].keyframes[0].transform: "skew(1deg)" is not a transform this program accepts (a list of translate(Xpx, Ypx), translateX(Xpx), translateY(Ypx), rotate(Ndeg), scale(N), scale(N, N), scaleX(N), scaleY(N))
+[files 6]
+## "theme items.wheel.brighten.animate.0.keyframes=[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{... (141 bytes)"
+theme.json: items.wheel.brighten.animate[0].keyframes: needs 1 to 32 keyframes
+[files 6]
+## "theme items.hat.brighten={\"ms\":500}"
+theme.json: items.hat.brighten: brightens an orbit dot; the item has no part with an orbit
+[files 6]
+## "theme items.moth.states={\"odd\":{\"vars\":{}},\"calm\":{\"vars\":{}},\"happy\":{\"vars\":{\"x\":1,\"--t-a\":10001}}}"
+theme.json: items.moth.states.calm.vars: needs 1 to 32 custom properties
+theme.json: items.moth.states.happy.vars.--t-a: is 10001; it must be from -10000 to 10000
+theme.json: items.moth.states.happy.vars: "x" must be a custom property of the pack, starting with "--t-"
+theme.json: items.moth.states: "odd" is not a state (working, waiting, sleeping, calm, happy, click, hover)
+[files 6]
+## "theme items.wheel.parts.1.orbit={\"cx\":1001,\"cy\":-1001,\"r\":0,\"squash\":0,\"turn\":601,\"max\":13,\"dot\":\"a\",\"trai... (151 bytes)"
+theme.json: items.wheel.parts[1].orbit.cx: is 1001; it must be from -1000 to 1000
+theme.json: items.wheel.parts[1].orbit.cy: is -1001; it must be from -1000 to 1000
+theme.json: items.wheel.parts[1].orbit.r: is 0; it must be from 1 to 200
+theme.json: items.wheel.parts[1].orbit.squash: is 0; it must be from 0.05 to 1
+theme.json: items.wheel.parts[1].orbit.turn: is 601; it must be from 0 to 600
+theme.json: items.wheel.parts[1].orbit.max: is 13; it must be from 1 to 12
+theme.json: items.wheel.parts[1].orbit.dot: "a" must end in .svg
+theme.json: items.wheel.parts[1].orbit.trail[0].behind: is 361; it must be from 0 to 360
+theme.json: items.wheel.parts[1].orbit.trail[0].drawing: "b" must end in .svg
+theme.json: items.wheel.parts[1].orbit.sample[0]: "red" must be a colour like "#4fd1c5"
+[files 6]
+## "theme items.wheel.parts.1.orbit.trail=[{\"behind\":1,\"drawing\":\"logo.svg\"},{\"behind\":1,\"drawing\":\"logo.svg\"}... (339 bytes)"
+theme.json: items.wheel.parts[1].orbit.trail: has more than 8 drawings
+[files 6]
+## "theme items.wheel.parts.1.orbit.sample=[\"#fff\",\"#fff\",\"#fff\",\"#fff\",\"#fff\",\"#fff\",\"#fff\",\"#fff\",\"#fff\",\"#f... (125 bytes)"
+theme.json: items.wheel.parts[1].orbit.sample: has more than 12 colours
+[files 6]
+## "theme items.wheel.jump={\"lift\":1,\"ms\":100,\"climb\":[],\"hover\":[0.2,0.3,0.4,0.5,0.6,0.7,0.75]}"
+theme.json: items.wheel.jump.lift: is 1; it must be from 1.05 to 3
+theme.json: items.wheel.jump.ms: is 100; it must be from 1300 to 4000
+theme.json: items.wheel.jump.climb: needs 1 to 5 moments (fractions of ms) for the beats on the way up
+theme.json: items.wheel.jump.hover: has at most 6 moments
+theme.json: items.wheel.jump.hover[1]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.hover[2]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.hover[3]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.hover[4]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.hover[5]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.hover[6]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.ms: leaves less than 1600 ms after the last beat for the glide down and the landing
+[files 6]
+## "theme items.wheel.jump={\"lift\":2,\"ms\":1500,\"climb\":[0.11,0.12,0.9],\"hover\":[0.7]}"
+theme.json: items.wheel.jump.climb[0]: comes before the crouch is over (the first beat is at least 200 ms in)
+theme.json: items.wheel.jump.climb[1]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.climb[2]: is 0.9; it must be from 0.1 to 0.75
+theme.json: items.wheel.jump.hover[0]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+theme.json: items.wheel.jump.ms: leaves less than 1600 ms after the last beat for the glide down and the landing
+[files 6]
+## "theme items.wheel.jump.climb=[0.1,0.2,0.3,0.4,0.5,0.6]"
+theme.json: items.wheel.jump.climb: needs 1 to 5 moments (fractions of ms) for the beats on the way up
+theme.json: items.wheel.jump.hover[0]: is less than 150 ms after the beat before it (beats are listed in order, climb then hover)
+[files 6]
+## "theme items.hat.parts.0.roams=true"
+theme.json: items.hat.parts[0].roams: is only for the parts of an item that declares roam
+[files 6]
+## "theme items.hat.roam={\"center\":[1],\"radius\":1,\"zone\":{\"left\":4,\"right\":7,\"above\":4,\"below\":4}}"
+theme.json: items.hat.roam: is only for independent items ("kind": "independent")
+theme.json: items.hat.roam: needs a part with "roams": true: the parts marked so fly, the others stay where they are
+theme.json: items.hat.roam.center: must be a point [x, y] (2 numbers), not 1 numbers
+theme.json: items.hat.roam.radius: is 1; it must be from 2 to 300
+theme.json: items.hat.roam.zone.left: is 4; it must be from 0 to 3
+theme.json: items.hat.roam.zone.right: is 7; it must be from 0 to 6
+theme.json: items.hat.roam.zone.above: is 4; it must be from 0 to 3
+theme.json: items.hat.roam.zone.below: is 4; it must be from 0 to 3
+[files 6]
+## "theme items.wheel.roam={\"center\":[1,1],\"radius\":301,\"zone\":{\"left\":1,\"right\":1,\"above\":1,\"below\":1},\"away\"... (215 bytes)"
+theme.json: items.wheel.roam.radius: is 301; it must be from 2 to 300
+theme.json: items.wheel.roam.away: is 0; it must be from 0.1 to 1.5
+theme.json: items.wheel.roam.linger: is 21; it must be from 0 to 20
+theme.json: items.wheel.roam.shrink: is 0; it must be from 0.1 to 1
+theme.json: items.wheel.roam.launch: is 4; it must be from 0 to 3
+theme.json: items.wheel.roam.land: is 4; it must be from 0 to 3
+theme.json: items.wheel.roam.layer: must be "tree"
+theme.json: items.wheel.roam.layer: needs the roaming part to be made of pictures (it is drawn outside its slime, where a stylesheet cannot reach it)
+theme.json: items.wheel.roam.face: must be "left" or "right"
+theme.json: items.wheel.roam.speed: must be [least, most] (2 numbers)
+theme.json: items.wheel.roam.pause[1]: is 11; it must be from 0 to 10
+theme.json: items.wheel.roam.when: "calm" is not a state it can roam in (working, click)
+[files 6]
+## "theme items.wheel.roam.layer=\"tree\""
+theme.json: items.wheel.roam.layer: needs the roaming part to be made of pictures (it is drawn outside its slime, where a stylesheet cannot reach it)
+[files 6]
+## "theme items.wheel.roam.speed=[2,1]"
+theme.json: items.wheel.roam.speed: has its least above its most
+[files 6]
+## "theme logo.item=\"\""
+theme.json: logo.item: is empty; name the logo's item
+[files 6]
+## "theme logo.item=\"gone\""
+theme.json: logo.item: "gone" is not an item of the pack
+[files 6]
+## "theme logo.act=[1]"
+theme.json: logo.act: must be a point [x, y] (2 numbers), not 1 numbers
+[files 6]
+## "theme logo.outfits.snow={\"label\":\"x\"}"
+theme.json: logo.outfits: "snow" is not an outfit (night, rain, cloudy, sunny)
+[files 6]
+## "theme logo.outfits.night.label=\"\""
+theme.json: logo.outfits.night.label: is empty
+[files 6]
+## "theme logo.outfits.night.worn.0.name=\"A\""
+theme.json: logo.outfits.night.worn[0].name: "A" must start with a lower-case letter and hold only lower-case letters, digits and '-' (at most 40)
+[files 6]
+## "theme logo.outfits.night.worn.0.name=\"lamp\""
+theme.json: logo.outfits.night.worn[1].name: "lamp" is used twice in this outfit
+[files 6]
+## "theme logo.outfits.night.worn.0={\"name\":\"cap\",\"drawing\":\"x\",\"origin\":[1],\"plainDrop\":101,\"when\":\"on\"}"
+theme.json: logo.outfits.night.worn[0].drawing: "x" must end in .svg
+theme.json: logo.outfits.night.worn[0].origin: must be a point [x, y] (2 numbers), not 1 numbers
+theme.json: logo.outfits.night.worn[0].plainDrop: is 101; it must be from -100 to 100
+theme.json: logo.outfits.night.worn[0].when: needs switch, the prop whose switch it follows
+[files 6]
+## "theme logo.outfits.night.worn.1.switch=\"cup\""
+theme.json: logo.outfits.night.worn[1].switch: "cup" is not a prop with "switch": true
+[files 6]
+## "theme logo.outfits.night.worn.1.when=\"up\""
+theme.json: logo.outfits.night.worn[1].when: must be "on" or "off"
+[files 6]
+## "theme logo.outfits.night.worn=[{\"name\":\"a\",\"drawing\":\"logo.svg\",\"origin\":[1,1]},{\"name\":\"a\",\"drawing\":\"log... (858 bytes)"
+theme.json: logo.outfits.night.worn: has more than 16 parts
+theme.json: logo.outfits.night.worn[1].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[2].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[3].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[4].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[5].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[6].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[7].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[8].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[9].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[10].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[11].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[12].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[13].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[14].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[15].name: "a" is used twice in this outfit
+theme.json: logo.outfits.night.worn[16].name: "a" is used twice in this outfit
+[files 6]
+## "theme logo.effects.0={\"name\":\"A\",\"layer\":\"x\",\"drawing\":\"x\",\"origin\":[1]}"
+theme.json: logo.effects[0].name: "A" must start with a lower-case letter and hold only lower-case letters, digits and '-' (at most 40)
+theme.json: logo.effects[0].layer: must be "worn" or "props"
+theme.json: logo.effects[0].drawing: "x" must end in .svg
+theme.json: logo.effects[0].origin: must be a point [x, y] (2 numbers), not 1 numbers
+[files 6]
+## "theme logo.effects=[{\"name\":\"a\",\"layer\":\"worn\",\"drawing\":\"logo.svg\",\"origin\":[1,1]},{\"name\":\"a\",\"layer\":\"w... (1102 bytes)"
+theme.json: logo.effects: has more than 16 effects
+theme.json: logo.effects[1].name: "a" is used twice
+theme.json: logo.effects[2].name: "a" is used twice
+theme.json: logo.effects[3].name: "a" is used twice
+theme.json: logo.effects[4].name: "a" is used twice
+theme.json: logo.effects[5].name: "a" is used twice
+theme.json: logo.effects[6].name: "a" is used twice
+theme.json: logo.effects[7].name: "a" is used twice
+theme.json: logo.effects[8].name: "a" is used twice
+theme.json: logo.effects[9].name: "a" is used twice
+theme.json: logo.effects[10].name: "a" is used twice
+theme.json: logo.effects[11].name: "a" is used twice
+theme.json: logo.effects[12].name: "a" is used twice
+theme.json: logo.effects[13].name: "a" is used twice
+theme.json: logo.effects[14].name: "a" is used twice
+theme.json: logo.effects[15].name: "a" is used twice
+theme.json: logo.effects[16].name: "a" is used twice
+[files 6]
+## "theme logo.props.Bad={\"outfit\":\"gone\",\"part\":\"x\",\"tip\":\"\",\"hit\":[1]}"
+theme.json: logo.props: "Bad" must start with a lower-case letter and hold only lower-case letters, digits and '-' (at most 40)
+theme.json: logo.props.Bad.outfit: "gone" is not an outfit of logo.outfits
+theme.json: logo.props.Bad.tip: is empty
+theme.json: logo.props.Bad.hit: must be 4 numbers, not 1
+[files 6]
+## "theme logo.props.lamp.part=\"lamp\""
+theme.json: logo.props.lamp.part: "lamp" is not one of the props of outfit "night"
+[files 6]
+## "theme logo.props.lamp.part=\"gone\""
+theme.json: logo.props.lamp.part: "gone" is not one of the props of outfit "night"
+[files 6]
+## "theme logo.props.lamp.tip=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... (174 bytes)"
+theme.json: logo.props.lamp.tip: is 121 characters long; keep it to 120
+theme.json: logo.props.lamp.tipOff: must be one line
+[files 6]
+## "theme logo.props.lamp.switch=false"
+theme.json: logo.outfits.night.worn[1].switch: "lamp" is not a prop with "switch": true
+theme.json: logo.props.lamp.tipOff: is only for a prop with "switch": true
+theme.json: logo.props.lamp.initial: is only for a prop with "switch": true
+theme.json: logo.props.lamp.hitOff: is only for a prop with "switch": true
+[files 6]
+## "theme logo.props.lamp.hit=[1,1,0,0]; logo.props.lamp.hitOff=[1,1,5,0]"
+theme.json: logo.props.lamp.hit: needs a width and a height above 0: [x, y, width, height]
+theme.json: logo.props.lamp.hitOff: needs a width and a height above 0: [x, y, width, height]
+[files 6]
+## "theme logo.props.lamp.initial=\"up\""
+theme.json: logo.props.lamp.initial: must be "on" or "off"
+[files 6]
+## "theme logo.props.lamp.hitShape=[[1]]"
+theme.json: logo.props.lamp.hitShape: needs 3 to 64 points [x, y]
+theme.json: logo.props.lamp.hitShape[0]: must be a point [x, y] (2 numbers), not 1 numbers
+[files 6]
+## "theme logo.props.lamp.hover={\"transform\":\"x\",\"origin\":[1]}"
+theme.json: logo.props.lamp.hover.transform: "x" is not a transform this program accepts
+theme.json: logo.props.lamp.hover.origin: must be a point [x, y] (2 numbers), not 1 numbers
+[files 6]
+## "theme logo.props.lamp.ms=1"
+theme.json: logo.props.lamp.ms: is 1; it must be from 50 to 5000
+[files 6]
+## "theme logo.props.cup.ms"
+theme.json: logo.props.cup.ms: is missing; say how long the click takes
+theme.json: logo.props.cup.ms: is missing; say how long the click takes (at least until the drink is back at its place)
+[files 6]
+## "theme logo.props.lamp.origins={\"x\":[1]}"
+theme.json: logo.props.lamp.origins: "x" must be a class of the pack, starting with "t-"
+theme.json: logo.props.lamp.origins.x: must be a point [x, y] (2 numbers), not 1 numbers
+[files 6]
+## "theme logo.props.lamp.steps=[{\"target\":\"x\",\"at\":-1,\"ms\":0,\"easing\":\"no\",\"keyframes\":[]}]"
+theme.json: logo.props.lamp.steps[0].target: "x" must be a class of the pack, starting with "t-"
+theme.json: logo.props.lamp.steps[0].at: is -1; it must be from 0 to 5000
+theme.json: logo.props.lamp.steps[0].ms: is 0; it must be from 1 to 5000
+theme.json: logo.props.lamp.steps[0].easing: "no" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+theme.json: logo.props.lamp.steps[0].keyframes: needs 1 to 32 keyframes
+[files 6]
+## "theme logo.props.lamp.steps=[{\"target\":\"t-tea\",\"at\":1,\"ms\":1,\"keyframes\":[{}]},{\"target\":\"t-tea\",\"at\":1,\"m... (873 bytes)"
+theme.json: logo.props.lamp.steps: has more than 16 steps
+[files 6]
+## "theme logo.props.lamp.still=\"x\""
+theme.json: logo.props.lamp.still: "x" must be a class of the pack, starting with "t-"
+[files 6]
+## "theme logo.props.cup.drink={\"carry\":\"x\",\"touch\":[1],\"turn\":91,\"at\":-1,\"reach\":1,\"hold\":1,\"back\":1,\"lift\":4... (126 bytes)"
+theme.json: logo.props.cup.drink.carry: "x" must be a class of the pack, starting with "t-"
+theme.json: logo.props.cup.drink.touch: must be a point [x, y] (2 numbers), not 1 numbers
+theme.json: logo.props.cup.drink.turn: is 91; it must be from -90 to 90
+theme.json: logo.props.cup.drink.at: is -1; it must be from 0 to 5000
+theme.json: logo.props.cup.drink.reach: is 1; it must be from 200 to 3000
+theme.json: logo.props.cup.drink.hold: is 1; it must be from 200 to 5000
+theme.json: logo.props.cup.drink.back: is 1; it must be from 100 to 3000
+theme.json: logo.props.cup.drink.lift: is 41; it must be from 0 to 40
+theme.json: logo.props.cup.drink.lean: is 11; it must be from 0 to 10
+theme.json: logo.props.cup.drink.easing: "no" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+[files 6]
+## "theme logo.props.cup.drink.swallows=[1,500,600,900,2000]"
+theme.json: logo.props.cup.drink.swallows: has more than 4 swallows
+theme.json: logo.props.cup.drink.swallows[0]: is 1; a swallow (240 ms) happens while the drink touches the mouth, from 350 to 810 ms
+theme.json: logo.props.cup.drink.swallows[2]: is 600; swallows come one after the other, at least 240 ms apart and in order (the one before is at 500)
+theme.json: logo.props.cup.drink.swallows[3]: is 900; a swallow (240 ms) happens while the drink touches the mouth, from 350 to 810 ms
+theme.json: logo.props.cup.drink.swallows[4]: is 2000; a swallow (240 ms) happens while the drink touches the mouth, from 350 to 810 ms
+[files 6]
+## "theme logo.props.cup.ms=1000"
+theme.json: logo.props.cup.ms: is 1000; the drink is back at its place only at 1400 ms (at + reach + hold + back), so the click must last at least that long
+[files 6]
+## "theme logo.transitions={\"sunny\":{\"ms\":500},\"sunny>sunny\":{\"ms\":500},\"sunny>snow\":{\"ms\":500}}"
+theme.json: logo.transitions: "sunny" must be "<from>><to>" with two different outfits of night, rain, cloudy, sunny and none, like "sunny>rain"
+theme.json: logo.transitions: "sunny>snow" must be "<from>><to>" with two different outfits of night, rain, cloudy, sunny and none, like "sunny>rain"
+theme.json: logo.transitions: "sunny>sunny" must be "<from>><to>" with two different outfits of night, rain, cloudy, sunny and none, like "sunny>rain"
+[files 6]
+## "theme logo.transitions.sunny>night={\"name\":\"a\\nb\",\"ms\":99,\"face\":100,\"steps\":[{\"part\":\"x\",\"at\":100,\"ms\":0,... (383 bytes)"
+theme.json: logo.transitions.sunny>night.name: must be one line
+theme.json: logo.transitions.sunny>night.ms: is 99; it must be from 100 to 5000
+theme.json: logo.transitions.sunny>night.face: is 100; it must be from 0 to 99
+theme.json: logo.transitions.sunny>night.steps[0].part: "x" must be "act", "fx.<effect>" or "<outfit>.<part>"
+theme.json: logo.transitions.sunny>night.steps[0].at: is 100; it must be from 0 to 99
+theme.json: logo.transitions.sunny>night.steps[0].ms: is 0; it must be from 1 to 5000
+theme.json: logo.transitions.sunny>night.steps[0].easing: "no" is not an easing (use linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier(...) or steps(...))
+theme.json: logo.transitions.sunny>night.steps[0].keyframes: needs 1 to 32 keyframes
+theme.json: logo.transitions.sunny>night.steps[1].part: "gone" is not an effect of logo.effects
+theme.json: logo.transitions.sunny>night.steps[2].part: "rain.coat" is not part of the outfit this transition leaves (sunny) or comes to (night)
+theme.json: logo.transitions.sunny>night.steps[3].part: "gone" is not a part of outfit "night"
+[files 6]
+## "theme logo.transitions.sunny>night.steps=[{\"part\":\"sunny.cup\",\"at\":1400,\"ms\":1,\"keyframes\":[{}]},{\"part\":\"... (1851 bytes)"
+theme.json: logo.transitions.sunny>night.steps: has more than 32 steps
+[files 6]
+## "theme logo.transitions.sunny>night.drink.prop=\"gone\""
+theme.json: logo.transitions.sunny>night.drink.prop: "gone" is not a prop of logo.props
+[files 6]
+## "theme logo.transitions.sunny>night.drink.prop=\"lamp\""
+theme.json: logo.transitions.sunny>night.drink.prop: the prop "lamp" has no drink
+[files 6]
+## "theme logo.transitions.rain>night={\"ms\":1600,\"drink\":{\"prop\":\"cup\",\"at\":0}}"
+theme.json: logo.transitions.rain>night.drink.prop: the prop "cup" belongs to outfit "sunny", not to the outfit this transition leaves (rain) or comes to (night)
+[files 6]
+## "theme logo.transitions.sunny>night.drink.at=900"
+theme.json: logo.transitions.sunny>night.drink.at: is 900; the drink of "cup" leaves the mouth only at 1950 ms, after the transition (1600 ms) has ended
+theme.json: logo.transitions.sunny>night.steps[0]: moves sunny.cup from 1400 to 1600 ms, while the drink of "cup" is on its way to the mouth or at it (900 to 1950 ms); keep it still then
+[files 6]
+## "theme logo.transitions.sunny>night.drink.at=-1"
+theme.json: logo.transitions.sunny>night.drink.at: is -1; it must be from 0 to 1600
+[files 6]
+## "theme logo.transitions.sunny>night.steps.0={\"part\":\"act\",\"at\":100,\"ms\":200,\"keyframes\":[{}]}"
+theme.json: logo.transitions.sunny>night.steps[0]: moves act from 100 to 300 ms, while the drink of "cup" is on its way to the mouth or at it (0 to 1050 ms); keep it still then
+theme.json: logo.transitions.sunny>night.drink: the scene has no step for sunny.cup; give it one that takes it away once the drink has left the mouth (or brings it before)
+[files 6]
+## "theme items.hat.spin={\"origin\":[1,1],\"period\":1}; items.hat.follow={\"range\":1}"
+theme.json: items.hat.spin: turns the elements marked data-spin, but no drawing of this item marks one
+theme.json: items.hat.follow: measures from the element marked data-follow, but no drawing of this item marks one
+[files 6]
+## "theme items.wheel.flash.approve.animate.0.target=\"t-gone\"; items.wheel.flash.sendBack.animate=[{\"target\":\"... (181 bytes)"
+theme.json: items.wheel.flash.approve.animate[0].target: no drawing of this item has the class "t-gone"
+theme.json: items.wheel.flash.sendBack.animate[0].target: no drawing of this item has the class "t-gone"
+theme.json: items.wheel.brighten.animate[0].target: no drawing of this item has the class "t-gone"
+[files 6]
+## "theme logo.props.cup.steps.0.target=\"t-gone\"; logo.props.cup.origins={\"t-gone\":[1,1]}; logo.props.cup.drin... (116 bytes)"
+theme.json: logo.props.cup.steps[0].target: the drawing of part "cup" has no class "t-gone"
+theme.json: logo.props.cup.origins: the drawing of part "cup" has no class "t-gone"
+theme.json: logo.props.cup.drink.carry: the drawing of part "cup" has no class "t-gone"
+[files 6]
+## "theme items.hat.kind=true"
+theme.json: items.hat.kind: should be text in quotes, not true
+[files 1]
+## "theme items.hat.parts=null"
+theme.json: items.hat.parts: is null; give a list or leave the field out
+[files 1]
+## "theme items.hat.label=null"
+theme.json: items.hat.label: is null; give text or leave the field out
+[files 1]
+## "theme items.hat.parts.0.bob=null"
+theme.json: items.hat.parts[0].bob: is null; give true or false or leave the field out
+[files 1]
+## "theme items.hat.parts.0.rise=null"
+theme.json: items.hat.parts[0].rise: is null; give a number or leave the field out
+[files 1]
+## "theme items.hat.parts.0={\"drawing\":\"logo.svg\",\"pictures\":{\"fps\":8,\"frame\":[1,1],\"size\":[1,1],\"at\":[1,1],\"c... (110 bytes)"
+theme.json: items.hat.parts[0]: has pictures and also a drawing or an orbit; give one of them
+theme.json: items.hat.parts[0].pictures.clips: needs 1 to 12 clips
+[files 6]
+## "theme logo.props.lamp.hover.transform=\"\""
+theme.json: logo.props.lamp.hover.transform: "" is not a transform this program accepts
+[files 6]
+## "theme logo.props.lamp.hover.transform=\"rotate(1deg) rotate(1deg) rotate(1deg) rotate(1deg) rotate(1deg) ro... (554 bytes)"
+theme.json: logo.props.lamp.hover.transform: "rotate(1deg) rotate(1deg) rotate(1deg) rotate(1deg) rotat..." is not a transform this program accepts
+[files 6]
+## "theme logo.props.gone={\"outfit\":\"rain\",\"part\":\"x\",\"tip\":\"t\",\"hit\":[1,1,1,1]}"
+theme.json: logo.props.gone.outfit: "rain" is not an outfit of logo.outfits
+[files 6]
+## "theme extends=\"nope\""
+theme.json: extends: "nope" is not a built-in pack; choose one of: default, example
+[files 6]
+## "theme extends=\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\""
+theme.json: extends: "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..." is not a built-in pack; choose one of: default, example
+[files 6]
+## "theme items.wheel.parts.0.drawing; items.wheel.parts.0.pictures={\"frame\":[2,2],\"size\":[2,2],\"at\":[1,1],\"cl... (177 bytes)"
+theme.json: items.wheel.parts[0].pictures.fps: is missing
+[files 1]
+## "theme items.wheel.parts.0.pictures={\"frame\":[2,2],\"size\":[2,2],\"at\":[1,1],\"clips\":{\"fly\":{\"sheet\":\"../x.gi... (142 bytes)"
+theme.json: items.wheel.parts[0].pictures.fps: is missing
+[files 1]
+## "the rich pack"
+accepted
+
+## "the rich pack as served"
+d5d2f7211a728c6b {"id":"d5d2f7211a728c6b","builtin":"","format":"agent-monitor-theme/1","name":"Test pack","about":"","stylesheet":false,"hasSlimes":true,"projectColor":"#8b949e","items":{"badge":{"kind":"worn","parts":[{"drawing":"logo.svg"}],"body":"flat"},"hat":{"kind":"worn","parts":[{"drawing":"items/hat.svg"}]},"moth":{"kind":"companion","parts":[{"drawing":"moth.svg","states":{"happy":"moth.svg"},"still":{"calm":"moth.svg"}}],"place":{"anchor":[60,60],"at":[60,60],"scale":1},"spring":{"anchor":[60,20],"frequency":2,"damping":0.5,"keepAbove":{"lowest":40,"gap":4}},"float":{"period":4,"delay":1,"easing":"ease","path":[{"at":0,"x":0,"y":0},{"at":1,"x":1,"y":1}]},"states":{"happy":{"vars":{"--t-glow":1}}}},"wheel":{"kind":"independent","parts":[{"drawing":"wheel.svg","roams":true},{"orbit":{"cx":60,"cy":20,"r":20,"squash":0.5,"turn":10,"max":4,"dot":"logo.svg","trail":[{"behind":10,"drawing":"logo.svg"}],"sample":["#fff"]}}],"spin":{"origin":[60,60],"period":4,"speeds":{"working":2},"hover":2,"ramp":1},"jump":{"lift":1.5,"ms":3000,"climb":[0.1,0.2],"hover":[0.3]},"roam":{"center":[60,60],"radius":12,"zone":{"left":1,"right":1,"above":1,"below":1},"away":0.5,"speed":[0.1,1],"pause":[1,2],"when":["working"],"linger":1,"launch":1,"land":1,"face":"left","shrink":0.5},"follow":{"range":4,"reach":2},"flash":{"approve":{"ms":500,"animate":[{"target":"t-rim","ms":400,"easing":"linear","delay":10,"keyframes":[{"opacity":0},{"opacity":1}]}]},"sendBack":{"ms":500}},"brighten":{"ms":500,"animate":[{"target":"t-rim","ms":400,"keyframes":[{"offset":0,"transform":"scale(1)"}]}]}}},"aliases":{"cap":"hat"},"looks":{"roles":[{"words":["baker"],"item":"hat"}],"markers":[],"top":"hat+moth","emblems":["hat","moth"],"designs":{"north":"hat+moth"}},"logo":{"item":"badge","outfits":{"night":{"label":"Night","worn":[{"name":"cap","drawing":"items/hat.svg","origin":[58.8,30]},{"name":"lamp","drawing":"logo.svg","origin":[1,1],"switch":"lamp","when":"on","plainDrop":1}],"props":[{"name":"lamp-post","drawing":"logo/cup.svg","origin":[1,1]}]},"sunny":{"label":"Sunny","props":[{"name":"cup","drawing":"logo/cup.svg","origin":[118,101]}]}},"effects":[{"name":"spark","layer":"worn","drawing":"logo.svg","origin":[1,1]}],"act":[60,60],"props":{"cup":{"outfit":"sunny","part":"cup","tip":"Cup: click for a sip","hit":[108,64,22,40],"ms":1600,"steps":[{"target":"t-tea","at":400,"ms":700,"keyframes":[{"transform":"translateY(0px)"},{"transform":"translateY(5px)"}]}],"drink":{"carry":"t-cup","touch":[114,66],"turn":-10,"reach":350,"hold":700,"back":350,"lift":6,"lean":5,"swallows":[500,800]}},"lamp":{"outfit":"night","part":"lamp-post","tip":"Lamp","tipOff":"Dark","switch":true,"initial":"on","hit":[1,1,5,5],"hitOff":[1,1,5,5],"hitShape":[[1,1],[2,2],[3,1]],"hover":{"transform":"rotate(2deg)","origin":[1,1]},"ms":500,"origins":{"t-tea":[1,1]},"still":"t-tea"}},"transitions":{"sunny>night":{"ms":1600,"face":1300,"drink":{"prop":"cup","at":0},"steps":[{"part":"sunny.cup","at":1400,"ms":200,"keyframes":[{"opacity":1},{"opacity":0}]}]}}},"drawings":{"items/hat.svg":"<g class=\"t-hat\" transform=\"translate(1 2)\"><path d=\"M40 32 Q58.8 10 77.6 32 Z\" fill=\"var(--project)\"/></g>","logo.svg":"<circle cx=\"60\" cy=\"14\" r=\"5\" fill=\"#c9d1d9\"/>","logo/cup.svg":"<g class=\"t-cup\"><path class=\"t-straw\" d=\"M118 96 L114 66\" stroke=\"#e66\" stroke-width=\"2\" fill=\"none\"/><rect x=\"110\" y=\"80\" width=\"16\" height=\"21\" rx=\"2\" fill=\"#cde\"/><rect class=\"t-tea\" x=\"111\" y=\"86\" width=\"14\" height=\"14\" fill=\"#c96\"/></g>","moth.svg":"<g class=\"t-moth\"/>","wheel.svg":"<g data-spin=\"\" data-follow=\"\"><circle class=\"t-rim\" r=\"3\"/></g>"}}
+
+## "a built-in pack extends"
+theme.json: extends: a built-in pack cannot extend another
+[files 6]
+## "theme.json 0 \"\""
+theme.json: is empty
+[files 1]
+## "theme.json 1 \"  \""
+theme.json: is empty
+[files 1]
+## "theme.json 2 \"\\ufeff\""
+theme.json: is empty
+[files 1]
+## "theme.json 3 \"{\""
+theme.json: ends too early; a closing } or ] is probably missing
+[files 1]
+## "theme.json 4 \"{\\n oops\""
+theme.json: line 2: this is not valid JSON (invalid character 'o' looking for beginning of object key string); check for a missing comma, quote or bracket
+[files 1]
+## "theme.json 5 \"[1,]\""
+theme.json: line 1: this is not valid JSON (invalid character ']' looking for beginning of value); check for a missing comma, quote or bracket
+[files 1]
+## "theme.json 6 \"{} {}\""
+theme.json: there is more text after the end of the theme; the file must hold exactly one JSON object
+[files 1]
+## "theme.json 7 \"{}x\""
+theme.json: there is more text after the end of the theme; the file must hold exactly one JSON object
+[files 1]
+## "theme.json 8 \"null\""
+theme.json: is null; give an object or leave the field out
+[files 1]
+## "theme.json 9 \"[]\""
+theme.json: should be an object {...}, not a list
+[files 1]
+## "theme.json 10 \"1\""
+theme.json: should be an object {...}, not the number 1
+[files 1]
+## "theme.json 11 \"\\\"x\\\"\""
+theme.json: should be an object {...}, not the text "x"
+[files 1]
+## "theme.json 12 \"{}\""
+theme.json: format: is missing
+theme.json: name: is missing
+theme.json: items: is missing
+theme.json: logo: is missing
+[files 1]
+## "theme.json 13 \"{\\\"a\\\":\\x01}\""
+theme.json: line 1: this is not valid JSON (invalid character '\x01' looking for beginning of value); check for a missing comma, quote or bracket
+[files 1]
+## "theme.json 14 \"{\\\"name\\\":1e}\""
+theme.json: line 1: this is not valid JSON (invalid character '}' in numeric literal); check for a missing comma, quote or bracket
+[files 1]
+## "theme.json gone"
+theme.json: is missing; every pack needs a theme.json at its root
+[files 1]
+## "theme.json a folder"
+theme.json: is a folder, not a file
+[files 1]
+## "theme.json a pipe"
+theme.json: is not a plain file
+[files 1]
+## "theme.json too large"
+theme.json: is 257 KiB; at most 256 KiB are allowed
+[files 1]
+## "theme.json forbidden"
+theme.json: cannot be read (permission denied)
+[files 1]
+## "theme.json leads out"
+theme.json: is a link that leads out of the pack's folder; links may only point inside it
+[files 1]
+## "theme.json broken"
+theme.json: cannot be read (broken disk)
+[files 1]
+## "theme.json grew"
+theme.json: is larger than 256 KiB
+[files 1]
+## "items/hat.svg gone"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" is not in the pack
+[files 7]
+## "items/hat.svg a folder"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" is a folder, not a file
+[files 7]
+## "items/hat.svg a pipe"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" is not a plain file
+[files 7]
+## "items/hat.svg too large"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" is 257 KiB; at most 256 KiB are allowed
+[files 7]
+## "items/hat.svg forbidden"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" cannot be read (permission denied)
+[files 7]
+## "items/hat.svg leads out"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" is a link that leads out of the pack's folder; links may only point inside it
+[files 7]
+## "items/hat.svg broken"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" cannot be read (broken disk)
+[files 7]
+## "items/hat.svg grew"
+theme.json: items.hat.parts[0].drawing: "items/hat.svg" is larger than 256 KiB
+[files 7]
+## "a.css gone"
+theme.json: stylesheet: "a.css" is not in the pack
+[files 7]
+## "a.css a folder"
+theme.json: stylesheet: "a.css" is a folder, not a file
+[files 7]
+## "a.css a pipe"
+theme.json: stylesheet: "a.css" is not a plain file
+[files 7]
+## "a.css too large"
+theme.json: stylesheet: "a.css" is 257 KiB; at most 128 KiB are allowed
+[files 7]
+## "a.css forbidden"
+theme.json: stylesheet: "a.css" cannot be read (permission denied)
+[files 7]
+## "a.css leads out"
+theme.json: stylesheet: "a.css" is a link that leads out of the pack's folder; links may only point inside it
+[files 7]
+## "a.css broken"
+theme.json: stylesheet: "a.css" cannot be read (broken disk)
+[files 7]
+## "a.css grew"
+theme.json: stylesheet: "a.css" is larger than 128 KiB
+[files 7]
+## "a bad drawing and stylesheet"
+items/hat.svg: line 1: the root element is <svg>; it must be <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+a.css: line 1: "div" is not allowed in a selector; name the pack's classes (.t-...) and the slime's hooks
+[files 7]
+## "too many bytes"
+theme.json: items.y032.parts[0].drawing: "d/032.svg" brings the pack's files above 8 MiB in all
+theme.json: stylesheet: "z.css" brings the pack's files above 8 MiB in all
+[files 37]
+## "too many bytes once read"
+theme.json: items.y032.parts[0].drawing: "d/032.svg" brings the pack's files above 8 MiB in all
+[files 36]
+## "a read that fails"
+theme.json: cannot be read (broken read)
+[files 1]
+## "an error without a path"
+theme.json: cannot be read (broken)
+[files 1]
+## "a field twice"
+theme.json: cannot be read: cannot unmarshal number into Go struct field Theme.name of type string
+[files 1]
+## "a PNG named as WebP"
+accepted
+pics/fly.webp: items.glow.parts[0].pictures.clips.fly.sheet: is named .webp but holds a PNG picture; name it after what it is; the item glow is not drawn
+## "too many files"
+the pack names 303 files; at most 300 are allowed
+[files 303]
+## "more problems than are told"
+theme.json: items: has 202 items; at most 200 are allowed
+theme.json: items.x000.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x001.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x002.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x003.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x004.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x005.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x006.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x007.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x008.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x009.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x010.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x011.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x012.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x013.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x014.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x015.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x016.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x017.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x018.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x019.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x020.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x021.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x022.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x023.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x024.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x025.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x026.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x027.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x028.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x029.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x030.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x031.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x032.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x033.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x034.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x035.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x036.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x037.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x038.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x039.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x040.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x041.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x042.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x043.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x044.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x045.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x046.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x047.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+theme.json: items.x048.kind: is "odd"; it must be "worn", "held", "ground", "companion" or "independent"
+[files 3]
+## "more unknown fields than are told"
+theme.json: unknown field "x00"
+theme.json: unknown field "x01"
+theme.json: unknown field "x02"
+theme.json: unknown field "x03"
+theme.json: unknown field "x04"
+theme.json: unknown field "x05"
+theme.json: unknown field "x06"
+theme.json: unknown field "x07"
+theme.json: unknown field "x08"
+theme.json: unknown field "x09"
+theme.json: unknown field "x10"
+theme.json: unknown field "x11"
+theme.json: unknown field "x12"
+theme.json: unknown field "x13"
+theme.json: unknown field "x14"
+theme.json: unknown field "x15"
+theme.json: unknown field "x16"
+theme.json: unknown field "x17"
+theme.json: unknown field "x18"
+theme.json: unknown field "x19"
+theme.json: unknown field "x20"
+theme.json: unknown field "x21"
+theme.json: unknown field "x22"
+theme.json: unknown field "x23"
+theme.json: unknown field "x24"
+theme.json: unknown field "x25"
+theme.json: unknown field "x26"
+theme.json: unknown field "x27"
+theme.json: unknown field "x28"
+theme.json: unknown field "x29"
+theme.json: unknown field "x30"
+theme.json: unknown field "x31"
+theme.json: unknown field "x32"
+theme.json: unknown field "x33"
+theme.json: unknown field "x34"
+theme.json: unknown field "x35"
+theme.json: unknown field "x36"
+theme.json: unknown field "x37"
+theme.json: unknown field "x38"
+theme.json: unknown field "x39"
+theme.json: unknown field "x40"
+theme.json: unknown field "x41"
+theme.json: unknown field "x42"
+theme.json: unknown field "x43"
+theme.json: unknown field "x44"
+theme.json: unknown field "x45"
+theme.json: unknown field "x46"
+theme.json: unknown field "x47"
+theme.json: unknown field "x48"
+theme.json: unknown field "x49"
+[files 1]
+## "51 rules"
+theme.json: looks.roles: has more than 50 entries
+[files 3]
+## "51 designs"
+theme.json: looks.designs: has more than 50 entries
+[files 3]
+## "picture good"
+accepted
+
+## "picture misnamed"
+accepted
+pics/fly.png: items.moth.parts[0].pictures.clips.fly.sheet: is cut short (the WebP header says more than the file holds); the item moth is not drawn
+## "picture missing"
+accepted
+pics/fly.png: items.moth.parts[0].pictures.clips.fly.sheet: is not in the pack; the item moth is not drawn
+## "picture not a picture"
+accepted
+pics/fly.png: items.moth.parts[0].pictures.clips.fly.sheet: is not a PNG or WebP picture (its first bytes are not a PNG or WebP signature); the item moth is not drawn
+## "picture too large"
+accepted
+pics/fly.png: items.moth.parts[0].pictures.clips.fly.sheet: is 8193 KiB; at most 8192 KiB are allowed; the item moth is not drawn
+## "picture wrong size"
+accepted
+pics/fly.png: items.moth.parts[0].pictures.clips.fly.sheet: is 20x10 pixels, but 3 frames of 20x10 in rows of 3 make a sheet of 60x10; the item moth is not drawn
+## "file name /a.svg"
+must be a path inside the pack (like "items/hat.svg"), not an absolute path
+## "file name a\\b.svg"
+must be a path inside the pack (like "items/hat.svg"), not an absolute path
+## "file name c:a.svg"
+must be a path inside the pack (like "items/hat.svg"), not an absolute path
+## "file name ../a.svg"
+must not use ".."; name a file inside the pack
+## "file name a//b.svg"
+has an empty or "." part; write it like "items/hat.svg"
+## "file name ./a.svg"
+has an empty or "." part; write it like "items/hat.svg"
+## "file name .a.svg"
+names a hidden file or folder; hidden names are never read
+## "file name A.svg"
+may only use lower-case letters, digits, '.', '_' and '-', with '/' between folders
+## "file name secret.svg"
+looks like the name of a secret; such files are never read
+## "file name a.png"
+must end in .svg
+## "file name "
+is empty
+## "file name aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... (205 bytes)"
+is longer than 200 characters
+## "no such built-in"
+there is no built-in theme called "nope"; choose one of: default, example
+## "no folder"
+there is no theme folder at DIR/gone
+## "a file for a folder"
+the theme folder DIR/file cannot be opened (not a directory)
+## "extending {}"
+accepted
+
+{"id":"(of the files)","builtin":"","format":"agent-monitor-theme/1","name":"Child","extends":"default","about":"","stylesheet":true,"hasSlimes":true,"projectColor":"#123456","items":{"badge":{"kind":"worn","parts":[{"drawing":"@default/logo.svg"}],"body":"flat"},"glow":{"kind":"independent","parts":[{"layer":"back","roams":true,"pictures":{"frame":[20,10],"size":[20,10],"at":[20,90],"fps":8,"clips":{"fly":{"sheet":"@default/pics/fly.png","frames":3,"loop":true,"pose":"open"},"land":{"sheet":"@default/pics/wake.png","frames":3,"reverse":true,"from":"open","to":"curled"},"sleep":{"sheet":"@default/pics/sleep.png","frames":2,"loop":true,"pose":"curled"},"wake":{"sheet":"@default/pics/wake.png","frames":3,"from":"curled","to":"open"}}}}],"roam":{"center":[20,90],"radius":12,"zone":{"left":0.9,"right":6,"above":0.8,"below":0}}},"hat":{"kind":"worn","parts":[{"drawing":"@default/items/hat.svg"}]},"moth":{"kind":"companion","parts":[{"drawing":"@default/moth.svg","states":{"happy":"@default/moth.svg"},"still":{"calm":"@default/moth.svg"}}],"place":{"anchor":[60,60],"at":[60,60],"scale":1},"spring":{"anchor":[60,20],"frequency":2,"damping":0.5,"keepAbove":{"lowest":40,"gap":4}},"float":{"period":4,"delay":1,"easing":"ease","path":[{"at":0,"x":0,"y":0},{"at":1,"x":1,"y":1}]},"states":{"happy":{"vars":{"--t-glow":1}}}},"wheel":{"kind":"independent","parts":[{"drawing":"@default/wheel.svg","roams":true},{"orbit":{"cx":60,"cy":20,"r":20,"squash":0.5,"turn":10,"max":4,"dot":"@default/logo.svg","trail":[{"behind":10,"drawing":"@default/logo.svg"}],"sample":["#fff"]}}],"spin":{"origin":[60,60],"period":4,"speeds":{"working":2},"hover":2,"ramp":1},"jump":{"lift":1.5,"ms":3000,"climb":[0.1,0.2],"hover":[0.3]},"roam":{"center":[60,60],"radius":12,"zone":{"left":1,"right":1,"above":1,"below":1},"away":0.5,"speed":[0.1,1],"pause":[1,2],"when":["working"],"linger":1,"launch":1,"land":1,"face":"left","shrink":0.5},"follow":{"range":4,"reach":2},"flash":{"approve":{"ms":500,"animate":[{"target":"t-rim","ms":400,"easing":"linear","delay":10,"keyframes":[{"opacity":0},{"opacity":1}]}]},"sendBack":{"ms":500}},"brighten":{"ms":500,"animate":[{"target":"t-rim","ms":400,"keyframes":[{"offset":0,"transform":"scale(1)"}]}]}}},"aliases":{"cap":"hat"},"looks":{"roles":[{"words":["baker"],"item":"hat"}],"markers":[],"top":"hat+moth","emblems":["hat","moth"],"designs":{"north":"hat+moth"}},"logo":{"item":"badge","outfits":{"night":{"label":"Night","worn":[{"name":"cap","drawing":"@default/items/hat.svg","origin":[58.8,30]},{"name":"lamp","drawing":"@default/logo.svg","origin":[1,1],"switch":"lamp","when":"on","plainDrop":1}],"props":[{"name":"lamp-post","drawing":"@default/logo/cup.svg","origin":[1,1]}]},"sunny":{"label":"Sunny","props":[{"name":"cup","drawing":"@default/logo/cup.svg","origin":[118,101]}]}},"effects":[{"name":"spark","layer":"worn","drawing":"@default/logo.svg","origin":[1,1]}],"act":[60,60],"props":{"cup":{"outfit":"sunny","part":"cup","tip":"Cup: click for a sip","hit":[108,64,22,40],"ms":1600,"steps":[{"target":"t-tea","at":400,"ms":700,"keyframes":[{"transform":"translateY(0px)"},{"transform":"translateY(5px)"}]}],"drink":{"carry":"t-cup","touch":[114,66],"turn":-10,"reach":350,"hold":700,"back":350,"lift":6,"lean":5,"swallows":[500,800]}},"lamp":{"outfit":"night","part":"lamp-post","tip":"Lamp","tipOff":"Dark","switch":true,"initial":"on","hit":[1,1,5,5],"hitOff":[1,1,5,5],"hitShape":[[1,1],[2,2],[3,1]],"hover":{"transform":"rotate(2deg)","origin":[1,1]},"ms":500,"origins":{"t-tea":[1,1]},"still":"t-tea"}},"transitions":{"sunny>night":{"ms":1600,"face":1300,"drink":{"prop":"cup","at":0},"steps":[{"part":"sunny.cup","at":1400,"ms":200,"keyframes":[{"opacity":1},{"opacity":0}]}]}}},"drawings":{"@default/items/hat.svg":"<g class=\"t-hat\" transform=\"translate(1 2)\"><path d=\"M40 32 Q58.8 10 77.6 32 Z\" fill=\"var(--project)\"/></g>","@default/logo.svg":"<circle cx=\"60\" cy=\"14\" r=\"5\" fill=\"#c9d1d9\"/>","@default/logo/cup.svg":"<g class=\"t-cup\"><path class=\"t-straw\" d=\"M118 96 L114 66\" stroke=\"#e66\" stroke-width=\"2\" fill=\"none\"/><rect x=\"110\" y=\"80\" width=\"16\" height=\"21\" rx=\"2\" fill=\"#cde\"/><rect class=\"t-tea\" x=\"111\" y=\"86\" width=\"14\" height=\"14\" fill=\"#c96\"/></g>","@default/moth.svg":"<g class=\"t-moth\"/>","@default/wheel.svg":"<g data-spin=\"\" data-follow=\"\"><circle class=\"t-rim\" r=\"3\"/></g>"}}
+.t-a { opacity: 1; }
+
+3 pictures
+## "extending {\"name\":\"Child\",\"aliases\":{\"top\":\"hat\",\"moth\":\"hat\"},\"looks\":{\"top\":\"moth\",\"roles\":[]},\"logo\":{\"item\":\"hat\",\"outfits\":{\"rain\":{\"label\":\"Rain\"}},\"act\":[1,2],\"effects\":[]},\"stylesheet\":\"b.css\"}"
+theme.json: aliases.moth: is the name of an item; an alias must be another name
+[files 5]
+## "extending {\"items\":{\"hat\":{\"kind\":\"worn\",\"parts\":[{\"drawing\":\"@default/items/hat.svg\"}]},\"own\":{\"kind\":\"worn\",\"parts\":[{\"drawing\":\"@default/gone.svg\"},{\"drawing\":\"logo.svg\"}]}},\"logo\":{\"props\":{},\"transitions\":{}},\"looks\":{\"markers\":[],\"emblems\":[\"hat\"],\"designs\":{\"a\":\"hat\"}},\"projectColor\":\"\"}"
+theme.json: items.own.parts[0].drawing: "@default/gone.svg" is not a drawing of the built-in pack this one extends
+theme.json: logo.outfits.night.worn[1].switch: "lamp" is not a prop with "switch": true
+[files 5]
+## "extending {\"items\":{\"own\":{\"kind\":\"independent\",\"parts\":[{\"roams\":true,\"pictures\":{\"frame\":[20,10],\"size\":[20,10],\"at\":[1,1],\"clips\":{\"fly\":{\"sheet\":\"@default/pics/gone.png\",\"frames\":3,\"loop\":true,\"pose\":\"open\"}}}}]}}}"
+theme.json: items.own.parts[0].pictures.fps: is missing
+[files 1]
+## "extending {\"items\":{\"own\":{\"kind\":\"worn\",\"parts\":[{\"pictures\":{\"frame\":[20,10],\"size\":[20,10],\"at\":[1,1],\"clips\":{\"fly\":{\"sheet\":\"@default/pics/fly.png\",\"frames\":3,\"loop\":true,\"pose\":\"open\"}}}}]}}}"
+theme.json: items.own.parts[0].pictures.fps: is missing
+[files 1]
+## "extending {\"looks\":{\"top\":\"gone\"},\"logo\":{\"item\":\"gone\"}}"
+theme.json: looks.top: "gone" is not an item of the pack
+theme.json: logo.item: "gone" is not an item of the pack
+[files 4]
+## "a base that cannot be used"
+theme.json: extends: the built-in pack "default" cannot be used: it is broken
+[files 6]

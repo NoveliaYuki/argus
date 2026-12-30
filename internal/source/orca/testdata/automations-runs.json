@@ -1,0 +1,34 @@
+{
+  "id": "00000000-0000-4000-8000-00000000a004",
+  "ok": true,
+  "result": {
+    "runs": [
+      {
+        "id": "33333333-3333-4333-8333-000000000002",
+        "automationId": "22222222-2222-4222-8222-000000000001",
+        "runNumber": 2,
+        "title": "Morning sweep run 2",
+        "scheduledFor": 1772368200000,
+        "status": "skipped_precheck",
+        "trigger": "scheduled",
+        "sessionKind": "chat",
+        "chatSessionId": null,
+        "precheckResult": { "command": "true", "exitCode": 0, "timedOut": false, "durationMs": 10, "stdout": "INVENTED output", "stderr": "" },
+        "error": null,
+        "createdAt": 1772368200000,
+        "startedAt": 1772368200000
+      },
+      {
+        "id": "33333333-3333-4333-8333-000000000001",
+        "automationId": "22222222-2222-4222-8222-000000000001",
+        "runNumber": 1,
+        "title": "Morning sweep run 1",
+        "status": "completed",
+        "trigger": "scheduled",
+        "createdAt": 1772281800000,
+        "startedAt": 1772281800000
+      }
+    ]
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

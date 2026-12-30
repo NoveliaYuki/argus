@@ -1,0 +1,507 @@
+0s read resume=false: automations list --json | automations runs --id 22222222-2222-4222-8222-000000000001 --cursor page-2 --json | automations runs --id 22222222-2222-4222-8222-000000000001 --json | bot chats --bot Conductor --json | bot chats --bot Lumen --json | bot chats --bot Lumen-Builder --json | bot chats --bot Lumen-Reviewer --json | bot chats --bot Tide --json | orchestration inbox --json --full --limit 60 | worktree ps --json --since 2d
+  bot conductor {"Known":true,"Name":"Conductor","Sessions":[{"ID":"ses-cond-1","Running":false,"Started":"2026-03-02T09:50:00Z","Updated":"2026-03-02T09:50:00Z","Ended":"2026-03-02T09:50:00Z","Activity":"","LastMessage":"Handed the task on.","Helpers":null}],"LastActive":"2026-03-02T09:50:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot ghost {"Known":false,"Name":"","Sessions":null,"LastActive":"0001-01-01T00:00:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-01T12:30:00Z","LastResult":"skipped (nothing to do)","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  bot lumen-builder {"Known":true,"Name":"Lumen-Builder","Sessions":[{"ID":"ses-builder-1","Running":true,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Activity":"Read","LastMessage":"Still on it.","Helpers":null}],"LastActive":"2026-03-02T09:40:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":"Old reply."}
+  bot lumen-reviewer {"Known":true,"Name":"Lumen-Reviewer","Sessions":[{"ID":"ses-sent-1","Running":false,"Started":"2026-03-02T09:56:00Z","Updated":"2026-03-02T09:57:00Z","Ended":"2026-03-02T09:56:00Z","Activity":"","LastMessage":"Approved.","Helpers":[{"ID":"child-1","Kind":"subagent","Type":"example-agent","Description":"Child checker","Started":"2026-03-02T09:56:40Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"structured-agent-session:ses-sent-helper","Kind":"subagent","Type":"example-agent","Description":"Pane helper","Started":"2026-03-02T09:56:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]}],"LastActive":"2026-03-02T09:57:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T09:55:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Cleared the queue"],"LastSaid":"Asked about the branch."}
+  mail {"ID":"msg_000000000005","From":"lumen","To":"conductor","Subject":"Re: TASK: tidy the notes","Type":"status","Time":"2026-03-02T09:58:00Z","ReplyTo":"msg_000000000001","Verdict":""}
+  mail {"ID":"msg_000000000004","From":"lumen-reviewer","To":"lumen","Subject":"Re: REVIEW: notes change","Type":"status","Time":"2026-03-02T09:57:00Z","ReplyTo":"msg_000000000003","Verdict":"approve"}
+  mail {"ID":"msg_000000000003","From":"lumen","To":"lumen-reviewer","Subject":"REVIEW: notes change","Type":"question","Time":"2026-03-02T09:56:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000002","From":"tide","To":"conductor","Subject":"QUESTION: which branch?","Type":"question","Time":"2026-03-02T09:55:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000001","From":"conductor","To":"lumen","Subject":"TASK: tidy the notes","Type":"question","Time":"2026-03-02T09:50:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000006","From":"lumen-builder","To":"lumen","Subject":"Re: TASK: earlier job","Type":"status","Time":"2026-03-02T09:40:00Z","ReplyTo":"msg_00000000dead","Verdict":""}
+  mail {"ID":"msg_000000000007","From":"lumen-builder","To":"tide","Subject":"FYI: heads up","Type":"handoff","Time":"2026-03-02T09:35:00Z","ReplyTo":"","Verdict":""}
+  mail {"ID":"msg_000000000009","From":"lumen-reviewer","To":"lumen","Subject":"Re: REVIEW: first try","Type":"status","Time":"2026-03-02T09:30:00Z","ReplyTo":"msg_00000000beef","Verdict":"send_back"}
+0s ask again at 1s
+1s ask again at 2s
+2s ask again at 3s
+3s ask again at 4s
+4s ask again at 5s
+5s ask again at 6s
+6s ask again at 7s
+7s ask again at 8s
+8s ask again at 9s
+9s ask again at 10s
+10s ask again at 11s
+11s ask again at 12s
+12s ask again at 13s
+13s ask again at 14s
+14s ask again at 15s
+15s read resume=false: orchestration inbox --json --full --limit 60
+15s ask again at 16s
+16s ask again at 17s
+17s ask again at 18s
+18s ask again at 19s
+19s ask again at 20s
+== 20s the status changes
+20s read resume=false: worktree ps --json --since 2d
+20s ask again at 21s
+21s ask again at 22s
+22s ask again at 23s
+23s ask again at 24s
+24s ask again at 25s
+== 25s notes and lists change
+25s read resume=false: 
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T09:55:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  happening {"Time":"2026-03-02T10:00:25Z","Bot":"lumen","Kind":"bugs","Name":""}
+  happening {"Time":"2026-03-02T10:00:25Z","Bot":"tide","Kind":"tasks","Name":""}
+  happening {"Time":"2026-03-02T10:00:25Z","Bot":"tide","Kind":"note","Name":""}
+  happening {"Time":"2026-03-02T10:00:25Z","Bot":"tide","Kind":"deleted","Name":"notes.txt"}
+  happening {"Time":"2026-03-02T10:00:25Z","Bot":"tide","Kind":"note","Name":""}
+  happening {"Time":"2026-03-02T10:00:25Z","Bot":"tide","Kind":"deleted","Name":"draft one"}
+  (1 lines of before gone)
+25s ask again at 26s
+26s ask again at 27s
+27s ask again at 28s
+28s ask again at 29s
+29s ask again at 30s
+== 30s mail arrives
+30s read resume=false: orchestration inbox --json --full --limit 10
+  (5 lines of before gone)
+30s ask again at 31s
+31s ask again at 32s
+32s ask again at 33s
+33s ask again at 34s
+34s ask again at 35s
+== 35s a helper and a session vanish from the list
+35s read resume=false: worktree ps --json --since 2d
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-01T12:30:00Z","LastResult":"skipped (nothing to do)","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  (1 lines of before gone)
+35s ask again at 36s
+36s ask again at 37s
+37s ask again at 38s
+38s ask again at 39s
+39s ask again at 40s
+40s ask again at 41s
+41s ask again at 42s
+42s ask again at 43s
+43s ask again at 44s
+44s ask again at 45s
+45s ask again at 46s
+46s ask again at 47s
+47s ask again at 48s
+48s ask again at 49s
+49s ask again at 50s
+50s ask again at 51s
+51s ask again at 52s
+52s ask again at 53s
+53s ask again at 54s
+54s ask again at 55s
+55s ask again at 56s
+56s ask again at 57s
+57s ask again at 58s
+58s ask again at 59s
+59s ask again at 1m0s
+1m0s read resume=false: orchestration inbox --json --full --limit 60
+1m0s ask again at 1m1s
+1m1s ask again at 1m2s
+1m2s ask again at 1m3s
+1m3s ask again at 1m4s
+1m4s ask again at 1m5s
+1m5s ask again at 1m6s
+1m6s ask again at 1m7s
+1m7s ask again at 1m8s
+1m8s ask again at 1m9s
+1m9s ask again at 1m10s
+1m10s ask again at 1m11s
+1m11s ask again at 1m12s
+1m12s ask again at 1m13s
+1m13s ask again at 1m14s
+1m14s ask again at 1m15s
+1m15s read resume=false: worktree ps --json --since 2d
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"2026-03-02T10:00:35Z","Running":false}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-01T12:30:00Z","LastResult":"skipped (nothing to do)","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  bot lumen-builder {"Known":true,"Name":"Lumen-Builder","Sessions":[{"ID":"ses-builder-1","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T10:00:35Z","Activity":"Read","LastMessage":"Still on it.","Helpers":null}],"LastActive":"2026-03-02T10:00:35Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  (2 lines of before gone)
+1m15s ask again at 1m16s
+1m16s ask again at 1m17s
+1m17s ask again at 1m18s
+1m18s ask again at 1m19s
+1m19s ask again at 1m20s
+== 1m20s they come back
+1m20s read resume=false: worktree ps --json --since 2d
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-01T12:30:00Z","LastResult":"skipped (nothing to do)","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  bot lumen-builder {"Known":true,"Name":"Lumen-Builder","Sessions":[{"ID":"ses-builder-1","Running":true,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Activity":"Read","LastMessage":"Still on it.","Helpers":null}],"LastActive":"2026-03-02T09:40:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":"Old reply."}
+  (2 lines of before gone)
+1m20s ask again at 1m21s
+1m21s ask again at 1m22s
+1m22s ask again at 1m23s
+1m23s ask again at 1m24s
+1m24s ask again at 1m25s
+1m25s ask again at 1m26s
+1m26s ask again at 1m27s
+1m27s ask again at 1m28s
+1m28s ask again at 1m29s
+1m29s ask again at 1m30s
+1m30s read resume=false: orchestration inbox --json --full --limit 60
+1m30s ask again at 1m31s
+1m31s ask again at 1m32s
+1m32s ask again at 1m33s
+1m33s ask again at 1m34s
+1m34s ask again at 1m35s
+== 1m35s more mail at once than a small reading takes
+1m35s read resume=false: orchestration inbox --json --full --limit 10
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T10:01:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  mail {"ID":"msg_new_09","From":"tide","To":"lumen","Subject":"TASK: number 9","Type":"question","Time":"2026-03-02T10:09:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_08","From":"tide","To":"lumen","Subject":"TASK: number 8","Type":"question","Time":"2026-03-02T10:08:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_07","From":"tide","To":"lumen","Subject":"TASK: number 7","Type":"question","Time":"2026-03-02T10:07:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_06","From":"tide","To":"lumen","Subject":"TASK: number 6","Type":"question","Time":"2026-03-02T10:06:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_05","From":"tide","To":"lumen","Subject":"TASK: number 5","Type":"question","Time":"2026-03-02T10:05:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_04","From":"tide","To":"lumen","Subject":"TASK: number 4","Type":"question","Time":"2026-03-02T10:04:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_03","From":"tide","To":"lumen","Subject":"TASK: number 3","Type":"question","Time":"2026-03-02T10:03:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_02","From":"tide","To":"lumen","Subject":"TASK: number 2","Type":"question","Time":"2026-03-02T10:02:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_01","From":"tide","To":"lumen","Subject":"TASK: number 1","Type":"question","Time":"2026-03-02T10:01:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_00","From":"tide","To":"lumen","Subject":"TASK: number 0","Type":"question","Time":"2026-03-02T10:00:00Z","ReplyTo":"","Verdict":"approve"}
+  (1 lines of before gone)
+1m35s read resume=false: orchestration inbox --json --full --limit 60
+  mail {"ID":"msg_new_11","From":"tide","To":"lumen","Subject":"TASK: number 11","Type":"question","Time":"2026-03-02T10:01:00Z","ReplyTo":"","Verdict":"approve"}
+  mail {"ID":"msg_new_10","From":"tide","To":"lumen","Subject":"TASK: number 10","Type":"question","Time":"2026-03-02T10:00:00Z","ReplyTo":"","Verdict":"approve"}
+1m35s ask again at 1m36s
+1m36s ask again at 1m37s
+1m37s ask again at 1m38s
+1m38s ask again at 1m39s
+1m39s ask again at 1m40s
+1m40s ask again at 1m41s
+1m41s ask again at 1m42s
+1m42s ask again at 1m43s
+1m43s ask again at 1m44s
+1m44s ask again at 1m45s
+== 1m45s the status command fails
+1m45s read resume=false: worktree ps --json --since 2d
+  error orca worktree ps failed: exit status 1: broke
+1m47.25s read resume=false: worktree ps --json --since 2d
+  error orca worktree ps failed: exit status 1: broke
+1m49.5s read resume=false: worktree ps --json --since 2d
+  error orca worktree ps failed: exit status 1: broke
+1m51.75s read resume=false: worktree ps --json --since 2d
+  error orca worktree ps failed: exit status 1: broke
+1m54s read resume=false: worktree ps --json --since 2d
+  error orca worktree ps failed: exit status 1: broke
+1m56.25s read resume=false: worktree ps --json --since 2d
+  error orca worktree ps failed: exit status 1: broke
+1m56.25s read resume=false: worktree ps --json --since 2d
+1m56.25s ask again at 1m57.25s
+1m57.25s ask again at 1m58.25s
+1m58.25s ask again at 1m59.25s
+1m59.25s ask again at 2m0.25s
+2m0.25s ask again at 2m1.25s
+2m1.25s ask again at 2m2.25s
+2m2.25s ask again at 2m3.25s
+2m3.25s ask again at 2m4.25s
+2m4.25s ask again at 2m5.25s
+2m5.25s ask again at 2m6.25s
+== 2m6.25s the inbox command fails
+2m6.25s read resume=false: orchestration inbox --json --full --limit 10
+  error orca orchestration inbox did not answer within 8s
+2m8.5s read resume=false: orchestration inbox --json --full --limit 10
+  error orca orchestration inbox did not answer within 8s
+2m10.75s read resume=false: orchestration inbox --json --full --limit 10
+  error orca orchestration inbox did not answer within 8s
+2m13s read resume=false: orchestration inbox --json --full --limit 10
+  error orca orchestration inbox did not answer within 8s
+2m15.25s read resume=false: orchestration inbox --json --full --limit 10
+  error orca orchestration inbox did not answer within 8s
+2m17.5s read resume=false: orchestration inbox --json --full --limit 10
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T10:02:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  (1 lines of before gone)
+2m17.5s read resume=false: automations list --json
+2m17.5s ask again at 2m18.5s
+2m18.5s ask again at 2m19.5s
+2m19.5s ask again at 2m20.5s
+2m20.5s ask again at 2m21.5s
+2m21.5s ask again at 2m22.5s
+2m22.5s ask again at 2m23.5s
+2m23.5s ask again at 2m24.5s
+2m24.5s ask again at 2m25.5s
+2m25.5s ask again at 2m26.5s
+2m26.5s ask again at 2m27.5s
+== 2m27.5s a scheduled job ran
+2m27.5s read resume=false: automations list --json
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-02T10:01:40Z","LastResult":"skipped (nothing to do)","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  (1 lines of before gone)
+2m27.5s read resume=false: automations runs --id 22222222-2222-4222-8222-000000000001 --json | bot chats --bot Lumen --json
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-02T10:01:40Z","LastResult":"running","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  (1 lines of before gone)
+2m27.5s ask again at 2m28.5s
+2m28.5s ask again at 2m29.5s
+2m29.5s ask again at 2m30.5s
+2m30.5s ask again at 2m31.5s
+2m31.5s ask again at 2m32.5s
+2m32.5s read resume=false: worktree ps --json --since 2d
+2m32.5s ask again at 2m33.5s
+2m33.5s ask again at 2m34.5s
+2m34.5s ask again at 2m35.5s
+2m35.5s ask again at 2m36.5s
+2m36.5s ask again at 2m37.5s
+2m37.5s ask again at 2m38.5s
+2m38.5s ask again at 2m39.5s
+2m39.5s ask again at 2m40.5s
+2m40.5s ask again at 2m41.5s
+2m41.5s ask again at 2m42.5s
+2m42.5s ask again at 2m43.5s
+2m43.5s ask again at 2m44.5s
+2m44.5s ask again at 2m45.5s
+2m45.5s ask again at 2m46.5s
+2m46.5s ask again at 2m47.5s
+2m47.5s read resume=false: orchestration inbox --json --full --limit 60
+2m47.5s ask again at 2m48.5s
+2m48.5s ask again at 2m49.5s
+2m49.5s ask again at 2m50.5s
+2m50.5s ask again at 2m51.5s
+2m51.5s ask again at 2m52.5s
+2m52.5s ask again at 2m53.5s
+2m53.5s ask again at 2m54.5s
+2m54.5s ask again at 2m55.5s
+2m55.5s ask again at 2m56.5s
+2m56.5s ask again at 2m57.5s
+2m57.5s ask again at 2m58.5s
+2m58.5s ask again at 2m59.5s
+2m59.5s ask again at 3m0.5s
+3m0.5s ask again at 3m1.5s
+3m1.5s ask again at 3m2.5s
+3m2.5s read resume=false: worktree ps --json --since 2d
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T10:03:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  (1 lines of before gone)
+3m2.5s ask again at 3m3.5s
+3m3.5s ask again at 3m4.5s
+3m4.5s ask again at 3m5.5s
+3m5.5s ask again at 3m6.5s
+3m6.5s ask again at 3m7.5s
+3m7.5s ask again at 3m8.5s
+3m8.5s ask again at 3m9.5s
+3m9.5s ask again at 3m10.5s
+3m10.5s ask again at 3m11.5s
+3m11.5s ask again at 3m12.5s
+3m12.5s ask again at 3m13.5s
+3m13.5s ask again at 3m14.5s
+3m14.5s ask again at 3m15.5s
+3m15.5s ask again at 3m16.5s
+3m16.5s ask again at 3m17.5s
+3m17.5s read resume=false: orchestration inbox --json --full --limit 60
+3m17.5s ask again at 3m18.5s
+3m18.5s ask again at 3m19.5s
+3m19.5s ask again at 3m20.5s
+3m20.5s ask again at 3m21.5s
+3m21.5s ask again at 3m22.5s
+3m22.5s ask again at 3m23.5s
+3m23.5s ask again at 3m24.5s
+3m24.5s ask again at 3m25.5s
+3m25.5s ask again at 3m26.5s
+3m26.5s ask again at 3m27.5s
+3m27.5s ask again at 3m28.5s
+3m28.5s ask again at 3m29.5s
+3m29.5s ask again at 3m30.5s
+3m30.5s ask again at 3m31.5s
+3m31.5s ask again at 3m32.5s
+3m32.5s read resume=false: worktree ps --json --since 2d
+3m32.5s ask again at 3m33.5s
+3m33.5s ask again at 3m34.5s
+3m34.5s ask again at 3m35.5s
+3m35.5s ask again at 3m36.5s
+3m36.5s ask again at 3m37.5s
+3m37.5s ask again at 3m38.5s
+3m38.5s ask again at 3m39.5s
+3m39.5s ask again at 3m40.5s
+3m40.5s ask again at 3m41.5s
+3m41.5s ask again at 3m42.5s
+3m42.5s ask again at 3m43.5s
+3m43.5s ask again at 3m44.5s
+3m44.5s ask again at 3m45.5s
+3m45.5s ask again at 3m46.5s
+3m46.5s ask again at 3m47.5s
+3m47.5s read resume=false: orchestration inbox --json --full --limit 60
+3m47.5s ask again at 3m48.5s
+3m48.5s ask again at 3m49.5s
+3m49.5s ask again at 3m50.5s
+3m50.5s ask again at 3m51.5s
+3m51.5s ask again at 3m52.5s
+3m52.5s ask again at 3m53.5s
+3m53.5s ask again at 3m54.5s
+3m54.5s ask again at 3m55.5s
+3m55.5s ask again at 3m56.5s
+3m56.5s ask again at 3m57.5s
+3m57.5s ask again at 3m58.5s
+3m58.5s ask again at 3m59.5s
+3m59.5s ask again at 4m0.5s
+4m0.5s ask again at 4m1.5s
+4m1.5s ask again at 4m2.5s
+4m2.5s read resume=false: worktree ps --json --since 2d
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T10:04:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  (1 lines of before gone)
+4m2.5s ask again at 4m3.5s
+4m3.5s ask again at 4m4.5s
+4m4.5s ask again at 4m5.5s
+4m5.5s ask again at 4m6.5s
+4m6.5s ask again at 4m7.5s
+4m7.5s ask again at 4m8.5s
+4m8.5s ask again at 4m9.5s
+4m9.5s ask again at 4m10.5s
+4m10.5s ask again at 4m11.5s
+4m11.5s ask again at 4m12.5s
+4m12.5s ask again at 4m13.5s
+4m13.5s ask again at 4m14.5s
+4m14.5s ask again at 4m15.5s
+4m15.5s ask again at 4m16.5s
+4m16.5s ask again at 4m17.5s
+4m17.5s read resume=false: orchestration inbox --json --full --limit 60
+4m17.5s ask again at 4m18.5s
+4m18.5s ask again at 4m19.5s
+4m19.5s ask again at 4m20.5s
+4m20.5s ask again at 4m21.5s
+4m21.5s ask again at 4m22.5s
+4m22.5s ask again at 4m23.5s
+4m23.5s ask again at 4m24.5s
+4m24.5s ask again at 4m25.5s
+4m25.5s ask again at 4m26.5s
+4m26.5s ask again at 4m27.5s
+4m27.5s ask again at 4m28.5s
+4m28.5s ask again at 4m29.5s
+4m29.5s ask again at 4m30.5s
+4m30.5s ask again at 4m31.5s
+4m31.5s ask again at 4m32.5s
+4m32.5s read resume=false: automations list --json
+4m32.5s ask again at 4m33.5s
+4m33.5s ask again at 4m34.5s
+4m34.5s ask again at 4m35.5s
+4m35.5s ask again at 4m36.5s
+4m36.5s ask again at 4m37.5s
+4m37.5s ask again at 4m38.5s
+4m38.5s ask again at 4m39.5s
+4m39.5s ask again at 4m40.5s
+4m40.5s ask again at 4m41.5s
+4m41.5s ask again at 4m42.5s
+4m42.5s ask again at 4m43.5s
+4m43.5s ask again at 4m44.5s
+4m44.5s ask again at 4m45.5s
+4m45.5s ask again at 4m46.5s
+4m46.5s ask again at 4m47.5s
+4m47.5s read resume=false: worktree ps --json --since 2d
+4m47.5s ask again at 4m48.5s
+4m48.5s ask again at 4m49.5s
+4m49.5s ask again at 4m50.5s
+4m50.5s ask again at 4m51.5s
+4m51.5s ask again at 4m52.5s
+4m52.5s ask again at 4m53.5s
+4m53.5s ask again at 4m54.5s
+4m54.5s ask again at 4m55.5s
+4m55.5s ask again at 4m56.5s
+4m56.5s ask again at 4m57.5s
+4m57.5s ask again at 4m58.5s
+4m58.5s ask again at 4m59.5s
+4m59.5s ask again at 5m0.5s
+5m0.5s ask again at 5m1.5s
+5m1.5s ask again at 5m2.5s
+5m2.5s read resume=false: automations runs --id 22222222-2222-4222-8222-000000000001 --json
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":true,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"0001-01-01T00:00:00Z","Activity":"Bash: go test ./...","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"0001-01-01T00:00:00Z","Running":true}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:58:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-02T10:01:40Z","LastResult":"completed","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-new","Job":"Morning sweep","Status":"finished","Time":"2026-03-02T10:02:40Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T10:05:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  (2 lines of before gone)
+5m2.5s read resume=false: bot chats --bot Lumen --json
+5m2.5s ask again at 5m3.5s
+5m3.5s ask again at 5m4.5s
+5m4.5s ask again at 5m5.5s
+5m5.5s ask again at 5m6.5s
+5m6.5s ask again at 5m7.5s
+5m7.5s ask again at 5m8.5s
+5m8.5s ask again at 5m9.5s
+5m9.5s ask again at 5m10.5s
+5m10.5s ask again at 5m11.5s
+5m11.5s ask again at 5m12.5s
+5m12.5s ask again at 5m13.5s
+5m13.5s ask again at 5m14.5s
+5m14.5s ask again at 5m15.5s
+5m15.5s ask again at 5m16.5s
+5m16.5s ask again at 5m17.5s
+5m17.5s read resume=false: orchestration inbox --json --full --limit 60
+5m17.5s ask again at 5m18.5s
+5m18.5s ask again at 5m19.5s
+5m19.5s ask again at 5m20.5s
+5m20.5s ask again at 5m21.5s
+5m21.5s ask again at 5m22.5s
+5m22.5s ask again at 5m23.5s
+5m23.5s ask again at 5m24.5s
+5m24.5s ask again at 5m25.5s
+5m25.5s ask again at 5m26.5s
+5m26.5s ask again at 5m27.5s
+5m27.5s ask again at 5m28.5s
+5m28.5s ask again at 5m29.5s
+5m29.5s ask again at 5m30.5s
+5m30.5s ask again at 5m31.5s
+5m31.5s ask again at 5m32.5s
+5m32.5s read resume=false: worktree ps --json --since 2d
+5m32.5s ask again at 5m33.5s
+5m33.5s ask again at 5m34.5s
+5m34.5s ask again at 5m35.5s
+5m35.5s ask again at 5m36.5s
+5m36.5s ask again at 5m37.5s
+5m37.5s ask again at 5m38.5s
+5m38.5s ask again at 5m39.5s
+5m39.5s ask again at 5m40.5s
+5m40.5s ask again at 5m41.5s
+5m41.5s ask again at 5m42.5s
+5m42.5s ask again at 5m43.5s
+5m43.5s ask again at 5m44.5s
+5m44.5s ask again at 5m45.5s
+5m45.5s ask again at 5m46.5s
+5m46.5s ask again at 5m47.5s
+== 5m47.5s nobody watched for an hour
+1h5m47.5s read resume=true: orchestration inbox --json --full --limit 60 | worktree ps --json --since 2d
+  bot lumen {"Known":true,"Name":"Lumen","Sessions":[{"ID":"ses-lumen-1","Running":false,"Started":"2026-03-02T09:59:00Z","Updated":"2026-03-02T09:59:50Z","Ended":"2026-03-02T09:59:00Z","Activity":"","LastMessage":"Running the tests now.","Helpers":[{"ID":"sub-1","Kind":"subagent","Type":"example-helper","Description":"Review the draft","Started":"2026-03-02T09:59:20Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"sub-2","Kind":"subagent","Type":"example-helper","Description":"Old helper","Started":"2026-03-02T09:50:00Z","Ended":"0001-01-01T00:00:00Z","Running":false},{"ID":"repo-0002::/example/lumen-build/term_worker-0001:1","Kind":"worker","Type":"example-agent","Description":"Build worker","Started":"2026-03-02T09:58:00Z","Ended":"2026-03-02T09:58:00Z","Running":false}]},{"ID":"ses-lumen-0","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Earlier answer.","Helpers":[{"ID":"sub-3","Kind":"subagent","Type":"example-helper","Description":"Unverifiable helper","Started":"2026-03-02T08:00:00Z","Ended":"0001-01-01T00:00:00Z","Running":false}]}],"LastActive":"2026-03-02T09:59:00Z","LastActivePending":false,"Jobs":[{"Name":"Morning sweep","Schedule":"30 12 * * *","Enabled":true,"LastRun":"2026-03-02T10:01:40Z","LastResult":"completed","NextRun":"2026-03-02T12:30:00Z"}],"Runs":[{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000001","Job":"Morning sweep","Status":"finished","Time":"2026-02-28T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/33333333-3333-4333-8333-000000000002","Job":"Morning sweep","Status":"skipped","Time":"2026-03-01T12:30:00Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/n7","Job":"Morning sweep","Status":"failed","Time":"2026-02-26T10:00:00Z","Reason":"broke"},{"ID":"22222222-2222-4222-8222-000000000001/r-cancel","Job":"Morning sweep","Status":"failed","Time":"2026-02-25T06:13:20Z","Reason":"cancelled"},{"ID":"22222222-2222-4222-8222-000000000001/r-new","Job":"Morning sweep","Status":"finished","Time":"2026-03-02T10:02:40Z","Reason":""},{"ID":"22222222-2222-4222-8222-000000000001/r-slow","Job":"Morning sweep","Status":"failed","Time":"2026-02-24T02:26:40Z","Reason":"timed out"},{"ID":"22222222-2222-4222-8222-000000000001/t1771800000000","Job":"Morning sweep","Status":"finished","Time":"2026-02-22T22:40:00Z","Reason":""}],"Notes":null,"LastSaid":""}
+  bot lumen-builder {"Known":true,"Name":"Lumen-Builder","Sessions":[{"ID":"ses-builder-1","Running":false,"Started":"2026-03-02T08:00:00Z","Updated":"2026-03-02T08:00:00Z","Ended":"2026-03-02T08:00:00Z","Activity":"","LastMessage":"Still on it.","Helpers":null}],"LastActive":"2026-03-02T09:40:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":"Old reply."}
+  bot lumen-reviewer {"Known":true,"Name":"Lumen-Reviewer","Sessions":[{"ID":"ses-sent-1","Running":false,"Started":"2026-03-02T09:56:00Z","Updated":"2026-03-02T09:57:00Z","Ended":"2026-03-02T09:56:00Z","Activity":"","LastMessage":"Approved.","Helpers":[{"ID":"child-1","Kind":"subagent","Type":"example-agent","Description":"Child checker","Started":"2026-03-02T09:56:40Z","Ended":"0001-01-01T00:00:00Z","Running":true},{"ID":"structured-agent-session:ses-sent-helper","Kind":"subagent","Type":"example-agent","Description":"Pane helper","Started":"2026-03-02T09:56:00Z","Ended":"2026-03-02T09:56:00Z","Running":false}]}],"LastActive":"2026-03-02T09:57:00Z","LastActivePending":false,"Jobs":null,"Runs":null,"Notes":null,"LastSaid":""}
+  bot tide {"Known":true,"Name":"Tide","Sessions":null,"LastActive":"2026-03-02T10:09:00Z","LastActivePending":false,"Jobs":[{"Name":"Quarter past nine","Schedule":"15 9 * * 1,3,5","Enabled":false,"LastRun":"0001-01-01T00:00:00Z","LastResult":"","NextRun":"0001-01-01T00:00:00Z"}],"Runs":null,"Notes":["Shipped it","removed file notes.txt","Cleared the queue"],"LastSaid":"Asked about the branch."}
+  (4 lines of before gone)
+1h5m47.5s ask again at 1h5m48.5s
+1h5m48.5s ask again at 1h5m49.5s
+1h5m49.5s ask again at 1h5m50.5s
+1h5m50.5s ask again at 1h5m51.5s
+1h5m51.5s ask again at 1h5m52.5s
+1h5m52.5s ask again at 1h5m53.5s
+1h5m53.5s ask again at 1h5m54.5s
+1h5m54.5s ask again at 1h5m55.5s
+1h5m55.5s ask again at 1h5m56.5s
+1h5m56.5s ask again at 1h5m57.5s
+1h5m57.5s ask again at 1h5m58.5s
+1h5m58.5s ask again at 1h5m59.5s
+1h5m59.5s ask again at 1h6m0.5s
+1h6m0.5s ask again at 1h6m1.5s
+1h6m1.5s ask again at 1h6m2.5s
+1h6m2.5s read resume=false: automations list --json
+1h6m2.5s ask again at 1h6m3.5s
+1h6m3.5s ask again at 1h6m4.5s
+1h6m4.5s ask again at 1h6m5.5s
+1h6m5.5s ask again at 1h6m6.5s
+1h6m6.5s ask again at 1h6m7.5s
+1h6m7.5s ask again at 1h6m8.5s
+1h6m8.5s ask again at 1h6m9.5s
+1h6m9.5s ask again at 1h6m10.5s
+1h6m10.5s ask again at 1h6m11.5s
+1h6m11.5s ask again at 1h6m12.5s
+1h6m12.5s ask again at 1h6m13.5s
+1h6m13.5s ask again at 1h6m14.5s
+1h6m14.5s ask again at 1h6m15.5s
+1h6m15.5s ask again at 1h6m16.5s
+1h6m16.5s ask again at 1h6m17.5s
+== 1h6m17.5s bots leave the configuration
+1h6m17.5s read resume=false: bot chats --bot Conductor --json
+  (16 lines of before gone)
+1h6m17.5s ask again at 1h6m18.5s
+1h6m18.5s ask again at 1h6m19.5s
+1h6m19.5s ask again at 1h6m20.5s
+1h6m20.5s ask again at 1h6m21.5s
+1h6m21.5s ask again at 1h6m22.5s
+1h6m22.5s ask again at 1h6m23.5s
+1h6m23.5s ask again at 1h6m24.5s
+1h6m24.5s ask again at 1h6m25.5s
+1h6m25.5s ask again at 1h6m26.5s
+1h6m26.5s ask again at 1h6m27.5s
+1h6m27.5s ask again at 1h6m28.5s
+1h6m28.5s ask again at 1h6m29.5s
+1h6m29.5s ask again at 1h6m30.5s
+1h6m30.5s ask again at 1h6m31.5s
+1h6m31.5s ask again at 1h6m32.5s
+1h6m32.5s read resume=false: bot chats --bot Lumen-Builder --json
+1h6m32.5s ask again at 1h6m33.5s
+1h6m33.5s ask again at 1h6m34.5s
+1h6m34.5s ask again at 1h6m35.5s
+1h6m35.5s ask again at 1h6m36.5s
+1h6m36.5s ask again at 1h6m37.5s

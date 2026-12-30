@@ -1,0 +1,52 @@
+# Build output
+/bin/
+/dist/
+/build/
+*.exe
+*.test
+*.out
+coverage.*
+# The development tools (`make devtools`)
+/devtools/node_modules/
+
+# Local configurations of real setups (keep them outside the repository)
+/config.json
+# The privacy check's two paths on this machine (docs/BUILDING.md)
+/local.mk
+*.local.json
+/local/
+sync-config.sh
+
+# Secrets
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+/secrets/
+*secret*.json
+*credential*.json
+
+# Logs
+*.log
+/logs/
+
+# Screenshots of real setups (only demo screenshots belong in the docs)
+/screenshots/
+*-real.png
+*.real.png
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local tool state
+.claude/

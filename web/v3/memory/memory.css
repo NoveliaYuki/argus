@@ -1,0 +1,1740 @@
+/* Memory (v3): the knowledge map, facets, table and reader.
+   Colours come only from the --v3-* tokens (app/tokens.css); every rule is
+   under .mem so the page looks the same in any shell. */
+
+.section-mem .section-body {
+  overflow: hidden;
+  background: var(--v3-bg);
+}
+
+.mem {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--v3-bg);
+  color: var(--v3-text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.mem *,
+.mem *::before,
+.mem *::after {
+  box-sizing: border-box;
+}
+.mem [hidden] {
+  display: none !important;
+}
+.mem button {
+  font: inherit;
+  color: inherit;
+}
+.mem code,
+.mem .mem-id,
+.mem .mem-td-id {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.mem-muted {
+  color: var(--v3-text-2);
+}
+.mem-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mem :focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* The view switch: in the top bar, outside the section: .mem-hscope marks its head */
+.mem-hscope,
+.mem-hscope * {
+  box-sizing: border-box;
+}
+.mem-hscope [hidden] {
+  display: none !important;
+}
+.mem-hscope button {
+  font: inherit;
+  color: inherit;
+}
+.mem-hscope :focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+.mem-spacer {
+  flex: 1;
+}
+.mem-search {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--v3-border);
+}
+.mem-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+.mem-search-ico {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--v3-muted);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mem-search-ico::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 2px;
+  background: var(--v3-muted);
+  right: -6px;
+  bottom: -2px;
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+.mem-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px 0 32px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  color: var(--v3-text);
+  font: inherit;
+}
+.mem-search-input::placeholder {
+  color: var(--v3-text-2);
+  opacity: 0.9;
+}
+.mem-search-input {
+  text-overflow: ellipsis;
+}
+.mem-search-input:focus {
+  border-color: var(--v3-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--v3-accent) 30%, transparent);
+}
+.mem-semantic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--v3-text-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mem-semantic input {
+  --check-accent: var(--v3-accent);
+  margin: 0;
+}
+.mem-search-status {
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+.mem-search-status:empty {
+  display: none;
+}
+.mem-seg {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--v3-canvas);
+}
+.mem-seg-btn {
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--v3-text-2);
+  cursor: pointer;
+}
+.mem-seg-btn + .mem-seg-btn {
+  border-left: 1px solid var(--v3-border);
+}
+.mem-seg-btn:hover:not(:disabled) {
+  background: var(--v3-raised);
+}
+.mem-seg-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mem-seg-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--v3-accent) 20%, var(--v3-panel));
+  color: var(--v3-text);
+  font-weight: 600;
+}
+
+/* the list opens beside the Filters panel, over the map: it hides nothing of the panel */
+.mem-results {
+  position: absolute;
+  top: 2px;
+  left: calc(100% + 6px);
+  width: min(440px, 50vw);
+  z-index: 20;
+  max-height: 60vh;
+  overflow: auto;
+  background: var(--v3-raised);
+  border: 1px solid var(--v3-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--v3-bg) 75%, transparent);
+  padding: 4px;
+}
+.mem-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mem-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.mem-result:hover,
+.mem-result:focus-visible {
+  background: color-mix(in srgb, var(--v3-accent) 16%, var(--v3-raised));
+}
+/* the title takes the first line, whole; where the note lies and its date follow under it */
+.mem-result-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+}
+.mem-result-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mem-result-meta {
+  grid-column: 2;
+  color: var(--v3-text-2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.mem-result-ex {
+  display: block;
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+  margin: 2px 0 0 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mem-results-msg {
+  margin: 6px 10px;
+  color: var(--v3-text-2);
+}
+.mem-results-msg.is-error {
+  color: var(--v3-bad);
+}
+.mem-results > .mem-link-btn {
+  margin: 4px 10px 6px;
+}
+/* a phone: the list reaches the window's edge, so no letter shows beside it, and its words wrap */
+@media (max-width: 599px) {
+  .mem-results {
+    width: calc(100vw - 100% - 6px);
+    border-radius: 8px 0 0 8px;
+  }
+  .mem-results-msg {
+    overflow-wrap: anywhere;
+  }
+}
+/* in the Filters sheet the list stands inside the panel, short of both its sides */
+.mem-main.is-sheets .mem-results {
+  border-radius: 8px;
+}
+
+.mem-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-raised);
+  cursor: pointer;
+}
+.mem-btn:hover {
+  border-color: var(--v3-accent);
+}
+.mem-link-btn {
+  white-space: nowrap;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--v3-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 12.5px;
+}
+.mem-link-btn:hover {
+  color: var(--v3-text);
+}
+.mem-chipbtn {
+  padding: 2px 9px;
+  border: 1px solid var(--v3-border);
+  border-radius: 999px;
+  background: var(--v3-canvas);
+  color: var(--v3-text-2);
+  cursor: pointer;
+  font-size: 12px;
+}
+.mem-chipbtn:hover {
+  border-color: var(--v3-accent);
+  color: var(--v3-text);
+}
+
+/* Layout: the map in the middle takes every pixel the two panels give back */
+/* The right panel's widths go down only the paths that read them. Inherited by all, every move of a drag
+   would style the table's thousands of elements anew. */
+@property --mem-r {
+  syntax: "*";
+  inherits: false;
+}
+@property --mem-rw {
+  syntax: "*";
+  inherits: false;
+}
+.mem-side,
+.mem-sidepanel {
+  --mem-rw: inherit;
+}
+.mem-center,
+.mem-stage,
+.mem-table-wrap,
+.mem-active {
+  --mem-r: inherit;
+  --mem-rw: inherit;
+}
+.mem-main {
+  --mem-l: 236px;
+  --mem-r: minmax(340px, 410px);
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--mem-l) minmax(0, 1fr) var(--mem-r);
+  position: relative;
+}
+@media (min-width: 1900px) {
+  .mem-main {
+    --mem-l: 268px;
+    --mem-r: 470px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 1360px) {
+  .mem-main {
+    --mem-l: 210px;
+    --mem-r: 330px;
+  }
+}
+/* The widths the owner dragged (app/resize.js sets --mem-lw and --mem-rw). Docked only from 900px: the rail (48px),
+   the two smallest panels (180 + 260px) and the map's 380px need 868px, so from here on the map keeps 380px at
+   any width the handles allow. A narrower window keeps the stylesheet's own columns; its reader lies over the
+   page and takes the dragged width there (below).
+   app/resize.js holds the limits (including the share of the window), so the width is used as it is: what is
+   stored is what is drawn. */
+@media (min-width: 900px) {
+  .mem-main.has-lw {
+    --mem-l: var(--mem-lw);
+  }
+  .mem-main.has-rw {
+    --mem-r: var(--mem-rw);
+  }
+}
+.mem-main.is-left-closed {
+  --mem-l: 34px;
+}
+.mem-main.is-right-closed {
+  --mem-r: 34px;
+}
+
+/* The drag handles on the inner edge of the two panels */
+/* (The reader's is inside its panel, which is placed against the whole grid while it is an overlay.) */
+.mem-left,
+.mem-main:not(.is-peek) .mem-side {
+  position: relative;
+}
+.mem-resize {
+  display: none;
+}
+.mem-resize-l {
+  right: 0;
+} /* inside the panel: it never covers the map's controls */
+.mem-resize-r {
+  left: -6px;
+}
+@media (min-width: 900px) {
+  .mem-main:not(.is-left-closed) .mem-resize-l,
+  .mem-main:not(.is-right-closed) .mem-resize-r {
+    display: block;
+  }
+}
+.mem-main.is-peek:not(.is-sheets) .mem-resize-r {
+  display: block;
+}
+.mem-main.is-stateful > .mem-left,
+.mem-main.is-stateful > .mem-center,
+.mem-main.is-stateful > .mem-side {
+  visibility: hidden;
+}
+.mem-left,
+.mem-side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mem-left > .mem-facets {
+  flex: 1;
+}
+.mem-main.is-left-closed .mem-facets {
+  display: none;
+}
+.mem-main:not(.is-left-closed) .mem-left > .mem-strip {
+  display: none;
+}
+.mem-main:not(.is-right-closed) .mem-side > .mem-strip {
+  display: none;
+}
+.mem-main.is-right-closed .mem-sidepanel {
+  display: none;
+}
+.mem-main.is-right-closed.is-peek .mem-sidepanel {
+  display: flex;
+}
+.mem-sidepanel {
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  display: flex;
+  background: var(--v3-panel);
+}
+/* The reader as an overlay while its panel is hidden: the map keeps its size and place. */
+.mem-main.is-peek .mem-sidepanel {
+  position: absolute;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(430px, 92%);
+  border-left: 1px solid var(--v3-border);
+  box-shadow: -10px 0 30px color-mix(in srgb, var(--v3-bg) 70%, transparent);
+}
+/* Under 900 px the reader only lies over the map, clear of the docked filters. */
+@media (max-width: 899.98px) {
+  .mem-main.is-peek:not(.is-sheets) .mem-sidepanel {
+    width: min(430px, calc(100% - var(--mem-l)));
+  }
+}
+.mem-main.is-peek.has-rw:not(.is-sheets) .mem-sidepanel {
+  width: var(--mem-rw);
+}
+/* The table and its filter chips end where the reader over them begins (the map keeps its place under it). */
+.mem[data-view="table"] .mem-main.is-peek:not(.is-sheets) .mem-table-wrap {
+  right: min(calc(var(--mem-rw, 430px) - var(--mem-r)), 100%);
+}
+.mem[data-view="table"] .mem-main.is-peek:not(.is-sheets) .mem-active {
+  margin-right: min(calc(var(--mem-rw, 430px) - var(--mem-r)), 100%);
+}
+.mem[data-view="table"] .mem-main.is-peek:not(.is-sheets) .mem-sidepanel {
+  box-shadow: none;
+} /* beside the table, not over it */
+/* The two panel heads are one pair: one height, one line under them, the small arrow button at the same place. */
+.mem {
+  --mem-head: 41px;
+}
+.mem-sidebar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--mem-head);
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--v3-border);
+}
+.mem-sidebar-k {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-text-2);
+}
+.mem-sidebar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  color: var(--v3-text-2);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.mem-sidebar-btn:hover {
+  color: var(--v3-text);
+  border-color: var(--v3-accent);
+}
+.mem-back[hidden] {
+  display: none;
+}
+.mem-back {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  justify-content: center;
+}
+.mem-hide {
+  padding: 0;
+}
+.mem-strip-n {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--v3-accent);
+  color: var(--v3-canvas);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 18px;
+}
+.mem-f-head {
+  padding-right: 44px !important;
+}
+.mem-collapse {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+.mem-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.mem-state-card {
+  max-width: 460px;
+  text-align: center;
+  padding: 26px 30px;
+  border: 1px solid var(--v3-border);
+  border-radius: 10px;
+  background: var(--v3-panel);
+}
+.mem-state-card h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.mem-state-card p {
+  margin: 0 0 14px;
+  color: var(--v3-text-2);
+}
+.mem-center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--v3-canvas);
+}
+.mem-active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--v3-border);
+  background: var(--v3-panel);
+}
+.mem-fchip {
+  padding: 2px 4px 2px 10px;
+  border: 1px solid color-mix(in srgb, var(--v3-accent) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--v3-accent) 14%, var(--v3-panel));
+  cursor: pointer;
+  font-size: 12px;
+}
+.mem-fchip:hover {
+  background: color-mix(in srgb, var(--v3-accent) 28%, var(--v3-panel));
+}
+.mem-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.mem-facets {
+  display: flex;
+  flex-direction: column;
+  background: var(--v3-bg);
+  min-height: 0;
+}
+.mem-f-top {
+  flex: none;
+}
+.mem-f-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  /* No scrollbar: one that takes room ends the lines of the facets short of the pane's edge. */
+  scrollbar-width: none;
+}
+.mem-f-body::-webkit-scrollbar {
+  display: none;
+}
+.mem-f-head {
+  position: relative;
+  padding: 0 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: calc(var(--mem-head) - 1px);
+  column-gap: 8px;
+  align-items: center;
+}
+.mem-f-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--mem-head) - 1px);
+  height: 1px;
+  background: var(--v3-border);
+}
+.mem-f-head h2 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--v3-text-2);
+}
+.mem-f-summary:empty {
+  display: none;
+}
+.mem-f-summary {
+  grid-column: 1 / -1;
+  margin: 9px 0 0;
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+  order: 3;
+}
+.mem-f-sec {
+  border-bottom: 1px solid color-mix(in srgb, var(--v3-border) 60%, transparent);
+}
+.mem-f-title {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--v3-text);
+  text-align: left;
+}
+.mem-f-title::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -3px 3px 0 6px;
+  border: solid var(--v3-text-2);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.mem-f-title[aria-expanded="false"]::after {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+.mem-f-title:hover {
+  background: var(--v3-raised);
+}
+.mem-f-title > span:first-child {
+  flex: 1;
+}
+.mem-f-n {
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--v3-accent);
+  color: var(--v3-canvas);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.mem-f-n:empty {
+  display: none;
+}
+.mem-f-box {
+  padding: 0 8px 8px;
+}
+.mem-f-row,
+.mem-f-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--v3-text-2);
+}
+.mem-f-row:hover,
+.mem-f-group:hover {
+  background: var(--v3-raised);
+  color: var(--v3-text);
+}
+.mem-f-row input,
+.mem-f-group input {
+  --check-accent: var(--v3-accent);
+  margin: 0;
+}
+.mem-f-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mem-f-count {
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+.mem-f-row.is-zero {
+  opacity: 0.5;
+}
+.mem-f-group {
+  font-weight: 600;
+  color: var(--v3-text);
+  margin-top: 4px;
+}
+.mem-f-indent {
+  margin-left: 14px;
+  border-left: 1px solid var(--v3-border);
+  padding-left: 4px;
+}
+.mem-f-presets {
+  display: flex;
+  gap: 6px;
+  padding: 2px 6px 8px;
+}
+.mem-f-dates {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+  align-items: center;
+  padding: 0 6px;
+}
+.mem-f-dates input {
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--v3-border);
+  border-radius: 5px;
+  background: var(--v3-canvas);
+  color: var(--v3-text);
+  font: inherit;
+  color-scheme: inherit;
+}
+
+.mem-mark {
+  flex: none;
+  vertical-align: -2px;
+  fill: var(--tone);
+  stroke: var(--v3-canvas);
+  stroke-width: 0.8px;
+  stroke-linejoin: round;
+}
+.mem-mark path {
+  vector-effect: non-scaling-stroke;
+}
+.mem-mark.is-hollow {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.3px;
+}
+.t-accent {
+  --tone: var(--v3-accent);
+}
+.t-warn {
+  --tone: var(--v3-warn);
+}
+.t-violet {
+  --tone: var(--v3-violet);
+}
+.t-ok {
+  --tone: var(--v3-ok);
+}
+.t-text-2 {
+  --tone: var(--v3-text-2);
+}
+.t-cyan {
+  --tone: var(--v3-cyan);
+}
+.t-pink {
+  --tone: var(--v3-pink);
+}
+.t-bad {
+  --tone: var(--v3-bad);
+}
+.t-muted {
+  --tone: var(--v3-muted);
+}
+.mem-td-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mem-chip-v > .mem-mark {
+  margin-right: 5px;
+}
+
+.mem-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.mem-ctl {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-panel);
+  color: var(--v3-text-2);
+  cursor: pointer;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--v3-bg) 55%, transparent);
+}
+.mem-ctl:hover {
+  color: var(--v3-text);
+  border-color: var(--v3-accent);
+}
+.mem-ctl[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--v3-accent) 20%, var(--v3-panel));
+  border-color: var(--v3-accent);
+  color: var(--v3-text);
+}
+.mem-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: 330px;
+  padding: 9px 12px;
+  border: 1px solid var(--v3-border);
+  border-radius: 8px;
+  background: var(--v3-raised);
+  color: var(--v3-text);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--v3-bg) 75%, transparent);
+  pointer-events: none;
+}
+/* the words of the pointer stand on the map's own plate: here they are only heard */
+.mem-tip.is-unseen {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  box-shadow: none;
+}
+.mem-pile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  width: 280px;
+  max-height: min(260px, calc(100% - 16px));
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--v3-border);
+  border-radius: 8px;
+  background: var(--v3-raised);
+  color: var(--v3-text);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--v3-bg) 75%, transparent);
+}
+.mem-pile[hidden] {
+  display: none;
+}
+/* stays while the list scrolls under it; a line walked to by key is not left beneath it: the head has a height of
+   its own, and the list keeps that much clear above a line it scrolls to */
+.mem-pile {
+  --mem-pile-head: 30px;
+  scroll-padding-top: var(--mem-pile-head);
+}
+.mem-pile-head {
+  position: sticky;
+  top: -4px;
+  box-sizing: border-box;
+  height: var(--mem-pile-head);
+  margin: -4px -4px 0;
+  padding: 7px 12px 5px;
+  line-height: 17px;
+  border-bottom: 1px solid var(--v3-border);
+  background: var(--v3-raised);
+  color: var(--v3-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.mem-pile-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+/* as in the newest notes: up to two lines, the mark level with the first */
+.mem-pile-note > svg {
+  flex: none;
+  margin-top: calc((1lh - 11px) / 2);
+}
+.mem-pile-note > span {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.mem-pile-note:hover,
+.mem-pile-note:focus-visible {
+  background: color-mix(in srgb, var(--v3-accent) 18%, transparent);
+}
+.mem-tip-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.mem-tip-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  color: var(--v3-text-2);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+/* The newest notes: a list in the summary of the reader */
+.mem-reader-empty .mem-recent h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-text-2);
+}
+.mem-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+/* (wrapping only so that the one line stands in the middle of a row made higher for a finger) */
+.mem-recent-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  cursor: pointer;
+  text-align: left;
+}
+.mem-recent-chip:hover {
+  border-color: var(--v3-accent);
+}
+.mem-recent-chip.is-selected {
+  border-color: var(--v3-accent);
+  background: color-mix(in srgb, var(--v3-accent) 18%, var(--v3-canvas));
+}
+/* A title has up to two lines; the mark and the date stand level with the first. */
+.mem-recent-chip > .mem-mark {
+  margin-top: calc((1lh - 11px) / 2);
+}
+.mem-recent-t {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.mem-recent-d {
+  margin-top: calc((14px - 12px) * 1.45 / 2);
+  color: var(--v3-text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mem-table-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--v3-canvas);
+}
+.mem-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+/* never seen: the ruler's width says when the words' font changes (table.js). Its box takes no room, so that
+   the ruler never makes a narrow table scroll */
+.mem-table-unseen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.mem-table-ruler {
+  display: inline-block;
+  white-space: nowrap;
+}
+.mem-table-ruler::before {
+  content: "Decision Namespace Confidence 0123456789";
+}
+.mem-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--v3-panel);
+  border-bottom: 1px solid var(--v3-border);
+  text-align: left;
+  padding: 0;
+}
+.mem-th {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v3-text-2);
+}
+.mem-th:hover {
+  color: var(--v3-text);
+  background: var(--v3-raised);
+}
+.mem-sortmark {
+  font-size: 9px;
+  color: var(--v3-accent);
+}
+.mem-sortmark:empty {
+  display: none;
+}
+.mem-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--v3-border) 55%, transparent);
+  vertical-align: top;
+  white-space: nowrap;
+}
+.mem-table tbody tr {
+  cursor: pointer;
+  background: var(--v3-canvas);
+}
+.mem-table tbody tr:hover {
+  background: var(--v3-raised);
+}
+.mem-table tbody tr.is-selected {
+  background: color-mix(in srgb, var(--v3-accent) 18%, var(--v3-canvas));
+  box-shadow: inset 3px 0 0 var(--v3-accent);
+}
+.mem-table tbody tr.is-match .mem-td-t {
+  text-decoration: underline;
+  text-decoration-color: var(--v3-warn);
+  text-underline-offset: 3px;
+}
+/* the title takes what the other columns leave; its header holds the least it gets */
+.mem-table .mem-td-title {
+  width: 100%;
+  max-width: 0;
+}
+.mem-table th[data-key="title"] .mem-th {
+  min-width: 170px;
+}
+.mem-table.is-tight th[data-key="title"] .mem-th {
+  min-width: 120px;
+}
+/* held at a width (table.js): the other columns share what is over */
+.mem-table[data-held] .mem-td-title {
+  width: auto;
+}
+.mem-td-t,
+.mem-td-id {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* a long title takes a second line; one longer still is cut there, whole in its cell's title */
+.mem-td-t {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.mem-td-id {
+  color: var(--v3-text-2);
+}
+@media (max-width: 1900px) {
+  .mem-td-id {
+    display: none;
+  }
+}
+.mem-td-ns,
+.mem-td-date {
+  color: var(--v3-text-2);
+}
+/* the signs: shown in place of their words where room is short, in the headings last (table.js) */
+.mem-sign {
+  display: none;
+  flex: none;
+  vertical-align: -2px;
+}
+.mem-table.is-icons td:is([data-key="kind"], [data-key="owner"]) .mem-sign,
+.mem-table.is-shapes td:is([data-key="confidence"], [data-key="status"]) .mem-sign,
+.mem-table.is-signs th .mem-sign {
+  display: inline-block;
+}
+.mem-table.is-icons td:is([data-key="kind"], [data-key="owner"]) .mem-td-word,
+.mem-table.is-shapes td:is([data-key="confidence"], [data-key="status"]) .mem-td-word,
+.mem-table.is-signs th .mem-sign + .mem-td-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mem-table td {
+  position: relative;
+}
+/* columns leave, but never the one the rows are sorted by: its header holds the button */
+.mem-table.is-nons:not([data-sort="namespace"]) [data-key="namespace"],
+.mem-table.is-nomarks:not([data-sort="confidence"]) [data-key="confidence"],
+.mem-table.is-nomarks:not([data-sort="status"]) [data-key="status"],
+.mem-table.is-bare:not([data-sort="kind"]) [data-key="kind"],
+.mem-table.is-bare:not([data-sort="owner"]) [data-key="owner"] {
+  display: none;
+}
+.mem-table.is-day .mem-year {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mem-table.is-shapes .mem-pill {
+  padding: 0;
+  border: 0;
+}
+.mem-table.is-shapes .mem-pill.c-measured {
+  color: var(--v3-ok);
+}
+.mem-table.is-shapes .mem-pill.c-estimated {
+  color: var(--v3-warn);
+}
+.mem-table.is-tight .mem-th {
+  letter-spacing: 0;
+  padding: 8px 6px;
+}
+.mem-table.is-tight td {
+  padding: 7px 6px;
+}
+/* one long namespace does not take the room of every title: it is cut, its whole name in the cell's title */
+.mem-td-nsv {
+  display: inline-block;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.mem-table.is-short .mem-td-nsv {
+  max-width: 122px;
+}
+/* sorted by it, it stays: cut later, and the title gives it the room */
+.mem-table.is-short[data-sort="namespace"] .mem-td-nsv {
+  max-width: 150px;
+}
+.mem-table.is-tight[data-sort="namespace"] th[data-key="title"] .mem-th {
+  min-width: 90px;
+}
+/* still too wide: it scrolls sideways under the title, which covers what passes it */
+.mem-table.is-scroll [data-key="title"] {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 0 var(--v3-border);
+}
+.mem-table.is-scroll th[data-key="title"] {
+  z-index: 3;
+}
+.mem-table.is-scroll td[data-key="title"] {
+  z-index: 1;
+  background: inherit;
+}
+.mem-table.is-scroll tbody tr.is-selected td[data-key="title"] {
+  box-shadow:
+    inset 3px 0 0 var(--v3-accent),
+    1px 0 0 var(--v3-border);
+}
+.mem-pill {
+  padding: 1px 8px;
+  border: 1px solid var(--v3-border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--v3-text-2);
+}
+.mem-pill.c-measured {
+  border-color: color-mix(in srgb, var(--v3-ok) 60%, transparent);
+}
+.mem-pill.c-estimated {
+  border-color: color-mix(in srgb, var(--v3-warn) 60%, transparent);
+  border-style: dashed;
+}
+.mem-pill.c-unsourced {
+  border-color: var(--v3-border);
+  border-style: dotted;
+  color: var(--v3-text-2);
+}
+.mem-pill.s-superseded,
+.mem-pill.s-expired {
+  color: var(--v3-warn);
+  border-color: color-mix(in srgb, var(--v3-warn) 55%, transparent);
+}
+.mem-table-empty {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--v3-text-2);
+}
+
+.mem-reader {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  background: var(--v3-panel);
+  padding: 18px 14px 40px;
+  font-size: 14px;
+}
+.mem-reader h2 {
+  margin: 0;
+}
+.mem-reader-loading h2 {
+  font-size: 18px;
+}
+.mem-skel {
+  height: 12px;
+  margin: 10px 0;
+  border-radius: 4px;
+  background: var(--v3-raised);
+}
+.mem-skel.short {
+  width: 55%;
+}
+.mem-reader-error h2 {
+  font-size: 16px;
+  color: var(--v3-bad);
+}
+.mem-reader-error h2 + .mem-btn {
+  margin-top: 12px;
+}
+.mem-reader-error.is-gone h2 {
+  color: var(--v3-text);
+}
+.mem-r-kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone, var(--v3-text-2));
+}
+.mem-r-head .mem-r-kind {
+  --tone: var(--v3-text-2);
+}
+.mem-r-ns {
+  margin-left: auto;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v3-text-2);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.mem-r-title {
+  font-size: 20px !important;
+  line-height: 1.25;
+  margin: 6px 0 6px !important;
+}
+.mem-r-idrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--v3-text-2);
+}
+.mem-id {
+  color: var(--v3-text-2);
+  word-break: break-all;
+}
+.mem-banner {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--v3-border);
+  background: var(--v3-raised);
+  font-size: 13px;
+}
+.mem-banner.is-warn {
+  border-color: color-mix(in srgb, var(--v3-warn) 60%, transparent);
+  background: color-mix(in srgb, var(--v3-warn) 12%, var(--v3-panel));
+}
+.mem-banner.is-info {
+  border-color: color-mix(in srgb, var(--v3-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--v3-accent) 12%, var(--v3-panel));
+}
+.mem-chips {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mem-chip {
+  display: inline-flex;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 12.5px;
+  background: var(--v3-canvas);
+}
+.mem-chip-k {
+  padding: 2px 8px;
+  background: var(--v3-raised);
+  color: var(--v3-text-2);
+}
+.mem-chip-v {
+  padding: 2px 8px;
+  color: var(--v3-text);
+}
+.mem-chip.c-measured .mem-chip-v {
+  color: var(--v3-ok);
+}
+.mem-chip.c-estimated .mem-chip-v {
+  color: var(--v3-warn);
+}
+.mem-chip.s-superseded .mem-chip-v,
+.mem-chip.s-expired .mem-chip-v {
+  color: var(--v3-warn);
+}
+.mem-quote {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--v3-violet);
+  background: color-mix(in srgb, var(--v3-violet) 10%, var(--v3-panel));
+  border-radius: 0 6px 6px 0;
+}
+.mem-quote blockquote {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--v3-text);
+}
+.mem-quote figcaption {
+  margin-top: 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v3-text-2);
+}
+.mem-r-sec,
+.mem-r-body {
+  margin-top: 20px;
+}
+.mem-r-sec h3,
+.mem-r-bodyhead h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v3-text-2);
+}
+.mem-r-bodyhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--v3-border);
+  padding-bottom: 4px;
+}
+.mem-r-bodyhead h3 {
+  margin: 0;
+}
+
+.mem-md {
+  color: var(--v3-text);
+  overflow-wrap: anywhere;
+}
+.mem-md p {
+  margin: 0 0 10px;
+}
+.mem-md .mem-h {
+  margin: 16px 0 6px;
+  font-size: 15px;
+}
+.mem-md h3.mem-h {
+  font-size: 16px;
+}
+.mem-md ul,
+.mem-md ol {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+.mem-md li {
+  margin: 2px 0;
+}
+.mem-md hr {
+  border: 0;
+  border-top: 1px solid var(--v3-border);
+  margin: 14px 0;
+}
+.mem-md blockquote {
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-left: 3px solid var(--v3-border);
+  color: var(--v3-text-2);
+}
+.mem-md code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--v3-raised);
+}
+.mem-md a {
+  color: color-mix(in srgb, var(--v3-accent) 78%, var(--v3-text));
+  text-underline-offset: 2px;
+}
+.mem-md a.mem-ext::after {
+  content: " ↗";
+  font-size: 11px;
+}
+.mem-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: color-mix(in srgb, var(--v3-accent) 78%, var(--v3-text));
+}
+.mem .mem-md a.mem-ref {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+} /* a link in a sentence is part of its line, also under a finger */
+.mem-ref-head {
+  white-space: nowrap;
+}
+.mem-md .mem-ref-head > .mem-mark {
+  margin-right: 4px;
+}
+.mem-task {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--v3-violet) 18%, var(--v3-panel));
+  color: var(--v3-text);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-decoration: none;
+}
+a.mem-task:hover {
+  background: color-mix(in srgb, var(--v3-violet) 34%, var(--v3-panel));
+}
+.mem-code {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.mem-code code {
+  padding: 0;
+  background: none;
+}
+.mem-raw {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono);
+}
+.mem-md-scroll {
+  overflow-x: auto;
+  margin: 0 0 12px;
+}
+.mem-md-table {
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 60%;
+}
+.mem-md-table th,
+.mem-md-table td {
+  padding: 4px 10px;
+  border: 1px solid var(--v3-border);
+  text-align: left;
+}
+.mem-md-table th {
+  background: var(--v3-raised);
+}
+
+.mem-chain {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--v3-border);
+  display: grid;
+  gap: 8px;
+}
+.mem-chain li {
+  position: relative;
+}
+.mem-chain li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 11px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--v3-panel);
+  border: 2px solid var(--v3-muted);
+}
+.mem-chain li.s-active::before {
+  border-color: var(--v3-ok);
+}
+.mem-chain-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 10px;
+  padding: 5px 10px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  color: var(--v3-text);
+  text-decoration: none;
+  background: var(--v3-canvas);
+}
+a.mem-chain-item:hover {
+  border-color: var(--v3-accent);
+}
+.mem-chain-item.is-current {
+  border-color: var(--v3-accent);
+  background: color-mix(in srgb, var(--v3-accent) 14%, var(--v3-canvas));
+}
+.mem-chain-date {
+  color: var(--v3-text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mem-chain-title {
+  min-width: 0;
+}
+.mem-chain-status {
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+.mem-link-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  font-size: 12.5px;
+  color: var(--v3-text-2);
+  font-weight: 600;
+}
+.mem-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.mem-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--v3-text);
+  text-decoration: none;
+}
+.mem-link:hover {
+  background: var(--v3-raised);
+}
+.mem-link-title {
+  min-width: 0;
+  font-weight: 600;
+}
+.mem-link-meta {
+  grid-column: 2;
+  color: var(--v3-text);
+  font-size: 12px;
+}
+.mem-taskrow {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mem * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The 3D map: one canvas, its controls and legend */
+.mem-c3 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  background: var(--v3-canvas);
+}
+.mem-c3-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: grab;
+}
+.mem-c3.is-turning .mem-c3-canvas {
+  cursor: grabbing;
+}
+.mem-c3:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: -2px;
+}
+/* after a press of the pointer nothing is outlined; the next key brings the outlines back (index.js) */
+html[data-mem-pointer] :is(.mem, .mem-hscope) :focus-visible,
+html[data-mem-pointer] :is(.mem, .mem-c3):focus-visible {
+  outline: none;
+}
+html[data-mem-pointer] .mem .mem-search-input:focus {
+  border-color: var(--v3-border);
+  box-shadow: none;
+}
+html[data-mem-pointer] .mem .mem-resize:focus-visible:not(:hover):not(.is-dragging)::after {
+  background: transparent;
+}
+.mem-c3-probe {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.mem-state-card > .empty-slime {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+/* One quiet tone in the table and the lists, over 4.5:1 on the grounds text lies on at rest. A list on the raised
+   ground and a line under the pointer, walked to or chosen have a lighter one, and take the next tone up. */
+:is(tr.is-old, .mem-recent-chip.is-old, .mem-links .is-old .mem-link, .mem-chain :is(.s-superseded, .s-expired) a) {
+  --mem-quiet: color-mix(in srgb, var(--v3-muted) 40%, var(--v3-text-2));
+}
+:is(tr.is-old, .mem-recent-chip.is-old, .mem-links .is-old .mem-link, .mem-chain :is(.s-superseded, .s-expired) a):is(
+  :hover,
+  :focus-visible,
+  .is-selected
+),
+:is(.mem-result.is-old, .mem-pile-note:has(.mem-mark.is-hollow)) {
+  --mem-quiet: var(--v3-text-2);
+}
+.mem-table tr.is-old td,
+.mem-table tr.is-old :is(.mem-td-id, .mem-pill:not(.s-superseded, .s-expired)),
+.mem-recent-chip.is-old,
+.mem-recent-chip.is-old .mem-recent-d,
+.mem-result.is-old,
+.mem-result.is-old :is(.mem-result-meta, .mem-result-ex),
+.mem-links .is-old .mem-link,
+.mem-links .is-old .mem-link-meta,
+.mem-chain :is(.s-superseded, .s-expired) a,
+.mem-chain :is(.s-superseded, .s-expired) a :is(.mem-chain-date, .mem-chain-status),
+.mem-pile-note:has(.mem-mark.is-hollow) {
+  color: var(--mem-quiet);
+}
+.mem-table tr.is-old .mem-td-t,
+.mem-result.is-old .mem-result-title,
+.mem-links .is-old .mem-link-title {
+  font-weight: 400;
+}

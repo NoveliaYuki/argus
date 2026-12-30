@@ -1,0 +1,106 @@
+/* The page's top bar is the window's title bar. The pages mark what of it
+   drags the window and what does not (--app-region, app.css); here it leaves
+   room for the window buttons, and the two groups of the bar are kept whole. */
+/* MyGo says what the buttons take, nothing in full screen; 76px where it has
+   not said. Never less than the bar's room at its other end. */
+:root {
+  --window-buttons: max(16px, var(--mygo-titlebar-inset-left, 76px));
+}
+.topbar {
+  padding-left: var(--window-buttons);
+  -webkit-user-select: none;
+}
+/* The skip link, once shown, stands beside the buttons, its ring too. */
+:root .skip-link {
+  left: calc(var(--window-buttons) + 8px);
+}
+.topbar .tb-controls,
+.topbar .tb-info > * {
+  --app-region: no-drag;
+}
+/* MyGo's script hears a press first: to it the bar drags nothing, except
+   while fill.js hands a press on. */
+:root:not([data-argus-hand]) :is(.topbar, .argus-cover) {
+  --app-region: no-drag;
+}
+/* The bar's strip over a dialog's cover (fill.js), under the dialog's own
+   content where the two meet. */
+.argus-cover {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  --app-region: drag;
+}
+/* The app's one short line (notice.js): over the page, out of its way. */
+#argus-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  margin: 0;
+  padding: 8px 14px;
+  max-width: 80vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px var(--font);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px var(--shadow-pop);
+}
+/* The one popup about versions (update.js): in the corner, over the page and
+   out of the way of its fields. It never moves by itself. */
+#argus-update {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 32px));
+  padding: 12px 14px;
+  background: var(--dialog-bg);
+  color: var(--text);
+  font: 13px/1.45 var(--font);
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px var(--shadow-pop);
+}
+#argus-update h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#argus-update h3 {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+#argus-update p {
+  margin: 6px 0 0;
+}
+#argus-update ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+#argus-update .argus-update-notes {
+  max-height: min(240px, 40vh);
+  overflow-y: auto;
+  color: var(--text-2);
+}
+#argus-update .argus-update-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+#argus-update [hidden] {
+  display: none;
+}

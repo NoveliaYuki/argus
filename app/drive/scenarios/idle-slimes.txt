@@ -1,0 +1,18 @@
+# Idle CPU, memory and frames with 14 slimes moving on the canvas, standing
+# still for 60 s. Wants a server of the run's own with demo data.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+jsfile slimes14.js
+jsfile fit.js
+sleep 10
+expect 5 MascotGL.state().painted === 14
+report
+js const s = MascotGL.state(); window.__f = [s.frames, performance.now()]; return { slimes: s.slimes, onCanvas: s.painted, paused: document.querySelectorAll('.mascot.m-paused').length };
+measure idle-slimes 60
+js const [f, t] = window.__f, s = MascotGL.state(); return { canvasFramesASecond: Math.round(10 * (s.frames - f) / ((performance.now() - t) / 1000)) / 10, onCanvas: s.painted };
+expect 1 MascotGL.state().painted === 14
+shot idle-slimes
+unseen
+quit

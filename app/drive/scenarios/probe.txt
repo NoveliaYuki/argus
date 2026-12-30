@@ -1,0 +1,14 @@
+# Is the window out of sight, and does the page run there? Never ordered in
+# front first, then placed outside every screen.
+sleep 4
+say never ordered
+report
+jsfile probe.js
+place
+sleep 3
+say placed outside every screen
+report
+jsfile probe.js
+pids
+sockets
+quit

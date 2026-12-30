@@ -1,0 +1,53 @@
+## notices
+start: event "" before false noticed false covered true live false polling true
+mode: event "" before false noticed false covered true live false polling true
+hidden file: event "" before false noticed false covered true live false polling true
+empty wal: event "" before false noticed false covered true live false polling true
+write: event "memory" before true noticed true covered true live false polling true
+new file: event "memory" before true noticed true covered true live false polling true
+write the new file: event "memory" before true noticed true covered true live false polling true
+new folder: event "" before false noticed false covered true live false polling true
+remove: event "memory" before true noticed true covered true live false polling true
+database: event "memory" before true noticed true covered true live false polling true
+a missing folder appears: event "memory" before true noticed true covered true live true polling false
+write there: event "memory" before true noticed true covered true live true polling false
+folder goes: event "memory" before true noticed true covered true live true polling false
+stopped: covered false live false polling false held 0
+## polling
+start: event "" before false noticed false covered true live false polling true
+mode: event "" before false noticed false covered true live false polling true
+hidden file: event "" before false noticed false covered true live false polling true
+empty wal: event "" before false noticed false covered true live false polling true
+write: event "memory" before true noticed true covered true live false polling true
+new file: event "memory" before true noticed true covered true live false polling true
+write the new file: event "memory" before true noticed true covered true live false polling true
+new folder: event "" before false noticed false covered true live false polling true
+remove: event "memory" before true noticed true covered true live false polling true
+database: event "memory" before true noticed true covered true live false polling true
+a missing folder appears: event "memory" before true noticed true covered true live false polling true
+write there: event "memory" before true noticed true covered true live false polling true
+folder goes: event "memory" before true noticed true covered true live false polling true
+stopped: covered false live false polling false held 0
+## one descriptor short
+start: event "" before false noticed false covered true live false polling true
+mode: event "" before false noticed false covered true live false polling true
+hidden file: event "" before false noticed false covered true live false polling true
+empty wal: event "" before false noticed false covered true live false polling true
+write: event "memory" before true noticed true covered true live false polling true
+new file: event "memory" before true noticed true covered true live false polling true
+write the new file: event "memory" before true noticed true covered true live false polling true
+new folder: event "" before false noticed false covered true live false polling true
+remove: event "memory" before true noticed true covered true live false polling true
+database: event "memory" before true noticed true covered true live false polling true
+a missing folder appears: event "memory" before true noticed true covered true live false polling true
+write there: event "memory" before true noticed true covered true live false polling true
+folder goes: event "memory" before true noticed true covered true live false polling true
+stopped: covered false live false polling false held 0
+## a source
+start: event "" before false noticed false covered true live true polling false
+same list asked again: event "" before false noticed false covered true live true polling false
+another list, no change: event "" before false noticed false covered true live true polling false
+write in the new one: event "job" before true noticed true covered true live true polling false
+empty list: event "" before false noticed false covered false live false polling false
+write outside: event "" before false noticed false covered false live false polling false
+stopped: covered false live false polling false held 0

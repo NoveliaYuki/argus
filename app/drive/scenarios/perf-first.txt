@@ -1,0 +1,104 @@
+# The longest frame of the first two finger move, drag and pinch of the diagram,
+# one on a page loaded anew each time: right after the cards are whole and after
+# 10 s at rest, with 200 worker cards and with the demo's own (perf-first.js).
+# A frame over 34 ms fails the run. Run with ../../scripts/scenarios.sh perf-first.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 200, gesture: 'two fingers move', rest: 0 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 200, gesture: 'two fingers move', rest: 10000 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 200, gesture: 'drag', rest: 0 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 200, gesture: 'drag', rest: 10000 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 200, gesture: 'pinch zoom', rest: 0 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 200, gesture: 'pinch zoom', rest: 10000 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 21, gesture: 'two fingers move', rest: 0 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 21, gesture: 'two fingers move', rest: 10000 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 21, gesture: 'drag', rest: 0 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 21, gesture: 'drag', rest: 10000 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 21, gesture: 'pinch zoom', rest: 0 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+js setTimeout(() => location.reload(), 50); return 'anew';
+sleep 1
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__case = { cards: 21, gesture: 'pinch zoom', rest: 10000 }; return 'ready';
+jsfile perf-lib.js
+jsfile perf-first.js
+play
+unseen
+quit

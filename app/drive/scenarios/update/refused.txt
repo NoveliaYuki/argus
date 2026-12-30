@@ -1,0 +1,28 @@
+# 0.2.0 is up to date; a changed archive of the same length is refused and the app stays as it is.
+# The window is where it was, at the size it had, when Update was pressed
+# (once.txt): looked at before the run moves it out of sight.
+bounds is update
+place
+wait 20 document.querySelector('.topbar')
+sleep 3
+expect 1 !document.querySelector('#argus-update')
+menu Check for Updates…
+expect 10 document.querySelector('#argus-notice')?.textContent === 'Argus 0.2.0 is up to date'
+publish changed
+menu Check for Updates…
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.1 is ready'
+sleep 1
+click #argus-update .gh-btn-primary
+expect 30 document.querySelector('.argus-update-problem')?.textContent === 'The update could not be installed, and Argus is as it was.'
+expect 1 document.querySelectorAll('#argus-update').length === 1
+js document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-look', 'slimes'); return 1
+sleep 1
+shot popup-refused
+# Signed with another key: refused too.
+publish wrongkey
+menu Check for Updates…
+sleep 3
+click #argus-update .gh-btn-primary
+sleep 8
+expect 30 document.querySelector('.argus-update-problem')?.textContent === 'The update could not be installed, and Argus is as it was.'
+quit

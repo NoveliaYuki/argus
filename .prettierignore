@@ -1,0 +1,11 @@
+# What Prettier leaves alone; .gitignore is left out as well.
+# Other people's code, kept as it came.
+web/vendor/
+internal/prdrafts/thirdparty/
+# Written by a program.
+internal/v3/memory/demo_notes.json
+package-lock.json
+# Test data whose text is compared.
+internal/**/testdata/
+# Text.
+*.md

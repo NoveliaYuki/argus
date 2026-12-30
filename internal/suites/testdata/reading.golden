@@ -1,0 +1,45 @@
+## no folder
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"The queue folder was not found. It may not exist yet, or its drive is not mounted; it is read as soon as it appears.","viewRev":0}
+logs []
+## no file
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"The queue folder has no queue.json yet; it is read as soon as the queue tool writes it.","viewRev":0}
+logs []
+## full
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":2,"running":[{"id":"r1","project":"pond","commit":"abcdef0123456789","reason":"publish","started":"2026-04-01T10:00:00Z","hasLog":true}],"waiting":[{"id":"w1","project":"Reed","commit":"","note":"draft 7","card":"RD-1","reason":"","queued":"2023-11-14T22:13:20Z","hasLog":false},{"id":"w2","project":"reed","commit":"","why":{"kind":"count","text":"ten merges"},"reason":"","hasLog":false}],"history":[{"id":"h3","project":"reed","commit":"","reason":"","finished":"2026-04-01T11:00:00Z","result":"cancelled","hasLog":false},{"id":"h1","project":"pond","commit":"token [redacted]","card":"PD-2","reason":"","started":"2026-04-01T08:00:00Z","finished":"2026-04-01T09:00:00Z","result":"red","hasLog":true,"seconds":3600},{"id":"h2","project":"Pond","commit":"","reason":"","finished":"2026-04-01T07:00:00Z","result":"green","hasLog":false},{"id":"h4","project":"reed","commit":"","reason":"","started":"2026-04-01T06:00:00Z","result":"green","hasLog":false},{"id":"h5","project":"moss","commit":"","reason":"","queued":"2026-04-01T05:00:00Z","hasLog":false}],"red":["pond"],"projects":["moss","Pond","reed","x"],"reds":[{"project":"pond","id":"h1","commit":"token [redacted]","card":"PD-2"}],"power":{"mode":"normal","effective":"normal","absent":true},"viewRev":0}
+logs [h1=h1.log r1=r1.log]
+## empty
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"viewRev":0}
+logs []
+## not json
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"queue.json cannot be read as a queue (invalid character '{' looking for beginning of object key string); the last good one is not kept, so the queue is empty until it is fixed.","viewRev":0}
+logs []
+## another version
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"queue.json has a version this program does not know (it reads version 1).","viewRev":0}
+logs []
+## a wrong type
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"queue.json cannot be read as a queue (json: cannot unmarshal number into Go struct field rawQueue.running of type []suites.rawEntry); the last good one is not kept, so the queue is empty until it is fixed.","viewRev":0}
+logs []
+## parallel below
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"viewRev":0}
+logs []
+## parallel above
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"viewRev":0}
+logs []
+## too many
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[{"id":"r0","project":"pond","commit":"","reason":"","finished":"2023-11-14T22:13:20Z","hasLog":true},{"id":"r1","project":"pond","commit":"","reason":"","finished":"2023-11-14T22:13:21Z","hasLog":true},{"id":"r2","project":"pond","commit":"","reason":"","finished":"2023-11-14T22:13:22Z","hasLog":true},{"id":"r3","project":"pond","commit":"","reason":"","finished":"2023-11-14T22:13:23Z","hasLog":true},{"id":"r4","project":"pond","commit":"","reason":"","finished":"2023-11-14T22:13:24Z","hasLog":true},{"id":"r5","project ... 64 running 500 waiting 100 history, projects [pond reed], red [reed], reds [{reed i444   }]
+logs [h10=h10.log h11=h11.log h12=h12.log h13=h13.log h14=h14.log h15=h15.log h16=h16.log h17=h17.log h18=h18.log h19=h19.log h20=h20.log h21=h21.log h22=h22.log h23=h23.log h24=h24.log h25=h25.log h26=h26.log h27=h27.log h28=h28.log h29=h29.log of 664]
+## a long history of many
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[{"id":"a49","project":"a","commit":"","reason":"","finished":"2023-11-14T22:14:09Z","result":"green","hasLog":true},{"id":"b49","project":"b","commit":"","reason":"","finished":"2023-11-14T22:14:09Z","result":"green","hasLog":true},{"id":"c49","project":"c","commit":"","reason":"","finished":"2023-11-14T22:14:09Z","result":"red","hasLog":true},{"id":"d49","project":"d","commit":"","reason":"","finished":"2023-11-14T22:14:09Z","result":"green","hasLog":true},{"id":"e49","project":"e","commit":" ... 0 running 0 waiting 200 history, projects [a b c d e], red [c], reds [{c c49   }]
+logs [a10=a10.log a11=a11.log a12=a12.log a13=a13.log a14=a14.log a15=a15.log a16=a16.log a17=a17.log a18=a18.log a19=a19.log a20=a20.log a21=a21.log a22=a22.log a23=a23.log a24=a24.log a25=a25.log a26=a26.log a27=a27.log a28=a28.log a29=a29.log of 200]
+## too large
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"queue.json is larger than 4 MiB, so it is not read.","viewRev":0}
+logs []
+## with a tool
+{"kind":"folder","name":"queue","watchOnly":false,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"viewRev":0}
+logs []
+## a folder for the file
+{"kind":"folder","name":"queue","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"queue.json is not a regular file.","viewRev":0}
+logs []
+## a file for the folder
+{"kind":"folder","name":"queue.json","watchOnly":true,"maxParallel":0,"running":[],"waiting":[],"history":[],"red":[],"projects":null,"reds":[],"power":{"mode":"normal","effective":"normal","absent":true},"problem":"The queue folder has no queue.json yet; it is read as soon as the queue tool writes it.","viewRev":0}
+logs []

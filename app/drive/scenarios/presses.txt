@@ -1,0 +1,14 @@
+# Presses and drags outside the diagram in the web view itself: a release told
+# late, as a mouseup without a pointerup, ends the drag of a side panel's edge
+# (Memory's two, the details drawer's and the file tree's, which a press and a
+# drag widen and open nothing) and of the map; the logo and a link of the bar take their click though they are
+# drawn anew, or a change of theme fades, before the release or at the press; not
+# what is let go elsewhere, nor what lies behind a menu that was pressed.
+place
+wait 30 document.querySelector('.mascot.logo') && !document.documentElement.hasAttribute('data-veil')
+sleep 1
+jsfile play-lib.js
+jsfile presses.js
+play
+unseen
+quit

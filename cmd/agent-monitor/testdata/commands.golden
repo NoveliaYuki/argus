@@ -1,0 +1,726 @@
+## serve -example studio -port 0
+exit 0, serves files 1
+stdout:
+agent-monitor dev is running at http://127.0.0.1:PORT/
+Showing the built-in "studio" example team with invented activity.
+Theme: "Example" (built-in).
+Press Ctrl+C to stop.
+agent-monitor stopped.
+stderr:
+TIME theme: using "Example" from the built-in theme "example"
+routes:
+GET /api/snapshot
+GET /api/stream
+GET /api/state
+GET /api/session
+GET /api/health
+POST /api/refresh
+GET /api/
+GET /theme/bundle.json
+GET /theme/theme.css
+GET /theme/pics/{name...}
+GET /theme/
+GET /
+GET /api/prdrafts
+GET /api/prdrafts/draft/{id}
+GET /api/prdrafts/stream
+GET /frames/mermaid.html
+GET /api/prdrafts/draft/{id}/refs
+GET /api/prdrafts/draft/{id}/compare
+GET /api/prdrafts/draft/{id}/commit/{sha}
+GET /api/prdrafts/draft/{id}/source
+POST /api/prdrafts/refresh
+GET /api/prdrafts/repos
+GET /api/prdrafts/repo/refs
+GET /api/prdrafts/repo/compare
+GET /api/prdrafts/repo/commit/{sha}
+GET /api/prdrafts/repo/source
+GET /api/board/card
+POST /api/board/action
+GET /api/suites/log
+POST /api/suites/action
+POST /api/suites/mode
+GET /api/work
+POST /api/work/answer
+GET /api/v3/document/{id}
+GET /api/v3/documents/{id}
+GET /api/v3/pipeline
+GET /api/v3/task/{id}
+GET /api/v3/job/{id}
+GET /api/v3/memory/graph
+GET /api/v3/memory/note/{id}
+GET /api/v3/memory/search
+GET /api/v3/usage
+GET /api/v3/system
+GET /api/v3/reports/weeks
+GET /api/v3/reports/weeks/{week}
+GET /api/v3/reports/failures
+GET /api/v3/reports/checks
+GET /updates/{name...}
+GET /api/containers
+GET /api/containers/stream
+GET /api/containers/{id}/logs
+GET /api/containers/{id}/log.txt
+POST /api/containers/refresh
+POST /api/containers/{id}/{verb}
+GET /api/stacks
+## -example solo -port 0 -no-web -no-containers
+exit 0, serves files 0
+stdout:
+agent-monitor dev is running at http://127.0.0.1:PORT/
+Browser pages are off (-no-web): the page, its scripts, styles, fonts and images answer 404; the API, the streams and the theme pack files are served as usual.
+Showing the built-in "solo" example team with invented activity.
+Theme: "Default" (built-in).
+Press Ctrl+C to stop.
+agent-monitor stopped.
+stderr:
+TIME theme: using "Default" from the built-in theme "default"
+routes:
+GET /api/snapshot
+GET /api/stream
+GET /api/state
+GET /api/session
+GET /api/health
+POST /api/refresh
+GET /api/
+GET /theme/bundle.json
+GET /theme/theme.css
+GET /theme/pics/{name...}
+GET /theme/
+GET /
+GET /api/prdrafts
+GET /api/prdrafts/draft/{id}
+GET /api/prdrafts/stream
+GET /api/prdrafts/draft/{id}/refs
+GET /api/prdrafts/draft/{id}/compare
+GET /api/prdrafts/draft/{id}/commit/{sha}
+GET /api/prdrafts/draft/{id}/source
+POST /api/prdrafts/refresh
+GET /api/prdrafts/repos
+GET /api/prdrafts/repo/refs
+GET /api/prdrafts/repo/compare
+GET /api/prdrafts/repo/commit/{sha}
+GET /api/prdrafts/repo/source
+GET /api/board/card
+POST /api/board/action
+GET /api/suites/log
+POST /api/suites/action
+POST /api/suites/mode
+GET /api/work
+POST /api/work/answer
+GET /api/v3/document/{id}
+GET /api/v3/documents/{id}
+GET /api/v3/pipeline
+GET /api/v3/task/{id}
+GET /api/v3/job/{id}
+GET /api/v3/memory/graph
+GET /api/v3/memory/note/{id}
+GET /api/v3/memory/search
+GET /api/v3/usage
+GET /api/v3/system
+GET /api/v3/reports/weeks
+GET /api/v3/reports/weeks/{week}
+GET /api/v3/reports/failures
+GET /api/v3/reports/checks
+GET /updates/{name...}
+## -example solo -port 0 -web-dir ../../web
+exit 0, serves files 1
+stdout:
+agent-monitor dev is running at http://127.0.0.1:PORT/
+Development: the web interface is read from ../../web on every request (no cache); open pages reload when a file changes.
+Showing the built-in "solo" example team with invented activity.
+Theme: "Default" (built-in).
+Press Ctrl+C to stop.
+agent-monitor stopped.
+stderr:
+TIME theme: using "Default" from the built-in theme "default"
+routes:
+GET /api/snapshot
+GET /api/stream
+GET /api/state
+GET /api/session
+GET /api/health
+POST /api/refresh
+GET /api/dev/version
+GET /api/
+GET /theme/bundle.json
+GET /theme/theme.css
+GET /theme/pics/{name...}
+GET /theme/
+GET /
+GET /api/prdrafts
+GET /api/prdrafts/draft/{id}
+GET /api/prdrafts/stream
+GET /frames/mermaid.html
+GET /api/prdrafts/draft/{id}/refs
+GET /api/prdrafts/draft/{id}/compare
+GET /api/prdrafts/draft/{id}/commit/{sha}
+GET /api/prdrafts/draft/{id}/source
+POST /api/prdrafts/refresh
+GET /api/prdrafts/repos
+GET /api/prdrafts/repo/refs
+GET /api/prdrafts/repo/compare
+GET /api/prdrafts/repo/commit/{sha}
+GET /api/prdrafts/repo/source
+GET /api/board/card
+POST /api/board/action
+GET /api/suites/log
+POST /api/suites/action
+POST /api/suites/mode
+GET /api/work
+POST /api/work/answer
+GET /api/v3/document/{id}
+GET /api/v3/documents/{id}
+GET /api/v3/pipeline
+GET /api/v3/task/{id}
+GET /api/v3/job/{id}
+GET /api/v3/memory/graph
+GET /api/v3/memory/note/{id}
+GET /api/v3/memory/search
+GET /api/v3/usage
+GET /api/v3/system
+GET /api/v3/reports/weeks
+GET /api/v3/reports/weeks/{week}
+GET /api/v3/reports/failures
+GET /api/v3/reports/checks
+GET /updates/{name...}
+GET /api/containers
+GET /api/containers/stream
+GET /api/containers/{id}/logs
+GET /api/containers/{id}/log.txt
+POST /api/containers/refresh
+POST /api/containers/{id}/{verb}
+GET /api/stacks
+## -example solo -port 0 -web-dir HOME
+exit 1, serves files 0
+stdout:
+stderr:
+agent-monitor: -web-dir: HOME has no index.html (give the repository's web folder)
+routes:
+
+## -example solo -port 70000
+exit 1, serves files 0
+stdout:
+stderr:
+agent-monitor: the -port flag is 70000; it must be between 0 and 65535
+routes:
+
+## -example solo -port 0 -tailnet-port 4000
+exit 1, serves files 0
+stdout:
+stderr:
+agent-monitor: -tailnet-port 4000 has no effect while access.tailnet is off; set access.tailnet to true in the settings file, or leave -tailnet-port out
+routes:
+
+## -example nobody
+exit 1, serves files 0
+stdout:
+stderr:
+agent-monitor: there is no built-in example called "nobody"; choose one of: solo, studio
+routes:
+
+## -config HOME/missing.json
+exit 1, serves files 0
+stdout:
+stderr:
+agent-monitor: the -config flag points to [redacted].json, but there is no file there
+routes:
+
+## -port x
+exit 2, serves files 0
+stdout:
+stderr:
+invalid value "x" for flag -port: parse error
+agent-monitor shows, live, what a team of AI bots is doing.
+
+Usage:
+  agent-monitor [serve] [flags]   start the monitor (the default)
+  agent-monitor check [flags]     validate the configuration file
+  agent-monitor print [flags]     print the effective settings (secrets scrubbed)
+  agent-monitor schema            print the JSON Schema of the configuration format
+  agent-monitor version           print the version
+  agent-monitor init              write a first configuration file
+  agent-monitor doctor            check Orca, the configuration, the port and the service
+  agent-monitor service <action>  install, uninstall, restart or show the login service (macOS)
+
+Flags:
+  -config <file>    configuration file (or "example:<name>"); also AGENT_MONITOR_CONFIG
+  -example <name>   use a built-in invented team: solo (one bot) or studio
+                    (a coordinator and three projects)
+  -port <n>         port on 127.0.0.1 (0: any free port); also AGENT_MONITOR_PORT
+  -no-containers    switch the containers section off
+  -no-web           serve no browser page: the page, its scripts, styles, fonts
+                    and images answer 404 (the API, the streams and the theme
+                    pack files stay); -web-dir is ignored;
+                    also AGENT_MONITOR_NO_WEB=1
+  -web-dir <path>   development: serve the web interface from this folder on
+                    disk (the repository's web folder) instead of the copy
+                    inside the program, with Cache-Control: no-store, so an
+                    edit shows on reload without a rebuild
+
+Without a configuration file the monitor starts in demo mode with the
+invented studio team. The default file is config.json in the agent-monitor
+folder of your user configuration folder. Every design comes from a theme
+pack the configuration chooses (see docs/THEMES.md); check validates it too.
+routes:
+
+## -unknown
+exit 2, serves files 0
+stdout:
+stderr:
+flag provided but not defined: -unknown
+agent-monitor shows, live, what a team of AI bots is doing.
+
+Usage:
+  agent-monitor [serve] [flags]   start the monitor (the default)
+  agent-monitor check [flags]     validate the configuration file
+  agent-monitor print [flags]     print the effective settings (secrets scrubbed)
+  agent-monitor schema            print the JSON Schema of the configuration format
+  agent-monitor version           print the version
+  agent-monitor init              write a first configuration file
+  agent-monitor doctor            check Orca, the configuration, the port and the service
+  agent-monitor service <action>  install, uninstall, restart or show the login service (macOS)
+
+Flags:
+  -config <file>    configuration file (or "example:<name>"); also AGENT_MONITOR_CONFIG
+  -example <name>   use a built-in invented team: solo (one bot) or studio
+                    (a coordinator and three projects)
+  -port <n>         port on 127.0.0.1 (0: any free port); also AGENT_MONITOR_PORT
+  -no-containers    switch the containers section off
+  -no-web           serve no browser page: the page, its scripts, styles, fonts
+                    and images answer 404 (the API, the streams and the theme
+                    pack files stay); -web-dir is ignored;
+                    also AGENT_MONITOR_NO_WEB=1
+  -web-dir <path>   development: serve the web interface from this folder on
+                    disk (the repository's web folder) instead of the copy
+                    inside the program, with Cache-Control: no-store, so an
+                    edit shows on reload without a rebuild
+
+Without a configuration file the monitor starts in demo mode with the
+invented studio team. The default file is config.json in the agent-monitor
+folder of your user configuration folder. Every design comes from a theme
+pack the configuration chooses (see docs/THEMES.md); check validates it too.
+routes:
+
+## serve extra
+exit 2, serves files 0
+stdout:
+stderr:
+agent-monitor: unexpected argument "extra"
+routes:
+
+## serve -h
+exit 0, serves files 0
+stdout:
+stderr:
+agent-monitor shows, live, what a team of AI bots is doing.
+
+Usage:
+  agent-monitor [serve] [flags]   start the monitor (the default)
+  agent-monitor check [flags]     validate the configuration file
+  agent-monitor print [flags]     print the effective settings (secrets scrubbed)
+  agent-monitor schema            print the JSON Schema of the configuration format
+  agent-monitor version           print the version
+  agent-monitor init              write a first configuration file
+  agent-monitor doctor            check Orca, the configuration, the port and the service
+  agent-monitor service <action>  install, uninstall, restart or show the login service (macOS)
+
+Flags:
+  -config <file>    configuration file (or "example:<name>"); also AGENT_MONITOR_CONFIG
+  -example <name>   use a built-in invented team: solo (one bot) or studio
+                    (a coordinator and three projects)
+  -port <n>         port on 127.0.0.1 (0: any free port); also AGENT_MONITOR_PORT
+  -no-containers    switch the containers section off
+  -no-web           serve no browser page: the page, its scripts, styles, fonts
+                    and images answer 404 (the API, the streams and the theme
+                    pack files stay); -web-dir is ignored;
+                    also AGENT_MONITOR_NO_WEB=1
+  -web-dir <path>   development: serve the web interface from this folder on
+                    disk (the repository's web folder) instead of the copy
+                    inside the program, with Cache-Control: no-store, so an
+                    edit shows on reload without a rebuild
+
+Without a configuration file the monitor starts in demo mode with the
+invented studio team. The default file is config.json in the agent-monitor
+folder of your user configuration folder. Every design comes from a theme
+pack the configuration chooses (see docs/THEMES.md); check validates it too.
+routes:
+
+## frobnicate
+exit 2, serves files 0
+stdout:
+stderr:
+agent-monitor: unknown command "frobnicate"
+
+agent-monitor shows, live, what a team of AI bots is doing.
+
+Usage:
+  agent-monitor [serve] [flags]   start the monitor (the default)
+  agent-monitor check [flags]     validate the configuration file
+  agent-monitor print [flags]     print the effective settings (secrets scrubbed)
+  agent-monitor schema            print the JSON Schema of the configuration format
+  agent-monitor version           print the version
+  agent-monitor init              write a first configuration file
+  agent-monitor doctor            check Orca, the configuration, the port and the service
+  agent-monitor service <action>  install, uninstall, restart or show the login service (macOS)
+
+Flags:
+  -config <file>    configuration file (or "example:<name>"); also AGENT_MONITOR_CONFIG
+  -example <name>   use a built-in invented team: solo (one bot) or studio
+                    (a coordinator and three projects)
+  -port <n>         port on 127.0.0.1 (0: any free port); also AGENT_MONITOR_PORT
+  -no-containers    switch the containers section off
+  -no-web           serve no browser page: the page, its scripts, styles, fonts
+                    and images answer 404 (the API, the streams and the theme
+                    pack files stay); -web-dir is ignored;
+                    also AGENT_MONITOR_NO_WEB=1
+  -web-dir <path>   development: serve the web interface from this folder on
+                    disk (the repository's web folder) instead of the copy
+                    inside the program, with Cache-Control: no-store, so an
+                    edit shows on reload without a rebuild
+
+Without a configuration file the monitor starts in demo mode with the
+invented studio team. The default file is config.json in the agent-monitor
+folder of your user configuration folder. Every design comes from a theme
+pack the configuration chooses (see docs/THEMES.md); check validates it too.
+routes:
+
+## version
+exit 0, serves files 0
+stdout:
+agent-monitor dev
+stderr:
+routes:
+
+## check
+exit 1, serves files 0
+stdout:
+stderr:
+There is no configuration file at CONFIGFILE, so there is nothing to check. Without one the monitor starts in demo mode.
+routes:
+
+## check -example studio
+exit 0, serves files 0
+stdout:
+The built-in "studio" example is valid: 7 bots, 1 team, 3 projects, data source "demo", theme "Example" (built-in).
+stderr:
+routes:
+
+## init --dry-run
+exit 1
+stdout:
+Dry run: nothing is written. Would write CONFIGFILE:
+{
+  "version": 1,
+  "source": {
+    "kind": "demo"
+  },
+  "bots": [
+    {
+      "id": "scout",
+      "name": "Scout",
+      "role": "builder",
+      "description": "Takes every job on its own, from the first idea to the last check.",
+      "model": "Medium model, medium effort"
+    }
+  ]
+}
+stderr:
+Orca was not found: there is no "orca" command on the PATH.
+Fix: install Orca and its command line tool so that 'orca' works in a terminal, then run 'agent-monitor init --force'.
+## init
+exit 1
+stdout:
+Wrote CONFIGFILE.
+It uses the demo source (an invented team) until Orca is found.
+Next: 'agent-monitor doctor' checks the setup, 'agent-monitor service install' starts it at login.
+stderr:
+Orca was not found: there is no "orca" command on the PATH.
+Fix: install Orca and its command line tool so that 'orca' works in a terminal, then run 'agent-monitor init --force'.
+## init
+exit 0
+stdout:
+There is a configuration file at CONFIGFILE already, so nothing was changed.
+Check it with 'agent-monitor doctor'; 'agent-monitor init --force' starts over (the old file is kept as config.json.bak).
+stderr:
+## init --force --dry-run
+exit 1
+stdout:
+Dry run: nothing is written. Would write CONFIGFILE (the old file would be kept as CONFIGFILE.bak):
+{
+  "version": 1,
+  "source": {
+    "kind": "demo"
+  },
+  "bots": [
+    {
+      "id": "scout",
+      "name": "Scout",
+      "role": "builder",
+      "description": "Takes every job on its own, from the first idea to the last check.",
+      "model": "Medium model, medium effort"
+    }
+  ]
+}
+stderr:
+Orca was not found: there is no "orca" command on the PATH.
+Fix: install Orca and its command line tool so that 'orca' works in a terminal, then run 'agent-monitor init --force'.
+## init --force
+exit 1
+stdout:
+The old file is kept as CONFIGFILE.bak.
+Wrote CONFIGFILE.
+It uses the demo source (an invented team) until Orca is found.
+Next: 'agent-monitor doctor' checks the setup, 'agent-monitor service install' starts it at login.
+stderr:
+Orca was not found: there is no "orca" command on the PATH.
+Fix: install Orca and its command line tool so that 'orca' works in a terminal, then run 'agent-monitor init --force'.
+## init extra
+exit 2
+stdout:
+stderr:
+agent-monitor: unexpected argument "extra"
+## init --nope
+exit 2
+stdout:
+stderr:
+flag provided but not defined: -nope
+Usage: agent-monitor init [--dry-run] [--force]
+
+Finds Orca and writes a first configuration file in the standard place,
+with generic settings only. An existing file is never changed: run again,
+it says so. --force replaces it (the old file is kept beside it as .bak).
+--dry-run prints what would be written and writes nothing.
+## service
+exit 2
+stdout:
+Usage: agent-monitor service install [-config FILE] [-port N] [-tailnet-port N]
+       agent-monitor service uninstall | restart | status | show
+
+Manages the login service (a launchd agent, macOS only) that starts the
+monitor at login and starts it again after it stopped unexpectedly.
+
+  install     write ~/Library/LaunchAgents/app.agent-monitor.plist and load it;
+              the service starts "agent-monitor serve" with exactly the options
+              given here (none given: the program's own defaults)
+                -config FILE       the settings file (written as an absolute path)
+                -port N            the main port, 1-65535
+                -tailnet-port N    the remote listener's port (needs access.tailnet)
+  uninstall   unload it and remove the file (the logs stay)
+  restart     start the monitor again now
+  status      say whether it is installed and running
+  show        print the options the installed service starts the monitor with
+stderr:
+## service help
+exit 0
+stdout:
+Usage: agent-monitor service install [-config FILE] [-port N] [-tailnet-port N]
+       agent-monitor service uninstall | restart | status | show
+
+Manages the login service (a launchd agent, macOS only) that starts the
+monitor at login and starts it again after it stopped unexpectedly.
+
+  install     write ~/Library/LaunchAgents/app.agent-monitor.plist and load it;
+              the service starts "agent-monitor serve" with exactly the options
+              given here (none given: the program's own defaults)
+                -config FILE       the settings file (written as an absolute path)
+                -port N            the main port, 1-65535
+                -tailnet-port N    the remote listener's port (needs access.tailnet)
+  uninstall   unload it and remove the file (the logs stay)
+  restart     start the monitor again now
+  status      say whether it is installed and running
+  show        print the options the installed service starts the monitor with
+stderr:
+## service nope
+exit 2
+stdout:
+stderr:
+agent-monitor service: unknown action "nope"
+
+Usage: agent-monitor service install [-config FILE] [-port N] [-tailnet-port N]
+       agent-monitor service uninstall | restart | status | show
+
+Manages the login service (a launchd agent, macOS only) that starts the
+monitor at login and starts it again after it stopped unexpectedly.
+
+  install     write ~/Library/LaunchAgents/app.agent-monitor.plist and load it;
+              the service starts "agent-monitor serve" with exactly the options
+              given here (none given: the program's own defaults)
+                -config FILE       the settings file (written as an absolute path)
+                -port N            the main port, 1-65535
+                -tailnet-port N    the remote listener's port (needs access.tailnet)
+  uninstall   unload it and remove the file (the logs stay)
+  restart     start the monitor again now
+  status      say whether it is installed and running
+  show        print the options the installed service starts the monitor with
+## service status extra
+exit 2
+stdout:
+stderr:
+agent-monitor service: unexpected argument "extra"
+
+Usage: agent-monitor service install [-config FILE] [-port N] [-tailnet-port N]
+       agent-monitor service uninstall | restart | status | show
+
+Manages the login service (a launchd agent, macOS only) that starts the
+monitor at login and starts it again after it stopped unexpectedly.
+
+  install     write ~/Library/LaunchAgents/app.agent-monitor.plist and load it;
+              the service starts "agent-monitor serve" with exactly the options
+              given here (none given: the program's own defaults)
+                -config FILE       the settings file (written as an absolute path)
+                -port N            the main port, 1-65535
+                -tailnet-port N    the remote listener's port (needs access.tailnet)
+  uninstall   unload it and remove the file (the logs stay)
+  restart     start the monitor again now
+  status      say whether it is installed and running
+  show        print the options the installed service starts the monitor with
+## service show
+exit 1
+stdout:
+stderr:
+agent-monitor service show: open HOME/Library/LaunchAgents/app.agent-monitor.plist: no such file or directory
+Fix: run 'agent-monitor service install'.
+## service status
+exit 1
+stdout:
+Service:   app.agent-monitor
+Installed: no (HOME/Library/LaunchAgents/app.agent-monitor.plist)
+Loaded:    no
+Log:       HOME/Library/Logs/agent-monitor/agent-monitor.log
+Address:   http://127.0.0.1:PORT/
+Fix: run 'agent-monitor service install'.
+stderr:
+## service restart
+exit 1
+stdout:
+stderr:
+agent-monitor service restart: the service is not installed.
+Fix: run 'agent-monitor service install'.
+## service uninstall
+exit 0
+stdout:
+The service app.agent-monitor is not installed, so there is nothing to remove.
+stderr:
+## service install -port 0
+exit 2
+stdout:
+stderr:
+agent-monitor service install: -port is 0; it must be between 1 and 65535
+## service install -port 5 -tailnet-port 5
+exit 2
+stdout:
+stderr:
+agent-monitor service install: -port and -tailnet-port must differ
+## service install -config  
+exit 2
+stdout:
+stderr:
+agent-monitor service install: -config is empty
+## service install -config HOME/none
+exit 1
+stdout:
+stderr:
+agent-monitor service install: cannot read the settings file HOME/none: stat HOME/none: no such file or directory
+## service install extra
+exit 2
+stdout:
+stderr:
+agent-monitor service: unexpected argument "extra"
+
+Usage: agent-monitor service install [-config FILE] [-port N] [-tailnet-port N]
+       agent-monitor service uninstall | restart | status | show
+
+Manages the login service (a launchd agent, macOS only) that starts the
+monitor at login and starts it again after it stopped unexpectedly.
+
+  install     write ~/Library/LaunchAgents/app.agent-monitor.plist and load it;
+              the service starts "agent-monitor serve" with exactly the options
+              given here (none given: the program's own defaults)
+                -config FILE       the settings file (written as an absolute path)
+                -port N            the main port, 1-65535
+                -tailnet-port N    the remote listener's port (needs access.tailnet)
+  uninstall   unload it and remove the file (the logs stay)
+  restart     start the monitor again now
+  status      say whether it is installed and running
+  show        print the options the installed service starts the monitor with
+## service install -nope
+exit 2
+stdout:
+stderr:
+agent-monitor service install: flag provided but not defined: -nope
+
+Usage: agent-monitor service install [-config FILE] [-port N] [-tailnet-port N]
+       agent-monitor service uninstall | restart | status | show
+
+Manages the login service (a launchd agent, macOS only) that starts the
+monitor at login and starts it again after it stopped unexpectedly.
+
+  install     write ~/Library/LaunchAgents/app.agent-monitor.plist and load it;
+              the service starts "agent-monitor serve" with exactly the options
+              given here (none given: the program's own defaults)
+                -config FILE       the settings file (written as an absolute path)
+                -port N            the main port, 1-65535
+                -tailnet-port N    the remote listener's port (needs access.tailnet)
+  uninstall   unload it and remove the file (the logs stay)
+  restart     start the monitor again now
+  status      say whether it is installed and running
+  show        print the options the installed service starts the monitor with
+## service install -port 7999
+exit 0
+stdout:
+Logs go to HOME/Library/Logs/agent-monitor/agent-monitor.log.
+Wrote HOME/Library/LaunchAgents/app.agent-monitor.plist (starts /opt/test/bin/agent-monitor serve at login, restarts it after a crash).
+Loading the service: launchctl bootstrap gui/UID HOME/Library/LaunchAgents/app.agent-monitor.plist
+The monitor now starts at login. Open http://127.0.0.1:PORT/
+stderr:
+## service install -port 7999
+exit 0
+stdout:
+Logs go to HOME/Library/Logs/agent-monitor/agent-monitor.log.
+HOME/Library/LaunchAgents/app.agent-monitor.plist is up to date.
+The service app.agent-monitor is already loaded, so there is nothing more to do.
+stderr:
+## service show
+exit 0
+stdout:
+File:        HOME/Library/LaunchAgents/app.agent-monitor.plist
+Program:     /opt/test/bin/agent-monitor
+Starts with: serve -port 7999
+Settings:    (the default settings file)
+Port:        7999
+Remote port: (from the settings file; off unless access.tailnet is on)
+Address:     http://127.0.0.1:PORT/
+Keep alive:  started at login and again after a crash
+stderr:
+## service status
+exit 0
+stdout:
+Service:   app.agent-monitor
+Installed: yes (HOME/Library/LaunchAgents/app.agent-monitor.plist)
+Loaded:    yes
+Running:   no (loaded, waiting to start)
+Log:       HOME/Library/Logs/agent-monitor/agent-monitor.log
+Address:   http://127.0.0.1:PORT/
+stderr:
+## service restart
+exit 0
+stdout:
+Restarting: launchctl kickstart -k gui/UID/app.agent-monitor
+Restarted. Open http://127.0.0.1:PORT/
+stderr:
+## service install -port 7998
+exit 0
+stdout:
+Logs go to HOME/Library/Logs/agent-monitor/agent-monitor.log.
+Wrote HOME/Library/LaunchAgents/app.agent-monitor.plist (starts /opt/test/bin/agent-monitor serve at login, restarts it after a crash).
+Unloading the old service: launchctl bootout gui/UID/app.agent-monitor
+Loading the service: launchctl bootstrap gui/UID HOME/Library/LaunchAgents/app.agent-monitor.plist
+The monitor now starts at login. Open http://127.0.0.1:PORT/
+stderr:
+## service uninstall
+exit 0
+stdout:
+Unloading the service: launchctl bootout gui/UID/app.agent-monitor
+Removed HOME/Library/LaunchAgents/app.agent-monitor.plist. The logs are kept.
+stderr:

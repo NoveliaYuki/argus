@@ -1,0 +1,11 @@
+# Update to 0.3.0, which will end at once.
+place
+wait 20 document.querySelector('.topbar')
+sleep 2
+publish 0.3.0
+menu Check for Updates…
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.3.0 is ready'
+sleep 1
+click #argus-update .gh-btn-primary
+# The app quits in here.
+sleep 90

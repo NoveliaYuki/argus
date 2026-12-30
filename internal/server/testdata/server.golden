@@ -1,0 +1,119 @@
+routes 0: ["GET /api/snapshot" "GET /api/stream" "GET /api/state" "GET /api/session" "GET /api/health" "POST /api/refresh" "GET /api/" "GET /theme/bundle.json" "GET /theme/theme.css" "GET /theme/pics/{name...}" "GET /theme/" "GET /" "GET /frames/mermaid.html" "POST /api/test/poke"]
+routes 1: ["GET /api/snapshot" "GET /api/stream" "GET /api/state" "GET /api/session" "GET /api/health" "POST /api/refresh" "GET /api/dev/version" "GET /api/" "GET /theme/bundle.json" "GET /theme/theme.css" "GET /theme/pics/{name...}" "GET /theme/" "GET /" "GET /frames/mermaid.html" "POST /api/test/poke"]
+routes 2: ["GET /api/snapshot" "GET /api/stream" "GET /api/state" "GET /api/session" "GET /api/health" "POST /api/refresh" "GET /api/" "GET /theme/bundle.json" "GET /theme/theme.css" "GET /theme/pics/{name...}" "GET /theme/" "GET /" "POST /api/test/poke"]
+new: server: Web and Collector are required
+new: server: Web and Collector are required
+new: port -1 is out of range
+new: port 70000 is out of range
+new: remote port 70000 is out of range
+new: remote port -1 is out of range
+guard local: d7a304490ccce9250dced3535e5d85df1512028bbdde48ce71c9a903ec1bbb65
+  176 × 0 
+  640 × 403 cross-origin request refused
+  272 × 403 cross-site request refused
+  19200 × 403 forwarded requests are not accepted
+  96 × 403 missing Origin on a state-changing request
+  96 × 405 method not allowed
+  1920 × 421 unexpected Host header
+guard tailnet: cdfee42885c8c01441d58f1f30908f8fbd6661e8a6f8c97b253c6e6875b8b47c
+  352 × 0 
+  1280 × 403 cross-origin request refused
+  544 × 403 cross-site request refused
+  192 × 403 missing Origin on a state-changing request
+  2560 × 403 no Tailscale identity
+  640 × 403 this Tailscale login may not open the page
+  192 × 405 method not allowed
+  16640 × 421 unexpected Host header
+guard tailnet on the main listener: 9710ee74239e8264ef53efbaf6e73895818d22d39cd23ffeecdea4376f16a106
+  528 × 0 
+  1920 × 403 cross-origin request refused
+  816 × 403 cross-site request refused
+  288 × 403 missing Origin on a state-changing request
+  1920 × 403 no Tailscale identity
+  640 × 403 this Tailscale login may not open the page
+  288 × 405 method not allowed
+  16000 × 421 unexpected Host header
+guard remote without tailnet: c3b28f75d8e0b0d613aea867bb647ab1fbdd2e69fa30addb9eb9875db6e54a2c
+  22400 × 403 forwarded requests are not accepted
+boot 0: hints "", theme "1328851202f2b8d7" 423 4c3a4f29edf2af9b899fd6b2835218c721e181773b388dadc948704b753b5122, sheet 92 fe104b085135c37b1e4151ef0ebc4804445f44506cfa6e3a8dbe2815d2671a9e
+  stylesheet ends the head true
+boot 1: hints "<template id=\"am-pictures\"><link rel=\"preload\" as=\"image\" href=\"/theme/pics/sleep.png?v=8cbb217c4890456c\"></template>\n", theme "8cbb217c4890456c" 780 6b3e6d31da44456c20f036f7d0ec36af390df5d405788566bed0ca6a0f477d5e, sheet 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  stylesheet ends the head true
+boot 2: hints "", theme "1d194e8dd4c2ad19" 417 b8085fc15414ecaae2ac3c9800eb769a6507984d7f363995b02be60c64a15f77, sheet 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  stylesheet ends the head true
+boot 3: hints "", theme "528a104841f1b1b5" 397 af644a4ba9ad25ae9fea2707371927622dc7ec997703c82929385a09c7146302, sheet 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  stylesheet ends the head true
+## api/stream
+200
+  Cache-Control: ["no-store"]
+  Content-Security-Policy: ["default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"]
+  Content-Type: ["text/event-stream; charset=utf-8"]
+  Cross-Origin-Opener-Policy: ["same-origin"]
+  Cross-Origin-Resource-Policy: ["same-origin"]
+  Permissions-Policy: ["accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"]
+  Referrer-Policy: ["no-referrer"]
+  X-Accel-Buffering: ["no"]
+  X-Content-Type-Options: ["nosniff"]
+  X-Frame-Options: ["DENY"]
+retry: 3000
+
+id: 1
+event: snapshot
+data: an object true
+
+## api/stream?entities=1
+200
+  Cache-Control: ["no-store"]
+  Content-Security-Policy: ["default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"]
+  Content-Type: ["text/event-stream; charset=utf-8"]
+  Cross-Origin-Opener-Policy: ["same-origin"]
+  Cross-Origin-Resource-Policy: ["same-origin"]
+  Permissions-Policy: ["accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"]
+  Referrer-Policy: ["no-referrer"]
+  X-Accel-Buffering: ["no"]
+  X-Content-Type-Options: ["nosniff"]
+  X-Frame-Options: ["DENY"]
+retry: 3000
+
+id: 1
+event: snapshot
+data: an object true
+
+## api/state?since=x
+400
+  Cache-Control: ["no-store"]
+  Content-Length: ["48"]
+  Content-Security-Policy: ["default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"]
+  Content-Type: ["application/json; charset=utf-8"]
+  Cross-Origin-Opener-Policy: ["same-origin"]
+  Cross-Origin-Resource-Policy: ["same-origin"]
+  Permissions-Policy: ["accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"]
+  Referrer-Policy: ["no-referrer"]
+  X-Content-Type-Options: ["nosniff"]
+  X-Frame-Options: ["DENY"]
+## api/nothing
+404
+  Cache-Control: ["no-store"]
+  Content-Length: ["21"]
+  Content-Security-Policy: ["default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"]
+  Content-Type: ["application/json; charset=utf-8"]
+  Cross-Origin-Opener-Policy: ["same-origin"]
+  Cross-Origin-Resource-Policy: ["same-origin"]
+  Permissions-Policy: ["accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"]
+  Referrer-Policy: ["no-referrer"]
+  X-Content-Type-Options: ["nosniff"]
+  X-Frame-Options: ["DENY"]
+## data.bin
+200
+  Accept-Ranges: ["bytes"]
+  Cache-Control: ["no-cache"]
+  Content-Length: ["3"]
+  Content-Security-Policy: ["default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"]
+  Content-Type: ["application/octet-stream"]
+  Cross-Origin-Opener-Policy: ["same-origin"]
+  Cross-Origin-Resource-Policy: ["same-origin"]
+  Etag: ["\"ae4b3280e56e2faf\""]
+  Permissions-Policy: ["accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"]
+  Referrer-Policy: ["no-referrer"]
+  X-Content-Type-Options: ["nosniff"]
+  X-Frame-Options: ["DENY"]

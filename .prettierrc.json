@@ -1,0 +1,8 @@
+{
+  "printWidth": 140,
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "all",
+  "embeddedLanguageFormatting": "off",
+  "overrides": [{ "files": "*.css", "options": { "singleQuote": false } }]
+}

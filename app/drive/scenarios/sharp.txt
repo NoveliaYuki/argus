@@ -1,0 +1,13 @@
+# The Agents diagram is as sharp as the screen after every kind of zoom, in
+# the Professional look, at 2 and 1 pixels a point. The layers of the web view are read:
+# a picture (shot) is drawn afresh and is sharp whatever the screen shows.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+jsfile sharp-lib.js
+jsfile diagram-input.js
+js window.__only = ['professional']; return 'ready';
+jsfile sharp.js
+play
+unseen
+quit

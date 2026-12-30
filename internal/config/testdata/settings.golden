@@ -1,0 +1,1114 @@
+== ""
+the file is empty; it needs at least {"version": 1, "bots": [...]}
+== "   "
+the file is empty; it needs at least {"version": 1, "bots": [...]}
+== "\ufeff"
+the file is empty; it needs at least {"version": 1, "bots": [...]}
+== "{"
+the file ends too early; a closing } or ] is probably missing
+== "{\"version\":1,"
+the file ends too early; a closing } or ] is probably missing
+== "{\n \"version\": 1,\n}"
+line 3, column 2: this is not valid JSON (invalid character '}' looking for beginning of object key string); check for a missing comma, quote or bracket
+== "[1]"
+should be an object {...}, not a list
+== "\"x\""
+should be an object {...}, not the text "x"
+== "null"
+is null; give an object or leave the setting out
+== "7"
+should be an object {...}, not the number 7
+== "{} {}"
+line 1, column 5: there is more text after the end of the settings; the file must hold exactly one JSON object
+== "{}\nmore"
+line 1, column 3: there is more text after the end of the settings; the file must hold exactly one JSON object
+== "{\"a\":\"\x01\"}"
+line 1, column 8: this is not valid JSON (invalid character '\x01' in string); check for a missing comma, quote or bracket
+== "{}"
+version: is missing; add "version": 1 at the top of the file
+bots: the list is empty; describe at least one bot
+== "{\"version\":2,\"bots\":[]}"
+version: is 2, but this program reads version 1
+bots: the list is empty; describe at least one bot
+== "{\"version\":\"1\"}"
+version: should be a whole number, not the text "1"
+== "{\"version\":1.5}"
+version: should be a whole number, not 1.5
+== "{\"version\":1e99}"
+version: should be a whole number, not 1e99
+== "{\"version\":1,\"bots\":[]}"
+bots: the list is empty; describe at least one bot
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"vershion\":1,\"Port\":2,\"zzzzzz\":3}"
+unknown setting "Port" (did you mean "port"?)
+unknown setting "vershion" (did you mean "version"?)
+unknown setting "zzzzzz"
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"source\":{\"kin\":\"x\",\"nothing_like_it\":1}}"
+source: unknown setting "kin" (did you mean "kind"?)
+source: unknown setting "nothing_like_it"
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"port\":null,\"source\":null,\"teams\":null,\"mailPhrases\":null,\"logo\":null,\"ui\":null}"
+logo: is null; give an object or leave the setting out
+mailPhrases: is null; give an object or leave the setting out
+port: is null; give a number or leave the setting out
+source: is null; give an object or leave the setting out
+teams: is null; give a list or leave the setting out
+ui: is null; give an object or leave the setting out
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"port\":\"x\",\"source\":[],\"teams\":{},\"mailPhrases\":[],\"theme\":7,\"ui\":true,\"weather\":{\"enabled\":1,\"latitude\":\"1\",\"longitude\":1e999}}"
+mailPhrases: should be an object {...}, not a list
+port: should be a whole number, not the text "x"
+source: should be an object {...}, not a list
+teams: should be a list [...], not an object
+theme: should be an object {...}, not the number 7
+ui: should be an object {...}, not true
+weather.enabled: should be true or false, not the number 1
+weather.latitude: should be a number, not the text "1"
+weather.longitude: should be a number, not 1e999
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"port\":0}"
+port: is 0; it must be between 1 and 65535 (leave it out for 7842)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"port\":65536}"
+port: is 65536; it must be between 1 and 65535 (leave it out for 7842)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"port\":-1}"
+port: is -1; it must be between 1 and 65535 (leave it out for 7842)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"port\":1.5}"
+port: should be a whole number, not 1.5
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"source\":{\"kind\":\"ssh\",\"botsDir\":\"rel\",\"dataDir\":\" /x\",\"orcaCommand\":\"a b\",\"staleAfterMinutes\":-1,\"seed\":-1,\"refreshSeconds\":0}}"
+source.kind: is "ssh"; use "orca" for live data or "demo" for invented activity
+source.botsDir: is "rel"; give a full path (starting with / or ~/)
+source.dataDir: has spaces at the start or end
+source.orcaCommand: "a b" must be a plain command name (like "orca") or a full path
+source.staleAfterMinutes: must be between 1 and 10080 (one week)
+source.seed: must be zero or a positive whole number
+source.refreshSeconds: is 0; it must be a whole number of seconds from 1 to 600 (leave it out for 15): how often everything is re-read from Orca while a page is open, besides the change notifications
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"source\":{\"botsDir\":\"/a\\nb\",\"orcaCommand\":\"/bin/orca;rm\",\"refreshSeconds\":100000,\"staleAfterMinutes\":10081}}"
+source.botsDir: contains a line break or a zero byte
+source.orcaCommand: must be a plain command name or a full path, without quotes, line breaks or shell symbols
+source.staleAfterMinutes: must be between 1 and 10080 (one week)
+source.refreshSeconds: is 100000; it must be a whole number of seconds from 1 to 600 (leave it out for 15): how often everything is re-read from Orca while a page is open, besides the change notifications
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"activityLog\":{\"days\":-1,\"maxMB\":0}}"
+activityLog.days: is -1; it must be a whole number of days from 0 to 3650 (leave it out for 365; 0 keeps lines by size only): how long the history keeps a line
+activityLog.maxMB: is 0; it must be a whole number of megabytes from 1 to 200 (leave it out for 20): how large the history file may grow before its oldest lines go
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"activityLog\":{\"days\":100000,\"maxMB\":100000}}"
+activityLog.days: is 100000; it must be a whole number of days from 0 to 3650 (leave it out for 365; 0 keeps lines by size only): how long the history keeps a line
+activityLog.maxMB: is 100000; it must be a whole number of megabytes from 1 to 200 (leave it out for 20): how large the history file may grow before its oldest lines go
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"containers\":{\"socket\":\"x\",\"stacks\":{\"dir\":\"../y\",\"hosts\":[\"h\",\"https://x.example\",\"a:1\",\"-x\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]}}}"
+containers.socket: is "x"; give a full path (starting with / or ~/)
+containers.stacks.dir: is "../y"; give a full path (starting with / or ~/)
+containers.stacks.hosts[1]: "https://x.example" must be a plain host name such as gitlab.com (no scheme, port or path)
+containers.stacks.hosts[2]: "a:1" must be a plain host name such as gitlab.com (no scheme, port or path)
+containers.stacks.hosts[3]: "-x" must be a plain host name such as gitlab.com (no scheme, port or path)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"containers\":{\"stacks\":{\"hosts\":[\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\",\"a.example\"]}}}"
+containers.stacks.hosts: lists more than 10 hosts
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"prDrafts\":{\"dir\":\"x\",\"repos\":{\"no-slash\":\"/a\",\"o/empty\":\"\",\"o/rel\":\"rel\"},\"authorAvatar\":\"y\",\"author\":\"not a login!\",\"staleFetchHours\":9000}}"
+prDrafts.dir: is "x"; give a full path (starting with / or ~/)
+prDrafts.repos: has the key "no-slash"; a key is a repository as the drafts name it, "owner/name" (letters, digits, ".", "_" and "-")
+prDrafts.repos.o/empty: is empty; give the full path of a local clone of o/empty
+prDrafts.repos.o/rel: is "rel"; give a full path (starting with / or ~/)
+prDrafts.authorAvatar: is "y"; give a full path (starting with / or ~/)
+prDrafts.author: "not a login!" must be a GitHub login (letters, digits and "-", at most 39)
+prDrafts.staleFetchHours: is 9000; it must be a whole number of hours from 1 to 8760 (leave it out for 24)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"prDrafts\":{\"dir\":\" /d\",\"repos\":{\"a/b/c\":\"/a\",\"o/space\":\"/a \",\"o/zero\":\"/a\\u0000b\"},\"authorAvatar\":\"/a\\nb\",\"staleFetchHours\":-1,\"author\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}"
+prDrafts.dir: has spaces at the start or end
+prDrafts.repos: has the key "a/b/c"; a key is a repository as the drafts name it, "owner/name" (letters, digits, ".", "_" and "-")
+prDrafts.repos.o/space: has spaces at the start or end
+prDrafts.repos.o/zero: contains a line break or a zero byte
+prDrafts.authorAvatar: contains a line break or a zero byte
+prDrafts.author: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…" must be a GitHub login (letters, digits and "-", at most 39)
+prDrafts.staleFetchHours: is -1; it must be a whole number of hours from 1 to 8760 (leave it out for 24)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"prDrafts\":{\"repos\":{\"o/r0\":\"/a\",\"o/r1\":\"/a\",\"o/r2\":\"/a\",\"o/r3\":\"/a\",\"o/r4\":\"/a\",\"o/r5\":\"/a\",\"o/r6\":\"/a\",\"o/r7\":\"/a\",\"o/r8\":\"/a\",\"o/r9\":\"/a\",\"o/r10\":\"/a\",\"o/r11\":\"/a\",\"o/r12\":\"/a\",\"o/r13\":\"/a\",\"o/r14\":\"/a\",\"o/r15\":\"/a\",\"o/r16\":\"/a\",\"o/r17\":\"/a\",\"o/r18\":\"/a\",\"o/r19\":\"/a\",\"o/r20\":\"/a\",\"o/r21\":\"/a\",\"o/r22\":\"/a\",\"o/r23\":\"/a\",\"o/r24\":\"/a\",\"o/r25\":\"/a\",\"o/r26\":\"/a\",\"o/r27\":\"/a\",\"o/r28\":\"/a\",\"o/r29\":\"/a\",\"o/r30\":\"/a\",\"o/r31\":\"/a\",\"o/r32\":\"/a\",\"o/r33\":\"/a\",\"o/r34\":\"/a\",\"o/r35\":\"/a\",\"o/r36\":\"/a\",\"o/r37\":\"/a\",\"o/r38\":\"/a\",\"o/r39\":\"/a\",\"o/r40\":\"/a\",\"o/r41\":\"/a\",\"o/r42\":\"/a\",\"o/r43\":\"/a\",\"o/r44\":\"/a\",\"o/r45\":\"/a\",\"o/r46\":\"/a\",\"o/r47\":\"/a\",\"o/r48\":\"/a\",\"o/r49\":\"/a\",\"o/r50\":\"/a\",\"o/r51\":\"/a\",\"o/r52\":\"/a\",\"o/r53\":\"/a\",\"o/r54\":\"/a\",\"o/r55\":\"/a\",\"o/r56\":\"/a\",\"o/r57\":\"/a\",\"o/r58\":\"/a\",\"o/r59\":\"/a\",\"o/r60\":\"/a\",\"o/r61\":\"/a\",\"o/r62\":\"/a\",\"o/r63\":\"/a\",\"o/r64\":\"/a\",\"o/r65\":\"/a\",\"o/r66\":\"/a\",\"o/r67\":\"/a\",\"o/r68\":\"/a\",\"o/r69\":\"/a\",\"o/r70\":\"/a\",\"o/r71\":\"/a\",\"o/r72\":\"/a\",\"o/r73\":\"/a\",\"o/r74\":\"/a\",\"o/r75\":\"/a\",\"o/r76\":\"/a\",\"o/r77\":\"/a\",\"o/r78\":\"/a\",\"o/r79\":\"/a\",\"o/r80\":\"/a\",\"o/r81\":\"/a\",\"o/r82\":\"/a\",\"o/r83\":\"/a\",\"o/r84\":\"/a\",\"o/r85\":\"/a\",\"o/r86\":\"/a\",\"o/r87\":\"/a\",\"o/r88\":\"/a\",\"o/r89\":\"/a\",\"o/r90\":\"/a\",\"o/r91\":\"/a\",\"o/r92\":\"/a\",\"o/r93\":\"/a\",\"o/r94\":\"/a\",\"o/r95\":\"/a\",\"o/r96\":\"/a\",\"o/r97\":\"/a\",\"o/r98\":\"/a\",\"o/r99\":\"/a\",\"o/r100\":\"/a\",\"o/r101\":\"/a\",\"o/r102\":\"/a\",\"o/r103\":\"/a\",\"o/r104\":\"/a\",\"o/r105\":\"/a\",\"o/r106\":\"/a\",\"o/r107\":\"/a\",\"o/r108\":\"/a\",\"o/r109\":\"/a\",\"o/r110\":\"/a\",\"o/r111\":\"/a\",\"o/r112\":\"/a\",\"o/r113\":\"/a\",\"o/r114\":\"/a\",\"o/r115\":\"/a\",\"o/r116\":\"/a\",\"o/r117\":\"/a\",\"o/r118\":\"/a\",\"o/r119\":\"/a\",\"o/r120\":\"/a\",\"o/r121\":\"/a\",\"o/r122\":\"/a\",\"o/r123\":\"/a\",\"o/r124\":\"/a\",\"o/r125\":\"/a\",\"o/r126\":\"/a\",\"o/r127\":\"/a\",\"o/r128\":\"/a\",\"o/r129\":\"/a\",\"o/r130\":\"/a\",\"o/r131\":\"/a\",\"o/r132\":\"/a\",\"o/r133\":\"/a\",\"o/r134\":\"/a\",\"o/r135\":\"/a\",\"o/r136\":\"/a\",\"o/r137\":\"/a\",\"o/r138\":\"/a\",\"o/r139\":\"/a\",\"o/r140\":\"/a\",\"o/r141\":\"/a\",\"o/r142\":\"/a\",\"o/r143\":\"/a\",\"o/r144\":\"/a\",\"o/r145\":\"/a\",\"o/r146\":\"/a\",\"o/r147\":\"/a\",\"o/r148\":\"/a\",\"o/r149\":\"/a\",\"o/r150\":\"/a\",\"o/r151\":\"/a\",\"o/r152\":\"/a\",\"o/r153\":\"/a\",\"o/r154\":\"/a\",\"o/r155\":\"/a\",\"o/r156\":\"/a\",\"o/r157\":\"/a\",\"o/r158\":\"/a\",\"o/r159\":\"/a\",\"o/r160\":\"/a\",\"o/r161\":\"/a\",\"o/r162\":\"/a\",\"o/r163\":\"/a\",\"o/r164\":\"/a\",\"o/r165\":\"/a\",\"o/r166\":\"/a\",\"o/r167\":\"/a\",\"o/r168\":\"/a\",\"o/r169\":\"/a\",\"o/r170\":\"/a\",\"o/r171\":\"/a\",\"o/r172\":\"/a\",\"o/r173\":\"/a\",\"o/r174\":\"/a\",\"o/r175\":\"/a\",\"o/r176\":\"/a\",\"o/r177\":\"/a\",\"o/r178\":\"/a\",\"o/r179\":\"/a\",\"o/r180\":\"/a\",\"o/r181\":\"/a\",\"o/r182\":\"/a\",\"o/r183\":\"/a\",\"o/r184\":\"/a\",\"o/r185\":\"/a\",\"o/r186\":\"/a\",\"o/r187\":\"/a\",\"o/r188\":\"/a\",\"o/r189\":\"/a\",\"o/r190\":\"/a\",\"o/r191\":\"/a\",\"o/r192\":\"/a\",\"o/r193\":\"/a\",\"o/r194\":\"/a\",\"o/r195\":\"/a\",\"o/r196\":\"/a\",\"o/r197\":\"/a\",\"o/r198\":\"/a\",\"o/r199\":\"/a\",\"o/r200\":\"/a\"}}}"
+prDrafts.repos: names 201 repositories; at most 200 are allowed
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"roster\":{\"file\":\"rel\"}}"
+roster.file: is "rel"; give a full path (starting with / or ~/)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"roster\":{\"file\":\"/r\",\"enabled\":\"no\"}}"
+roster.enabled: should be true or false, not the text "no"
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"board\":{\"dir\":\"d\",\"command\":\"/tool;x/\",\"reviewerRoles\":[\"\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ok\\n\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\",\"r\"]}}"
+board.dir: is "d"; give a full path (starting with / or ~/)
+board.reviewerRoles: names more than 12 role words
+board.reviewerRoles[0]: must be a role word of 1 to 40 characters, such as "reviewer"
+board.reviewerRoles[1]: must be a role word of 1 to 40 characters, such as "reviewer"
+board.reviewerRoles[2]: must be a role word of 1 to 40 characters, such as "reviewer"
+board.command: must be the plain path of the board tool, without quotes, line breaks or shell symbols (it is run with a fixed list of arguments, never through a shell)
+board.command: is a folder; give the path of the board tool itself
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"board\":{\"command\":\"C:\\\\\"}}"
+board.command: is "C:\\"; give a full path (starting with / or ~/)
+board.command: is a folder; give the path of the board tool itself
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"suites\":{\"dir\":\"d\",\"command\":\"q'/\"}}"
+suites.dir: is "d"; give a full path (starting with / or ~/)
+suites.command: is "q'/"; give a full path (starting with / or ~/)
+suites.command: must be the plain path of the queue tool, without quotes, line breaks or shell symbols (it is run with a fixed list of arguments, never through a shell)
+suites.command: is a folder; give the path of the queue tool itself
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"suites\":{\"command\":\"/q\\\\\"}}"
+suites.command: is a folder; give the path of the queue tool itself
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"command\":[\"a\"],\"file\":\"f\",\"interval\":-1,\"timeout\":100000,\"answer_command\":[\" \",\"x\\ny\"]}}"
+work: sets both command and file; give one of them
+work.file: is "f"; give a full path (starting with / or ~/)
+work.answer_command[1]: must be one argument of at most 1024 characters without line breaks
+work.answer_command[0]: must be the program to run
+work.answer_command: must use {task} (it is replaced by the checked value; the command is never run through a shell)
+work.answer_command: must use {option} (it is replaced by the checked value; the command is never run through a shell)
+work.interval: is -1; it must be a whole number of seconds from 1 to 3600 (leave it out for 5)
+work.timeout: is 100000; it must be a whole number of seconds from 1 to 120 (leave it out for 10)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"command\":[\"\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"],\"answer_command\":[\"run\",\"{task}\"],\"interval\":100000,\"timeout\":-1}}"
+work.command: has more than 32 arguments
+work.answer_command: must use {option} (it is replaced by the checked value; the command is never run through a shell)
+work.interval: is 100000; it must be a whole number of seconds from 1 to 3600 (leave it out for 5)
+work.timeout: is -1; it must be a whole number of seconds from 1 to 120 (leave it out for 10)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"asys\":{\"env\":{\"ASYS_HOME\":\"/x\"}}}}"
+work.asys.bin: is needed when work.asys has other settings
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"asys\":{\"timeout\":5}}}"
+work.asys.bin: is needed when work.asys has other settings
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"asys\":{\"watch\":{\"other\":[\"/a\"]}}}}"
+work.asys.watch.other: is not an event: use memory, usage or system
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"asys\":{\"watch\":{\"memory\":[\"rel\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\",\"/a\"]}}}}"
+work.asys.watch.memory: has more than 16 paths
+work.asys.watch.memory[0]: is "rel"; give a full path (starting with / or ~/)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"asys\":{\"bin\":\"asys\",\"env\":{\"PATH\":\"a\\nb\"},\"timeout\":100000}}}"
+work.asys.bin: is "asys"; give a full path (starting with / or ~/)
+work.asys.env.PATH: is not allowed: only names like ASYS_HOME or ASYS_PYTHON (ASYS_ and capital letters, digits, _)
+work.asys.env.PATH: must be one line of at most 1024 characters
+work.asys.timeout: is 100000; it must be a whole number of seconds from 1 to 120 (leave it out for 15)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"work\":{\"asys\":{\"bin\":\"/asys\",\"env\":{\"ASYS_V0\":\"x\",\"ASYS_V1\":\"x\",\"ASYS_V2\":\"x\",\"ASYS_V3\":\"x\",\"ASYS_V4\":\"x\",\"ASYS_V5\":\"x\",\"ASYS_V6\":\"x\",\"ASYS_V7\":\"x\",\"ASYS_V8\":\"x\",\"ASYS_V9\":\"x\",\"ASYS_V10\":\"x\",\"ASYS_V11\":\"x\",\"ASYS_V12\":\"x\",\"ASYS_V13\":\"x\",\"ASYS_V14\":\"x\",\"ASYS_V15\":\"x\",\"ASYS_V16\":\"x\",\"ASYS_V17\":\"x\",\"ASYS_V18\":\"x\",\"ASYS_V19\":\"x\",\"ASYS_V20\":\"x\",\"ASYS_V21\":\"x\",\"ASYS_V22\":\"x\",\"ASYS_V23\":\"x\",\"ASYS_V24\":\"x\",\"ASYS_V25\":\"x\",\"ASYS_V26\":\"x\",\"ASYS_V27\":\"x\",\"ASYS_V28\":\"x\",\"ASYS_V29\":\"x\",\"ASYS_V30\":\"x\",\"ASYS_V31\":\"x\",\"ASYS_V32\":\"x\",\"ASYS_V33\":\"x\",\"ASYS_V34\":\"x\",\"ASYS_V35\":\"x\",\"ASYS_V36\":\"x\",\"ASYS_V37\":\"x\",\"ASYS_V38\":\"x\",\"ASYS_V39\":\"x\"}}}}"
+work.asys.env: has more than 8 entries
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"access\":{\"tailnet\":true}}"
+access.tailnet_port: is missing while access.tailnet is on; give the local port that `tailscale serve` points at (not the main port)
+access.tailnet_logins: is empty while access.tailnet is on; list the logins that may open the page
+access.tailnet_host: is empty while access.tailnet is on; give the name `tailscale serve` shows, for example studio.example-tailnet.ts.net
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"access\":{\"tailnet\":true,\"tailnet_port\":80,\"tailnet_host\":\"HTTPS://A.ts.net\",\"tailnet_logins\":[\"tagged-devices\",\"a b\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\",\"a@example.com\"]}}"
+access.tailnet_logins: has more than 16 logins
+access.tailnet_logins[0]: "tagged-devices" must be a Tailscale login such as owner@example.com
+access.tailnet_logins[1]: "a b" must be a Tailscale login such as owner@example.com
+access.tailnet_host: "HTTPS://A.ts.net" must be the full lower-case name of this computer in the tailnet, ending in .ts.net, without https:// or a port
+access.tailnet_port: 80 must be a port between 1024 and 65535
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"weather\":{\"enabled\":true}}"
+weather.label: is needed when the weather mood is on (a short place name)
+weather: needs latitude and longitude when the weather mood is on
+weather.timeZone: is needed when the weather mood is on, for example "Europe/Berlin"
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"weather\":{\"enabled\":true,\"label\":\"a\\nb\",\"latitude\":91,\"longitude\":-181,\"timeZone\":\"Local\"}}"
+weather.label: must be one line
+weather.latitude: must be between -90 and 90
+weather.longitude: must be between -180 and 180
+weather.timeZone: "Local" is not a known time zone (use a name like "Europe/Berlin" or "UTC")
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"weather\":{\"enabled\":true,\"label\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"latitude\":1,\"timeZone\":\"No/Where\"}}"
+weather.label: is 90 characters long; keep it to 40
+weather.timeZone: "No/Where" is not a known time zone (use a name like "Europe/Berlin" or "UTC")
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"weather\":{\"enabled\":false,\"latitude\":900}}"
+{
+  "version": 1,
+  "port": 7842,
+  "source": {
+    "kind": "orca",
+    "botsDir": "~/.orca/bots",
+    "orcaCommand": "orca",
+    "seed": 1,
+    "staleAfterMinutes": 30,
+    "refreshSeconds": 15
+  },
+  "containers": {
+    "enabled": true,
+    "stacks": {}
+  },
+  "prDrafts": {
+    "staleFetchHours": 24
+  },
+  "weather": {
+    "latitude": 900
+  },
+  "logo": {
+    "outfits": false
+  },
+  "theme": {
+    "builtin": "default"
+  },
+  "ui": {
+    "theme": "dark"
+  },
+  "activityLog": {
+    "record": true,
+    "days": 365,
+    "maxMB": 20
+  },
+  "roster": {
+    "enabled": true
+  },
+  "mailPhrases": {
+    "ANSWER": "answered {to}",
+    "CLEANUP": "asked {to} to clean up",
+    "FYI": "sent a note to {to}",
+    "QUESTION": "asked {to} a question",
+    "REPORT": "reported back to {to}",
+    "REVIEW": "asked {to} to review a change",
+    "ROUTE": "routed a request to {to}",
+    "TASK": "delivered a task to {to}"
+  },
+  "bots": [
+    {
+      "id": "top",
+      "name": "Top",
+      "character": "slime",
+      "folder": "top"
+    }
+  ]
+}
+[null,null]
+
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"theme\":{\"dir\":\"/a\",\"builtin\":\"b\"}}"
+theme: give either "dir" (a pack in a folder of yours) or "builtin" (a pack of the program), not both
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"theme\":{\"dir\":\"a\"}}"
+theme.dir: is "a"; give a full path (starting with / or ~/)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"theme\":{\"builtin\":\"nope\"}}"
+theme.builtin: "nope" is not a built-in theme; choose one of: default, example
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"ui\":{\"theme\":\"blue\"}}"
+ui.theme: is "blue"; use "dark" (the default), "light" or "system" (follow the computer's own setting): the page's appearance for a browser that has not chosen one in Settings
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"mailPhrases\":{\"task\":\"x\",\"TOO MANY WORDS IN THIS VERY SUBJECT\":\"\",\"OK\":\"  \",\"A\":\"{from} {to} {to}\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}"
+mailPhrases.A: must be one line
+mailPhrases.A: is 107 characters long; keep it to 80
+mailPhrases.A: unknown placeholder {from}; only {to} (the receiver's name) is available
+mailPhrases.A: uses {to} more than once
+mailPhrases.OK: the phrase is empty
+mailPhrases.TOO MANY WORDS IN THIS VERY SUBJECT: the subject prefix must be one to 6 upper-case words (letters, digits, - or _) with single spaces between them, at most 64 characters (for example "TASK" or "NEEDS REVIEW")
+mailPhrases.TOO MANY WORDS IN THIS VERY SUBJECT: the phrase is empty
+mailPhrases.task: the subject prefix must be one to 6 upper-case words (letters, digits, - or _) with single spaces between them, at most 64 characters (for example "TASK" or "NEEDS REVIEW")
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"teams\":[{},{\"key\":\"Bad\",\"label\":\"a\\tb\",\"color\":\"red\"},{\"key\":\"unused\"},{\"key\":\"unused\"}]}"
+teams[0].key: is missing
+teams[1] ("Bad").key: "Bad" must be a short lower-case key like "core"
+teams[1] ("Bad").label: must be one line
+teams[1] ("Bad").color: "red" must be a colour like "#4fd1c5"
+teams[2] ("unused").key: "unused" is not used by any bot (set "team": "unused" on its bots, or remove this entry)
+teams[3] ("unused").key: "unused" is listed twice
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{},{\"id\":\"top\"},{\"id\":\"TOP\",\"parent\":\"top\"},{\"id\":\"-x\",\"parent\":\"top\"},{\"id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"parent\":\"gone\"},{\"name\":\"Named\",\"parent\":\"Named\"}]}"
+bots[1].id: is missing
+bots[2] ("top").id: "top" is already used by bots[0]; every bot needs its own id
+bots[3] ("TOP").id: "TOP" is already used by bots[0]; every bot needs its own id
+bots[4] ("-x").id: "-x" may only use letters, digits, '.', '-' and '_', start with a letter or digit, and be at most 64 characters
+bots[5] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").id: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" may only use letters, digits, '.', '-' and '_', start with a letter or digit, and be at most 64 characters
+bots[6] ("Named").id: is missing
+bots[5] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").parent: "gone" is not the id of a bot in this file
+bots[6] ("Named").parent: "Named" is not the id of a bot in this file
+bots: 3 bots have no parent ("top", "", "top"); exactly one bot may be at the top of the tree
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{\"id\":\"a\",\"parent\":\"a\",\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"role\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"description\":\"a\\nb\",\"model\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"character\":\"Big\",\"item\":\"A\",\"side\":\"up\",\"team\":\"T!\",\"folder\":\"a/b\"}]}"
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").name: is 90 characters long; keep it to 64
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").role: is 90 characters long; keep it to 40
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").description: must be one line
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").model: is 90 characters long; keep it to 80
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").character: "Big" must be a short lower-case name like "slime"
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").item: "A" must be a short lower-case name like "hat" or "party-hat", or up to 3 such names joined by "+" like "hat+lantern"
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").side: "up" must be "left" or "right"
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").team: "T!" must be a short lower-case key like "core"
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").folder: "a/b" must be a folder name inside the bots folder, or a full path
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").parent: a bot cannot be its own parent
+bots[1] ("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").parent: the parents form a loop; follow the parent settings upward and one bot comes back around
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{\"id\":\"a\",\"parent\":\"top\",\"item\":\"hat+hat\",\"folder\":\"..\"},{\"id\":\"b\",\"parent\":\"top\",\"item\":\"a+b+c+d\",\"folder\":\"x\\u0000y\"},{\"id\":\"c\",\"parent\":\"top\",\"folder\":\"/abs\",\"item\":\"a+\"}]}"
+bots[1] ("a").item: "hat+hat" names "hat" twice; name each item once
+bots[1] ("a").folder: ".." must be a folder name inside the bots folder, or a full path
+bots[2] ("b").item: "a+b+c+d" combines 4 items; a mascot wears at most 3 at once
+bots[2] ("b").folder: contains a line break or a zero byte
+bots[3] ("c").item: "a+" must be a short lower-case name like "hat" or "party-hat", or up to 3 such names joined by "+" like "hat+lantern"
+== "{\"version\":1,\"bots\":[{\"id\":\"a\",\"parent\":\"b\"},{\"id\":\"b\",\"parent\":\"a\"}]}"
+bots: no bot is at the top of the tree; exactly one bot must have no parent
+bots[0] ("a").parent: the parents form a loop; follow the parent settings upward and one bot comes back around
+bots[1] ("b").parent: the parents form a loop; follow the parent settings upward and one bot comes back around
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{\"id\":\"a\",\"parent\":\"b\"},{\"id\":\"b\",\"parent\":\"c\"},{\"id\":\"c\",\"parent\":\"a\"}]}"
+bots[1] ("a").parent: the parents form a loop; follow the parent settings upward and one bot comes back around
+bots[2] ("b").parent: the parents form a loop; follow the parent settings upward and one bot comes back around
+bots[3] ("c").parent: the parents form a loop; follow the parent settings upward and one bot comes back around
+== "{\"version\":1,\"bots\":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]}"
+bots: has 501 bots; at most 500 are supported
+bots[0].id: is missing
+bots[1].id: is missing
+bots[2].id: is missing
+bots[3].id: is missing
+bots[4].id: is missing
+bots[5].id: is missing
+bots[6].id: is missing
+bots[7].id: is missing
+bots[8].id: is missing
+bots[9].id: is missing
+bots[10].id: is missing
+bots[11].id: is missing
+bots[12].id: is missing
+bots[13].id: is missing
+bots[14].id: is missing
+bots[15].id: is missing
+bots[16].id: is missing
+bots[17].id: is missing
+bots[18].id: is missing
+bots[19].id: is missing
+bots[20].id: is missing
+bots[21].id: is missing
+bots[22].id: is missing
+bots[23].id: is missing
+bots[24].id: is missing
+bots[25].id: is missing
+bots[26].id: is missing
+bots[27].id: is missing
+bots[28].id: is missing
+bots[29].id: is missing
+bots[30].id: is missing
+bots[31].id: is missing
+bots[32].id: is missing
+bots[33].id: is missing
+bots[34].id: is missing
+bots[35].id: is missing
+bots[36].id: is missing
+bots[37].id: is missing
+bots[38].id: is missing
+bots[39].id: is missing
+bots[40].id: is missing
+bots[41].id: is missing
+bots[42].id: is missing
+bots[43].id: is missing
+bots[44].id: is missing
+bots[45].id: is missing
+bots[46].id: is missing
+bots[47].id: is missing
+bots[48].id: is missing
+bots[49].id: is missing
+bots[50].id: is missing
+bots[51].id: is missing
+bots[52].id: is missing
+bots[53].id: is missing
+bots[54].id: is missing
+bots[55].id: is missing
+bots[56].id: is missing
+bots[57].id: is missing
+bots[58].id: is missing
+bots[59].id: is missing
+bots[60].id: is missing
+bots[61].id: is missing
+bots[62].id: is missing
+bots[63].id: is missing
+bots[64].id: is missing
+bots[65].id: is missing
+bots[66].id: is missing
+bots[67].id: is missing
+bots[68].id: is missing
+bots[69].id: is missing
+bots[70].id: is missing
+bots[71].id: is missing
+bots[72].id: is missing
+bots[73].id: is missing
+bots[74].id: is missing
+bots[75].id: is missing
+bots[76].id: is missing
+bots[77].id: is missing
+bots[78].id: is missing
+bots[79].id: is missing
+bots[80].id: is missing
+bots[81].id: is missing
+bots[82].id: is missing
+bots[83].id: is missing
+bots[84].id: is missing
+bots[85].id: is missing
+bots[86].id: is missing
+bots[87].id: is missing
+bots[88].id: is missing
+bots[89].id: is missing
+bots[90].id: is missing
+bots[91].id: is missing
+bots[92].id: is missing
+bots[93].id: is missing
+bots[94].id: is missing
+bots[95].id: is missing
+bots[96].id: is missing
+bots[97].id: is missing
+bots[98].id: is missing
+bots[99].id: is missing
+bots[100].id: is missing
+bots[101].id: is missing
+bots[102].id: is missing
+bots[103].id: is missing
+bots[104].id: is missing
+bots[105].id: is missing
+bots[106].id: is missing
+bots[107].id: is missing
+bots[108].id: is missing
+bots[109].id: is missing
+bots[110].id: is missing
+bots[111].id: is missing
+bots[112].id: is missing
+bots[113].id: is missing
+bots[114].id: is missing
+bots[115].id: is missing
+bots[116].id: is missing
+bots[117].id: is missing
+bots[118].id: is missing
+bots[119].id: is missing
+bots[120].id: is missing
+bots[121].id: is missing
+bots[122].id: is missing
+bots[123].id: is missing
+bots[124].id: is missing
+bots[125].id: is missing
+bots[126].id: is missing
+bots[127].id: is missing
+bots[128].id: is missing
+bots[129].id: is missing
+bots[130].id: is missing
+bots[131].id: is missing
+bots[132].id: is missing
+bots[133].id: is missing
+bots[134].id: is missing
+bots[135].id: is missing
+bots[136].id: is missing
+bots[137].id: is missing
+bots[138].id: is missing
+bots[139].id: is missing
+bots[140].id: is missing
+bots[141].id: is missing
+bots[142].id: is missing
+bots[143].id: is missing
+bots[144].id: is missing
+bots[145].id: is missing
+bots[146].id: is missing
+bots[147].id: is missing
+bots[148].id: is missing
+bots[149].id: is missing
+bots[150].id: is missing
+bots[151].id: is missing
+bots[152].id: is missing
+bots[153].id: is missing
+bots[154].id: is missing
+bots[155].id: is missing
+bots[156].id: is missing
+bots[157].id: is missing
+bots[158].id: is missing
+bots[159].id: is missing
+bots[160].id: is missing
+bots[161].id: is missing
+bots[162].id: is missing
+bots[163].id: is missing
+bots[164].id: is missing
+bots[165].id: is missing
+bots[166].id: is missing
+bots[167].id: is missing
+bots[168].id: is missing
+bots[169].id: is missing
+bots[170].id: is missing
+bots[171].id: is missing
+bots[172].id: is missing
+bots[173].id: is missing
+bots[174].id: is missing
+bots[175].id: is missing
+bots[176].id: is missing
+bots[177].id: is missing
+bots[178].id: is missing
+bots[179].id: is missing
+bots[180].id: is missing
+bots[181].id: is missing
+bots[182].id: is missing
+bots[183].id: is missing
+bots[184].id: is missing
+bots[185].id: is missing
+bots[186].id: is missing
+bots[187].id: is missing
+bots[188].id: is missing
+bots[189].id: is missing
+bots[190].id: is missing
+bots[191].id: is missing
+bots[192].id: is missing
+bots[193].id: is missing
+bots[194].id: is missing
+bots[195].id: is missing
+bots[196].id: is missing
+bots[197].id: is missing
+bots[198].id: is missing
+bots[199].id: is missing
+bots[200].id: is missing
+bots[201].id: is missing
+bots[202].id: is missing
+bots[203].id: is missing
+bots[204].id: is missing
+bots[205].id: is missing
+bots[206].id: is missing
+bots[207].id: is missing
+bots[208].id: is missing
+bots[209].id: is missing
+bots[210].id: is missing
+bots[211].id: is missing
+bots[212].id: is missing
+bots[213].id: is missing
+bots[214].id: is missing
+bots[215].id: is missing
+bots[216].id: is missing
+bots[217].id: is missing
+bots[218].id: is missing
+bots[219].id: is missing
+bots[220].id: is missing
+bots[221].id: is missing
+bots[222].id: is missing
+bots[223].id: is missing
+bots[224].id: is missing
+bots[225].id: is missing
+bots[226].id: is missing
+bots[227].id: is missing
+bots[228].id: is missing
+bots[229].id: is missing
+bots[230].id: is missing
+bots[231].id: is missing
+bots[232].id: is missing
+bots[233].id: is missing
+bots[234].id: is missing
+bots[235].id: is missing
+bots[236].id: is missing
+bots[237].id: is missing
+bots[238].id: is missing
+bots[239].id: is missing
+bots[240].id: is missing
+bots[241].id: is missing
+bots[242].id: is missing
+bots[243].id: is missing
+bots[244].id: is missing
+bots[245].id: is missing
+bots[246].id: is missing
+bots[247].id: is missing
+bots[248].id: is missing
+bots[249].id: is missing
+bots[250].id: is missing
+bots[251].id: is missing
+bots[252].id: is missing
+bots[253].id: is missing
+bots[254].id: is missing
+bots[255].id: is missing
+bots[256].id: is missing
+bots[257].id: is missing
+bots[258].id: is missing
+bots[259].id: is missing
+bots[260].id: is missing
+bots[261].id: is missing
+bots[262].id: is missing
+bots[263].id: is missing
+bots[264].id: is missing
+bots[265].id: is missing
+bots[266].id: is missing
+bots[267].id: is missing
+bots[268].id: is missing
+bots[269].id: is missing
+bots[270].id: is missing
+bots[271].id: is missing
+bots[272].id: is missing
+bots[273].id: is missing
+bots[274].id: is missing
+bots[275].id: is missing
+bots[276].id: is missing
+bots[277].id: is missing
+bots[278].id: is missing
+bots[279].id: is missing
+bots[280].id: is missing
+bots[281].id: is missing
+bots[282].id: is missing
+bots[283].id: is missing
+bots[284].id: is missing
+bots[285].id: is missing
+bots[286].id: is missing
+bots[287].id: is missing
+bots[288].id: is missing
+bots[289].id: is missing
+bots[290].id: is missing
+bots[291].id: is missing
+bots[292].id: is missing
+bots[293].id: is missing
+bots[294].id: is missing
+bots[295].id: is missing
+bots[296].id: is missing
+bots[297].id: is missing
+bots[298].id: is missing
+bots[299].id: is missing
+bots[300].id: is missing
+bots[301].id: is missing
+bots[302].id: is missing
+bots[303].id: is missing
+bots[304].id: is missing
+bots[305].id: is missing
+bots[306].id: is missing
+bots[307].id: is missing
+bots[308].id: is missing
+bots[309].id: is missing
+bots[310].id: is missing
+bots[311].id: is missing
+bots[312].id: is missing
+bots[313].id: is missing
+bots[314].id: is missing
+bots[315].id: is missing
+bots[316].id: is missing
+bots[317].id: is missing
+bots[318].id: is missing
+bots[319].id: is missing
+bots[320].id: is missing
+bots[321].id: is missing
+bots[322].id: is missing
+bots[323].id: is missing
+bots[324].id: is missing
+bots[325].id: is missing
+bots[326].id: is missing
+bots[327].id: is missing
+bots[328].id: is missing
+bots[329].id: is missing
+bots[330].id: is missing
+bots[331].id: is missing
+bots[332].id: is missing
+bots[333].id: is missing
+bots[334].id: is missing
+bots[335].id: is missing
+bots[336].id: is missing
+bots[337].id: is missing
+bots[338].id: is missing
+bots[339].id: is missing
+bots[340].id: is missing
+bots[341].id: is missing
+bots[342].id: is missing
+bots[343].id: is missing
+bots[344].id: is missing
+bots[345].id: is missing
+bots[346].id: is missing
+bots[347].id: is missing
+bots[348].id: is missing
+bots[349].id: is missing
+bots[350].id: is missing
+bots[351].id: is missing
+bots[352].id: is missing
+bots[353].id: is missing
+bots[354].id: is missing
+bots[355].id: is missing
+bots[356].id: is missing
+bots[357].id: is missing
+bots[358].id: is missing
+bots[359].id: is missing
+bots[360].id: is missing
+bots[361].id: is missing
+bots[362].id: is missing
+bots[363].id: is missing
+bots[364].id: is missing
+bots[365].id: is missing
+bots[366].id: is missing
+bots[367].id: is missing
+bots[368].id: is missing
+bots[369].id: is missing
+bots[370].id: is missing
+bots[371].id: is missing
+bots[372].id: is missing
+bots[373].id: is missing
+bots[374].id: is missing
+bots[375].id: is missing
+bots[376].id: is missing
+bots[377].id: is missing
+bots[378].id: is missing
+bots[379].id: is missing
+bots[380].id: is missing
+bots[381].id: is missing
+bots[382].id: is missing
+bots[383].id: is missing
+bots[384].id: is missing
+bots[385].id: is missing
+bots[386].id: is missing
+bots[387].id: is missing
+bots[388].id: is missing
+bots[389].id: is missing
+bots[390].id: is missing
+bots[391].id: is missing
+bots[392].id: is missing
+bots[393].id: is missing
+bots[394].id: is missing
+bots[395].id: is missing
+bots[396].id: is missing
+bots[397].id: is missing
+bots[398].id: is missing
+bots[399].id: is missing
+bots[400].id: is missing
+bots[401].id: is missing
+bots[402].id: is missing
+bots[403].id: is missing
+bots[404].id: is missing
+bots[405].id: is missing
+bots[406].id: is missing
+bots[407].id: is missing
+bots[408].id: is missing
+bots[409].id: is missing
+bots[410].id: is missing
+bots[411].id: is missing
+bots[412].id: is missing
+bots[413].id: is missing
+bots[414].id: is missing
+bots[415].id: is missing
+bots[416].id: is missing
+bots[417].id: is missing
+bots[418].id: is missing
+bots[419].id: is missing
+bots[420].id: is missing
+bots[421].id: is missing
+bots[422].id: is missing
+bots[423].id: is missing
+bots[424].id: is missing
+bots[425].id: is missing
+bots[426].id: is missing
+bots[427].id: is missing
+bots[428].id: is missing
+bots[429].id: is missing
+bots[430].id: is missing
+bots[431].id: is missing
+bots[432].id: is missing
+bots[433].id: is missing
+bots[434].id: is missing
+bots[435].id: is missing
+bots[436].id: is missing
+bots[437].id: is missing
+bots[438].id: is missing
+bots[439].id: is missing
+bots[440].id: is missing
+bots[441].id: is missing
+bots[442].id: is missing
+bots[443].id: is missing
+bots[444].id: is missing
+bots[445].id: is missing
+bots[446].id: is missing
+bots[447].id: is missing
+bots[448].id: is missing
+bots[449].id: is missing
+bots[450].id: is missing
+bots[451].id: is missing
+bots[452].id: is missing
+bots[453].id: is missing
+bots[454].id: is missing
+bots[455].id: is missing
+bots[456].id: is missing
+bots[457].id: is missing
+bots[458].id: is missing
+bots[459].id: is missing
+bots[460].id: is missing
+bots[461].id: is missing
+bots[462].id: is missing
+bots[463].id: is missing
+bots[464].id: is missing
+bots[465].id: is missing
+bots[466].id: is missing
+bots[467].id: is missing
+bots[468].id: is missing
+bots[469].id: is missing
+bots[470].id: is missing
+bots[471].id: is missing
+bots[472].id: is missing
+bots[473].id: is missing
+bots[474].id: is missing
+bots[475].id: is missing
+bots[476].id: is missing
+bots[477].id: is missing
+bots[478].id: is missing
+bots[479].id: is missing
+bots[480].id: is missing
+bots[481].id: is missing
+bots[482].id: is missing
+bots[483].id: is missing
+bots[484].id: is missing
+bots[485].id: is missing
+bots[486].id: is missing
+bots[487].id: is missing
+bots[488].id: is missing
+bots[489].id: is missing
+bots[490].id: is missing
+bots[491].id: is missing
+bots[492].id: is missing
+bots[493].id: is missing
+bots[494].id: is missing
+bots[495].id: is missing
+bots[496].id: is missing
+bots[497].id: is missing
+bots[498].id: is missing
+bots[499].id: is missing
+bots[500].id: is missing
+bots: 501 bots have no parent ("", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""); exactly one bot may be at the top of the tree
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{\"id\":\"a\",\"parent\":\"top\",\"project\":\"p\",\"part\":\"web\"}],\"projects\":[{},{\"key\":\"Bad\"},{\"key\":\"p\",\"label\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"about\":\"a\\nb\",\"color\":\"#12\",\"emblem\":\"E\",\"repos\":[\"x\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\"],\"parts\":[{},{\"key\":\"Bad\"},{\"key\":\"web\",\"label\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"about\":\"a\\nb\",\"color\":\"blue\",\"emblem\":\"E\",\"repos\":[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\",\"o/n\"]},{\"key\":\"web\"},{\"key\":\"idle\"}]},{\"key\":\"p\"},{\"key\":\"empty\"}]}"
+projects[0].key: is missing
+projects[1] ("Bad").key: "Bad" must be a short lower-case key like "orchard"
+projects[2] ("p").label: is 90 characters long; keep it to 40
+projects[2] ("p").about: must be one line
+projects[2] ("p").color: "#12" must be a colour like "#4fd1c5"
+projects[2] ("p").emblem: "E" must be a short lower-case name of an emblem the theme offers, like "lantern"
+projects[2] ("p").repos: names more than 50 repositories
+projects[2] ("p").repos[0]: "x" must be a repository as the drafts name it, "owner/name"
+projects[2] ("p").parts[0].key: is missing
+projects[2] ("p").parts[1] ("Bad").key: "Bad" must be a short lower-case key like "web"
+projects[2] ("p").parts[2] ("web").label: is 90 characters long; keep it to 40
+projects[2] ("p").parts[2] ("web").about: must be one line
+projects[2] ("p").parts[2] ("web").color: "blue" must be a colour like "#4fd1c5"
+projects[2] ("p").parts[2] ("web").emblem: "E" must be a short lower-case name of an emblem the theme offers, like "lantern"
+projects[2] ("p").parts[2] ("web").repos: names more than 50 repositories
+projects[2] ("p").parts[2] ("web").repos[0]: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…" must be a repository as the drafts name it, "owner/name"
+projects[2] ("p").parts[3] ("web").key: "web" is listed twice in this project
+projects[2] ("p").parts[4] ("idle").key: "idle" is not used by any bot (set "project": "p" and "part": "idle" on its bots, or remove this part)
+projects[3] ("p").key: "p" is listed twice
+projects[4] ("empty").key: "empty" is not used by any bot (set "project": "empty" on its bots, or remove this entry)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{\"id\":\"a\",\"parent\":\"top\",\"project\":\"p\",\"part\":\"web\"},{\"id\":\"b\",\"parent\":\"a\",\"part\":\"x\",\"team\":\"p\"},{\"id\":\"c\",\"parent\":\"top\",\"project\":\"p\",\"team\":\"z\"},{\"id\":\"d\",\"parent\":\"top\",\"project\":\"Bad\"},{\"id\":\"e\",\"parent\":\"top\",\"project\":\"q\",\"part\":\"z\"},{\"id\":\"f\",\"parent\":\"a\",\"project\":\"r\"},{\"id\":\"g\",\"parent\":\"b\",\"project\":\"p\",\"part\":\"no\"}],\"teams\":[{\"key\":\"p\"}],\"projects\":[{\"key\":\"p\",\"parts\":[{\"key\":\"web\"},{\"key\":\"app\"}]},{\"key\":\"r\"}]}"
+projects[0] ("p").key: "p" is also listed under teams; a project is a team of its own, so list it only here
+projects[0] ("p").parts[1] ("app").key: "app" is not used by any bot (set "project": "p" and "part": "app" on its bots, or remove this part)
+bots[2] ("b").part: is set, but the bot names no project; add "project" too, or leave out part
+bots[2] ("b").team: "p" is a project; write "project": "p" instead of team
+bots[2] ("b").parent: "a" belongs to project "p", and the bots of a project have no bots under them; hang this bot under the top bot
+bots[3] ("c").team: leave it out: a bot of a project belongs to the project's own team ("p")
+bots[3] ("c").part: is missing; project "p" is split into parts (web, app), so name the one this bot belongs to
+bots[4] ("d").project: "Bad" must be a short lower-case key like "orchard"
+bots[5] ("e").project: "q" is not listed under projects; add {"key": "q", "label": ..., "color": ...} there
+bots[6] ("f").parent: "a" belongs to project "p", and the bots of a project have no bots under them; a project's bots hang directly under the top bot ("top")
+bots[7] ("g").parent: is "b", but the bots of a project hang directly under the top bot; set "parent": "top"
+bots[7] ("g").part: "no" is not a part of project "p" (its parts: web, app)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"project\":\"p\"},{\"id\":\"a\",\"parent\":\"top\",\"project\":\"p\",\"part\":\"x\"}],\"projects\":[{\"key\":\"p\"}]}"
+bots[0] ("top").project: the top bot stands above the projects; leave out project
+bots[1] ("a").part: project "p" is not split into parts; leave out part (or give the project a "parts" list)
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"}],\"source\":{\"kind\":\"demo\",\"seed\":7}}"
+{
+  "version": 1,
+  "port": 7842,
+  "source": {
+    "kind": "demo",
+    "botsDir": "~/.orca/bots",
+    "orcaCommand": "orca",
+    "seed": 7,
+    "staleAfterMinutes": 30,
+    "refreshSeconds": 15
+  },
+  "containers": {
+    "enabled": true,
+    "stacks": {}
+  },
+  "prDrafts": {
+    "staleFetchHours": 24
+  },
+  "weather": {},
+  "logo": {
+    "outfits": false
+  },
+  "theme": {
+    "builtin": "default"
+  },
+  "ui": {
+    "theme": "dark"
+  },
+  "activityLog": {
+    "record": true,
+    "days": 365,
+    "maxMB": 20
+  },
+  "roster": {
+    "enabled": true
+  },
+  "mailPhrases": {
+    "ANSWER": "answered {to}",
+    "CLEANUP": "asked {to} to clean up",
+    "FYI": "sent a note to {to}",
+    "QUESTION": "asked {to} a question",
+    "REPORT": "reported back to {to}",
+    "REVIEW": "asked {to} to review a change",
+    "ROUTE": "routed a request to {to}",
+    "TASK": "delivered a task to {to}"
+  },
+  "bots": [
+    {
+      "id": "top",
+      "name": "Top",
+      "character": "slime",
+      "folder": "top"
+    }
+  ]
+}
+[null,null]
+
+== "{\"version\":1,\"bots\":[{\"id\":\"top\",\"name\":\"Top\"},{\"id\":\"h\",\"name\":\"A\",\"parent\":\"top\",\"team\":\"core\",\"item\":\"hat+lantern\",\"side\":\"left\",\"folder\":\"a-dir\"},{\"id\":\"a\",\"parent\":\"top\",\"project\":\"p\",\"part\":\"web\"},{\"id\":\"b\",\"parent\":\"top\",\"project\":\"p\",\"part\":\"app\"},{\"id\":\"c\",\"parent\":\"top\",\"project\":\"solo\"},{\"id\":\"d\",\"parent\":\"top\",\"team\":\"other\"}],\"port\":7000,\"teams\":[{\"key\":\"core\",\"label\":\"Core\",\"color\":\"#abc\"}],\"projects\":[{\"key\":\"p\",\"about\":\"x\",\"color\":\"#4fd1c5\",\"emblem\":\"lantern\",\"repos\":[\"o/n\"],\"prPreviews\":true,\"parts\":[{\"key\":\"web\",\"repos\":[\"o/w\"]},{\"key\":\"app\",\"label\":\"App\",\"about\":\"y\",\"emblem\":\"kite\",\"color\":\"#000000\"}]},{\"key\":\"solo\",\"label\":\"Solo\"}],\"mailPhrases\":{\"TASK\":\"hands {to} a task\"},\"access\":{\"tailnet\":true,\"tailnet_port\":7443,\"tailnet_host\":\"box.example-tailnet.ts.net\",\"tailnet_logins\":[\"owner@example.com\"]},\"activityLog\":{\"record\":false,\"days\":0,\"maxMB\":5},\"containers\":{\"enabled\":false,\"socket\":\"/s.sock\",\"stacks\":{\"dir\":\"~/s\",\"hosts\":[\"gitlab.com\"]}},\"work\":{\"command\":[\"tool\",\"list\"],\"answer_command\":[\"tool\",\"{task}\",\"{option}\"],\"asys\":{\"bin\":\"/asys\",\"env\":{\"ASYS_HOME\":\"/h\"},\"watch\":{\"memory\":[\"/m\"]}}},\"ui\":{\"theme\":\"light\"},\"weather\":{\"enabled\":true,\"label\":\"Harbour\",\"latitude\":1,\"longitude\":2,\"timeZone\":\"Europe/Berlin\"},\"prDrafts\":{\"dir\":\"~/drafts\",\"author\":\"someone\",\"staleFetchHours\":3},\"suites\":{\"command\":\"/q\",\"dir\":\"/d\"},\"board\":{\"command\":\"/b\",\"dir\":\"/bd\",\"reviewerRoles\":[\"reviewer\"]}}"
+{
+  "version": 1,
+  "port": 7000,
+  "source": {
+    "kind": "orca",
+    "botsDir": "~/.orca/bots",
+    "orcaCommand": "orca",
+    "seed": 1,
+    "staleAfterMinutes": 30,
+    "refreshSeconds": 15
+  },
+  "containers": {
+    "enabled": false,
+    "socket": "/s.sock",
+    "stacks": {
+      "dir": "~/s",
+      "hosts": [
+        "gitlab.com"
+      ]
+    }
+  },
+  "prDrafts": {
+    "dir": "~/drafts",
+    "author": "someone",
+    "staleFetchHours": 3
+  },
+  "weather": {
+    "enabled": true,
+    "label": "Harbour",
+    "latitude": 1,
+    "longitude": 2,
+    "timeZone": "Europe/Berlin"
+  },
+  "logo": {
+    "outfits": false
+  },
+  "theme": {
+    "builtin": "default"
+  },
+  "ui": {
+    "theme": "light"
+  },
+  "activityLog": {
+    "record": false,
+    "days": 0,
+    "maxMB": 5
+  },
+  "board": {
+    "dir": "/bd",
+    "command": "/b",
+    "reviewerRoles": [
+      "reviewer"
+    ]
+  },
+  "suites": {
+    "dir": "/d",
+    "command": "/q"
+  },
+  "work": {
+    "command": [
+      "tool",
+      "list"
+    ],
+    "answer_command": [
+      "tool",
+      "{task}",
+      "{option}"
+    ],
+    "asys": {
+      "bin": "/asys",
+      "env": {
+        "ASYS_HOME": "/h"
+      },
+      "watch": {
+        "memory": [
+          "/m"
+        ]
+      }
+    }
+  },
+  "access": {
+    "tailnet": true,
+    "tailnet_logins": [
+      "owner@example.com"
+    ],
+    "tailnet_host": "box.example-tailnet.ts.net",
+    "tailnet_port": 7443
+  },
+  "roster": {
+    "enabled": true
+  },
+  "mailPhrases": {
+    "ANSWER": "answered {to}",
+    "CLEANUP": "asked {to} to clean up",
+    "FYI": "sent a note to {to}",
+    "QUESTION": "asked {to} a question",
+    "REPORT": "reported back to {to}",
+    "REVIEW": "asked {to} to review a change",
+    "ROUTE": "routed a request to {to}",
+    "TASK": "hands {to} a task"
+  },
+  "teams": [
+    {
+      "key": "core",
+      "label": "Core",
+      "color": "#abc"
+    },
+    {
+      "key": "other",
+      "label": "other",
+      "color": "#39c5bb"
+    }
+  ],
+  "projects": [
+    {
+      "key": "p",
+      "label": "p",
+      "about": "x",
+      "color": "#4fd1c5",
+      "emblem": "lantern",
+      "parts": [
+        {
+          "key": "web",
+          "label": "web",
+          "color": "#4fd1c5",
+          "emblem": "lantern",
+          "repos": [
+            "o/w"
+          ]
+        },
+        {
+          "key": "app",
+          "label": "App",
+          "about": "y",
+          "color": "#000000",
+          "emblem": "kite"
+        }
+      ],
+      "repos": [
+        "o/n"
+      ],
+      "prPreviews": true
+    },
+    {
+      "key": "solo",
+      "label": "Solo",
+      "color": "#58a6ff"
+    }
+  ],
+  "bots": [
+    {
+      "id": "top",
+      "name": "Top",
+      "character": "slime",
+      "folder": "top"
+    },
+    {
+      "id": "h",
+      "name": "A",
+      "parent": "top",
+      "character": "slime",
+      "item": "hat+lantern",
+      "team": "core",
+      "side": "left",
+      "folder": "a-dir"
+    },
+    {
+      "id": "a",
+      "parent": "top",
+      "character": "slime",
+      "project": "p",
+      "part": "web",
+      "folder": "a"
+    },
+    {
+      "id": "b",
+      "parent": "top",
+      "character": "slime",
+      "project": "p",
+      "part": "app",
+      "folder": "b"
+    },
+    {
+      "id": "c",
+      "parent": "top",
+      "character": "slime",
+      "project": "solo",
+      "folder": "c"
+    },
+    {
+      "id": "d",
+      "parent": "top",
+      "character": "slime",
+      "team": "other",
+      "folder": "d"
+    }
+  ]
+}
+[[{"key":"p/web","team":"p","label":"p · web","about":"x","color":"#4fd1c5"},{"key":"p/app","team":"p","label":"p · App","about":"y","color":"#000000"},{"key":"solo","team":"solo","label":"Solo","color":"#58a6ff"}],[{"key":"core","label":"Core","color":"#abc"},{"key":"p","label":"p","color":"#4fd1c5","project":true,"about":"x","repos":["o/n","o/w"],"prPreviews":true},{"key":"solo","label":"Solo","color":"#58a6ff","project":true},{"key":"other","label":"other","color":"#39c5bb"}]]
+projects[0] ("p").emblem: "lantern" is not an emblem of the theme "Invented", which offers none; leave emblem out or choose another theme
+projects[0] ("p").parts[1] ("app").emblem: "kite" is not an emblem of the theme "Invented", which offers none; leave emblem out or choose another theme
+bots[1] ("h").item: "hat" is not an item of the theme "Invented", which has none; leave item out or choose another theme
+bots[1] ("h").item: "lantern" is not an item of the theme "Invented", which has none; leave item out or choose another theme

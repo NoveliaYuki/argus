@@ -1,0 +1,170 @@
+""
+  <nil>
+"a"
+  "a"
+"- a"
+  []interface {}{"a"}
+"a: 1"
+  map[string]interface {}{"a":"1"}
+"a: 1\nb:\n  - x\n  - y: 2\n    z: 3\n"
+  map[string]interface {}{"a":"1", "b":[]interface {}{"x", map[string]interface {}{"y":"2", "z":"3"}}}
+"a:\n- 1\n- - 2\n  - 3\n"
+  map[string]interface {}{"a":[]interface {}{"1", []interface {}{"2", "3"}}}
+"a: &x\n  k: v\nb: *x\nc: <<\nd:\n  <<: [*x, *x]\n  k: own\n"
+  map[string]interface {}{"a":map[string]interface {}{"k":"v"}, "b":map[string]interface {}{"k":"v"}, "c":"<<", "d":map[string]interface {}{"k":"own"}}
+"a: &s text\nb: *s"
+  map[string]interface {}{"a":"text", "b":"text"}
+"a: &e\nb: 1"
+  map[string]interface {}{"a":interface {}(nil), "b":"1"}
+"a: &only"
+  map[string]interface {}{"a":interface {}(nil)}
+"a: !!str 5\nb: !tag\nc: ! x"
+  map[string]interface {}{"a":"5", "b":interface {}(nil), "c":"x"}
+"a: |\n  x\n   y\n\n  z\nb: >\n  one\n  two\n\n"
+  map[string]interface {}{"a":"x\n y\n\nz", "b":"one two"}
+"a: |-\n"
+  map[string]interface {}{"a":""}
+"a: |\n x\ny: 1"
+  map[string]interface {}{"a":"x", "y":"1"}
+"[1, [2, {a: b}], 'c', \"d\\n\"]"
+  []interface {}{"1", []interface {}{"2", map[string]interface {}{"a":"b"}}, "c", "d\n"}
+"{a: 1, b: [x, y], 'c d': \"e\", f}"
+  map[string]interface {}{"a":"1", "b":[]interface {}{"x", "y"}, "c d":"e", "f":interface {}(nil)}
+"a: [x,\n  y,\n  z]\n"
+  map[string]interface {}{"a":[]interface {}{"x", "y", "z"}}
+"a: {x: http://h:1/p, y: a:b}"
+  map[string]interface {}{"a":map[string]interface {}{"x":"http://h:1/p", "y":"a:b"}}
+"a: ["
+  error: line 1: a flow collection is not closed
+"a: [1}"
+  error: line 1: a flow list is closed by } instead of ]
+"a: {b: 1]"
+  error: line 1: a flow map is closed by ] instead of }
+"a: [1] x"
+  error: line 1: unexpected text after a flow collection
+"a: ]"
+  map[string]interface {}{"a":"]"}
+"a: [1,,2]"
+  map[string]interface {}{"a":[]interface {}{"1", interface {}(nil), "2"}}
+"a: [,]"
+  map[string]interface {}{"a":[]interface {}{interface {}(nil)}}
+"a: {:}"
+  map[string]interface {}{"a":map[string]interface {}{"<nil>":interface {}(nil)}}
+"a: {a}"
+  map[string]interface {}{"a":map[string]interface {}{"a":interface {}(nil)}}
+"a: [\"]\"]"
+  map[string]interface {}{"a":[]interface {}{"]"}}
+"a: '["
+  map[string]interface {}{"a":"'["}
+"a: \"x\\\"y\" # c"
+  map[string]interface {}{"a":"x\"y"}
+"# only a comment\n---\n...\n"
+  <nil>
+"%YAML 1.2\n---\na: 1"
+  map[string]interface {}{"a":"1"}
+"a:\n  b: 1\n c: 2"
+  error: line 3: bad indentation
+"a: 1\n  b: 2"
+  error: line 2: bad indentation
+"- a\n  - b"
+  error: line 2: bad indentation
+"- a\nb: 1"
+  error: line 2: unexpected content
+"a: 1\n- b"
+  error: line 2: expected a key
+"a\nb"
+  error: line 2: unexpected content
+"a: *nope"
+  error: line 2: unknown alias "nope"
+"\ta: 1"
+  error: line 1: tabs cannot indent
+"a:\n\t- 1"
+  error: line 2: tabs cannot indent
+"'k: q': v"
+  map[string]interface {}{"k: q":"v"}
+"\"a\\\"b\": c"
+  map[string]interface {}{"a\"b":"c"}
+"key:value"
+  "key:value"
+"url: http://x#y # z"
+  map[string]interface {}{"url":"http://x#y"}
+"a: null\nb: ~\nc: ''\n~: d\nnull: e"
+  map[string]interface {}{"":"e", "a":interface {}(nil), "b":interface {}(nil), "c":""}
+"? x"
+  "? x"
+"a: \"\\u0041\""
+  map[string]interface {}{"a":"A"}
+"a: \"\\q\""
+  map[string]interface {}{"a":"\\q"}
+"a: 'it''s'"
+  map[string]interface {}{"a":"it's"}
+"- &a\n  - *a"
+  error: line 2: bad indentation
+"\ufeffa: 1\r\nb: 2\r\n"
+  map[string]interface {}{"a":"1", "b":"2"}
+84 bytes: error: line 2: nested too deeply
+987 bytes: error: line 42: nested too deeply
+43 bytes: map[string]interface {}{"a":"1", "b":[]interface {}{"*x", "*x", "*x", "*x", "*x", "*x", "*x", "*x", "*x", "*x"}}
+23 bytes: error: line 2: expected a key
+10010 bytes: error: line 2: unknown alias "x"
+200006 bytes: error: line 2: too many items (more than 100000)
+random 1000: 3a564d525f9af50aeba20955 (471 errors so far)
+random 2000: bb14659055e98bae783683d4 (972 errors so far)
+random 3000: dc29a7ce67e23df5bff86627 (1471 errors so far)
+random 4000: f9943e802469abb2d2b9648a (1961 errors so far)
+random 5000: b14b0957c8252c23cfbe9284 (2437 errors so far)
+random 6000: a3ac9b208be575d3b39e6ec1 (2916 errors so far)
+random 7000: 28d5e014d49c933f2e498d7c (3396 errors so far)
+random 8000: e2988537d3c8ab7d47010b69 (3895 errors so far)
+random 9000: 2863cae3299f7d27f4f82885 (4363 errors so far)
+random 10000: 417d46fcbb091708f8363966 (4844 errors so far)
+random 11000: 14f4a14c1ab66f86c665e4b9 (5343 errors so far)
+random 12000: 211261bd27c410047f8f7e9f (5839 errors so far)
+random 13000: 1a6071ca6620478aef8889d4 (6340 errors so far)
+random 14000: fcac39278176e078b2968312 (6845 errors so far)
+random 15000: 2a5339cc0276be357af438f3 (7356 errors so far)
+random 16000: 265724cab98578c52924420d (7845 errors so far)
+random 17000: e74db903e429eebc386ad743 (8333 errors so far)
+random 18000: 6b4f06ec9de875fb502dd6c3 (8842 errors so far)
+random 19000: 8d14af55eed4d70246390e57 (9343 errors so far)
+random 20000: 58d1bc3173615db22538ad27 (9811 errors so far)
+random 21000: cd025fb784af1fb4d96403b5 (10300 errors so far)
+random 22000: 934a6b5f732edb7e010cb900 (10791 errors so far)
+random 23000: 32edc42f4e2ba67b557c3d70 (11278 errors so far)
+random 24000: 3944cdca45f9b194764f8bab (11780 errors so far)
+random 25000: 77b9007c9a7800fa2b41326c (12273 errors so far)
+random 26000: 24a5ad8b7634f658446dd043 (12788 errors so far)
+random 27000: 41ff554f77607169e865d532 (13241 errors so far)
+random 28000: ab5b3d4c9577b39ff1347cd5 (13743 errors so far)
+random 29000: 4fa8ee45f10a61fb75c9ef7b (14238 errors so far)
+random 30000: 43bbd13c449ffd9b1ab31c94 (14729 errors so far)
+random 31000: 1827a98de903e66196b25684 (15283 errors so far)
+random 32000: b73d988fe063bc917a61bd1b (15788 errors so far)
+random 33000: 3f0c8a585fbc81f86315e2ee (16276 errors so far)
+random 34000: 9095d7106dc29784bb805e03 (16782 errors so far)
+random 35000: 2f7756827f8d282de39d2a3b (17282 errors so far)
+random 36000: 72d608e56ef6487fc6dc37bb (17776 errors so far)
+random 37000: bd5831047ce23410747cd20c (18276 errors so far)
+random 38000: 7b333c8a50628dfa248eeb73 (18774 errors so far)
+random 39000: c7749c9fc04e6aca408f783f (19243 errors so far)
+random 40000: 702d4a1b00c5cb203434178f (19737 errors so far)
+random 41000: c9b4cd68cb2810905f81c470 (20223 errors so far)
+random 42000: c7c07387732a6e525d7c0cd6 (20737 errors so far)
+random 43000: afca47245787f7667a82e654 (21210 errors so far)
+random 44000: 45352902f8e05e76f0c0aa8d (21694 errors so far)
+random 45000: 80f620115763f8c02088d3ae (22204 errors so far)
+random 46000: 254b9a06cdb681e3e3474a44 (22672 errors so far)
+random 47000: 78309b2a57326238eefd4dfd (23151 errors so far)
+random 48000: 02193f7d38f47ab5afce2118 (23639 errors so far)
+random 49000: f296c8b21e42e2bac2c6f4e3 (24169 errors so far)
+random 50000: ff41ead6e15ca0bb4dee363a (24673 errors so far)
+random 51000: 93660b6cc65c9f2b15cd91d4 (25131 errors so far)
+random 52000: 676556c71e5dae0a5509df74 (25637 errors so far)
+random 53000: fafd002a6ffc9f7172a7102d (26118 errors so far)
+random 54000: a1ea6380352214357cc586e0 (26596 errors so far)
+random 55000: d65304f8879b00ad2ce09157 (27058 errors so far)
+random 56000: ca55cd3149ed23f522ac2e81 (27518 errors so far)
+random 57000: fd19aec203cd5917f23b4fb3 (28026 errors so far)
+random 58000: a532946eaf2186fc874960b0 (28522 errors so far)
+random 59000: af2b1ca22fa63105fe179ab0 (28992 errors so far)
+random 60000: fc46bcfea76f23897390c5a7 (29507 errors so far)

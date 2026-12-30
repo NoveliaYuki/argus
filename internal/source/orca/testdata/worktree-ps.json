@@ -1,0 +1,224 @@
+{
+  "id": "00000000-0000-4000-8000-00000000a001",
+  "ok": true,
+  "result": {
+    "worktrees": [
+      {
+        "workspaceKind": "git",
+        "worktreeId": "repo-0001::/example/owner-project",
+        "repoId": "repo-0001",
+        "hostId": "local",
+        "repo": "owner-project",
+        "path": "/example/owner-project",
+        "branch": "refs/heads/main",
+        "isMainWorktree": true,
+        "parentWorktreeId": null,
+        "childWorktreeIds": [],
+        "displayName": "main",
+        "lastActivityAt": 1772445590000,
+        "status": "working",
+        "bot": null,
+        "botHome": null,
+        "agents": [
+          {
+            "paneKey": "term_owner-0001:1",
+            "address": "term_owner-0001",
+            "orcaSessionId": "ses-owner-0001",
+            "parentPaneKey": null,
+            "state": "working",
+            "agentType": "example-agent",
+            "prompt": "OWNER-PRIVATE prompt text",
+            "taskTitle": null,
+            "displayName": null,
+            "lastAssistantMessage": "OWNER-PRIVATE answer",
+            "toolName": "Bash",
+            "toolInput": "OWNER-PRIVATE command",
+            "stateStartedAt": 1772445540000,
+            "updatedAt": 1772445590000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [
+              { "id": "sub-owner-1", "state": "working", "startedAt": 1772445540000, "agentType": "example-helper", "description": "OWNER-PRIVATE helper" }
+            ],
+            "activity": { "status": "working", "title": "OWNER-PRIVATE title", "listed": true, "unread": false }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:conductor",
+        "bot": "Conductor",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772445000000,
+        "status": "inactive",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-cond-1",
+            "address": "orca_session_id:ses-cond-1",
+            "orcaSessionId": "ses-cond-1",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "example-agent",
+            "prompt": "From: someone",
+            "lastAssistantMessage": "Handed the task on.",
+            "toolName": null,
+            "toolInput": null,
+            "mainAgent": { "state": "done", "outcome": "success", "stateStartedAt": 1772445000000 },
+            "stateStartedAt": 1772445000000,
+            "updatedAt": 1772445000000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "done", "title": "Conductor" }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:lumen",
+        "bot": "Lumen",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772445590000,
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-lumen-1",
+            "orcaSessionId": "ses-lumen-1",
+            "parentPaneKey": null,
+            "state": "working",
+            "agentType": "example-agent",
+            "lastAssistantMessage": "Running the tests now.",
+            "toolName": "Bash",
+            "toolInput": "go test ./...\nsecond line",
+            "stateStartedAt": 1772445540000,
+            "updatedAt": 1772445590000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [
+              { "id": "sub-1", "state": "working", "startedAt": 1772445560000, "agentType": "example-helper", "description": "Review the draft" },
+              { "id": "sub-2", "state": "done", "startedAt": 1772445000000, "agentType": "example-helper", "description": "Old helper" }
+            ],
+            "activity": { "status": "working", "title": "Lumen" }
+          },
+          {
+            "paneKey": "structured-agent-session:ses-lumen-0",
+            "orcaSessionId": "ses-lumen-0",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "example-agent",
+            "lastAssistantMessage": "Earlier answer.",
+            "stateStartedAt": 1772438400000,
+            "updatedAt": 1772438400000,
+            "children": [],
+            "subagentObservation": "unverifiable",
+            "subagents": [
+              { "id": "sub-3", "state": "working", "startedAt": 1772438400000, "agentType": "example-helper", "description": "Unverifiable helper" }
+            ],
+            "activity": { "status": "done", "title": "Lumen" }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "git",
+        "worktreeId": "repo-0002::/example/lumen-build",
+        "bot": null,
+        "botHome": null,
+        "parentWorktreeId": "folder:lumen",
+        "lastActivityAt": 1772445590000,
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "term_worker-0001:1",
+            "orcaSessionId": "ses-build-1",
+            "parentPaneKey": null,
+            "state": "working",
+            "agentType": "example-agent",
+            "taskTitle": "Build worker",
+            "stateStartedAt": 1772445480000,
+            "updatedAt": 1772445590000,
+            "children": [],
+            "subagents": []
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:lumen-builder",
+        "bot": "Lumen-Builder",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772438400000,
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-builder-1",
+            "orcaSessionId": "ses-builder-1",
+            "parentPaneKey": null,
+            "state": "working",
+            "agentType": "example-agent",
+            "lastAssistantMessage": "Still on it.",
+            "toolName": "Read",
+            "toolInput": null,
+            "stateStartedAt": 1772438400000,
+            "updatedAt": 1772438400000,
+            "children": [],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "working", "title": "Lumen-Builder" }
+          }
+        ]
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:lumen-reviewer",
+        "bot": "Lumen-Reviewer",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "lastActivityAt": 1772445360000,
+        "status": "inactive",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session:ses-sent-1",
+            "orcaSessionId": "ses-sent-1",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "example-agent",
+            "lastAssistantMessage": "Approved.",
+            "stateStartedAt": 1772445360000,
+            "updatedAt": 1772445420000,
+            "children": [
+              { "kind": "agent", "id": "child-1", "membership": "live", "state": "working", "agentType": "example-agent", "description": "Child checker", "firstObservedAt": 1772445400000, "observedAt": 1772445420000, "stoppable": true, "invocation": { "invocationId": "inv-1", "generation": 1 } }
+            ],
+            "subagentObservation": "live",
+            "subagents": [],
+            "activity": { "status": "done", "title": "Lumen-Reviewer" }
+          },
+          {
+            "paneKey": "structured-agent-session:ses-sent-helper",
+            "orcaSessionId": "ses-sent-helper",
+            "parentPaneKey": "structured-agent-session:ses-sent-1",
+            "state": "working",
+            "agentType": "example-agent",
+            "taskTitle": "Pane helper",
+            "stateStartedAt": 1772445360000,
+            "updatedAt": 1772445420000,
+            "children": [],
+            "subagents": []
+          }
+        ]
+      }
+    ],
+    "otherBots": [
+      { "id": "11111111-1111-4111-8111-000000000001", "name": "Conductor", "agent": "example-agent", "paused": false, "linked": [], "specialty": "Routes requests.", "chats": { "count": 1, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000002", "name": "Lumen", "agent": "example-agent", "paused": false, "linked": [], "specialty": "Leads a team.", "chats": { "count": 4, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000003", "name": "Lumen-Builder", "agent": "example-agent", "paused": false, "linked": [], "specialty": "Builds.", "chats": { "count": 2, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000004", "name": "Lumen-Reviewer", "agent": "example-agent", "paused": false, "linked": [], "specialty": "Reviews.", "chats": { "count": 2, "home": true } },
+      { "id": "11111111-1111-4111-8111-000000000005", "name": "Tide", "agent": "example-agent", "paused": false, "linked": [], "specialty": "Watches.", "chats": { "count": 1, "home": true } }
+    ],
+    "totalCount": 6,
+    "hostScope": { "hostIds": ["local"], "omittedHostIds": [] }
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

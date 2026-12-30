@@ -1,0 +1,9 @@
+# Frame times while panning and zooming.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+jsfile perf-diagram.js
+sleep 39
+jsfile perf-result.js
+quit

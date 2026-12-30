@@ -1,0 +1,25 @@
+# The first page fitted to the window with the slimes on the canvas: standing
+# still for 60 s beside another process, then 30 s of panning and zooming.
+# Frames drawn are counted by the canvas itself. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+sleep 12
+report
+windows other
+jsfile painted.js
+js window.__mark = [performance.now(), MascotGL.state().frames]; return 'marked';
+measure idle 60
+js const s = MascotGL.state(); return ((s.frames - window.__mark[1]) / ((performance.now() - window.__mark[0]) / 1000)).toFixed(1) + ' frames drawn a second';
+jsfile painted.js
+windows other
+shot idle
+js window.__mark = [performance.now(), MascotGL.state().frames]; return 'marked';
+jsfile perf-diagram.js
+sleep 31
+js const s = MascotGL.state(); return ((s.frames - window.__mark[1]) / ((performance.now() - window.__mark[0]) / 1000)).toFixed(1) + ' frames drawn a second while moving';
+jsfile perf-result.js
+sleep 3
+jsfile painted.js
+quit

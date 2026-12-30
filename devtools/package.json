@@ -1,0 +1,14 @@
+{
+  "name": "argus-devtools",
+  "private": true,
+  "description": "Tools for working on Argus. Nothing here is served, embedded or shipped.",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsdoc": "65.10.4",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}

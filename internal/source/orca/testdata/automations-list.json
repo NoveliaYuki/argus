@@ -1,0 +1,56 @@
+{
+  "id": "00000000-0000-4000-8000-00000000a003",
+  "ok": true,
+  "result": {
+    "automations": [
+      {
+        "id": "22222222-2222-4222-8222-000000000001",
+        "name": "Morning sweep",
+        "prompt": "INVENTED prompt",
+        "precheck": { "command": "true", "timeoutSeconds": 60 },
+        "agentId": "example-agent",
+        "bot": { "botId": "11111111-1111-4111-8111-000000000002", "runsIn": "new", "resultsTo": "chat" },
+        "timezoneExplicit": true,
+        "executionTargetType": "local",
+        "schedulerOwner": "local_host_service",
+        "workspaceMode": "existing",
+        "timezone": "UTC",
+        "rrule": "30 12 * * *",
+        "dtstart": 1772368200000,
+        "enabled": true,
+        "nextRunAt": 1772454600000,
+        "missedRunPolicy": "run_once_within_grace",
+        "missedRunGraceMinutes": 720,
+        "createdAt": 1772368200000,
+        "updatedAt": 1772368200000,
+        "lastRunAt": 1772368200000
+      },
+      {
+        "id": "22222222-2222-4222-8222-000000000002",
+        "name": "Quarter past nine",
+        "bot": { "botId": "11111111-1111-4111-8111-000000000005", "runsIn": "new", "resultsTo": "chat" },
+        "rrule": "FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=15",
+        "enabled": false,
+        "nextRunAt": null,
+        "lastRunAt": null
+      },
+      {
+        "id": "22222222-2222-4222-8222-000000000003",
+        "name": "Someone else's job",
+        "bot": { "botId": "99999999-9999-4999-8999-000000000009", "runsIn": "new", "resultsTo": "chat" },
+        "rrule": "0 10 * * *",
+        "enabled": true,
+        "lastRunAt": 1772368200000
+      }
+    ],
+    "items": [
+      {
+        "automationId": "22222222-2222-4222-8222-000000000001",
+        "selector": { "kind": "self" },
+        "usageSummary": { "knownRuns": 0, "unavailableRuns": 1, "lastRunStatus": "completed", "lastRunAt": 1772368200000, "lastRunListedAt": 1772368200000 }
+      }
+    ],
+    "orphanCount": 0
+  },
+  "_meta": { "runtimeId": "runtime-0001" }
+}

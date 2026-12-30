@@ -1,0 +1,758 @@
+/* The v3 Usage and System pages. Colours come only from the --v3 tokens
+   (app/tokens.css), so both themes work. .v3o-* is shared by both pages,
+   .v3u-* is Usage's. */
+
+/* The state of a monitor that did not answer stands in the middle. */
+.v3o-page:has(> .is-lost) {
+  display: flex;
+  flex-direction: column;
+}
+.v3o-page {
+  flex: 1;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 20px 24px 48px;
+  background: var(--v3-bg);
+  color: var(--v3-text);
+  font: 14px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.v3o-page *,
+.v3o-page *::before,
+.v3o-page *::after {
+  box-sizing: border-box;
+}
+.v3o-meta {
+  color: var(--v3-text-2);
+  font-size: 13px;
+}
+.v3o-loading {
+  color: var(--v3-text-2);
+  padding: 40px 0;
+}
+.v3o-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The grid of cards: 12 columns on a wide screen, one in a window of 1148 px or less
+   (the two gutters leave that window the room of two narrow columns no longer). */
+.v3o-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 2200px;
+  margin: 0 auto;
+  align-items: start;
+}
+.v3o-card {
+  grid-column: span 12;
+  min-width: 0;
+  background: var(--v3-panel);
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--v3-canvas) 55%, transparent);
+}
+.v3o-col {
+  grid-column: span 12;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.v3o-col[data-cols="5"] {
+  grid-column: span 5;
+}
+.v3o-col[data-cols="7"] {
+  grid-column: span 7;
+}
+.v3o-card[data-cols="3"] {
+  grid-column: span 3;
+}
+.v3o-card[data-cols="4"] {
+  grid-column: span 4;
+}
+.v3o-card[data-cols="5"] {
+  grid-column: span 5;
+}
+.v3o-card[data-cols="6"] {
+  grid-column: span 6;
+}
+.v3o-card[data-cols="7"] {
+  grid-column: span 7;
+}
+.v3o-card[data-cols="8"] {
+  grid-column: span 8;
+}
+@media (max-width: 1148px) {
+  .v3o-col,
+  .v3o-card {
+    grid-column: 1 / -1 !important;
+  }
+}
+.v3o-card-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.v3o-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.v3o-card-sub {
+  color: var(--v3-text-2);
+  font-size: 13px;
+}
+.v3o-card-actions {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--v3-text-2);
+}
+.v3o-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.v3o-switch input {
+  --check-accent: var(--v3-accent);
+  margin: 0;
+}
+
+.v3o-note {
+  margin: 10px 0 0;
+  color: var(--v3-text-2);
+  font-size: 13px;
+  max-width: 110ch;
+}
+.v3o-note.bad {
+  color: var(--v3-bad);
+}
+.v3o-note.warn {
+  color: var(--v3-warn);
+}
+.v3o-note strong {
+  color: var(--v3-text);
+  font-weight: 600;
+}
+.v3o-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 4px 6px;
+}
+/* In a card with no head it stands evenly in the card. */
+.v3o-card > .v3o-empty:first-child {
+  padding-top: 6px;
+}
+.v3o-empty > .empty-slime {
+  flex: none;
+}
+.v3o-empty-body {
+  min-width: 0;
+}
+.v3o-empty-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.v3o-empty-text {
+  margin: 0;
+  color: var(--v3-text-2);
+  max-width: 90ch;
+}
+
+/* The week control: the heading of the week's card. */
+.v3w {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.v3w button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+}
+.v3w button:hover:not(:disabled),
+.v3w button[aria-expanded="true"] {
+  background: var(--v3-raised);
+}
+.v3w button:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+.v3w button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.v3w-step {
+  min-width: 30px;
+  padding: 0;
+}
+.v3w-dates {
+  min-width: 11.5em;
+  padding: 0 10px;
+}
+.v3w-chev {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 4px;
+  border: solid var(--v3-text-2);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.v3w-pop {
+  font: 13px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.v3w-opt {
+  gap: 10px;
+  white-space: nowrap;
+  flex: none;
+}
+.v3w-opt .lb-opt-text {
+  flex: 1;
+  min-width: 10em;
+  white-space: nowrap;
+}
+.v3w-cell {
+  min-width: 4.2em;
+  text-align: right;
+  color: var(--text-muted, inherit);
+}
+.v3w-cell:empty {
+  min-width: 0;
+}
+.v3w-cell:nth-child(5) {
+  min-width: 3.6em;
+  text-align: left;
+}
+@media (pointer: coarse) {
+  .v3w button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .v3w-opt {
+    min-height: 44px;
+  }
+}
+/* A week being read: the cards keep their places and show no other week's numbers. */
+.v3u[data-busy] .v3o-card > :not(.v3o-card-head),
+.v3u[data-busy] .v3o-card-sub,
+.v3u[data-busy] .v3o-card-actions {
+  visibility: hidden;
+}
+
+/* Chips: the state is the word; the mark and the colour help. */
+.v3o-chip {
+  --c: var(--v3-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 9px 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: color-mix(in srgb, var(--c) 78%, var(--v3-text));
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.v3o-chip.ok {
+  --c: var(--v3-ok);
+}
+.v3o-chip.warn {
+  --c: var(--v3-warn);
+}
+.v3o-chip.bad {
+  --c: var(--v3-bad);
+}
+.v3o-chip.violet {
+  --c: var(--v3-violet);
+}
+.v3o-chip.accent {
+  --c: var(--v3-accent);
+}
+.v3o-chip.muted {
+  color: var(--v3-text-2);
+}
+.v3o-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c);
+  color: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Tables */
+.v3o-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+  border-top: 1px solid var(--v3-border);
+}
+.v3o-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.v3o-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--v3-text-2);
+  padding: 8px 10px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--v3-border);
+}
+.v3o-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--v3-border) 55%, transparent);
+  vertical-align: top;
+}
+.v3o-table th.num,
+.v3o-table td.num {
+  text-align: right;
+}
+.v3o-table tbody tr:hover {
+  background: color-mix(in srgb, var(--v3-raised) 70%, transparent);
+}
+.v3o-table tfoot td {
+  font-weight: 600;
+  border-top: 1px solid var(--v3-border);
+  border-bottom: 0;
+}
+.v3o-mono {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+/* The tooltip of the charts */
+.v3o-tip {
+  position: fixed;
+  z-index: 2000;
+  max-width: 340px;
+  pointer-events: none;
+  padding: 8px 11px;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-raised);
+  color: var(--v3-text);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--v3-canvas) 70%, transparent);
+  font: 12.5px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.v3o-tip {
+  overflow-wrap: anywhere;
+}
+.v3o-tip-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.v3o-tip-line {
+  color: var(--v3-text-2);
+}
+
+.v3u-bignums {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 4px;
+}
+.v3u-big {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.v3u-big-num {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.v3u-big-unit {
+  color: var(--v3-text-2);
+  font-size: 15px;
+}
+.v3u-left {
+  color: var(--v3-text-2);
+}
+.v3u-chart {
+  width: 100%;
+  min-height: 24px;
+}
+.v3u-svg {
+  display: block;
+  font: 12px var(--font);
+  font-variant-numeric: tabular-nums;
+  overflow: visible;
+}
+.v3u-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  color: var(--v3-text-2);
+  font-size: 13px;
+}
+.v3u-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v3u-sw {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.v3u-svg .s0 {
+  fill: var(--v3-accent);
+}
+.v3u-sw.s0 {
+  background: var(--v3-accent);
+}
+.v3u-svg .s1 {
+  fill: var(--v3-cyan);
+}
+.v3u-sw.s1 {
+  background: var(--v3-cyan);
+}
+.v3u-svg .s2 {
+  fill: var(--v3-violet);
+}
+.v3u-sw.s2 {
+  background: var(--v3-violet);
+}
+.v3u-svg .s3 {
+  fill: var(--v3-warn);
+}
+.v3u-sw.s3 {
+  background: var(--v3-warn);
+}
+.v3u-svg .s4 {
+  fill: var(--v3-ok);
+}
+.v3u-sw.s4 {
+  background: var(--v3-ok);
+}
+.v3u-svg .s5 {
+  fill: var(--v3-muted);
+}
+.v3u-sw.s5 {
+  background: var(--v3-muted);
+}
+/* "Other bots" beside the grey of "Other folders": clearly lighter. */
+.v3u-svg .s6 {
+  fill: var(--v3-muted-light);
+}
+.v3u-sw.s6 {
+  background: var(--v3-muted-light);
+}
+.v3u-seg {
+  stroke: var(--v3-panel);
+  stroke-width: 1;
+  outline-offset: 1px;
+}
+.v3u-seg:hover,
+.v3u-seg:focus {
+  stroke: var(--v3-text);
+  stroke-width: 1.5;
+}
+.v3u-hit {
+  fill: transparent;
+}
+.v3u-hit:hover,
+.v3u-hit:focus {
+  fill: color-mix(in srgb, var(--v3-text) 6%, transparent);
+}
+.v3u-svg [tabindex]:focus {
+  outline: none;
+}
+.v3u-svg [tabindex]:focus-visible {
+  outline: 2px solid var(--v3-accent);
+}
+.v3u-grid {
+  stroke: color-mix(in srgb, var(--v3-border) 70%, transparent);
+  stroke-width: 1;
+}
+.v3u-axis {
+  fill: var(--v3-text-2);
+  font-size: 12px;
+}
+.v3u-axis.now {
+  fill: var(--v3-text);
+}
+.v3u-axis-label {
+  fill: var(--v3-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.v3u-total {
+  fill: var(--v3-text-2);
+  font-size: 11.5px;
+  paint-order: stroke;
+  stroke: var(--v3-panel);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.v3u-total.now {
+  stroke: color-mix(in srgb, var(--v3-accent) 8%, var(--v3-panel));
+}
+.v3u-weekband {
+  fill: color-mix(in srgb, var(--v3-accent) 8%, transparent);
+}
+.v3u-pace {
+  stroke: var(--v3-warn);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  /* It lies over bars: the pointer goes through to theirs. */
+  pointer-events: none;
+}
+.v3u-legend li.v3u-pace-label {
+  color: var(--v3-warn);
+}
+.v3u-sw-pace {
+  width: 18px;
+  border-top: 2px dashed var(--v3-warn);
+  display: inline-block;
+}
+
+.v3u-track {
+  fill: var(--v3-raised);
+  stroke: var(--v3-border);
+}
+.v3u-fill.ok {
+  fill: var(--v3-accent);
+}
+.v3u-fill.warn {
+  fill: var(--v3-warn);
+}
+.v3u-fill.bad {
+  fill: var(--v3-bad);
+}
+.v3u-fill:hover,
+.v3u-fill:focus {
+  stroke: var(--v3-text);
+}
+.v3u-over {
+  fill: color-mix(in srgb, var(--v3-bad) 55%, transparent);
+}
+.v3u-mark {
+  stroke-width: 2;
+}
+.v3u-mark.sent {
+  stroke: var(--v3-ok);
+}
+.v3u-mark.reached {
+  stroke: var(--v3-warn);
+}
+.v3u-mark.ahead {
+  stroke: var(--v3-text-2);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.5;
+}
+.v3u-pin {
+  stroke-width: 2;
+  fill: var(--v3-panel);
+}
+.v3u-pin.sent {
+  fill: var(--v3-ok);
+  stroke: var(--v3-ok);
+}
+.v3u-pin.reached {
+  stroke: var(--v3-warn);
+}
+.v3u-pin.ahead {
+  stroke: var(--v3-text-2);
+}
+.v3u-pin:hover,
+.v3u-pin:focus {
+  stroke: var(--v3-text);
+}
+.v3u-check {
+  stroke: var(--v3-canvas);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.v3u-rowbg {
+  fill: transparent;
+}
+.v3u-row:hover .v3u-rowbg,
+.v3u-row:focus .v3u-rowbg {
+  fill: color-mix(in srgb, var(--v3-raised) 80%, transparent);
+}
+.v3u-rowlabel {
+  fill: var(--v3-text);
+  font-size: 12.5px;
+}
+.v3u-rowvalue {
+  fill: var(--v3-text-2);
+  font-size: 12.5px;
+}
+.v3u-bar.hatch {
+  fill-opacity: 0.32;
+  stroke: var(--v3-text-2);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.v3u-dot {
+  stroke: var(--v3-panel);
+  stroke-width: 2;
+  fill: var(--v3-accent);
+}
+.v3u-dot:hover,
+.v3u-dot:focus {
+  r: 7.5;
+  stroke: var(--v3-text);
+}
+.v3u-trend {
+  stroke: var(--v3-violet);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v3u-seg,
+  .v3u-dot,
+  .v3u-pin {
+    transition: stroke 0.12s;
+  }
+}
+
+/* Seven columns of exact numbers need room: headers wrap, and on a narrower
+   window the cards that stood side by side take the whole width. */
+.v3u .v3o-table th {
+  white-space: normal;
+  padding-left: 6px;
+  padding-right: 6px;
+  vertical-align: bottom;
+}
+.v3u .v3o-table td {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+@media (max-width: 1300px) {
+  .v3u .v3o-card[data-cols] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Cards that stand side by side end level, so a short card beside a much higher one
+   would leave a blank block under its content. The four kinds are always four rows:
+   beside the finished tasks, or beside the ranked list of a saved week (up to ten
+   and the others), or beside a card that is empty or not known, they would be that
+   block. So they take the width, and the card that stood beside them takes it too. */
+.v3u .v3o-grid {
+  align-items: stretch;
+}
+.v3u #v3u-kinds-card,
+.v3u #v3u-kinds-card + #v3u-bots-card,
+.v3u #v3u-kinds-card + #v3u-finished-card {
+  grid-column: 1 / -1;
+}
+
+/* A long table under a chart scrolls inside its card instead of stretching it. */
+.v3o-table-wrap.tall {
+  --cap: 340px;
+  max-height: var(--cap);
+  overflow-y: auto;
+}
+/* Those of Usage take no room for a scroll bar, so that their numbers stand in
+   one line with the other tables'. The row cut at the lower edge says there is
+   more (web/v3/data.js), as in the app's other lists without a bar. */
+.v3u .v3o-table-wrap.tall {
+  --end: cut;
+  scrollbar-width: none;
+}
+.v3u .v3o-table-wrap.tall::-webkit-scrollbar {
+  display: none;
+}
+.v3o-table-wrap.tall th {
+  position: sticky;
+  top: 0;
+  background: var(--v3-panel);
+}
+
+/* The jobs of the week: each coordinator's row over its jobs. */
+.v3u .v3o-table tr.v3u-group td {
+  font-weight: 600;
+}
+.v3u .v3o-table .v3u-job {
+  padding-left: 10px;
+}
+
+.v3o-table td .v3o-mono {
+  white-space: nowrap;
+}
+.v3o-table td:first-child {
+  white-space: nowrap;
+}
+
+/* Narrower than the columns need (a zoomed window): each row is a block of
+   labelled values. */
+@media (max-width: 700px) {
+  .v3u .v3o-table,
+  .v3u .v3o-table tbody,
+  .v3u .v3o-table tfoot {
+    display: block;
+  }
+  .v3u .v3o-table thead {
+    display: none;
+  }
+  .v3u .v3o-table tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    border-bottom: 1px solid var(--v3-border);
+  }
+  .v3u .v3o-table td,
+  .v3u .v3o-table td.num {
+    min-width: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .v3u .v3o-table tr.v3u-group td:first-child {
+    grid-column: 1 / -1;
+  }
+  .v3u .v3o-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--v3-text-2);
+  }
+}

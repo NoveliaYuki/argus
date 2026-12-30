@@ -1,0 +1,312 @@
+## add 0 
+400 {"error":"That request is not understood."}
+calls ""
+## add 1 [
+400 {"error":"That request is not understood."}
+calls ""
+## add 2 {}
+400 {"error":"Give the repository's link, for example https://github.com/owner/name."}
+calls ""
+## add 3 {"url":" "}
+400 {"error":"Give the repository's link, for example https://github.com/owner/name."}
+calls ""
+## add 4 {"url":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+400 {"error":"Give the repository's link, for example https://github.com/owner/name."}
+calls ""
+## add 5 {"url":"http://github.com/a/b"}
+400 {"error":"Only https links work here (no ssh, file or other links)."}
+calls ""
+## add 6 {"url":"https://u@github.com/a/b"}
+400 {"error":"Use the plain link of the repository: no login, port, query or fragment in it."}
+calls ""
+## add 7 {"url":"https://github.com/a/b?q"}
+400 {"error":"Use the plain link of the repository: no login, port, query or fragment in it."}
+calls ""
+## add 8 {"url":"https://github.com:1/a/b"}
+400 {"error":"Use the plain link of the repository: no login, port, query or fragment in it."}
+calls ""
+## add 9 {"url":"https://other.example/a/b"}
+400 {"error":"other.example is not an allowed host; github.com is, and the configuration (containers.stacks.hosts) can list more."}
+calls ""
+## add 10 {"url":"https://github.com/a"}
+400 {"error":"The link must end with /owner/name."}
+calls ""
+## add 11 {"url":"https://github.com/a/.."}
+400 {"error":"That owner or repository name is not valid."}
+calls ""
+## add 12 {"url":"https://github.com/a/b c"}
+400 {"error":"Use the plain link of the repository: no login, port, query or fragment in it."}
+calls ""
+## add 13 {"url":"https://github.com/-a/b"}
+400 {"error":"That owner or repository name is not valid."}
+calls ""
+## add 14 {"url":"https://github.com/a/b","ref":"-x"}
+400 {"error":"That branch or tag name is not valid."}
+calls ""
+## add 15 {"url":"https://github.com/a/b","ref":"a..b"}
+400 {"error":"That branch or tag name is not valid."}
+calls ""
+## add 16 {"url":"https://github.com/a/b","ref":"a/"}
+400 {"error":"That branch or tag name is not valid."}
+calls ""
+## add 17 {"url":"https://github.com/a/b","ref":"a.lock"}
+400 {"error":"That branch or tag name is not valid."}
+calls ""
+## add 18 {"url":"https://github.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+400 {"error":"That owner or repository name is not valid."}
+calls ""
+## add 19 {"url":"https://github.com/acme/missing"}
+200 {"name":"acme-missing","op":"OP"}
+ok false "[redacted] stopped with exit code 128."
+$ [redacted] clone --depth 1 -- https://github.com/acme/missing [redacted]
+fatal: repository not found
+calls "git clone --depth 1 -- https://github.com/acme/missing ROOT/stacks/acme-missing\n"
+## add 20 {"url":"https://github.com/acme/shop.git","ref":" v1 "}
+200 {"name":"acme-shop","op":"OP"}
+ok true "Done."
+$ [redacted] clone --depth 1 --branch v1 -- https://github.com/acme/shop [redacted]
+Cloning into '[redacted]'...
+Cloned into [redacted].
+calls "git clone --depth 1 --branch v1 -- https://github.com/acme/shop ROOT/stacks/acme-shop\n"
+## add 21 {"url":"https://github.com/acme/shop"}
+200 {"exists":true,"name":"acme-shop"}
+calls ""
+## add 22 {"url":"https://github.com/acme/tool"}
+200 {"name":"acme-tool","op":"OP"}
+ok true "Done."
+$ [redacted] clone --depth 1 -- https://github.com/acme/tool [redacted]
+Cloning into '[redacted]'...
+Cloned into [redacted].
+calls "git clone --depth 1 -- https://github.com/acme/tool ROOT/stacks/acme-tool\n"
+## add over a foreign folder
+409 {"error":"The folder ROOT/stacks/acme-mine exists but was not made by this program; it is left alone."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-tool.stack.json: "{\n  \"name\": \"acme-tool\",\n  \"url\": \"https://github.com/acme/tool\",\n  \"project\": \"tool\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+## stop before a build
+200 {"name":"acme-shop","op":"OP"}
+ok false "This repository was not built yet; choose its compose file and press Build & start."
+
+calls ""
+## unknown verb
+404 {"error":"Unknown action."}
+calls ""
+## unknown stack
+404 {"error":"That repository is not added."}
+calls ""
+## run 0 x
+400 {"error":"That request is not understood."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 1 {}
+400 {"error":"The project name may have lower case letters, digits, dashes and underscores."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 2 {"project":"Bad Name!"}
+400 {"error":"The project name may have lower case letters, digits, dashes and underscores."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 3 {"project":" Shop ","compose":"nope"}
+400 {"error":"That compose file is not in the repository."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 4 {"project":"shop","compose":"../x.yml"}
+400 {"error":"That compose file is not in the repository."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 5 {"project":"shop","dockerfile":true}
+400 {"error":"There is no Dockerfile-only build here."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 6 {"project":"shop","compose":"docker-compose.yml","services":["nope"]}
+400 {"error":"There is no service \"nope\" in docker-compose.yml."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 7 {"project":"shop","compose":"docker-compose.yml","profiles":["nope"]}
+400 {"error":"There is no profile \"nope\" in docker-compose.yml."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 8 {"project":"shop","compose":"docker-compose.yml","services":null,"profiles":null,"vars":{"V0":"1","V1":"1","V10":"1","V1
+400 {"error":"Too many variables."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 9 {"project":"shop","compose":"docker-compose.yml","vars":{"EVIL":"1"}}
+400 {"error":"\"EVIL\" is not a variable of this repository."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 10 {"project":"shop","compose":"docker-compose.yml","vars":{"API_KEY":"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+400 {"error":"The value of API_KEY is too long or not text."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 11 {"project":"shop","compose":"docker-compose.yml","vars":{"MODE":"\u0000"}}
+400 {"error":"The value of MODE is too long or not text."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 12 {"project":"shop","compose":"docker-compose.yml","vars":{"EVIL":"1","A":"2"}}
+400 {"error":"\"A\" is not a variable of this repository."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 13 {"project":"shop","compose":"docker-compose.yml","ports":[{"service":"nope","port":"80/tcp","host":1}]}
+400 {"error":"That port of nope cannot be changed here."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 14 {"project":"shop","compose":"docker-compose.yml","ports":[{"service":"db","port":"5432/tcp","host":9000}]}
+400 {"error":"That port of db cannot be changed here."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 15 {"project":"shop","compose":"docker-compose.yml","ports":[{"service":"web","port":"9/udp","host":1}]}
+400 {"error":"That port of web is no longer in docker-compose.yml; open the options again."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 16 {"project":"shop","compose":"docker-compose.yml","ports":[{"service":"web","port":"80/tcp","host":0}]}
+400 {"error":"A port must be between 1 and 65535."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 17 {"project":"shop","compose":"docker-compose.yml","ports":[{"service":"web","port":"80/tcp","host":70000}]}
+400 {"error":"A port must be between 1 and 65535."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"project\": \"shop\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: none
+file acme-shop/named/.env: none
+## run 18 {"project":"shop","compose":"docker-compose.yml","services":["web"],"profiles":["debug","debug"],"vars":{"API_KEY":"","D
+200 {"name":"acme-shop","op":"OP"}
+ok true "Done."
+$ [redacted] compose -p shop -f [redacted].yml -f [redacted].override.yaml --profile debug up -d --build web
+compose says: compose -p shop -f [redacted].yml -f [redacted].override.yaml --profile debug up -d --build web
+calls "docker compose -p shop -f ROOT/stacks/acme-shop/docker-compose.yml -f ROOT/stacks/acme-shop.override.yaml --profile debug up -d --build web\n"
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"compose\": \"docker-compose.yml\",\n  \"project\": \"shop\",\n  \"services\": [\n    \"web\"\n  ],\n  \"profiles\": [\n    \"debug\"\n  ],\n  \"ran\": true,\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: "# written by agent-monitor: ports changed in the Add from repository panel\nservices:\n  \"web\":\n    ports: !override\n      - \"8081:80\"\n      - \"127.0.0.1:9090:90/tcp\"\n"
+file acme-shop.generated.yaml: none
+file acme-shop/.env: "# written by agent-monitor; edit through the Add from repository panel\nAPI_KEY='examplekey123'\nDB_PASSWORD='s3cr3t-value'\nMODE=\"it's \\\"q\\\" \\$x\\ny\"\n"
+file acme-shop/named/.env: none
+## run 19 {"project":"shop","compose":"docker-compose.yml","vars":{"MODE":"","API_KEY":"k"},"ports":[{"service":"web","port":"80/t
+200 {"name":"acme-shop","op":"OP"}
+ok true "Done."
+$ [redacted] compose -p shop -f [redacted].yml up -d --build
+compose says: compose -p shop -f [redacted].yml up -d --build
+calls "docker compose -p shop -f ROOT/stacks/acme-shop/docker-compose.yml up -d --build\n"
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"compose\": \"docker-compose.yml\",\n  \"project\": \"shop\",\n  \"ran\": true,\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: "# written by agent-monitor; edit through the Add from repository panel\nAPI_KEY='k'\n"
+file acme-shop/named/.env: none
+## run 20 {"project":"odd","compose":"odd/compose.yaml","ports":[{"service":"b","port":"81/udp","host":9}]}
+400 {"error":"That port of b cannot be changed here."}
+calls ""
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"compose\": \"docker-compose.yml\",\n  \"project\": \"shop\",\n  \"ran\": true,\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: "# written by agent-monitor; edit through the Add from repository panel\nAPI_KEY='k'\n"
+file acme-shop/named/.env: none
+## run 21 {"project":"named","compose":"named/compose.yml","vars":{"TOKEN":"abcd","A":""}}
+200 {"name":"acme-shop","op":"OP"}
+ok true "Done."
+$ [redacted] compose -p named -f [redacted].yml up -d --build
+compose says: compose -p named -f [redacted].yml up -d --build
+calls "docker compose -p named -f ROOT/stacks/acme-shop/named/compose.yml up -d --build\n"
+file acme-shop.stack.json: "{\n  \"name\": \"acme-shop\",\n  \"url\": \"https://github.com/acme/shop\",\n  \"ref\": \"v1\",\n  \"compose\": \"named/compose.yml\",\n  \"project\": \"named\",\n  \"ran\": true,\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-shop.override.yaml: none
+file acme-shop.generated.yaml: none
+file acme-shop/.env: "# written by agent-monitor; edit through the Add from repository panel\nAPI_KEY='k'\n"
+file acme-shop/named/.env: "# written by agent-monitor; edit through the Add from repository panel\nTOKEN='abcd'\n"
+## tool run 0 {"project":"tool","dockerfile":true,"port":-1}
+400 {"error":"The port must be between 1 and 65535."}
+calls ""
+file acme-tool.stack.json: "{\n  \"name\": \"acme-tool\",\n  \"url\": \"https://github.com/acme/tool\",\n  \"project\": \"tool\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-tool.generated.yaml: none
+## tool run 1 {"project":"tool","dockerfile":true,"port":70000}
+400 {"error":"The port must be between 1 and 65535."}
+calls ""
+file acme-tool.stack.json: "{\n  \"name\": \"acme-tool\",\n  \"url\": \"https://github.com/acme/tool\",\n  \"project\": \"tool\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-tool.generated.yaml: none
+## tool run 2 {"project":"tool","compose":"x"}
+400 {"error":"That compose file is not in the repository."}
+calls ""
+file acme-tool.stack.json: "{\n  \"name\": \"acme-tool\",\n  \"url\": \"https://github.com/acme/tool\",\n  \"project\": \"tool\",\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-tool.generated.yaml: none
+## tool run 3 {"project":"tool","dockerfile":true,"port":4000}
+200 {"name":"acme-tool","op":"OP"}
+ok true "Done."
+$ [redacted] compose -p tool -f [redacted].generated.yaml up -d --build
+compose says: compose -p tool -f [redacted].generated.yaml up -d --build
+calls "docker compose -p tool -f ROOT/stacks/acme-tool.generated.yaml up -d --build\n"
+file acme-tool.stack.json: "{\n  \"name\": \"acme-tool\",\n  \"url\": \"https://github.com/acme/tool\",\n  \"dockerfile\": true,\n  \"project\": \"tool\",\n  \"port\": 4000,\n  \"containerPort\": 3000,\n  \"ran\": true,\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-tool.generated.yaml: "# written by agent-monitor: a single service built from the repository's Dockerfile\nname: \"tool\"\nservices:\n  app:\n    build:\n      context: \"ROOT/stacks/acme-tool\"\n    restart: unless-stopped\n    ports:\n      - \"4000:3000\"\n"
+## tool run 4 {"project":"tool","dockerfile":true}
+200 {"name":"acme-tool","op":"OP"}
+ok true "Done."
+$ [redacted] compose -p tool -f [redacted].generated.yaml up -d --build
+compose says: compose -p tool -f [redacted].generated.yaml up -d --build
+calls "docker compose -p tool -f ROOT/stacks/acme-tool.generated.yaml up -d --build\n"
+file acme-tool.stack.json: "{\n  \"name\": \"acme-tool\",\n  \"url\": \"https://github.com/acme/tool\",\n  \"dockerfile\": true,\n  \"project\": \"tool\",\n  \"ran\": true,\n  \"added\": \"2026-04-01T08:00:00Z\"\n}"
+file acme-tool.generated.yaml: "# written by agent-monitor: a single service built from the repository's Dockerfile\nname: \"tool\"\nservices:\n  app:\n    build:\n      context: \"ROOT/stacks/acme-tool\"\n    restart: unless-stopped\n"

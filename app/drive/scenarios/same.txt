@@ -1,0 +1,31 @@
+# Pictures at 100 % and about 300 % with every movement held, then the page's
+# own clicks. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 4
+jsfile fit.js
+jsfile same.js
+js document.querySelector('.ag-zoomword').click(); await new Promise((d) => setTimeout(d, 1500)); return document.querySelector('.ag-zoomword').textContent;
+js return await window.__frame();
+shot still-100
+js for (let i = 0; i < 4; i++) { document.querySelector('.ag-controls button[aria-label^="Zoom in"], .ag-controls button[title^="Zoom in"]').click(); await new Promise((d) => setTimeout(d, 600)); } return document.querySelector('.ag-zoomword').textContent;
+js return await window.__frame();
+shot still-300
+js return await window.__go();
+jsfile fit.js
+sleep 2
+js window.__id = [...document.querySelectorAll('.ag-box[data-type="coordinator"]')].find((b) => !b.querySelector('.sl-off')).dataset.id; window.__live = () => { const m = document.querySelector('.ag-box[data-id="' + window.__id + '"] .mascot'); return { joy: m.classList.contains('m-joy'), running: m.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length, hearts: m.querySelectorAll('.m-heart').length }; }; return window.__live();
+press slime-point.js
+sleep 0.35
+js return window.__live();
+shot click-jump
+sleep 3
+js return window.__live();
+# The glass comes with the sunny outfit, which only the weather picks.
+js const wear = MascotOutfits.wear; MascotOutfits.wear = () => null; wear(document.querySelector('#logo-slot .mascot'), 'sunny', { animate: false }); return 'sunny';
+sleep 1
+press glass-point.js
+wait 6 window.MascotOutfits.info(document.querySelector('#logo-slot .mascot')).drink && window.MascotOutfits.info(document.querySelector('#logo-slot .mascot')).drink.sipping
+js const m = document.querySelector('#logo-slot .mascot'); return { drinking: m.classList.contains('m-drinking'), sip: m.classList.contains('m-sip') };
+shot click-sip
+quit

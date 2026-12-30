@@ -1,0 +1,23 @@
+# Breathing on whole layers, with the small movements at full rate and on a
+# shared slow clock.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 5
+jsfile fit.js
+jsfile probe-layered.js
+js return window.__layered(0);
+sleep 3
+measure layered-60 15
+js return window.__layered(12);
+sleep 3
+measure layered-12 15
+js return window.__layered(10);
+sleep 2
+measure layered-10 15
+js return window.__layered(8);
+sleep 2
+measure layered-8 15
+js return window.__layered(6);
+sleep 2
+measure layered-6 15
+quit

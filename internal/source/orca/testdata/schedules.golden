@@ -1,0 +1,33 @@
+"" -> ""
+"  " -> "  "
+"30 12 * * *" -> "30 12 * * *"
+"FREQ=DAILY" -> "FREQ=DAILY"
+"freq=daily;byhour=7" -> "0 7 * * *"
+"RRULE:FREQ=DAILY;BYHOUR=7;BYMINUTE=5" -> "5 7 * * *"
+"DTSTART:x\nRRULE:FREQ=MINUTELY" -> "* * * * *"
+"FREQ=MINUTELY;INTERVAL=1" -> "* * * * *"
+"FREQ=MINUTELY;INTERVAL=15" -> "*/15 * * * *"
+"FREQ=HOURLY" -> "0 * * * *"
+"FREQ=HOURLY;INTERVAL=3;BYMINUTE=20" -> "20 */3 * * *"
+"FREQ=HOURLY;BYMINUTE=60" -> "FREQ=HOURLY;BYMINUTE=60"
+"FREQ=HOURLY;BYMINUTE=x" -> "FREQ=HOURLY;BYMINUTE=x"
+"FREQ=DAILY;INTERVAL=2;BYHOUR=1" -> "FREQ=DAILY;INTERVAL=2;BYHOUR=1"
+"FREQ=DAILY;BYHOUR=-1" -> "FREQ=DAILY;BYHOUR=-1"
+"FREQ=DAILY;BYHOUR=9;BYDAY=SA,SU" -> "0 9 * * 6,0"
+"FREQ=WEEKLY;BYHOUR=9" -> "FREQ=WEEKLY;BYHOUR=9"
+"FREQ=WEEKLY;BYDAY=XX;BYHOUR=9" -> "FREQ=WEEKLY;BYDAY=XX;BYHOUR=9"
+"FREQ=WEEKLY; BYDAY = MO , TU ;BYHOUR=9;junk" -> "0 9 * * 1,2"
+"FREQ=MONTHLY;BYHOUR=9" -> "FREQ=MONTHLY;BYHOUR=9"
+"FREQ=" -> "FREQ="
+"" = "" final false
+" OK " = "completed" final true
+"complete" = "completed" final true
+"succeeded" = "completed" final true
+"failure" = "failed" final true
+"errored" = "failed" final true
+"launched" = "running" final false
+"started" = "running" final false
+"in_progress" = "running" final false
+"Queued" = "queued" final false
+"some_new_word" = "some new word" final true
+"timeout" = "timed out" final true

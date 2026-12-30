@@ -1,0 +1,12 @@
+# Frames of a pan and of a zoom of the diagram with 25 worker cards of made-up
+# data, in both looks. Run with ../../scripts/scenarios.sh perf-zoom-25.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 2
+js window.__cards = 25; return 'ready';
+jsfile scale.js
+sleep 1
+jsfile diagram-input.js
+jsfile perf-zoom.js
+js return 'after';
+quit

@@ -1,0 +1,20 @@
+# 0.2.1 comes while the popup for 0.2.0 is open: the same popup, and Update goes straight to it.
+place
+expect 20 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.0 is ready'
+js window.__box = document.querySelector('#argus-update'); return 1
+publish 0.2.1
+server stop
+sleep 2
+server start
+expect 30 document.querySelector('#argus-update-title')?.textContent === 'Argus 0.2.1 is ready'
+expect 1 document.querySelectorAll('#argus-update').length === 1
+expect 1 window.__box === document.querySelector('#argus-update')
+expect 1 document.querySelector('.argus-update-notes').textContent.includes('newest thing')
+expect 1 document.querySelector('.argus-update-notes').textContent.includes('A second thing')
+js document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-look', 'slimes'); return 1
+sleep 1
+shot popup-newer
+sleep 1
+click #argus-update .gh-btn-primary
+# The app quits in here.
+sleep 90

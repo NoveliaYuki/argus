@@ -1,0 +1,11 @@
+# Whether the canvas paints the slimes in the unseen window, and whether a
+# picture of the page holds what it paints. Read only.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+js window.__errors = []; addEventListener('error', (e) => window.__errors.push(String(e.message) + ' ' + e.lineno)); return typeof MascotGL;
+sleep 3
+jsfile fit.js
+sleep 5
+js return JSON.stringify([MascotGL.state(), window.__errors, [...document.querySelectorAll('.mascot')].map((m) => { const o = MascotGL.of(m); return o && [m.dataset.item, m.dataset.face, o.state, o.nodes, o.parts, o.frames, o.failed]; })]);
+shot probe
+quit

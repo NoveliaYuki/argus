@@ -1,0 +1,97 @@
+/*
+ * The logo's outfits (outfits.js): which outfit shows, and the props'
+ * layer beside the mascot with a button over each clickable prop. The
+ * outfits themselves (their drawings and their own small idle motion) come
+ * from the theme pack; the buttons' places come from its numbers
+ * (outfit-dress.js). Only transform and opacity are animated; under "reduce
+ * motion" nothing here moves.
+ */
+
+/* Only the outfit worn (and, during a transition, the one it leaves) is
+   drawn. data-outfit sits on the mascot and on its props' layer. */
+.mo-outfit {
+  display: none;
+}
+[data-outfit="night"] .mo-o-night,
+[data-outfit-prev="night"] .mo-o-night,
+[data-outfit="rain"] .mo-o-rain,
+[data-outfit-prev="rain"] .mo-o-rain,
+[data-outfit="cloudy"] .mo-o-cloudy,
+[data-outfit-prev="cloudy"] .mo-o-cloudy,
+[data-outfit="sunny"] .mo-o-sunny,
+[data-outfit-prev="sunny"] .mo-o-sunny {
+  display: inline;
+}
+
+/* Every part turns about a point of the drawing's own 120 box. */
+.mo-part,
+.mo-idle,
+.mo-props .mo-part * {
+  transform-box: view-box;
+}
+.mo-fx {
+  opacity: 0;
+}
+
+/* The props' layer lies exactly over the mascot's box (mascots.js
+   positions nothing here; outfit-dress.js sets --mo-* from the mascot's place)
+   and draws beyond it, like the mascot does. It takes no pointer itself:
+   only the buttons over the clickable props do. */
+.mo-props {
+  position: absolute;
+  left: var(--mo-x, 0px);
+  top: var(--mo-y, 0px);
+  width: var(--mo-w, 54px);
+  height: var(--mo-h, 54px);
+  z-index: 7;
+  pointer-events: none;
+  line-height: 0;
+}
+.mo-props-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mo-props-svg * {
+  pointer-events: none;
+}
+
+/* A button over each clickable prop, in the box's units (percent of the
+   120 box, from the pack's numbers), clear of the slime's body so the two
+   clicks never mix; shown only while its outfit is worn at rest. */
+.mo-btn {
+  position: absolute;
+  display: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.mo-btn:focus {
+  outline: none;
+}
+.mo-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+/* A paused mascot (a hidden page) pauses its props too. */
+.mascot.m-paused + .mo-props *,
+.mo-props.mo-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-props *,
+  .mo-worn * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

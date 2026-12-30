@@ -1,0 +1,14 @@
+# clicks.txt at 220 % in a busy page, with something happening between a press
+# and its release: the slime or its card drawn anew, a second, or the release
+# before it told while a button is down again. clicks-theme.txt: a change of theme.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 1
+js window.__busy = (window.__amid = 'else') && true
+jsfile play-lib.js
+jsfile diagram-input.js
+jsfile clicks-lib.js
+jsfile clicks.js
+play
+unseen
+quit

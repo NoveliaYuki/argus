@@ -1,0 +1,16 @@
+# Where the idle cost of the first page comes from: as it is, with the
+# animations paused, and with the Professional look.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 10
+jsfile animations.js
+measure as-it-is 20
+sample 5
+js document.getAnimations().forEach((a) => a.pause()); return document.getAnimations().filter((a) => a.playState === 'running').length;
+sleep 3
+measure animations-paused 20
+js return document.getAnimations().filter((a) => a.playState === 'running').length;
+js document.getAnimations().forEach((a) => a.play()); return 1;
+sleep 2
+measure playing-again 15
+quit

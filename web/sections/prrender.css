@@ -1,0 +1,420 @@
+/*
+ * PR previews, the GitHub rendering (web/sections/prrender.js): what GitHub
+ * adds to a description's look (alerts, footnotes, keyboard keys, syntax
+ * colours), in the app's own colour tokens (web/app/tokens.css, both
+ * themes). The base markdown look is in prpreviews.css.
+ */
+
+.pr-render-notice {
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.pr-render-notice[hidden] {
+  display: none;
+}
+
+.markdown-body.gh-render .markdown-heading {
+  position: relative;
+}
+.markdown-body.gh-render > .markdown-heading:first-child > .heading-element {
+  margin-top: 0;
+}
+.markdown-body.gh-render .anchor {
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 6px;
+  color: var(--text);
+  opacity: 0;
+}
+.markdown-body.gh-render .markdown-heading:hover .anchor,
+.markdown-body.gh-render .anchor:focus-visible {
+  opacity: 1;
+}
+.markdown-body.gh-render .heading-element:focus {
+  outline: none;
+}
+.markdown-body.gh-render .gh-svg {
+  display: inline-block;
+  flex: none;
+  vertical-align: text-bottom;
+}
+
+.markdown-body.gh-render .markdown-alert {
+  margin-bottom: 16px;
+  padding: 0.5rem 1rem;
+  border-left: 0.25em solid var(--gh-alert, var(--border-hover));
+  color: inherit;
+}
+.markdown-body.gh-render .markdown-alert > :first-child {
+  margin-top: 0;
+}
+.markdown-body.gh-render .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+.markdown-body.gh-render .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gh-alert);
+  font-weight: 500;
+  line-height: 1;
+}
+.markdown-body.gh-render .markdown-alert-note {
+  --gh-alert: var(--md-note);
+}
+.markdown-body.gh-render .markdown-alert-tip {
+  --gh-alert: var(--md-tip);
+}
+.markdown-body.gh-render .markdown-alert-important {
+  --gh-alert: var(--md-important);
+}
+.markdown-body.gh-render .markdown-alert-warning {
+  --gh-alert: var(--md-warning);
+}
+.markdown-body.gh-render .markdown-alert-caution {
+  --gh-alert: var(--md-caution);
+}
+
+/* Inline elements of GitHub's allowlist */
+
+.markdown-body.gh-render kbd {
+  display: inline-block;
+  padding: 3px 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-color: var(--border-strong);
+  border-radius: 6px;
+  background: var(--inset-bg);
+  box-shadow: inset 0 -1px 0 var(--border-strong);
+  color: var(--text);
+  font: 11px/10px var(--mono);
+  vertical-align: middle;
+}
+.markdown-body.gh-render mark {
+  background: var(--mark-bg);
+  color: var(--text);
+}
+.markdown-body.gh-render sup > a,
+.markdown-body.gh-render sub > a {
+  text-decoration: none;
+}
+.markdown-body.gh-render abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+.markdown-body.gh-render ins {
+  text-decoration: underline;
+}
+.markdown-body.gh-render dl {
+  padding: 0;
+  margin: 0 0 16px;
+}
+.markdown-body.gh-render dl dt {
+  margin-top: 16px;
+  padding: 0;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 600;
+}
+.markdown-body.gh-render dl dd {
+  margin-bottom: 16px;
+  padding: 0 16px;
+}
+.markdown-body.gh-render details {
+  margin-bottom: 16px;
+}
+.markdown-body.gh-render details summary {
+  cursor: pointer;
+}
+.markdown-body.gh-render details:not([open]) > :not(summary) {
+  display: none !important;
+}
+.markdown-body.gh-render details summary > :is(h1, h2, h3, h4, h5, h6) {
+  display: inline-block;
+}
+.markdown-body.gh-render figure {
+  margin: 0 0 16px;
+}
+.markdown-body.gh-render [align="center"] {
+  text-align: center;
+}
+.markdown-body.gh-render [align="right"] {
+  text-align: right;
+}
+.markdown-body.gh-render .gh-emoji {
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -0.075em;
+}
+
+/* Images are never fetched */
+
+.markdown-body.gh-render .gh-image {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--inset-bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.markdown-body.gh-render .gh-image-alt {
+  color: var(--text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.markdown-body.gh-render .gh-image-note {
+  font-style: italic;
+}
+
+.markdown-body.gh-render .highlight,
+.markdown-body.gh-render .gh-snippet {
+  position: relative;
+  margin-bottom: 16px;
+}
+.markdown-body.gh-render .highlight pre,
+.markdown-body.gh-render .gh-snippet pre {
+  margin-bottom: 0;
+  word-break: normal;
+}
+.markdown-body.gh-render .highlight pre {
+  white-space: pre;
+}
+.markdown-body.gh-render .gh-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--btn-bg);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+}
+.markdown-body.gh-render .highlight:hover .gh-copy,
+.markdown-body.gh-render .gh-snippet:hover .gh-copy,
+.markdown-body.gh-render .gh-copy:focus-visible {
+  opacity: 1;
+}
+.markdown-body.gh-render .gh-copy.is-done {
+  color: var(--md-tip);
+  opacity: 1;
+}
+@media (hover: none) {
+  .markdown-body.gh-render .gh-copy {
+    opacity: 1;
+  }
+}
+
+.markdown-body.gh-render .pl-c {
+  color: var(--syn-comment);
+}
+.markdown-body.gh-render .pl-c1 {
+  color: var(--syn-const);
+}
+.markdown-body.gh-render .pl-en,
+.markdown-body.gh-render .pl-e {
+  color: var(--syn-fn);
+}
+.markdown-body.gh-render .pl-ent {
+  color: var(--syn-tag);
+}
+.markdown-body.gh-render .pl-k {
+  color: var(--syn-kw);
+}
+.markdown-body.gh-render .pl-s {
+  color: var(--syn-str);
+}
+.markdown-body.gh-render .pl-v {
+  color: var(--syn-var);
+}
+.markdown-body.gh-render .pl-mh {
+  color: var(--syn-head);
+  font-weight: 700;
+}
+.markdown-body.gh-render .pl-mdr {
+  color: var(--syn-fn);
+  font-weight: 700;
+}
+.markdown-body.gh-render .pl-mi1 {
+  background: var(--syn-ins-bg);
+  color: var(--syn-ins-fg);
+}
+.markdown-body.gh-render .pl-md {
+  background: var(--syn-del-bg);
+  color: var(--syn-del-fg);
+}
+
+.markdown-body.gh-render .gh-suggestion {
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+.markdown-body.gh-render .gh-suggestion-head {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--inset-bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+.markdown-body.gh-render table.gh-suggestion-lines {
+  display: table;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+.markdown-body.gh-render table.gh-suggestion-lines tr {
+  border: 0;
+  background: var(--diff-add-bg);
+}
+.markdown-body.gh-render table.gh-suggestion-lines td {
+  padding: 0 10px;
+  border: 0;
+  white-space: pre;
+}
+.markdown-body.gh-render .gh-suggestion-sign {
+  width: 1%;
+  color: color-mix(in srgb, var(--green) 55%, var(--text));
+  user-select: none;
+}
+.markdown-body.gh-render .gh-suggestion-code {
+  width: 99%;
+}
+
+/* Math (drawn by the program's copy of KaTeX) */
+
+.markdown-body.gh-render .gh-math-block,
+.markdown-body.gh-render .gh-math-display {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+.markdown-body.gh-render .gh-math-out .katex {
+  font-size: 1.1em;
+}
+.markdown-body.gh-render .gh-math-out .katex-display {
+  margin: 0;
+}
+.markdown-body.gh-render .gh-math-error code {
+  color: var(--danger-fg);
+}
+
+/* Diagrams (each in its own sandboxed frame) */
+
+.markdown-body.gh-render .gh-mermaid {
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+.markdown-body.gh-render .gh-mermaid-src {
+  margin: 0;
+  border-radius: 0;
+}
+.markdown-body.gh-render .gh-mermaid[data-gh-state="drawing"] .gh-mermaid-src,
+.markdown-body.gh-render .gh-mermaid[data-gh-state="drawn"] .gh-mermaid-src {
+  display: none;
+}
+.markdown-body.gh-render .gh-mermaid-frame {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border: 0;
+  background: var(--card);
+}
+.markdown-body.gh-render .gh-mermaid-status {
+  margin: 0;
+  padding: 8px 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.markdown-body.gh-render .gh-mermaid[data-gh-state="drawn"] .gh-mermaid-status {
+  display: none;
+}
+.markdown-body.gh-render .gh-mermaid-error {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.markdown-body.gh-render .gh-mermaid-error p {
+  margin: 0;
+}
+.markdown-body.gh-render .gh-mermaid-error-title {
+  color: var(--md-caution);
+  font-weight: 600;
+}
+.markdown-body.gh-render .gh-mermaid-error-text {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.markdown-body.gh-render .footnotes {
+  border-top: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 12px;
+}
+.markdown-body.gh-render .footnotes ol {
+  padding-left: 16px;
+}
+.markdown-body.gh-render .footnotes ol ul {
+  display: inline-block;
+  margin-top: 16px;
+  padding-left: 16px;
+}
+.markdown-body.gh-render .footnotes li {
+  position: relative;
+}
+.markdown-body.gh-render .footnotes li:target {
+  color: var(--text);
+}
+.markdown-body.gh-render .footnotes p {
+  margin: 16px 0 0;
+}
+.markdown-body.gh-render .data-footnote-backref {
+  font-family: var(--mono);
+}
+.markdown-body.gh-render .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .markdown-body.gh-render .anchor {
+    display: none;
+  }
+}

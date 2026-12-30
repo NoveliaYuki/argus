@@ -1,0 +1,24 @@
+/* The "not connected" page: an empty title bar and one line. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg-main);
+  color: var(--muted);
+  font: 14px var(--font);
+}
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 48px;
+  --app-region: drag;
+}
+p {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

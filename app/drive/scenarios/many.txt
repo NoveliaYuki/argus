@@ -1,0 +1,15 @@
+# At least 40 worker cards of made-up data on a server of the run's own (demo
+# source): standing still, then frame times while panning and zooming.
+place
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile scale.js
+jsfile fit.js
+sleep 5
+js return [document.querySelectorAll('.ag-box[data-type="worker"]').length, document.querySelectorAll('.mascot').length, document.querySelectorAll('.sl-off').length, document.querySelector('.ag-zoomword').textContent];
+shot many
+measure idle-many 60
+jsfile perf-diagram.js
+sleep 39
+jsfile perf-result.js
+quit

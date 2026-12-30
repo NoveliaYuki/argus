@@ -1,0 +1,19 @@
+{
+  "name": "Argus test",
+  "slug": "argus-test",
+  "main": "..",
+  "identifier": "io.github.noveliayuki.argus.test",
+  "version": "0.0.0",
+  "out": "../../build/argus.noindex",
+  "icon": "../resources/icon.png",
+  "macos": {
+    "icon": "../resources/AppIcon.icns",
+    "minimumSystemVersion": "13.0",
+    "infoPlist": {
+      "CFBundleIconFile": "AppIcon",
+      "LSApplicationCategoryType": "public.app-category.developer-tools",
+      "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
+      "LSUIElement": true
+    }
+  }
+}

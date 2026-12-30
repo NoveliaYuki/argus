@@ -1,0 +1,36 @@
+# Every page on the server's data, one picture each. Read only.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 5
+report
+jsfile page.js
+shot agents
+js location.hash = '#/memory'; return 1;
+sleep 6
+jsfile page.js
+shot memory
+js location.hash = '#/usage'; return 1;
+sleep 6
+jsfile page.js
+shot usage
+js location.hash = '#/system'; return 1;
+sleep 8
+jsfile page.js
+shot system
+js location.hash = '#/containers'; return 1;
+sleep 8
+jsfile page.js
+shot containers
+js location.hash = '#/pr-previews'; return 1;
+sleep 6
+jsfile page.js
+shot pr-previews
+js location.hash = '#/agents'; return 1;
+sleep 3
+click #prefs-button
+sleep 1
+jsfile page.js
+shot preferences
+click .prefs-close
+sleep 1
+quit

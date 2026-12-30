@@ -1,0 +1,1636 @@
+/*
+ * agent-monitor interface. Calm and glanceable, dark or light (tokens.css).
+ * Only transform and opacity are animated; everything stops under
+ * "reduce motion".
+ */
+
+/* The colour tokens and sizes are in tokens.css (one set per theme). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  --topbar-h: 52px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Every checkbox is drawn here, so that the app's web view shows the one Chrome
+   draws of its own. A place says its colour with --check-accent, and then that
+   colour's fills under the pointer with --check-accent-hover and -press. The
+   fills are written out: the oldest web view mixes none from another colour. */
+input[type="checkbox"] {
+  --check-fill: var(--check-accent, var(--v3-accent));
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 3px 3px 3px 4px;
+  padding: 0;
+  border: 1px solid var(--check-line);
+  border-radius: 2.5px;
+  background: var(--check-bg) center / 13px 13px no-repeat;
+  background-origin: border-box;
+}
+input[type="checkbox"]:hover {
+  border-color: var(--check-line-hover);
+}
+input[type="checkbox"]:hover:active {
+  border-color: var(--check-line-active);
+}
+input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--check-fill);
+  border-radius: 2px;
+  background-color: var(--check-fill);
+  background-image: var(--check-tick);
+}
+input[type="checkbox"]:indeterminate {
+  background-image: var(--check-dash);
+}
+input[type="checkbox"]:is(:checked, :indeterminate):hover {
+  --check-fill: var(--check-accent-hover, var(--check-hover-fill));
+}
+input[type="checkbox"]:is(:checked, :indeterminate):hover:active {
+  border-color: var(--check-fill);
+  --check-fill: var(--check-accent-press, var(--check-press-fill));
+}
+input[type="checkbox"]:disabled {
+  border-color: var(--check-off-line);
+  background-color: var(--check-off-bg);
+}
+input[type="checkbox"]:disabled:is(:checked, :indeterminate) {
+  border-color: transparent;
+  background-image: var(--check-tick-off), linear-gradient(var(--check-off-fill), var(--check-off-fill));
+}
+input[type="checkbox"]:disabled:indeterminate {
+  background-image: var(--check-dash-off), linear-gradient(var(--check-off-fill), var(--check-off-fill));
+}
+/* Chrome rings its own box squarely, and an outline on ours would follow its
+   corners: the ring is a square of its own, where the outline would be. */
+input[type="checkbox"]:focus-visible {
+  position: relative;
+  border-radius: 2.5px;
+  outline-color: transparent;
+}
+input[type="checkbox"]:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--focus);
+}
+input[type="checkbox"]:focus-visible:is(:checked, :indeterminate) {
+  border-radius: 2px;
+}
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+  input[type="checkbox"]:focus-visible::after {
+    content: none;
+  }
+}
+
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* The hidden field app/clipboard.js copies through. */
+.copy-area {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 8px;
+  top: 6px;
+  z-index: 100;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  transform: translateY(-200%);
+}
+/* Held while pressed too: WebKit takes a link's focus away at the press, and
+   the link would be gone before the release. */
+.skip-link:focus,
+.skip-link:active {
+  transform: none;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+}
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--hover-bg);
+}
+.icon .icon,
+.icon-btn .icon {
+  display: block;
+}
+
+/* The one tooltip of the page (tooltip.js), for every [data-tip]. It sits
+   at the end of <body>, so nothing clips it, and is kept inside the window. */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  left: 0;
+  top: 0;
+  max-width: min(420px, calc(100vw - 12px));
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--tooltip-bg);
+  color: var(--text-2);
+  font: 12px/1.35 var(--font);
+  box-shadow: 0 4px 14px var(--shadow-tooltip);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.tooltip.show {
+  opacity: 1;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  /* The room of the window's buttons. */
+  padding: 0 16px 0 88px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--border);
+}
+.rail-toggle,
+.rail-toggle.tb-btn {
+  flex: none;
+  display: none;
+}
+/* In the app's window the bar moves it, and a double-click on an empty part
+   fills the screen; the controls keep their own clicks. */
+.topbar {
+  --app-region: drag;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.topbar
+  :is(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    label,
+    summary,
+    [tabindex],
+    [role="button"],
+    [role="switch"],
+    [role="radio"],
+    [role="tab"],
+    .seg,
+    .logo-slot,
+    .night-chip,
+    .live-box
+  ) {
+  --app-region: no-drag;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-right: 12px;
+}
+/* The mascot and its outfits stay inside the bar. The slot is the room the
+   36 px drawing takes with all it wears, holds and drinks from (about -20 to
+   140 across and -26 to 136 down in its 120 units). Everything stands on whole
+   pixels (the outfit's props are placed by the mascot's whole-pixel offsets):
+   the slot has an odd height in the bar's odd 51 px, and the mascot is placed
+   by padding, not centred. 9 px above the mascot are its room to jump. The
+   slot reaches 8 px into the margin after it, so the title stays in place. */
+.logo-slot {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 48px;
+  height: 49px;
+  margin-right: -8px;
+  padding: 8px 0 0 6px;
+  flex: none;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--v3-accent, var(--text-2));
+}
+/* Slimes look: the mascot. Professional look: the plain product mark. */
+html[data-look="professional"] .logo-slot {
+  display: none;
+}
+html:not([data-look="professional"]) .brand-mark {
+  display: none;
+}
+.logo-slot > .mascot {
+  margin: 0;
+}
+/* The open umbrella is held up to the window's top edge: the hover hop is
+   smaller under it (the click's jump fits itself). */
+.logo-slot > .mascot[data-outfit="cloudy"][data-switch-umbrella="on"] {
+  --m-hop: 0.45;
+}
+
+/* Left: information, plain text (nothing here is clickable). */
+.tb-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+.night-chip,
+.notice-chip {
+  flex: none;
+  color: var(--muted);
+  font-size: 12.25px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.notice-chip {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.night-chip {
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+.night-chip.show {
+  display: inline-flex;
+}
+.mood-icon {
+  display: inline-grid;
+  place-items: center;
+}
+.mood-icon .icon-tiny {
+  display: block;
+}
+.notices {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+/* Where the work feed comes from: a word and a dot, never colour alone. */
+.work-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.work-chip[hidden] {
+  display: none;
+}
+.work-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+  flex: none;
+}
+.work-chip[data-kind="live"]::before {
+  background: var(--green);
+}
+.work-chip[data-kind="demo"]::before {
+  background: var(--sky);
+}
+.work-chip[data-kind="stale"]::before,
+.work-chip[data-kind="error"]::before,
+.work-chip[data-kind="waiting"]::before {
+  background: var(--warn-dot);
+}
+.work-chip[data-kind="unreachable"]::before {
+  background: var(--red);
+}
+.work-chip[data-kind="stale"],
+.work-chip[data-kind="error"],
+.work-chip[data-kind="unreachable"] {
+  color: var(--warn-fg);
+}
+
+/* Right: controls, all one clickable style (.tb-btn). */
+.tb-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  margin-left: 21px;
+}
+.tb-notes {
+  margin-left: 14px;
+}
+.tb-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 28px;
+  min-width: 28px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.25px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tb-btn:hover {
+  background: var(--chip-hover);
+  color: var(--text);
+}
+.tb-btn:active,
+.tb-btn[aria-expanded="true"] {
+  background: var(--rail-current);
+  color: var(--text);
+}
+.tb-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* The power choice in the Preferences dialog: three segments, the current mode filled. */
+.power-opt[hidden],
+.power-err[hidden],
+.look-err[hidden] {
+  display: none;
+}
+.power-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.power-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.power-opt .power-icon,
+.power-opt .power-icon svg {
+  display: inline-grid;
+  width: 14px;
+  height: 14px;
+}
+/* Battery saver: what turns or pulses without end moves a few steps a second. */
+html[data-power="saver"]
+  :is(
+    .pr-turn,
+    .dc-spin,
+    .gh-status.is-spin .icon,
+    .tb-refresh[aria-busy="true"] svg,
+    .ag-box[data-state="running"] .ag-ring,
+    .ptr[data-state="busy"] .ptr-dot
+  ),
+html[data-power="saver"] .ctr-badge[data-state="starting"]::before {
+  animation-timing-function: steps(8);
+}
+.power-switch[data-effective="saver"] .power-opt[aria-checked="true"] {
+  color: var(--warn-fg);
+}
+.power-state {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.power-err,
+.look-err {
+  margin: 8px 0 0;
+  color: var(--warn-fg);
+  font-size: 12.5px;
+}
+.rail-toggle.tb-btn {
+  padding: 0;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--text-2);
+}
+.rail-toggle.tb-btn:hover {
+  background: var(--chip-hover);
+}
+.tb-more {
+  display: none;
+  justify-content: center;
+  padding: 0 6px;
+}
+.tb-more .icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.tb-btn.live,
+.tb-btn.tb-refresh {
+  border-color: transparent;
+}
+.live {
+  /* The dot stays put while "updated now" becomes "updated 12s ago". */
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.tb-refresh {
+  justify-content: center;
+  padding: 0;
+  color: var(--text-2);
+}
+.tb-refresh[data-failed="true"] {
+  color: var(--warn-fg);
+}
+/* The fill shows in the very next frame; the turn starts at no angle. */
+.tb-btn.tb-refresh[aria-busy="true"] {
+  background: var(--rail-current);
+  color: var(--text);
+}
+.tb-refresh[aria-busy="true"] svg {
+  animation: tb-turn 0.8s linear infinite;
+}
+@keyframes tb-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-refresh[aria-busy="true"] svg {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.live[data-mode="stale"] .live-dot {
+  background: var(--warn-dot);
+}
+.tb-btn.live[data-mode="stale"] {
+  color: var(--warn-fg);
+  border-color: var(--warn-border);
+}
+
+/* Refresh stays in place: the status keeps the room of its longest usual text (the unseen
+   line under it, as wide as the button: border, padding, dot and gap), and stands at the left
+   of it: as far from Refresh as the source's word on the other side, whatever it says. */
+.live-box {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.tb-controls:not(.open) .live-box {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.tb-controls:not(.open) .live-box::after {
+  content: "Updated 00m ago";
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  padding: 0 7px 0 20px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.live[data-mode="down"] .live-dot {
+  background: var(--red);
+}
+.tb-btn.live[data-mode="down"] {
+  color: var(--danger-fg);
+  border-color: var(--danger-btn-border);
+}
+.live[data-mode="wait"] .live-dot {
+  background: var(--idle);
+}
+
+/* The drag handle on a side panel's inner edge (resize.js): a grab zone 11px wide, a line under
+   the pointer, the keyboard and the drag. Each panel places its own. */
+.side-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+}
+.side-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color 0.12s;
+}
+.side-resize:hover::after,
+.side-resize:focus-visible::after,
+.side-resize.is-dragging::after {
+  background: var(--v3-accent);
+}
+.side-resize:focus-visible {
+  outline: none;
+}
+/* A side panel that folds (fold.js): the arrow button that folds it, and the slim strip in its place. */
+.side-fold {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--v3-border);
+  border-radius: 6px;
+  background: var(--v3-canvas);
+  color: var(--v3-text-2);
+  cursor: pointer;
+}
+.side-fold:hover {
+  color: var(--v3-text);
+  border-color: var(--v3-accent);
+}
+.side-strip {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border: 0;
+  background: var(--v3-panel);
+  color: var(--v3-text-2);
+  cursor: pointer;
+}
+.side-strip:hover {
+  color: var(--v3-text);
+  background: var(--v3-raised);
+}
+.side-strip[data-side="left"] {
+  border-right: 1px solid var(--v3-border);
+}
+.side-strip[data-side="right"] {
+  border-left: 1px solid var(--v3-border);
+}
+.side-strip-word {
+  writing-mode: vertical-rl;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.side-strip[data-side="right"] .side-strip-word {
+  transform: rotate(180deg);
+}
+.is-resizing {
+  cursor: col-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rail {
+  position: fixed;
+  z-index: 15;
+  left: 0;
+  top: var(--topbar-h);
+  bottom: 0;
+  width: var(--rail-w);
+  background: var(--bar);
+  border-right: 1px solid var(--border);
+  transition: transform 0.18s ease;
+  display: flex;
+  flex-direction: column;
+}
+.rail-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+.rail-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.rail-link:hover {
+  color: var(--text);
+  background: var(--rail-hover);
+}
+.rail-link[aria-current="page"] {
+  color: var(--text);
+  background: var(--rail-current);
+}
+body.rail-closed .rail {
+  transform: translateX(-100%);
+}
+/* On a phone the open rail floats over a dimmed backdrop. */
+.rail-backdrop {
+  position: fixed;
+  z-index: 28;
+  inset: var(--topbar-h) 0 0 0;
+  background: var(--backdrop);
+}
+
+/* The gear at the rail's foot: Preferences. */
+.rail-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 10px;
+}
+button.rail-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+button.rail-link:hover {
+  color: var(--text);
+  background: var(--rail-hover);
+}
+.rail-gear[aria-expanded="true"] {
+  color: var(--text);
+  background: var(--rail-current);
+}
+
+.prefs {
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--dialog-bg);
+  color: var(--text);
+  box-shadow: 0 16px 48px var(--shadow-dialog);
+  overflow: auto;
+}
+.prefs::backdrop {
+  background: var(--backdrop);
+}
+.prefs-box {
+  display: flex;
+  flex-direction: column;
+}
+.prefs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 10px 0 20px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.prefs-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.prefs-body {
+  padding: 16px 20px 20px;
+}
+.prefs-group + .prefs-group {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.prefs-group-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.theme-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+  cursor: pointer;
+  overflow: hidden;
+}
+.theme-card:hover {
+  border-color: var(--border-hover);
+}
+.theme-card.chosen {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.theme-card:has(.theme-radio:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.theme-pic {
+  display: block;
+  height: 86px;
+  border-bottom: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+.theme-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.theme-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+/* The radio itself stays in the page for the keyboard and screen readers;
+   its round mark is drawn beside the name. */
+.theme-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.theme-mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+.theme-card.chosen .theme-mark {
+  border: 4px solid var(--blue);
+}
+.prefs-appearance {
+  position: relative;
+}
+.prefs-look {
+  margin-top: 18px;
+}
+.prefs-look .seg {
+  margin: 0 0 8px;
+}
+.prefs-reset {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sky);
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* The small pictures of the page: each drawn with its own theme's tokens
+   (data-theme on .pv-page). */
+.pv-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-main);
+}
+.pv-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 6px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--border);
+}
+.pv-logo {
+  width: 7px;
+  height: 6px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--slime-body);
+  box-shadow: 0 0 0 1px var(--slime-outline);
+}
+.pv-name {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--muted);
+}
+.pv-rail {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 0;
+  width: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 6px;
+  background: var(--bar);
+  border-right: 1px solid var(--border);
+}
+.pv-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--muted);
+  opacity: 0.7;
+}
+.pv-main {
+  position: absolute;
+  left: 12px;
+  right: 0;
+  top: 15px;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.pv-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 44px;
+  padding-top: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--card);
+}
+.pv-card:first-child {
+  border-color: var(--gold-border);
+}
+.pv-slime {
+  width: 18px;
+  height: 14px;
+  border-radius: 10px 10px 6px 6px;
+  background: var(--slime-body);
+  box-shadow: 0 0 0 1px var(--slime-outline);
+}
+.pv-line {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--text);
+  opacity: 0.75;
+}
+.pv-split {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pv-split > .pv-page {
+  position: absolute;
+  inset: 0;
+}
+.pv-split > .pv-page:last-child {
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+}
+
+/* A change of theme cross-fades the whole page (appearance.js); the pointer
+   goes on reaching the page under it. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+.main {
+  position: fixed;
+  left: var(--rail-w);
+  right: 0;
+  top: var(--topbar-h);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+}
+body.rail-closed .main {
+  left: 0;
+}
+
+.section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* A section's part of the one bar (page-head.js, barPart). */
+.tb-page {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  margin-left: 16px;
+}
+.section-head {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.page-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px 3px 2px;
+  margin: 0 8px 0 -2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--v3-text-2, var(--text-2));
+  font-size: 13px;
+}
+.page-back:hover {
+  background: var(--rail-hover);
+  color: var(--v3-text, var(--text));
+}
+.page-back .pb-arrow {
+  display: none;
+}
+/* Wider than a phone the back button is out of the bar: one round button on
+   the page, in the strip left of the content, level with the first row. The
+   strip does not scroll, so the button stays in view. */
+@media (min-width: 601px) {
+  :root {
+    --back-room: 48px;
+  }
+  .page-back {
+    position: fixed;
+    left: calc(var(--rail-w) + 8px + env(safe-area-inset-left, 0px));
+    top: calc(var(--topbar-h) + 10px);
+    justify-content: center;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--v3-muted, var(--muted)) 16%, transparent);
+  }
+  .page-back:hover {
+    background: color-mix(in srgb, var(--v3-muted, var(--muted)) 32%, transparent);
+  }
+  .page-back > span,
+  .page-back .pb-chevron {
+    display: none;
+  }
+  .page-back .pb-arrow {
+    display: inline;
+  }
+  .page-back svg {
+    width: 16px;
+    height: 16px;
+  }
+  /* One gutter for every page of cards and lists, the same on both sides: the
+     left one holds the back button, on a list too, so that nothing jumps when
+     one opens. */
+  :is(#section-containers, #section-pr-previews) .gh-page,
+  .section .v3o-page {
+    padding-left: var(--back-room);
+    padding-right: var(--back-room);
+  }
+}
+/* A draft's file tree is a drawer at these widths: the button, which belongs to
+   the page under it, is not painted over it. */
+@media (min-width: 601px) and (max-width: 800px) {
+  body:has(.section.is-current .pr-files.is-drawer-open) .page-back {
+    visibility: hidden;
+  }
+}
+.tb-page .tb-gone {
+  display: none !important;
+}
+/* A head short of room (page-head.js, fitHead): the night's word goes first, then
+   the freshness's and the room held for it, then the source's; dots and tooltips
+   stay. */
+@media (min-width: 601px) {
+  .topbar[data-tight~="1"] .mood-word,
+  .topbar[data-tight~="2"] .live-text,
+  .topbar[data-tight~="3"] .work-chip {
+    font-size: 0;
+  }
+  .topbar[data-tight~="2"] .live-box::after {
+    content: none;
+  }
+}
+.section-title {
+  margin: 0;
+  min-width: 4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.page-kind,
+.section-extra {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.page-kind.is-id {
+  flex: none;
+}
+.section-actions {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* What a page hands to the bar keeps its own nodes; their titles and back
+   links are the bar's, and there is one Refresh. */
+.topbar .gh-pagehead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-height: 0;
+}
+.topbar .gh-pagehead-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar .gh-pagehead-title,
+.topbar .ctr-back,
+.section-body .pr-back:not(.pr-commits-back),
+.dc-head .dc-title {
+  display: none;
+}
+.topbar .dc-raw {
+  min-height: 26px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.topbar .dc-raw[aria-pressed="true"] {
+  background: var(--rail-current);
+  color: var(--text);
+}
+
+.topbar .ctr-runhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* A bar too narrow for the words (page-head.js, fitHead): icons, so that nothing is
+   painted under the status. The phone's own sizes (mobile.css) still win. */
+:where(.is-tight) .ctr-runhead .gh-btn {
+  position: relative;
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+:where(.is-tight) .ctr-runhead .gh-btn > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.section-head.is-tighter .ctr-run-pill {
+  display: none;
+}
+.section-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+/* The colour of Usage and System goes on beside a scroll bar that takes room. */
+.section-body:has(> .v3o-page) {
+  background: var(--v3-bg);
+}
+
+.banner {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  top: 10px;
+  max-width: min(640px, calc(100% - 32px));
+  padding: 6px 12px;
+  border: 1px solid var(--banner-border);
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+.banner-line {
+  margin: 0;
+}
+
+/* Empty states (shared by every section) */
+.empty {
+  margin: auto;
+  padding: 32px 20px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.empty-slime.is-icon {
+  display: inline-flex;
+  color: var(--muted);
+  opacity: 0.7;
+}
+/* The Professional look draws no slime: the small pictures in Preferences lose theirs too. */
+html[data-look="professional"] .pv-slime,
+html[data-look="professional"] .pv-logo {
+  display: none;
+}
+.sad-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sad-note > .empty-slime {
+  flex: none;
+}
+.empty-title {
+  margin: 14px 0 6px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+.empty-text {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* The reason of an answer that is an error: one line. */
+.is-lost .empty-text {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+@media (max-width: 1300px) {
+  /* The demo label goes first when the bar gets tight. */
+  .notices {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  /* The controls fold into the "..." menu: every one stays reachable. */
+  .tb-more {
+    display: inline-flex;
+  }
+  .tb-controls {
+    display: none;
+  }
+  .tb-controls.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    position: fixed;
+    z-index: 40;
+    top: calc(var(--topbar-h) + 4px);
+    right: 8px;
+    width: min(280px, calc(100vw - 16px));
+    padding: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 12px 36px var(--shadow-pop);
+  }
+  .tb-controls.open .tb-btn {
+    justify-content: flex-start;
+    min-height: 32px;
+  }
+  .tb-controls.open .live-box {
+    display: block;
+    padding: 6px 0 0;
+    margin: 2px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .tb-controls.open .live {
+    width: 100%;
+    min-width: 0;
+  }
+  .tb-controls.open .fresh-pop {
+    right: 0;
+    min-width: 0;
+    max-width: min(300px, calc(100vw - 32px));
+  }
+  .live {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    gap: 10px;
+  }
+  .tb-info {
+    gap: 10px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: 18px;
+  }
+  .topbar {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .rail-toggle.tb-btn {
+    display: inline-grid;
+  }
+  .tb-info,
+  .notices,
+  .work-chip {
+    display: none !important;
+  }
+  .brand {
+    margin-right: 4px;
+  }
+  .section-head {
+    gap: 6px;
+  }
+  .page-kind:not(.is-id),
+  .section-extra {
+    display: none;
+  }
+  .section-head:has(.page-kind.is-id) .page-back > span {
+    display: none;
+  } /* the chevron alone: room for the id */
+  /* The title over the id, so it keeps the width of both. */
+  .section-head:has(.page-kind.is-id):not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: center;
+    row-gap: 0;
+  }
+  .section-head:has(.page-kind.is-id) .page-back {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .section-head:has(.page-kind.is-id) .section-title {
+    grid-area: 1 / 2;
+    min-width: 0;
+    line-height: 18px;
+  }
+  .section-head:has(.page-kind.is-id) .page-kind {
+    grid-area: 2 / 2;
+    line-height: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .section-head:has(.page-kind.is-id) .section-actions {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+  .tb-more[data-mode="stale"] {
+    color: var(--warn-fg);
+    border: 1px solid var(--warn-border);
+  }
+  .tb-more[data-mode="down"] {
+    color: var(--danger-fg);
+    border: 1px solid var(--danger-btn-border);
+  }
+  .page-controls {
+    gap: 6px;
+  }
+  .tb-controls {
+    margin-left: 6px;
+  }
+  .main,
+  body.rail-closed .main {
+    left: 0;
+  }
+  .rail {
+    z-index: 30;
+  }
+  body.rail-open .rail {
+    box-shadow: 8px 0 24px var(--shadow-pop);
+  }
+}
+
+@media (max-width: 600px) {
+  .theme-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .theme-pic {
+    flex: none;
+    width: 112px;
+    height: 72px;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-strong);
+  }
+  .prefs-body {
+    padding: 14px 14px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* How fresh the page is: the small table under the live label,
+   shown on hover and on keyboard focus. */
+.fresh-pop {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 260px;
+  max-width: min(420px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--tooltip-bg);
+  color: var(--text-2);
+  font: 12px/1.35 var(--font);
+  box-shadow: 0 4px 14px var(--shadow-tooltip);
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.live-box:not(.shut):hover .fresh-pop:not([hidden]),
+.live-box:not(.shut):has(.live:focus-visible) .fresh-pop:not([hidden]) {
+  visibility: visible;
+  opacity: 1;
+}
+.live-box.pinned .fresh-pop:not([hidden]) {
+  visibility: visible;
+  opacity: 1;
+}
+.fresh-note {
+  margin: 0 0 6px;
+}
+.fresh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.fresh-table th,
+.fresh-table td {
+  padding: 2px 8px 2px 0;
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.fresh-table thead th {
+  color: var(--live-fg);
+  font-size: 11px;
+}
+.fresh-table tbody th {
+  color: var(--text);
+}
+.fresh-table tr.stalled th,
+.fresh-table tr.stalled td {
+  color: var(--warn-fg);
+  font-weight: 600;
+}
+.fresh-why.delayed {
+  color: var(--warn-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fresh-pop {
+    transition: none;
+  }
+}
+
+/* The app's own choice control (app/listbox.js): a button and a styled list, never a native select */
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.lb-btn:hover {
+  border-color: var(--border-hover);
+}
+.lb-btn .lb-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-chev {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+.lb-chev .icon {
+  width: 14px;
+  height: 14px;
+}
+.lb-btn[aria-expanded="true"] {
+  border-color: var(--focus);
+}
+.lb-pop {
+  position: fixed;
+  z-index: 70;
+  max-height: min(320px, calc(100vh - 16px));
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--dialog-bg);
+  color: var(--text);
+  box-shadow: 0 8px 24px var(--shadow-pop);
+}
+.lb-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lb-opt:hover,
+.lb-opt:focus-visible {
+  background: var(--card-hover);
+  outline: none;
+}
+.lb-opt:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus, currentColor);
+}
+.lb-opt-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lb-check {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.lb-opt[aria-selected="true"] .lb-check::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 7px;
+  height: 3px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.lb-opt[aria-selected="true"] {
+  font-weight: 600;
+}
+
+/* The slimes' library page, also where it only says that the slimes are off. */
+.cat {
+  padding: 16px 24px 48px;
+  color: var(--text);
+}
+.cat-intro {
+  margin: 0 0 8px;
+  color: var(--text-2);
+  font-size: 13px;
+  max-width: 70ch;
+}
+@media (max-width: 600px) {
+  .cat {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,16 @@
+# The first page fitted to the window, standing still for 60 s beside another
+# process; then frame times while panning and zooming.
+place
+wait 30 document.querySelector('.ag-box') && !document.documentElement.hasAttribute('data-veil')
+sleep 4
+jsfile fit.js
+sleep 6
+report
+windows other
+measure idle 60
+jsfile state.js
+jsfile perf-diagram.js
+measure moving 30
+sleep 8
+jsfile perf-result.js
+quit

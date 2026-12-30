@@ -1,0 +1,36 @@
+# Idle cost with 14 slimes for 60 s, then what is drawn with the window hidden
+# and in the Professional look. Wants a server of the run's own with demo data.
+place
+wait 30 document.querySelector('.ag-box')
+js localStorage.removeItem('agent-monitor.look'); window.dispatchEvent(new StorageEvent('storage', { key: 'agent-monitor.look' })); return document.documentElement.dataset.look;
+wait 30 document.querySelector('.ag-box .mascot') && !document.documentElement.hasAttribute('data-veil')
+sleep 3
+jsfile fit.js
+jsfile slimes14.js
+jsfile fit.js
+sleep 10
+expect 5 MascotGL.state().painted === 14
+measure idle-slimes 60
+shot idle-slimes
+js const n = () => { const s = MascotGL.state(); return [s.passes, s.frames]; }; const a = n(); await new Promise((done) => setTimeout(done, 10000)); const b = n(); return window.__n_moving = { state: 'moving', drawPassesIn10s: b[0] - a[0], framesIn10s: b[1] - a[1], visibility: document.visibilityState, look: document.documentElement.dataset.look, slimesShown: MascotGL.state().slimes, onCanvas: MascotGL.state().painted };
+# The counters do move when something is drawn, so a zero below means nothing was.
+expect 1 window.__n_moving.drawPassesIn10s > 0 && window.__n_moving.framesIn10s > 0
+hide
+sleep 2
+js const n = () => { const s = MascotGL.state(); return [s.passes, s.frames]; }; const a = n(); await new Promise((done) => setTimeout(done, 10000)); const b = n(); return window.__n_hidden = { state: 'hidden', drawPassesIn10s: b[0] - a[0], framesIn10s: b[1] - a[1], visibility: document.visibilityState, look: document.documentElement.dataset.look, slimesShown: MascotGL.state().slimes, onCanvas: MascotGL.state().painted };
+expect 1 window.__n_hidden.drawPassesIn10s === 0 && window.__n_hidden.framesIn10s === 0
+measure hidden 20
+unhide
+sleep 4
+js const n = () => { const s = MascotGL.state(); return [s.passes, s.frames]; }; const a = n(); await new Promise((done) => setTimeout(done, 10000)); const b = n(); return window.__n_shown = { state: 'shown again', drawPassesIn10s: b[0] - a[0], framesIn10s: b[1] - a[1], visibility: document.visibilityState, look: document.documentElement.dataset.look, slimesShown: MascotGL.state().slimes, onCanvas: MascotGL.state().painted };
+# The counters do move when something is drawn, so a zero below means nothing was.
+expect 1 window.__n_shown.drawPassesIn10s > 0 && window.__n_shown.framesIn10s > 0
+js localStorage.setItem('agent-monitor.look', '"professional"'); window.dispatchEvent(new StorageEvent('storage', { key: 'agent-monitor.look' })); return document.documentElement.dataset.look;
+sleep 6
+js const n = () => { const s = MascotGL.state(); return [s.passes, s.frames]; }; const a = n(); await new Promise((done) => setTimeout(done, 10000)); const b = n(); return window.__n_professional = { state: 'professional', drawPassesIn10s: b[0] - a[0], framesIn10s: b[1] - a[1], visibility: document.visibilityState, look: document.documentElement.dataset.look, slimesShown: MascotGL.state().slimes, onCanvas: MascotGL.state().painted };
+expect 1 window.__n_professional.drawPassesIn10s === 0 && window.__n_professional.framesIn10s === 0
+measure professional 60
+# The test build remembers the look: put it back.
+js localStorage.removeItem('agent-monitor.look'); window.dispatchEvent(new StorageEvent('storage', { key: 'agent-monitor.look' })); return document.documentElement.dataset.look;
+unseen
+quit

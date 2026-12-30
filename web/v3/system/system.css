@@ -1,0 +1,638 @@
+/* The v3 System page (shared pieces are in ../usage/usage.css). */
+
+.v3s-sub {
+  margin: 18px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v3-text-2);
+}
+.v3s-sub:first-of-type {
+  margin-top: 0;
+}
+.v3s-sub.bad,
+.v3s .v3o-note.bad {
+  color: color-mix(in srgb, var(--v3-bad) 65%, var(--v3-text));
+}
+.v3s-sub.v3s-part:first-of-type,
+.v3s-sub.v3s-part {
+  margin-top: 18px;
+}
+.v3s-part + .v3o-table-wrap {
+  margin-top: 0;
+}
+/* A part under a note of the part before stands as far off as under its table. */
+.v3o-note + .v3s-sub {
+  margin-top: 18px;
+}
+
+.v3s-cadences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.v3s-cad {
+  display: grid;
+  grid-template-columns: 150px 120px minmax(0, 1fr);
+  grid-template-areas: "name state when" "meter meter meter" "sum sum sum";
+  gap: 4px 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--v3-canvas);
+  border: 1px solid var(--v3-border);
+  border-left-width: 4px;
+  border-radius: 6px;
+}
+.v3s-cad[data-stale="true"] {
+  border-left-color: var(--v3-bad);
+  background: color-mix(in srgb, var(--v3-bad) 8%, var(--v3-canvas));
+}
+.v3s-cad[data-stale="false"] {
+  border-left-color: var(--v3-ok);
+}
+.v3s-cad-name {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+}
+.v3s-cad-state {
+  grid-area: state;
+}
+.v3s-cad-when {
+  grid-area: when;
+  color: var(--v3-text);
+}
+.v3s-meter {
+  grid-area: meter;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--v3-raised);
+  overflow: hidden;
+}
+.v3s-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--v3-ok);
+  border-radius: 3px;
+}
+.v3s-cad[data-stale="true"] .v3s-meter-fill {
+  background: var(--v3-bad);
+}
+.v3s-cad-sum {
+  grid-area: sum;
+  color: var(--v3-text-2);
+  font-size: 13px;
+}
+@media (max-width: 1500px) {
+  .v3s-cad {
+    grid-template-columns: 110px 100px minmax(0, 1fr);
+  }
+}
+
+.v3s-live[data-kind="left"] {
+  font-weight: 600;
+}
+.v3s-live[data-level="ok"] {
+  color: color-mix(in srgb, var(--v3-ok) 90%, var(--v3-text));
+}
+.v3s-live[data-level="warn"] {
+  color: var(--v3-warn);
+}
+.v3s-live[data-level="bad"] {
+  color: var(--v3-bad);
+}
+
+.v3s-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  --cap: 440px;
+  max-height: var(--cap);
+  overflow: auto;
+  border-top: 1px solid var(--v3-border);
+}
+.v3s-log li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 7px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--v3-border) 55%, transparent);
+}
+.v3s-log li:hover {
+  background: color-mix(in srgb, var(--v3-raised) 70%, transparent);
+}
+.v3s-log-time {
+  color: var(--v3-text-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.v3s-log-body {
+  min-width: 0;
+}
+/* The kind's pill stands at the start of the text, which goes on beside it. */
+.v3s-log-body > .v3o-chip {
+  float: left;
+  margin-right: 8px;
+}
+.v3s-log-text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.v3s-kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 18px;
+  margin: 0;
+}
+.v3s-kv dt {
+  color: var(--v3-text-2);
+}
+.v3s-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.v3s-kv dd.bad {
+  color: var(--v3-bad);
+}
+
+/* The daily check: aligned rows under each kind, and a small row of days. */
+.v3s-clear {
+  margin: 0;
+}
+.v3s-clear .v3o-chip {
+  font-size: 13px;
+}
+.v3s-finds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--v3-border);
+}
+.v3s-finds li {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr) 7em 8em;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 5px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--v3-border) 55%, transparent);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.v3s-find-who,
+.v3s-find-since {
+  color: var(--v3-text-2);
+}
+.v3s-find-since {
+  text-align: right;
+}
+.v3s-link {
+  color: color-mix(in srgb, var(--v3-accent) 82%, var(--v3-text));
+  white-space: nowrap;
+}
+.v3s-unknown {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--v3-text-2);
+}
+.v3s-unknown summary,
+.v3s-why summary,
+.v3s-each summary {
+  cursor: pointer;
+}
+.v3s-each {
+  margin-top: 18px;
+}
+.v3s-each summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v3-text-2);
+}
+.v3s-each > .v3o-table-wrap {
+  margin-top: 6px;
+}
+/* One column: the log stands after the failures, not among the left cards. */
+@media (max-width: 1148px) {
+  .v3s .v3o-col {
+    display: contents;
+  }
+  .v3s #v3s-notifications {
+    order: 1;
+  }
+  .v3s #v3s-denials {
+    order: 2;
+  }
+}
+.v3s-unknown .v3s-finds {
+  margin-top: 6px;
+  color: var(--v3-text);
+}
+.v3s-memory {
+  margin: 12px 0 0;
+}
+.v3s-days {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.v3s-days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0;
+  border: 1px solid var(--v3-border);
+  border-radius: 4px;
+}
+.v3s-days .v3s-day {
+  color: var(--v3-text-2);
+  font-size: 11px;
+}
+.v3s-day-n {
+  font-weight: 600;
+  font-size: 13px;
+}
+.v3s-days li.none .v3s-day-n {
+  font-weight: 400;
+  font-size: 10.5px;
+  color: var(--v3-text-2);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .v3s-days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+/* Failures by cause: the row opens its jobs and example. */
+.v3s-causes th,
+.v3s-causes td {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.v3s-causes .v3s-cause {
+  width: 100%;
+}
+.v3s-causes th {
+  white-space: normal;
+}
+.v3s-causes td:first-child,
+.v3s-causes td.num,
+.v3s-causes td.v3s-when,
+.v3s-causes td:last-child {
+  white-space: nowrap;
+}
+.v3s-cause-row {
+  cursor: pointer;
+}
+.v3s-whole {
+  white-space: nowrap;
+}
+.v3s-why summary {
+  overflow-wrap: anywhere;
+  min-width: 7em;
+}
+.v3s-jobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 6px;
+}
+.v3s-example {
+  margin: 6px 0 0;
+  color: var(--v3-text-2);
+  overflow-wrap: anywhere;
+}
+.v3s .v3w {
+  margin-left: 0;
+}
+.v3s[data-busy] #v3s-deaths > :not(.v3o-card-head),
+.v3s[data-busy] #v3s-deaths .v3o-card-sub {
+  visibility: hidden;
+}
+@media (pointer: coarse) {
+  .v3s-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* Padding, not flex: the opener keeps its triangle. */
+  .v3s-why summary,
+  .v3s-unknown summary,
+  .v3s-each summary {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 13px 0;
+  }
+  /* Taller lines, not padding: a clamped box would show a slice of the next. */
+  .v3s-clamp {
+    min-height: 44px;
+    line-height: 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .v3s-finds li {
+    grid-template-columns: 4.5em minmax(0, 1fr);
+  }
+  .v3s-find-since {
+    text-align: left;
+  }
+  .v3s .v3s-causes,
+  .v3s .v3s-causes tbody {
+    display: block;
+  }
+  .v3s .v3s-causes thead {
+    display: none;
+  }
+  .v3s .v3s-causes tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    border-bottom: 1px solid var(--v3-border);
+  }
+  .v3s .v3s-causes td {
+    min-width: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .v3s .v3s-causes td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--v3-text-2);
+  }
+  .v3s .v3s-causes td.v3s-cause {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+}
+
+/* Side by side, each card is as tall as what it holds, and the log stands
+   across the page under both columns. A long list scrolls in a box of its own. */
+@media (min-width: 1149px) {
+  .v3s .v3s-scroll {
+    --cap: 480px;
+    max-height: var(--cap);
+    overflow: auto;
+  }
+  .v3s .v3s-tall {
+    --cap: 340px;
+    max-height: var(--cap);
+    overflow: auto;
+  }
+  .v3s .v3s-scroll th,
+  .v3s .v3s-tall th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--v3-panel);
+  }
+}
+
+/* The cause takes what the other columns leave: two lines at most, then an ellipsis; opened, the whole. */
+.v3s-deaths-table th,
+.v3s-deaths-table td {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.v3s-deaths-table .v3s-cause {
+  width: 100%;
+  max-width: 0;
+}
+.v3s-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  min-width: 8em;
+  cursor: pointer;
+}
+.v3s-clamp[aria-expanded="true"] {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  overflow: visible;
+}
+
+/* The vault's tables stand under each other: what they share is at one place,
+   whatever each holds. A narrow window shows rows as blocks (below). */
+@media (min-width: 601px) {
+  .v3s .v3s-vault-table {
+    table-layout: fixed;
+  }
+  .v3s-vault-table th,
+  .v3s-vault-table td {
+    padding-left: 6px;
+    padding-right: 6px;
+    overflow-wrap: anywhere;
+  }
+  /* A long id wraps in its column rather than running into the next. */
+  .v3s .v3s-vault-table td:first-child,
+  .v3s .v3s-vault-table td .v3o-mono {
+    white-space: normal;
+  }
+  /* The narrowest column keeps "a few seconds" in whole words. */
+  .v3s-vault-table.is-pending td:last-child {
+    padding-right: 0;
+  }
+  .v3s-vault-table th:nth-child(1) {
+    width: 17%;
+  }
+  .v3s-vault-table th:nth-child(2) {
+    width: 20%;
+  }
+  .v3s-vault-table th:nth-child(3) {
+    width: 24%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(4) {
+    width: 10%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(5) {
+    width: 13%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(6) {
+    width: 16%;
+  }
+}
+/* Side by side and not yet wide: less padding, other widths. From 1300px up an
+   id of seven characters and a role or a name of fourteen are whole, wide
+   letters too. */
+@media (min-width: 1149px) and (max-width: 1511px) {
+  .v3s-vault-table th,
+  .v3s-vault-table td {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+  .v3s-vault-table td:first-child {
+    padding-right: 0;
+  }
+  .v3s-vault-table th:nth-child(1) {
+    width: 14%;
+  }
+  .v3s-vault-table th:nth-child(2),
+  .v3s-vault-table th:nth-child(3) {
+    width: 26%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(4) {
+    width: 7.8%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(5) {
+    width: 12.2%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(6) {
+    width: 14%;
+  }
+}
+/* Below that the ids and the usual roles keep their room. Down to 1224px so does
+   a requester of fourteen wide letters, and only a role that long may break.
+   Under it the shortest words of the six columns are together wider than the
+   table, so that requester may break too: the usual roles do not give way. */
+@media (min-width: 1149px) and (max-width: 1223px) {
+  .v3s-vault-table th:nth-child(1) {
+    width: 15.7%;
+  }
+  .v3s-vault-table th:nth-child(2) {
+    width: 26.8%;
+  }
+  .v3s-vault-table th:nth-child(3) {
+    width: 22.2%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(4) {
+    width: 8.1%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(5) {
+    width: 12.3%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(6) {
+    width: 14.9%;
+  }
+}
+@media (min-width: 1224px) and (max-width: 1229px) {
+  .v3s-vault-table th:nth-child(1) {
+    width: 14.8%;
+  }
+  .v3s-vault-table th:nth-child(2) {
+    width: 24.75%;
+  }
+  .v3s-vault-table th:nth-child(3) {
+    width: 27.65%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(4) {
+    width: 7.75%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(5) {
+    width: 11.35%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(6) {
+    width: 13.7%;
+  }
+}
+@media (min-width: 1230px) and (max-width: 1299px) {
+  .v3s-vault-table th:nth-child(1) {
+    width: 14.5%;
+  }
+  .v3s-vault-table th:nth-child(2) {
+    width: 24.4%;
+  }
+  .v3s-vault-table th:nth-child(3) {
+    width: 27.4%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(4) {
+    width: 7.5%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(5) {
+    width: 11.3%;
+  }
+  .v3s-vault-table.is-pending th:nth-child(6) {
+    width: 14.9%;
+  }
+}
+/* Wide, such a role takes a little of the id's room. */
+@media (min-width: 1512px) {
+  .v3s-vault-table th:nth-child(1) {
+    width: 15%;
+  }
+  .v3s-vault-table th:nth-child(2),
+  .v3s-vault-table th:nth-child(3) {
+    width: 23%;
+  }
+}
+
+/* What was blocked gives way: a path without a space breaks rather than
+   widening the card. A short name or rule stands whole beside it. */
+.v3s-denials-table td:last-child,
+.v3s-denials-table .v3s-long {
+  overflow-wrap: anywhere;
+}
+.v3s-denials-table td .v3s-long {
+  white-space: normal;
+}
+/* Not at its hyphen either. */
+.v3s-denials-table td .v3s-short {
+  white-space: nowrap;
+}
+
+/* A phone: each row of a table is a block of labelled values, so that no
+   column and no date is cut off at the card's edge. */
+@media (max-width: 600px) {
+  .v3s .v3o-page,
+  .v3s .v3o-card {
+    min-width: 0;
+  }
+  .v3s-cad,
+  .v3s-cad[data-stale] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name state" "when when" "meter meter" "sum sum";
+  }
+  .v3s .v3o-table,
+  .v3s .v3o-table tbody {
+    display: block;
+  }
+  .v3s .v3o-table thead {
+    display: none;
+  }
+  .v3s .v3o-table tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    border-bottom: 1px solid var(--v3-border);
+  }
+  .v3s .v3o-table td,
+  .v3s .v3o-table td.num {
+    min-width: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .v3s .v3o-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--v3-text-2);
+  }
+  .v3s .v3s-deaths-table .v3s-cause {
+    grid-column: 1 / -1;
+    width: auto;
+    max-width: none;
+  }
+  .v3s-log li {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .v3s-log-body {
+    display: contents;
+  }
+  .v3s-log .v3o-chip {
+    justify-self: start;
+  }
+  .v3s-log-text {
+    grid-column: 1 / -1;
+  }
+}

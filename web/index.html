@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-veil>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<!-- The installable app (docs/v2/MOBILE.md): the manifest, the colours of the
+     phone's bars (app/appearance.js keeps them in step with the page's theme;
+     these two serve until it runs), and Apple's meta tags. No service worker:
+     the data is always live. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Argus">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Argus</title>
+<!-- Until the first render is complete the page shows only its
+     background (the veil, lifted by app/main.js; app/theme-boot.js lifts it
+     anyway after a few seconds). -->
+<style>html[data-veil] body{opacity:0}body{transition:opacity .1s ease-out}@media (prefers-reduced-motion:reduce){body{transition:none}}</style>
+<!--am-boot-->
+<!-- First: the theme (dark or light) before anything is painted, and, under the Slimes look,
+     the slime engine's files and what only that look draws with (data-engine). -->
+<script src="app/theme-boot.js" data-engine></script>
+<!-- Every module of the start is named here or in a script below, so that none
+     waits for the one that imports it (web/preload_test.go). The slimes' engine
+     is not: app/theme-boot.js writes it, under the Slimes look only. -->
+<link rel="modulepreload" href="app/main.js">
+<link rel="modulepreload" href="app/shell.js">
+<link rel="modulepreload" href="app/page-head.js">
+<link rel="modulepreload" href="app/logo.js">
+<link rel="modulepreload" href="app/slimes.js">
+<link rel="modulepreload" href="app/freshness.js">
+<link rel="modulepreload" href="v3/agents.js">
+<link rel="modulepreload" href="v3/canvas.js">
+<link rel="modulepreload" href="v3/canvas-view.js">
+<link rel="modulepreload" href="v3/canvas-fit.js">
+<link rel="modulepreload" href="v3/canvas-hands.js">
+<link rel="modulepreload" href="v3/canvas-press.js">
+<link rel="modulepreload" href="v3/canvas-hover.js">
+<link rel="modulepreload" href="v3/canvas-cards.js">
+<link rel="modulepreload" href="v3/canvas-links.js">
+<link rel="modulepreload" href="v3/docs.js">
+<link rel="modulepreload" href="v3/facts.js">
+<link rel="modulepreload" href="app/store.js">
+<link rel="modulepreload" href="app/util.js">
+<link rel="modulepreload" href="app/icons.js">
+<link rel="modulepreload" href="app/tooltip.js">
+<link rel="modulepreload" href="app/appearance.js">
+<link rel="modulepreload" href="app/release.js">
+<link rel="modulepreload" href="app/preferences.js">
+<link rel="modulepreload" href="sections/containers.js">
+<link rel="modulepreload" href="sections/prpreviews.js">
+<link rel="modulepreload" href="app/gh.js">
+<link rel="modulepreload" href="v3/work-store.js">
+<link rel="modulepreload" href="v3/waiting.js">
+<link rel="modulepreload" href="app/back.js">
+<link rel="modulepreload" href="app/clipboard.js">
+<link rel="modulepreload" href="app/fold.js">
+<link rel="modulepreload" href="app/listbox.js">
+<link rel="modulepreload" href="app/look.js">
+<link rel="modulepreload" href="app/misses.js">
+<link rel="modulepreload" href="app/power.js">
+<link rel="modulepreload" href="app/resize.js">
+<link rel="modulepreload" href="app/rows.js">
+<link rel="modulepreload" href="app/sad-rest.js">
+<link rel="modulepreload" href="app/status.js">
+<link rel="modulepreload" href="v3/agents-drawer.js">
+<link rel="modulepreload" href="v3/agents-model.js">
+<link rel="modulepreload" href="v3/answers.js">
+<link rel="modulepreload" href="v3/beside.js">
+<link rel="modulepreload" href="v3/common.js">
+<link rel="modulepreload" href="v3/data.js">
+<link rel="modulepreload" href="v3/docs-fold.js">
+<link rel="modulepreload" href="v3/docs-job.js">
+<link rel="modulepreload" href="v3/docs-known.js">
+<link rel="modulepreload" href="v3/docs-lanes.js">
+<link rel="modulepreload" href="v3/docs-parts.js">
+<link rel="modulepreload" href="v3/docs-report.js">
+<link rel="modulepreload" href="v3/docs-task.js">
+<link rel="modulepreload" href="v3/error-words.js">
+<link rel="modulepreload" href="v3/fullscreen.js">
+<link rel="modulepreload" href="v3/layout.js">
+<link rel="modulepreload" href="v3/markdown.js">
+<link rel="modulepreload" href="v3/pro-title.js">
+<link rel="modulepreload" href="v3/reach.js">
+<link rel="modulepreload" href="v3/shapes.js">
+<link rel="modulepreload" href="v3/shown.js">
+<link rel="modulepreload" href="v3/taskfile.js">
+<link rel="modulepreload" href="v3/memory/common.js">
+<link rel="modulepreload" href="v3/memory/facets.js">
+<link rel="modulepreload" href="v3/memory/map-build.js">
+<link rel="modulepreload" href="v3/memory/map-border.js">
+<link rel="modulepreload" href="v3/memory/map-camera.js">
+<link rel="modulepreload" href="v3/memory/map-centre.js">
+<link rel="modulepreload" href="v3/memory/map-draw.js">
+<link rel="modulepreload" href="v3/memory/map-hands.js">
+<link rel="modulepreload" href="v3/memory/map-places.js">
+<link rel="modulepreload" href="v3/memory/map-probe.js">
+<link rel="modulepreload" href="v3/memory/map-table.js">
+<link rel="modulepreload" href="v3/memory/map3d.js">
+<link rel="modulepreload" href="v3/memory/notes.js">
+<link rel="modulepreload" href="v3/memory/panels.js">
+<link rel="modulepreload" href="v3/memory/reader.js">
+<link rel="modulepreload" href="v3/memory/reading.js">
+<link rel="modulepreload" href="v3/memory/retry.js">
+<link rel="modulepreload" href="v3/memory/search.js">
+<link rel="modulepreload" href="v3/memory/table.js">
+<link rel="modulepreload" href="v3/usage/breakdown.js">
+<link rel="modulepreload" href="v3/usage/charts.js">
+<link rel="modulepreload" href="v3/usage/picker.js">
+<link rel="modulepreload" href="v3/usage/spend.js">
+<link rel="modulepreload" href="v3/usage/ui.js">
+<link rel="modulepreload" href="v3/usage/week.js">
+<link rel="modulepreload" href="v3/system/cards.js">
+<link rel="modulepreload" href="v3/system/checks.js">
+<link rel="modulepreload" href="v3/system/deaths.js">
+<link rel="modulepreload" href="v3/system/health.js">
+<link rel="modulepreload" href="v3/system/logs.js">
+<link rel="modulepreload" href="v3/system/vault.js">
+<link rel="modulepreload" href="v3/system/week.js">
+<link rel="modulepreload" href="v3/system/words.js">
+<link rel="modulepreload" href="sections/containers-bar.js">
+<link rel="modulepreload" href="sections/containers-group.js">
+<link rel="modulepreload" href="sections/containers-heads.js">
+<link rel="modulepreload" href="sections/containers-lines.js">
+<link rel="modulepreload" href="sections/containers-list.js">
+<link rel="modulepreload" href="sections/containers-log.js">
+<link rel="modulepreload" href="sections/containers-logview.js">
+<link rel="modulepreload" href="sections/containers-model.js">
+<link rel="modulepreload" href="sections/containers-row.js">
+<link rel="modulepreload" href="sections/prcommits.js">
+<link rel="modulepreload" href="sections/prcompare.js">
+<link rel="modulepreload" href="sections/prdata.js">
+<link rel="modulepreload" href="sections/prdesc.js">
+<link rel="modulepreload" href="sections/prdiagrams.js">
+<link rel="modulepreload" href="sections/prdiff.js">
+<link rel="modulepreload" href="sections/prdraft.js">
+<link rel="modulepreload" href="sections/prfile.js">
+<link rel="modulepreload" href="sections/prfiles.js">
+<link rel="modulepreload" href="sections/prfit.js">
+<link rel="modulepreload" href="sections/prlist.js">
+<link rel="modulepreload" href="sections/prparts.js">
+<link rel="modulepreload" href="sections/prplace.js">
+<link rel="modulepreload" href="sections/prrender.js">
+<link rel="modulepreload" href="sections/prtree.js">
+<link rel="modulepreload" href="sections/prworktrees.js">
+<link rel="modulepreload" href="sections/stacks-form.js">
+<link rel="modulepreload" href="sections/stacks-list.js">
+<link rel="modulepreload" href="sections/stacks.js">
+
+<link rel="icon" id="favicon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app/tokens.css">
+<link rel="stylesheet" href="app/app.css">
+<link rel="stylesheet" href="app/gh.css">
+<link rel="stylesheet" href="sections/prpreviews.css">
+<link rel="stylesheet" href="sections/prrender.css">
+<link rel="stylesheet" href="sections/prcompare.css">
+<link rel="stylesheet" href="v3/rail.css">
+<link rel="stylesheet" href="v3/agents.css">
+<link rel="stylesheet" href="v3/agents-pro.css">
+<link rel="stylesheet" href="v3/memory/memory.css">
+<link rel="stylesheet" href="v3/usage/usage.css">
+<link rel="stylesheet" href="v3/system/system.css">
+<link rel="stylesheet" href="app/mobile.css">
+<script type="module" src="app/main.js"></script>
+<!-- Other sections: add <script type="module" src="..."></script> here, after app/main.js. -->
+<script type="module" src="app/slimes-library.js"></script>
+<script type="module" src="sections/containers.js"></script>
+<script type="module" src="sections/prpreviews.js"></script>
+<script type="module" src="app/pull-refresh.js"></script>
+<script type="module" src="v3/memory/index.js"></script>
+<script type="module" src="v3/usage/usage.js"></script>
+<script type="module" src="v3/system/system.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the content</a>
+<header class="topbar" id="topbar" data-jump-ceiling="">
+  <button class="icon-btn tb-btn rail-toggle" id="rail-toggle" type="button" aria-controls="rail" aria-expanded="true" aria-label="Hide the navigation"></button>
+  <div class="brand">
+    <span class="brand-mark" id="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.4"/><rect x="2.5" y="16" width="6" height="5" rx="1.4"/><rect x="15.5" y="16" width="6" height="5" rx="1.4"/><path d="M12 8v4M5.5 16v-4h13v4"/></svg></span>
+    <span class="logo-slot" id="logo-slot"></span>
+  </div>
+  <div class="tb-info">
+  <span class="night-chip" id="mood-chip"></span>
+  </div>
+  <div class="tb-page" id="tb-page"></div>
+  <div class="tb-info tb-notes">
+  <span class="notices" id="notices"></span>
+  <span class="work-chip" id="work-chip" role="status" hidden></span>
+  </div>
+  <button class="tb-btn tb-more" id="tb-more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tb-controls" aria-label="More controls" data-tip="More controls"></button>
+  <div class="tb-controls" id="tb-controls" role="group" aria-label="Controls">
+  <button class="tb-btn tb-refresh" id="tb-refresh" type="button" aria-label="Refresh" data-tip="Refresh" aria-busy="false"></button>
+  <div class="live-box">
+  <button class="tb-btn live" type="button" aria-describedby="fresh-pop" data-mode="wait"><span class="live-dot" id="live-dot" aria-hidden="true"></span><span class="live-text" id="live-text">Connecting</span></button>
+  <div class="fresh-pop" id="fresh-pop" role="tooltip" hidden></div>
+  </div>
+  </div>
+</header>
+<div class="rail-backdrop" id="rail-backdrop" hidden></div>
+<nav class="rail" id="rail" aria-label="Sections">
+  <ul class="rail-list" id="rail-list"></ul>
+</nav>
+<main class="main" id="main" tabindex="-1">
+  <div class="banner" id="banner" role="alert" hidden></div>
+</main>
+</body>
+</html>

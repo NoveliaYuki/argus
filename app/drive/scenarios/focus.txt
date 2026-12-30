@@ -1,0 +1,351 @@
+# What shows of the focus when the web view gets the keyboard without a key, and
+# what is left of it when the window is left and found again: every way there
+# that can be taken in a window nobody sees. Only the skip link is ever given
+# back; every other focus stays where the page or the person put it. It says what
+# it finds (focus-state.js). "key on" is the window coming to the front, "key off"
+# leaving it, and "keyview" the key view loop handing the keyboard out, which is
+# what AppKit does for a window that has no first responder.
+expect 20 document.querySelector('.topbar button')
+say == start, before the window is put up
+responder
+jsfile focus-state.js
+place
+sleep 2
+unseen
+key on
+sleep 1
+responder
+say == start, at the front
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+shot focus-start
+type tab
+sleep 0.5
+say == the first Tab
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+shot focus-tab
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == left with the link shown, back to the front
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type tab
+sleep 0.5
+say == ... and a Tab
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+type enter
+sleep 0.5
+say == ... and Enter
+jsfile focus-state.js
+expect 2 document.activeElement.id === 'main'
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == left on the content, back to the front
+jsfile focus-state.js
+expect 2 document.activeElement.id === 'main'
+js document.activeElement.blur(); return 1;
+keyview
+sleep 1
+responder
+say == the key view loop, as AppKit does
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+shot focus-keyview
+type tab
+sleep 0.5
+say == ... and a Tab
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+keyview
+sleep 1
+say == the loop while the link is shown
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type tab
+sleep 0.5
+say == ... and a Tab
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+type tab
+type backtab
+sleep 0.5
+say == Shift+Tab reaches the link
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+click #main
+sleep 0.5
+say == a press takes the link away
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+js document.activeElement.blur(); return 1;
+hide
+sleep 1
+unhide
+sleep 1
+say == the web view hidden and shown
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+close
+sleep 1
+dock
+sleep 1
+responder
+say == closed, back by the Dock
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+close
+sleep 1
+again
+sleep 1
+responder
+say == closed, back by a second start
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+js window.__old = 1; setTimeout(() => location.reload(), 0); return 1;
+wait 10 !window.__old && !!document.querySelector('.topbar button')
+sleep 1
+say == after a reload
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+keyview
+sleep 1
+say == the key view loop after the reload
+jsfile focus-state.js
+expect 2 !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type tab
+sleep 0.5
+say == ... and a Tab
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+say == a frame at the end of the page
+js const f = document.createElement('iframe'); f.id = 'zz-frame'; f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('tabindex', '-1'); f.srcdoc = '<input style="width:200px;height:40px">'; f.style.cssText = 'position:fixed;left:400px;top:300px;width:220px;height:60px;z-index:99'; document.body.appendChild(f); return 1;
+sleep 1
+click #zz-frame
+sleep 0.5
+say == pressed into the frame
+jsfile focus-state.js
+expect 2 document.activeElement.id === 'zz-frame'
+type tab
+sleep 1
+responder
+say == a Tab in the frame reaches the link
+jsfile focus-state.js
+expect 2 document.activeElement === document.querySelector('.skip-link') && document.querySelector('.skip-link').getBoundingClientRect().bottom > 0
+js document.querySelector('#zz-frame').remove(); document.activeElement.blur(); return 1;
+jsfile focus-parts.js
+say == a confirm dialog opened by key, Enter
+js document.querySelector('#zz-ask').focus(); return 1;
+type enter
+sleep 0.5
+expect 2 !!document.querySelector('dialog.gh-dialog[open]') && document.activeElement.hasAttribute('data-dialog-ok')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type enter
+sleep 0.3
+expect 2 window.__got.join() === 'ask true' && !document.querySelector('dialog.gh-dialog')
+js document.activeElement.blur(); return 1;
+say == a confirm dialog opened by a press, Escape
+click #zz-ask
+sleep 0.5
+expect 2 !!document.querySelector('dialog.gh-dialog[open]') && document.activeElement.hasAttribute('data-dialog-ok')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type esc
+sleep 0.3
+expect 2 window.__got.join() === 'ask false' && !document.querySelector('dialog.gh-dialog')
+js document.activeElement.blur(); return 1;
+say == a menu opened by key, arrow and Enter
+js document.querySelector('#zz-menu').focus(); return 1;
+type enter
+sleep 0.5
+expect 2 document.activeElement.matches('.gh-menu-list')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type down
+sleep 0.3
+type enter
+sleep 0.3
+expect 2 window.__got.join() === 'menu two'
+js document.activeElement.blur(); return 1;
+say == a menu opened by a press, Escape
+click #zz-menu
+sleep 0.5
+expect 2 document.activeElement.matches('.gh-menu-list')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type esc
+sleep 0.3
+expect 2 document.activeElement.id === 'zz-menu' && document.querySelector('#zz-box .gh-menu-pop').hidden
+js document.activeElement.blur(); return 1;
+say == a list box opened by key, arrow and Enter
+js document.querySelector('#zz-list').focus(); return 1;
+type enter
+sleep 0.5
+expect 2 document.activeElement.matches('.lb-opt')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type down
+sleep 0.3
+type enter
+sleep 0.3
+expect 2 window.__got.join() === 'list l'
+js document.activeElement.blur(); return 1;
+say == a list box opened by a press, Escape
+click #zz-list
+sleep 0.5
+expect 2 document.activeElement.matches('.lb-opt')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type esc
+sleep 0.3
+expect 2 document.activeElement.id === 'zz-list' && !document.querySelector('.lb-pop')
+js document.activeElement.blur(); return 1;
+say == Preferences by Command-comma, Escape
+type cmd-comma
+sleep 1
+sleep 0.5
+expect 2 !!document.querySelector('#preferences[open]') && document.activeElement.matches('.theme-radio')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type esc
+sleep 0.3
+expect 2 !document.querySelector('#preferences[open]')
+js document.activeElement.blur(); return 1;
+say == Preferences by a press, Escape
+click #prefs-button
+sleep 1
+sleep 0.5
+expect 2 !!document.querySelector('#preferences[open]') && document.activeElement.matches('.theme-radio')
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type esc
+sleep 0.3
+expect 2 !document.querySelector('#preferences[open]')
+js document.activeElement.blur(); return 1;
+say == a row reached by key, Enter
+js document.querySelector('#zz-list').focus(); return 1;
+type tab
+sleep 0.5
+expect 2 document.activeElement.id === 'zz-row'
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type enter
+sleep 0.3
+expect 2 window.__got.join() === 'row'
+js document.activeElement.blur(); return 1;
+say == a row pressed, Enter
+click #zz-row
+sleep 0.5
+expect 2 document.activeElement.id === 'zz-row'
+js window.__held = document.activeElement; window.__got.length = 0; return 1;
+key off
+sleep 0.5
+key on
+sleep 0.5
+say == ... left and found again
+jsfile focus-state.js
+expect 2 document.activeElement === window.__held && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+type enter
+sleep 0.3
+expect 2 window.__got.join() === 'row'
+js document.activeElement.blur(); return 1;
+say == a control focused by a script while the window is away
+key off
+sleep 0.5
+js document.querySelector('#zz-ask').focus(); return 1;
+key on
+sleep 0.5
+say == ... keeps the focus
+jsfile focus-state.js
+expect 2 document.activeElement.id === 'zz-ask'
+type enter
+sleep 0.5
+expect 2 !!document.querySelector('dialog.gh-dialog[open]') && document.activeElement.hasAttribute('data-dialog-ok')
+type esc
+sleep 0.5
+expect 2 !document.querySelector('dialog.gh-dialog')
+say == a row redrawn while the window is away
+js document.querySelector('#zz-row').focus(); return 1;
+key off
+sleep 0.5
+js window.__got.length = 0; window.__redraw(); return 1;
+key on
+sleep 0.5
+say == ... keeps the focus
+jsfile focus-state.js
+expect 2 document.activeElement.id === 'zz-row'
+type enter
+sleep 0.3
+expect 2 window.__got.join() === 'row'
+js document.querySelector('#zz-box').remove(); return 1;
+menu Settings…
+sleep 1
+say == Preferences from the menu
+jsfile focus-state.js
+expect 2 !!document.querySelector('#preferences[open]') && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+click #preferences .prefs-close
+sleep 1
+say == Preferences closed
+jsfile focus-state.js
+expect 2 !document.querySelector('#preferences[open]') && !document.querySelector('.skip-link:focus') && document.querySelector('.skip-link').getBoundingClientRect().bottom <= 0
+key off

@@ -1,0 +1,48 @@
+# The Go rules of `make lint` (devtools/lint.mjs), for this module and app/.
+# What is found today is in go-lint-record.json.
+version: "2"
+run:
+  relative-path-mode: wd
+linters:
+  default: none
+  enable: [errcheck, funlen, gocyclo, gosec, revive, staticcheck, unused]
+  settings:
+    # Reports over this, so a function has at most 15 decision paths.
+    gocyclo:
+      min-complexity: 15
+    # It reads declared functions only; funclit.go holds the literals declared
+    # at package level to the same length.
+    funlen:
+      lines: 60
+      statements: -1
+      ignore-comments: true
+    revive:
+      enable-all-rules: false
+      enable-default-rules: false
+      rules:
+        - name: exported
+    # The faults only; the style checks of staticcheck are not held to.
+    staticcheck:
+      checks: ["SA*"]
+    gosec:
+      includes: [G115, G602]
+    # What may be ignored: a text written for a person or into a response,
+    # where nothing can be done about a failure, and the end of a body read.
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - (net/http.ResponseWriter).Write
+        - (io.ReadCloser).Close
+  exclusions:
+    # A generated file is held to the rules too: its header is one line anyone may write.
+    generated: disable
+    rules:
+      # A test function is as long as its cases.
+      - path: _test\.go
+        linters: [funlen]
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: false

@@ -1,0 +1,430 @@
+/*
+ * The colour tokens of the page: one set of custom properties
+ * per theme. Every stylesheet of the page and its sections takes its
+ * colours from these (or from a section's own token blocks, defined the
+ * same way per theme); no colour is written anywhere else
+ * (main_colors_test.go checks it, in make check). The theme is the root element's
+ * data-theme, "dark" or "light", set before the first paint by
+ * app/theme-boot.js. A subtree may carry its own data-theme (the previews
+ * of the Preferences panel do).
+ *
+ * The tokens are documented in docs/THEMES.md ("Colour tokens"); theme
+ * packs may use the ones listed there in their stylesheet.
+ */
+
+/* Not tied to a theme */
+
+:root {
+  --topbar-h: 44px;
+  --rail-w: 48px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Dark (the default) */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Surfaces */
+  --bg: #0a0a0a;
+  --bg-main: #0b0b0b;
+  --bar: #0a0a0a;
+  /* Behind the phone's status bar in an installed app (iOS shows white text there whatever the page is) */
+  --status-strip: #0a0a0a;
+  --panel: #111111;
+  --card: #141414;
+  --card-hover: #171717;
+  --inset-bg: #0d0d0d;
+  --input-bg: #101010;
+  --dialog-bg: #151515;
+  --tooltip-bg: #161616;
+  --hover-bg: #1a1a1a;
+  --row-hover: #121212;
+  /* Professional skin cards: body and header */
+  --pr-card: #232930;
+  --pr-head: #1d2228;
+  --btn-bg: #161616;
+  --btn-bg-hover: #1f1f1f;
+  --chip-on-bg: #262626;
+  --group-head-bg: #121417;
+  --group-head-hover: #1c1f24;
+  --meter-track: #262a30;
+  /* Lines */
+  --border: #1f1f1f;
+  --border-strong: #2b2b2b;
+  --border-hover: #3a3a3a;
+  --line-strong: #4a4a4a;
+  --row-border: #191919;
+  --connector: #3a3a3a;
+  --scrollbar: #2e2e2e;
+  /* Text */
+  --text: #f0f3f6;
+  --text-2: #c9d1d9;
+  --muted: #9198a1;
+  --faint: #7d8590;
+  --live-fg: #b4bcc6;
+  --tag-fg: #a8b3bf;
+  --log-fg: #d0d7de;
+  /* States and accents */
+  --gold: #e3b341;
+  --gold-text: #e3b341;
+  --gold-border: #6e5a22;
+  --orange: #f0883e;
+  --green: #3fb950;
+  --blue: #4493f8;
+  --sky: #58a6ff;
+  --red: #f85149;
+  --failed: #ff6b61;
+  --violet: #a371f7;
+  --cyan: #39c5cf;
+  --slate: #9fb0c3;
+  --idle: #6e7681;
+  --neutral-team: #8b949e;
+  --focus: #58a6ff;
+  --accent-fg: #a5c8ff;
+  --accent-bg: #13233d;
+  --accent-bg-hover: #1d3357;
+  --accent-border: #2f4a75;
+  --accent-bg-subtle: #131a24;
+  /* Warnings and dangers */
+  --warn-dot: #d29922;
+  --warn-fg: #e3b341;
+  --warn-bg: #1c1709;
+  --warn-border: rgba(210, 153, 34, 0.5);
+  --danger-fg: #ffa198;
+  --danger-icon: #ff7b72;
+  --danger-btn-fg: #ffd8d5;
+  --danger-btn-bg: #3a1614;
+  --danger-btn-bg-hover: #4a1c19;
+  --danger-btn-border: #6e2b28;
+  --mark-bg: rgba(227, 179, 65, 0.38);
+  --mark-fg: #ffffff;
+  /* Lighter text of a state colour (badges): mixed toward this */
+  --mix-toward: #ffffff;
+  /* Shadows and the dimmed backdrop */
+  --shadow-pop: rgba(0, 0, 0, 0.55);
+  --shadow-dialog: rgba(0, 0, 0, 0.6);
+  --backdrop: rgba(0, 0, 0, 0.55);
+  /* The stars */
+  --star-core: #ffffff;
+  --star-glow: #cfe0ff;
+  /* The slime: body, outline, ground shadow, sleeping "z" */
+  --slime-body: #ffffff;
+  --slime-outline: #aeb6d8;
+  --slime-shadow: #000000;
+  --slime-z: #a4aed0;
+  --rail-hover: #161616;
+  --rail-current: #1d1d1d;
+  --chip-hover: #161616;
+  --banner-border: rgba(210, 153, 34, 0.45);
+  --shadow-tooltip: rgba(0, 0, 0, 0);
+  --ct-accent-border: #2f5689;
+  --ct-accent-bg: #16243a;
+  --ct-accent-bg-hover: #1b2d48;
+  --ct-log-err: #ffaba8;
+  /* Diffs (PR previews): added and removed lines, their number gutters,
+     changed words, the hunk header */
+  --diff-add-bg: rgba(63, 185, 80, 0.13);
+  --diff-add-num: rgba(63, 185, 80, 0.28);
+  --diff-add-word: rgba(63, 185, 80, 0.28);
+  --diff-del-bg: rgba(248, 81, 73, 0.13);
+  --diff-del-num: rgba(248, 81, 73, 0.28);
+  --diff-del-word: rgba(248, 81, 73, 0.38);
+  /* Removed-line counts as text: lighter red, 4.5:1 on the file header */
+  --diff-del-fg: #ff7b72;
+  /* Removed-line '-' sign: lighter still, 4.5:1 on the red gutter */
+  --diff-del-sign: #ffa198;
+  /* Added-line gutter number and '+' sign: lighter, 4.5:1 on the green gutter */
+  --diff-add-num-fg: #c9d1d9;
+  --diff-add-sign: #56d364;
+  --diff-hunk-bg: var(--accent-bg-subtle);
+  /* Rendered markdown of PR previews: alert colours and syntax colours
+     (GitHub's palette, adjusted for contrast on --card and --inset-bg) */
+  --md-note: #58a6ff;
+  --md-tip: #3fb950;
+  --md-important: #ab7df8;
+  --md-warning: #d29922;
+  --md-caution: #f85149;
+  --syn-comment: #9198a1;
+  --syn-const: #79c0ff;
+  --syn-fn: #d2a8ff;
+  --syn-tag: #7ee787;
+  --syn-kw: #ff7b72;
+  --syn-str: #a5d6ff;
+  --syn-var: #ffa657;
+  --syn-head: #79c0ff;
+  --syn-ins-fg: #aff5b4;
+  --syn-ins-bg: #0f2a18;
+  --syn-del-fg: #ffdcd7;
+  --syn-del-bg: #3d1114;
+  /* Professional look: the page behind the diagram */
+  --pro-bg: #0f1115;
+  --v3-bg: #22272e;
+  --v3-canvas: #1c2128;
+  --v3-panel: #2d333b;
+  --v3-raised: #373e47;
+  --v3-border: #444c56;
+  --v3-text: #cdd9e5;
+  --v3-text-2: #adbac7;
+  --v3-muted: #768390;
+  --v3-muted-light: color-mix(in srgb, var(--v3-muted) 40%, #fff);
+  --v3-accent: #539bf5;
+  --v3-ok: #57ab5a;
+  --v3-warn: #c69026;
+  --v3-bad: #e5534b;
+  --v3-violet: #986ee2;
+  --v3-cyan: #39c5cf;
+  --v3-pink: #f46fb7;
+  /* A checkbox (app.css): what Chrome draws of its own. */
+  --check-bg: #3b3b3b;
+  --check-line: #858585;
+  --check-line-hover: #acacac;
+  --check-line-active: #6e6e6e;
+  --check-hover-fill: #88baf8;
+  --check-press-fill: #1e7cf2;
+  --check-blue-hover-fill: #7ab2fa;
+  --check-blue-press-fill: #0e74f6;
+  --check-off-bg: #3b3b3b;
+  --check-off-line: #626262;
+  --check-off-fill: #757575;
+  --check-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2.6 6.5l2.6 2.6 5.2-6.5' fill='none' stroke='%233b3b3b' stroke-width='2'/%3E%3C/svg%3E");
+  --check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='2.5' y='5.5' width='8' height='2' rx='.7' fill='%233b3b3b'/%3E%3C/svg%3E");
+  --check-tick-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2.6 6.5l2.6 2.6 5.2-6.5' fill='none' stroke='%233b3b3b' stroke-width='2'/%3E%3C/svg%3E");
+  --check-dash-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='2.5' y='5.5' width='8' height='2' rx='.7' fill='%233b3b3b'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  /* Surfaces: a soft grey page, white cards and bars */
+  --bg: #f6f7f9;
+  --bg-main: #f3f4f6;
+  --bar: #ffffff;
+  --status-strip: #0a0a0a;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --card-hover: #fbfbfc;
+  --inset-bg: #f6f8fa;
+  --input-bg: #ffffff;
+  --dialog-bg: #ffffff;
+  --tooltip-bg: #ffffff;
+  --hover-bg: #eceef1;
+  --row-hover: #eceef1;
+  --btn-bg: #f6f8fa;
+  --btn-bg-hover: #eceef1;
+  --chip-on-bg: #e4e7eb;
+  --group-head-bg: #eef0f3;
+  --group-head-hover: #e4e7eb;
+  --meter-track: #dfe3e8;
+  /* Professional skin cards: body and header */
+  --pr-card: #e4e8ed;
+  --pr-head: #d9dee5;
+  /* Lines */
+  --border: #e1e4e8;
+  --border-strong: #d0d7de;
+  --border-hover: #afb8c1;
+  --line-strong: #8c959f;
+  --row-border: #e7e9ec;
+  --connector: #b3bcc6;
+  --scrollbar: #c9d0d7;
+  /* Text */
+  --text: #1f2328;
+  --text-2: #31373e;
+  --muted: #59636e;
+  --faint: #5f6873;
+  --live-fg: #424a53;
+  --tag-fg: #4a535d;
+  --log-fg: #24292f;
+  /* States and accents */
+  --gold: #d4a017;
+  --gold-text: #7d5600;
+  --gold-border: #d4a72c;
+  --orange: #e16f24;
+  --green: #1f9a44;
+  --blue: #0969da;
+  --sky: #0969da;
+  --red: #cf222e;
+  --failed: #cf222e;
+  --violet: #8250df;
+  --cyan: #0f8a94;
+  --slate: #6e7f92;
+  --idle: #8c959f;
+  --neutral-team: #6e7781;
+  --focus: #0969da;
+  --accent-fg: #0a4fa8;
+  --accent-bg: #ddf4ff;
+  --accent-bg-hover: #c9e9fc;
+  --accent-border: #8ec5f7;
+  --accent-bg-subtle: #eef6ff;
+  --warn-dot: #bf8700;
+  --warn-fg: #7d5600;
+  --warn-bg: #fff8db;
+  --warn-border: rgba(191, 135, 0, 0.45);
+  --danger-fg: #b3261e;
+  --danger-icon: #cf222e;
+  --danger-btn-fg: #ffffff;
+  --danger-btn-bg: #cf222e;
+  --danger-btn-bg-hover: #a40e26;
+  --danger-btn-border: #a40e26;
+  --mark-bg: rgba(212, 160, 23, 0.35);
+  --mark-fg: #1f2328;
+  --mix-toward: #000000;
+  --shadow-pop: rgba(31, 35, 40, 0.16);
+  --shadow-dialog: rgba(31, 35, 40, 0.22);
+  --backdrop: rgba(31, 35, 40, 0.32);
+  --star-core: #2f6fe4;
+  --star-glow: #6f9cf5;
+  --slime-body: #ffffff;
+  --slime-outline: #8e98c4;
+  --slime-shadow: #2c3558;
+  --slime-z: #7c87b3;
+  --rail-hover: #eceef1;
+  --rail-current: #e4e7eb;
+  --chip-hover: #eceef1;
+  --banner-border: rgba(191, 135, 0, 0.45);
+  --shadow-tooltip: rgba(31, 35, 40, 0.14);
+  --ct-accent-border: #8ec5f7;
+  --ct-accent-bg: #ddf4ff;
+  --ct-accent-bg-hover: #c9e9fc;
+  --ct-log-err: #b3261e;
+  --diff-add-bg: rgba(31, 154, 68, 0.12);
+  --diff-add-num: rgba(31, 154, 68, 0.26);
+  --diff-add-word: rgba(31, 154, 68, 0.3);
+  --diff-del-bg: rgba(207, 34, 46, 0.1);
+  --diff-del-num: rgba(207, 34, 46, 0.22);
+  --diff-del-word: rgba(207, 34, 46, 0.28);
+  --diff-del-fg: #a40e26;
+  --diff-del-sign: #a40e26;
+  --diff-add-num-fg: #31373e;
+  --diff-add-sign: #116329;
+  --diff-hunk-bg: var(--accent-bg-subtle);
+  --md-note: #0969da;
+  --md-tip: #116329;
+  --md-important: #8250df;
+  --md-warning: #9a6700;
+  --md-caution: #a40e26;
+  --syn-comment: #59636e;
+  --syn-const: #0550ae;
+  --syn-fn: #6639ba;
+  --syn-tag: #0550ae;
+  --syn-kw: #cf222e;
+  --syn-str: #0a3069;
+  --syn-var: #953800;
+  --syn-head: #0550ae;
+  --syn-ins-fg: #116329;
+  --syn-ins-bg: #dafbe1;
+  --syn-del-fg: #82071e;
+  --syn-del-bg: #ffebe9;
+  /* Professional look: the page behind the diagram */
+  --pro-bg: #f6f7f9;
+  --v3-bg: #f6f8fa;
+  --v3-canvas: #ffffff;
+  --v3-panel: #ffffff;
+  --v3-raised: #f3f4f6;
+  --v3-border: #d0d7de;
+  --v3-text: #1f2328;
+  --v3-text-2: #3d444d;
+  --v3-muted: #59636e;
+  /* 3:1 on the panel, 2:1 to --v3-muted. */
+  --v3-muted-light: color-mix(in srgb, var(--v3-muted) 68%, #fff);
+  --v3-accent: #0969da;
+  --v3-ok: #1a7f37;
+  --v3-warn: #9a6700;
+  --v3-bad: #cf222e;
+  --v3-violet: #8250df;
+  --v3-cyan: #1b7c83;
+  --v3-pink: #d6338f;
+  /* A checkbox (app.css): what Chrome draws of its own. */
+  --check-bg: #fff;
+  --check-line: #767676;
+  --check-line-hover: #4f4f4f;
+  --check-line-active: #8d8d8d;
+  --check-hover-fill: #074fa4;
+  --check-press-fill: #2585f6;
+  --check-blue-hover-fill: #074fa4;
+  --check-blue-press-fill: #2585f6;
+  --check-off-bg: rgb(239 239 239 / 30%);
+  --check-off-line: rgb(118 118 118 / 30%);
+  --check-off-fill: rgb(118 118 118 / 30%);
+  --check-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2.6 6.5l2.6 2.6 5.2-6.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+  --check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='2.5' y='5.5' width='8' height='2' rx='.7' fill='%23fff'/%3E%3C/svg%3E");
+  --check-tick-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2.6 6.5l2.6 2.6 5.2-6.5' fill='none' stroke='%23ececec' stroke-width='2'/%3E%3C/svg%3E");
+  --check-dash-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='2.5' y='5.5' width='8' height='2' rx='.7' fill='%23ececec'/%3E%3C/svg%3E");
+}
+
+/* The older sections (Containers, PR previews, the Slimes view) take the v3
+   surfaces and text through their own names, so the whole page is one look.
+   References only; no colour is written here. */
+
+:root,
+[data-theme="dark"] {
+  --bg: var(--v3-bg);
+  --bg-main: var(--v3-canvas);
+  --bar: var(--v3-bg);
+  --status-strip: var(--v3-bg);
+  --panel: var(--v3-bg);
+  --card: var(--v3-panel);
+  --card-hover: var(--v3-raised);
+  --inset-bg: var(--v3-canvas);
+  --input-bg: var(--v3-canvas);
+  --dialog-bg: var(--v3-panel);
+  --tooltip-bg: var(--v3-raised);
+  --hover-bg: var(--v3-raised);
+  --row-hover: color-mix(in srgb, var(--v3-raised) 55%, var(--v3-panel));
+  --btn-bg: var(--v3-panel);
+  --btn-bg-hover: var(--v3-raised);
+  --chip-on-bg: var(--v3-raised);
+  --group-head-bg: var(--v3-panel);
+  --group-head-hover: var(--v3-raised);
+  --meter-track: var(--v3-raised);
+  --border: var(--v3-border);
+  --border-strong: var(--v3-border);
+  --border-hover: color-mix(in srgb, var(--v3-border) 60%, var(--v3-muted));
+  --row-border: color-mix(in srgb, var(--v3-border) 55%, transparent);
+  --connector: var(--v3-border);
+  --scrollbar: var(--v3-border);
+  --text: var(--v3-text);
+  --text-2: var(--v3-text-2);
+  --muted: color-mix(in srgb, var(--v3-muted) 40%, var(--v3-text-2));
+  --faint: color-mix(in srgb, var(--v3-muted) 40%, var(--v3-text-2));
+  --live-fg: var(--v3-text-2);
+  --rail-hover: var(--v3-raised);
+  --rail-current: var(--v3-raised);
+  --chip-hover: var(--v3-raised);
+}
+
+[data-theme="light"] {
+  --bg: var(--v3-bg);
+  --bg-main: var(--v3-canvas);
+  --bar: var(--v3-bg);
+  --status-strip: var(--v3-bg);
+  --panel: var(--v3-bg);
+  --card: var(--v3-panel);
+  --card-hover: var(--v3-raised);
+  --inset-bg: var(--v3-canvas);
+  --input-bg: var(--v3-canvas);
+  --dialog-bg: var(--v3-panel);
+  --tooltip-bg: var(--v3-raised);
+  --hover-bg: var(--v3-raised);
+  --row-hover: color-mix(in srgb, var(--v3-raised) 55%, var(--v3-panel));
+  --btn-bg: var(--v3-panel);
+  --btn-bg-hover: var(--v3-raised);
+  --chip-on-bg: var(--v3-raised);
+  --group-head-bg: var(--v3-panel);
+  --group-head-hover: var(--v3-raised);
+  --meter-track: var(--v3-raised);
+  --border: var(--v3-border);
+  --border-strong: var(--v3-border);
+  --border-hover: color-mix(in srgb, var(--v3-border) 60%, var(--v3-muted));
+  --row-border: color-mix(in srgb, var(--v3-border) 55%, transparent);
+  --connector: var(--v3-border);
+  --scrollbar: var(--v3-border);
+  --text: var(--v3-text);
+  --text-2: var(--v3-text-2);
+  --muted: color-mix(in srgb, var(--v3-muted) 40%, var(--v3-text-2));
+  --faint: color-mix(in srgb, var(--v3-muted) 40%, var(--v3-text-2));
+  --live-fg: var(--v3-text-2);
+  --rail-hover: var(--v3-raised);
+  --rail-current: var(--v3-border);
+  --chip-hover: var(--v3-raised);
+}

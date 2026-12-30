@@ -1,0 +1,441 @@
+/*
+ * "Add from repository": the right panel of the Containers
+ * section, in the look the sections share (docs/STYLE-GUIDE.md): the panel
+ * surface, 1 px borders, 8 px controls, 10 px cards, small-caps labels.
+ * Colours come only from the tokens. Only transform and opacity are animated; nothing
+ * moves under "reduce motion".
+ */
+
+.stk-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100%);
+  border-left: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: -12px 0 32px var(--shadow-pop);
+  animation: stk-in 0.18s ease-out;
+}
+.stk-panel[hidden] {
+  display: none;
+}
+.stk-panel [hidden] {
+  display: none;
+}
+/* The width dragged by its left edge (app/resize.js); a phone's fills the window. */
+@property --stk-w {
+  syntax: "*";
+  inherits: false;
+}
+.stk-resize {
+  left: -6px;
+}
+@media (min-width: 601px) {
+  .stk-panel.has-w {
+    width: min(var(--stk-w), 100%);
+  }
+}
+@keyframes stk-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.stk-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 18px 22px;
+}
+
+.stk-sub {
+  margin: 0 0 8px;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stk-wait {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.stk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.stk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.stk-label {
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 0;
+}
+.stk-static {
+  color: var(--text-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+select.gh-input {
+  appearance: auto;
+}
+.stk-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.stk-err:empty {
+  display: none;
+}
+
+.stk-found {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 13px;
+}
+.stk-found .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.stk-found-sub {
+  margin-left: auto;
+  flex: none;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.stk-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.stk-group > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.stk-group > legend + * {
+  clear: both;
+}
+.stk-check {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 0;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.stk-check input {
+  flex: none;
+  margin: 0;
+  align-self: center;
+  --check-accent: var(--blue);
+  --check-accent-hover: var(--check-blue-hover-fill);
+  --check-accent-press: var(--check-blue-press-fill);
+}
+.stk-check-name {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.stk-check-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.stk-portrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 4px 10px;
+  align-items: center;
+}
+/* In a narrow panel the port goes under the service's name instead of being cut. */
+.stk-portname {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+.stk-portname .stk-check-name {
+  max-width: 100%;
+}
+.stk-port {
+  font-variant-numeric: tabular-nums;
+}
+.stk-portrow.is-busy .stk-port {
+  border-color: var(--warn-border);
+}
+.stk-warn {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--warn-fg);
+  font-size: 12px;
+}
+.stk-warn:empty {
+  display: none;
+}
+.stk-warn .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+/* Its words wrap beside the sign, not under it. */
+.stk-warn > span {
+  max-width: calc(100% - 22px);
+}
+.stk-field > .stk-warn {
+  grid-column: auto;
+}
+
+.stk-var .stk-label {
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.stk-review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+}
+.stk-review .stk-sub {
+  margin: 0;
+}
+.stk-sum {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.stk-sum dt {
+  color: var(--faint);
+}
+.stk-sum dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.stk-caution {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--warn-fg);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.stk-caution .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+.stk-problems:empty {
+  display: none;
+}
+.stk-problems p {
+  margin: 0 0 2px;
+  color: var(--danger-fg);
+  font-size: 12.5px;
+}
+
+.stk-run {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stk-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.stk-state .icon {
+  width: 16px;
+  height: 16px;
+}
+.stk-state[data-state="ok"],
+.stk-state[data-state="failed"] {
+  color: var(--text-2);
+}
+.stk-state[data-state="ok"] .icon {
+  color: var(--green);
+}
+.stk-state[data-state="failed"] .icon {
+  color: var(--danger-icon);
+}
+.stk-out {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--inset-bg);
+  color: var(--log-fg);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.stk-out li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.stk-out:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.stk-result:empty {
+  display: none;
+}
+.stk-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stk-list {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.stk-stacks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stk-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card);
+}
+.stk-stack-main {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.stk-stack-name {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.stk-stack-name:hover {
+  text-decoration: underline;
+}
+.stk-stack-name:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.stk-stack-meta {
+  color: var(--faint);
+  font-size: 12px;
+}
+.stk-stack-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: -6px;
+}
+
+.stk-remove .gh-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stk-remove .gh-dialog-body p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 600px) {
+  .stk-panel {
+    width: 100%;
+    border-left: 0;
+  }
+  .stk-resize {
+    display: none;
+  }
+  .stk-out {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stk-panel {
+    animation: none;
+  }
+}
+
+/* The bar title already says it while the panel is open. */
+.stk-trigger[aria-expanded="true"] {
+  display: none;
+}
