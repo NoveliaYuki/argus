@@ -118,7 +118,7 @@ good settings and shows a notice saying why. A roster file (see
 bots without a restart, and one with a problem keeps its last good bots and
 shows a notice. Changes to the rest of the
 data source, the port, the containers section, the PR drafts folder, the
-weather mood, `work`, `access`, `updates`, `activityLog.record` or `authorAliases` need a restart; a notice says so.
+weather mood, `work`, `access`, `updates`, `activityLog.record`, `authorAliases` or `authorMarks` need a restart; a notice says so.
 
 ## Example
 
@@ -168,6 +168,7 @@ weather mood, `work`, `access`, `updates`, `activityLog.record` or `authorAliase
 | `roster` | object | the file `config.json` beside this file, if it is a roster | A roster file whose bot list is read as well (below). |
 | `mailPhrases` | object | built-in table | How mail subjects are worded in the history file (below). |
 | `authorAliases` | object | none | Legacy Memory author names mapped to their current names (below). Needs a restart. |
+| `authorMarks` | object | none | Pinned Memory author mark shapes and colour tones (below). Needs a restart. |
 | `teams` | list | none | Labels and colours of team keys (below). |
 | `projects` | list | none | Projects, for the PR previews' filter and the top slime's dots (below). |
 | `bots` | list | required | The bots, in display order (below). |
@@ -386,6 +387,28 @@ change needs a restart (a notice says so).
 "authorAliases": {
   "OldNorth": "North",
   "OldHarbor": "Harbor"
+}
+```
+
+### `authorMarks`
+
+Optional map from Memory author names to a pinned shape and colour tone
+used across the Memory page (3D map, chips, lists, table and reading panels).
+Unpinned authors are assigned from the remaining pairs so they avoid
+colliding with pinned marks when possible.
+
+Keys, shapes and tones are trimmed; empty author names are rejected and each
+name may be at most 64 characters. `shape` must be one of `circle`,
+`diamond`, `triangle`, `square`, `pentagon`, `star`, `down-triangle`, `plus`,
+`hourglass`, `cross`. `tone` must be one of `accent`, `warn`, `violet`, `ok`,
+`text-2`, `cyan`, `pink`, `bad`, `muted`. Works together with
+[`authorAliases`](#authoraliases). Read at start; a change needs a restart
+(a notice says so).
+
+```json
+"authorMarks": {
+  "North": { "shape": "diamond", "tone": "pink" },
+  "Harbor": { "shape": "star", "tone": "cyan" }
 }
 ```
 

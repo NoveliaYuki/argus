@@ -7,11 +7,17 @@ What changed in Argus, newest first, in the form of
 
 ### Added
 
-- PR previews can browse configured projects, repositories, worktrees, and branches directly even when no draft files exist.
+- PR previews can browse configured projects, repositories, worktrees, and
+  branches directly even when no draft files exist.
+- Optional `authorMarks` config to pin per-author shapes and colour tones
+  (including `pink` and `cyan`) on the Memory 3D map, chips, lists, table,
+  and reading panels, working with `authorAliases` and avoiding collisions
+  for unpinned authors.
 
 ### Changed
 
-- Built-in slime designs are removed; Argus defaults to Professional and shows the Slimes look only when a local theme pack supplies slimes.
+- Built-in slime designs are removed; Argus defaults to Professional and
+  shows the Slimes look only when a local theme pack supplies slimes.
 
 ## [0.1.4] - 2026-12-30
 

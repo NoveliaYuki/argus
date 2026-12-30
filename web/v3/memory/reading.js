@@ -37,7 +37,7 @@ function swapNotes(r, d, sig) {
 function takeGraph(r, g, first) {
   const { S } = r.page;
   const d = ingest(g);
-  registerAuthors(d.nodes, d.aliases);
+  registerAuthors(d.nodes, d.aliases, d.marks);
   const sig = signatureOf(d);
   S.fetchedAt = Date.now();
   readResult('memory/graph', '');

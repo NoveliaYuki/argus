@@ -62,6 +62,7 @@ func Schema() obj {
 			"theme":         themeSchema(),
 			"mailPhrases":   mailPhrasesSchema(),
 			"authorAliases": authorAliasesSchema(),
+			"authorMarks":   authorMarksSchema(),
 			"teams":         teamsSchema(),
 			"projects":      projectsSchema(),
 			"bots":          botsSchema(),
@@ -234,6 +235,21 @@ func authorAliasesSchema() obj {
 		"type":                 "object",
 		"description":          "Optional map of legacy Memory author names to their current names, so renamed authors keep their shape and colour on the Memory map. Empty keys and values are ignored. Changing it needs a restart.",
 		"additionalProperties": obj{"type": "string", "maxLength": maxName},
+	}
+}
+
+func authorMarksSchema() obj {
+	return obj{
+		"type":        "object",
+		"description": "Optional map of Memory author names to pinned shape and colour tone pairs for the Memory map. Changing it needs a restart.",
+		"propertyNames": obj{
+			"minLength": 1,
+			"maxLength": maxName,
+		},
+		"additionalProperties": object("A pinned Memory author mark.", obj{
+			"shape": obj{"type": "string", "enum": AuthorMarkShapes},
+			"tone":  obj{"type": "string", "enum": AuthorMarkTones},
+		}, "shape", "tone"),
 	}
 }
 

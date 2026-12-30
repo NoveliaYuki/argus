@@ -96,10 +96,19 @@ type Options struct {
 	// When non-empty, it is returned as "aliases" on the graph response so the
 	// browser preserves each renamed author's mark.
 	AuthorAliases map[string]string
+	// AuthorMarks pins the shape and colour tone of Memory author marks. When
+	// non-empty, it is returned as "marks" on the graph response.
+	AuthorMarks map[string]AuthorMark
 	// BaseEnv replaces the inherited part of the environment (tests).
 	BaseEnv []string
 	Log     *log.Logger
 	Now     func() time.Time
+}
+
+// AuthorMark pins the shape and colour tone of a Memory author's mark.
+type AuthorMark struct {
+	Shape string `json:"shape"`
+	Tone  string `json:"tone"`
 }
 
 // Service is the Memory data source.
@@ -107,6 +116,7 @@ type Service struct {
 	o       Options
 	demo    *demoStore
 	aliases json.RawMessage // encoded non-empty aliases, nil when none
+	marks   json.RawMessage // encoded non-empty author marks, nil when none
 
 	mu      sync.Mutex
 	graph   []byte
@@ -135,7 +145,11 @@ func New(o Options) *Service {
 	if o.Log == nil {
 		o.Log = log.New(io.Discard, "", 0)
 	}
-	s := &Service{o: o, aliases: encodeAliases(o.AuthorAliases)}
+	s := &Service{
+		o:       o,
+		aliases: encodeAliases(o.AuthorAliases),
+		marks:   encodeMarks(o.AuthorMarks),
+	}
 	if o.Bin == "" && o.Demo {
 		s.demo = newDemoStore(o.Now())
 	}
@@ -267,7 +281,7 @@ func (s *Service) Graph(ctx context.Context) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		return withAliases(out, s.aliases)
+		return withGraphExtras(out, s.aliases, s.marks)
 	case "off":
 		return nil, errOff
 	}
@@ -309,7 +323,7 @@ func (s *Service) readGraph(f, prev *graphCall) {
 		out, err = checkGraph(out, s.o.Store)
 	}
 	if err == nil {
-		out, err = withAliases(out, s.aliases)
+		out, err = withGraphExtras(out, s.aliases, s.marks)
 	}
 	if err != nil {
 		out = nil
@@ -565,15 +579,44 @@ func encodeAliases(in map[string]string) json.RawMessage {
 	return b
 }
 
-func withAliases(b []byte, aliases json.RawMessage) ([]byte, error) {
-	if len(aliases) == 0 {
+func encodeMarks(in map[string]AuthorMark) json.RawMessage {
+	var out map[string]AuthorMark
+	for k, v := range in {
+		k = strings.TrimSpace(k)
+		shape := strings.TrimSpace(v.Shape)
+		tone := strings.TrimSpace(v.Tone)
+		if k == "" || shape == "" || tone == "" {
+			continue
+		}
+		if out == nil {
+			out = make(map[string]AuthorMark)
+		}
+		out[k] = AuthorMark{Shape: shape, Tone: tone}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	b, err := json.Marshal(out)
+	if err != nil {
+		return nil
+	}
+	return b
+}
+
+func withGraphExtras(b []byte, aliases, marks json.RawMessage) ([]byte, error) {
+	if len(aliases) == 0 && len(marks) == 0 {
 		return b, nil
 	}
 	m, err := decodeObject(b)
 	if err != nil {
 		return nil, err
 	}
-	m["aliases"] = aliases
+	if len(aliases) > 0 {
+		m["aliases"] = aliases
+	}
+	if len(marks) > 0 {
+		m["marks"] = marks
+	}
 	return json.Marshal(m)
 }
 

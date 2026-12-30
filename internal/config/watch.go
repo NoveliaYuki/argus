@@ -229,5 +229,8 @@ func restartNeeded(running, reloaded *Config) []string {
 	if !reflect.DeepEqual(running.NormalizedAuthorAliases(), reloaded.NormalizedAuthorAliases()) {
 		restart = append(restart, "authorAliases")
 	}
+	if !reflect.DeepEqual(running.NormalizedAuthorMarks(), reloaded.NormalizedAuthorMarks()) {
+		restart = append(restart, "authorMarks")
+	}
 	return restart
 }

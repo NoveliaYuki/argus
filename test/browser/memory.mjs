@@ -21,6 +21,7 @@ import path from 'node:path';
 import { checkFullscreen, checkFullscreenAway, LISTENED } from './lib/fullscreen-check.mjs';
 import { checkNoteAway, checkNotesAway, checkMovedOn } from './lib/note-away-check.mjs';
 import { Harness, sleep } from './lib/harness.mjs';
+import { writeSynthPack } from './lib/synth-pack.mjs';
 
 // The demo's notes are dated, ids and all, by the day its server starts, and the check restarts that server
 // with ids it read at the beginning. So the check, its server and its Chrome live where it is midday now:
@@ -1924,13 +1925,13 @@ async function theAuditAndTheRequests(ctx) {
 }
 
 async function whileTheServerIsAway(ctx) {
-  const { h, bin, srv, notes } = ctx;
+  const { h, bin, demoCfg, srv, notes } = ctx;
   let demo = srv;
   const away = {
     url: srv.base,
     stop: () => h.stopChild(demo.child),
     start: async () => {
-      demo = await h.serve(bin, ['-example', 'studio', '-no-containers'], demo.port);
+      demo = await h.serve(bin, ['-config', demoCfg, '-no-containers'], demo.port);
     },
   };
   await checkNoteAway(h, { ...away, notes: notes.slice(0, 8) });
@@ -1995,7 +1996,7 @@ function inventLiveNotes(ctx) {
 }
 
 async function theLiveMap(ctx) {
-  const { h, bin, settled, text, dir, calls, fake, liveGraph, liveNote } = ctx;
+  const { h, bin, synthDir, settled, text, dir, calls, fake, liveGraph, liveNote } = ctx;
   const script = (cases) => `#!/bin/sh\necho "$ASYS_HOME $*" >> ${calls}\n${cases}\n`;
   const graphFile = path.join(dir, 'graph.json');
   writeFileSync(graphFile, JSON.stringify(liveGraph));
@@ -2016,6 +2017,7 @@ esac`),
     h.writeConfig('live-' + Math.random().toString(36).slice(2, 6), {
       version: 1,
       source: { orcaCommand: path.join(dir, 'no-such-orca'), botsDir: bots },
+      theme: { dir: synthDir },
       bots: [{ id: 'a', name: 'A' }],
       work,
     });
@@ -2153,6 +2155,105 @@ async function authorAliasesMigrateInPlace(ctx) {
   }
 }
 
+function writeMarksFixture(ctx) {
+  const { h, dir, mk } = ctx;
+  const markGraphFile = path.join(dir, 'marks-graph.json');
+  writeFileSync(
+    markGraphFile,
+    JSON.stringify({
+      schema: 1,
+      generated_at: '2026-12-20T10:00:00Z',
+      namespaces: [
+        { name: 'common/policy', count: 3 },
+        { name: 'topics/live-topic', count: 1 },
+      ],
+      nodes: [
+        mk('20261220-mark-north-0001', 'Pinned north note', 'decision', 'common/policy', '2026-12-20', { owner: 'North' }),
+        mk('20261219-mark-old-0002', 'Legacy north note', 'decision', 'common/policy', '2026-12-19', { owner: 'OldNorth' }),
+        mk('20261218-mark-harbor-0003', 'Pinned harbor note', 'lesson', 'common/policy', '2026-12-18', { owner: 'Harbor' }),
+        mk('20261217-mark-lumen-0004', 'Unpinned lumen note', 'lesson', 'topics/live-topic', '2026-12-17', { owner: 'Lumen' }),
+      ],
+      edges: [],
+    }),
+  );
+  const markFake = path.join(dir, 'asys-marks');
+  writeFileSync(markFake, `#!/bin/sh\ncase "$2" in\ngraph) cat '${markGraphFile}';;\n*) echo '{}';;\nesac\n`);
+  chmodSync(markFake, 0o755);
+  const markBots = path.join(dir, 'marks-bots');
+  mkdirSync(markBots, { recursive: true });
+  return h.writeConfig('marks-' + Math.random().toString(36).slice(2, 6), {
+    version: 1,
+    source: { orcaCommand: path.join(dir, 'no-such-orca'), botsDir: markBots },
+    bots: [{ id: 'a', name: 'A' }],
+    authorAliases: { OldNorth: 'North' },
+    authorMarks: { North: { shape: 'diamond', tone: 'pink' }, Harbor: { shape: 'star', tone: 'cyan' } },
+    work: { asys: { bin: markFake, env: { ASYS_HOME: '/srv/demo-home' } } },
+  });
+}
+
+async function readRenderedMarks(E) {
+  const mapMarks = await E(
+    `Object.fromEntries(document.querySelector('.mem-c3')._mem3.marks().map((m) => [m.owner, m.shape + ' ' + m.tone]))`,
+  );
+  const svgMarks = await E(`(() => {
+    const out = {};
+    for (const el of document.querySelectorAll('.mem-mark[data-author]')) {
+      const owner = el.getAttribute('data-author');
+      const tone = [...el.classList].find((c) => c.startsWith('t-'))?.slice(2) || '';
+      const shape = el.getAttribute('data-shape') || '';
+      if (!(owner in out)) out[owner] = { mark: shape + ' ' + tone, fill: getComputedStyle(el).fill };
+    }
+    return out;
+  })()`);
+  const tokenColors = await E(`(() => {
+    const p = document.createElement('span'); document.body.append(p);
+    p.style.color = 'var(--v3-pink)'; const pink = getComputedStyle(p).color;
+    p.style.color = 'var(--v3-cyan)'; const cyan = getComputedStyle(p).color;
+    p.remove(); return { pink, cyan };
+  })()`);
+  return { mapMarks, svgMarks, tokenColors };
+}
+
+function marksMatchPinned(payload, { mapMarks, svgMarks, tokenColors }) {
+  const want = { North: { shape: 'diamond', tone: 'pink' }, Harbor: { shape: 'star', tone: 'cyan' } };
+  const pm = payload.marks || {};
+  const okPayload =
+    Object.keys(pm).length === 2 && Object.entries(want).every(([k, w]) => pm[k]?.shape === w.shape && pm[k]?.tone === w.tone);
+  const expected = {
+    North: ['diamond pink', tokenColors.pink],
+    OldNorth: ['diamond pink', tokenColors.pink],
+    Harbor: ['star cyan', tokenColors.cyan],
+  };
+  const okPins = Object.entries(expected).every(
+    ([k, [mark, fill]]) => mapMarks[k] === mark && svgMarks[k]?.mark === mark && svgMarks[k]?.fill === fill,
+  );
+  return okPayload && okPins && svgMarks.Lumen?.mark === mapMarks.Lumen && new Set(Object.values(mapMarks)).size === 3;
+}
+
+// when the graph returns authorMarks, both the 3D map and SVG marks (chips/lists) show the pinned shapes and tones,
+// including pink and cyan, aliases follow the pin, and unpinned authors avoid collisions
+async function authorMarksPinSvgAndMap(ctx) {
+  const { h, E, bin, settled } = ctx;
+  const marked = await h.serve(bin, ['-config', writeMarksFixture(ctx), '-no-containers']);
+  try {
+    const payload = await (await fetch(marked.base + 'api/v3/memory/graph')).json();
+    await h.page('Page.navigate', { url: marked.base + '#/usage' });
+    await h.until(settled, 20000);
+    await E(`localStorage.setItem('agent-monitor.v3.memory.authors', JSON.stringify(['North', 'Harbor', 'Lumen']))`);
+    await h.page('Page.navigate', { url: marked.base + '#/memory' });
+    await h.until(`${settled} && document.querySelector('.mem-c3') && document.querySelector('.mem-c3')._mem3.probe().notes === 4`, 20000);
+    await sleep(300);
+    const got = await readRenderedMarks(E);
+    h.check(
+      'authorMarks pin shapes and tones (pink and cyan) on both the 3D map and SVG marks, and unpinned authors avoid collisions',
+      marksMatchPinned(payload, got),
+      JSON.stringify({ marks: payload.marks, ...got }),
+    );
+  } finally {
+    await h.stopChild(marked.child);
+  }
+}
+
 async function aRefreshReadsTheOpenNote(ctx) {
   const { h, E, clickSel, liveGraph, liveNote, graphFile, noteFile } = ctx;
   const openId = '20261220-live-rule-0001';
@@ -2275,18 +2376,61 @@ async function aFailingAsys(ctx) {
   );
 }
 
+// The demo setup matching internal/config's studio example, paired with a synthetic theme pack
+// so the Slimes look and sad-slime empty states are active without bundled slime art.
+function studioConfig(themeDir) {
+  const bot = (id, name, project, role, description) => ({
+    id,
+    name,
+    parent: 'coordinator',
+    project,
+    role,
+    description,
+    model: 'Medium model, medium effort',
+  });
+  return {
+    version: 1,
+    source: { kind: 'demo', seed: 5 },
+    theme: { dir: themeDir },
+    teams: [{ key: 'studio', label: 'Studio', color: '#c4a7e7' }],
+    projects: [
+      { key: 'orchard', label: 'Orchard', about: 'fruit stand app', color: '#4fd1c5' },
+      { key: 'atlas', label: 'Atlas', about: 'map tiles', color: '#f6a560' },
+      { key: 'quill', label: 'Quill', about: 'recipe notes', color: '#db61a2' },
+    ],
+    bots: [
+      {
+        id: 'coordinator',
+        name: 'Coordinator',
+        role: 'coordinator',
+        team: 'studio',
+        description: 'Hands every request to the right project.',
+        model: 'Large model, high effort',
+      },
+      bot('pippin', 'Pippin', 'orchard', 'builder', "Builds the stand's order pages."),
+      bot('russet', 'Russet', 'orchard', 'builder', "Builds the stand's stock list."),
+      bot('bramley', 'Bramley', 'orchard', 'reviewer', 'Reviews every change to the stand.'),
+      bot('mercator', 'Mercator', 'atlas', 'builder', 'Draws the map tiles.'),
+      bot('lambert', 'Lambert', 'atlas', 'reviewer', 'Checks the tiles before they ship.'),
+      bot('inkwell', 'Inkwell', 'quill', 'builder', 'Writes and files the recipe notes.'),
+    ],
+  };
+}
+
 // The demo served, the browser on it and what was read of its notes.
 async function openTheDemo(ctx) {
   const { h } = ctx;
   const E = (x) => h.evaluate(x);
   const bin = h.build();
+  const synthDir = writeSynthPack(path.join(h.work, 'synth-theme'));
+  const demoCfg = h.writeConfig('memory-demo', studioConfig(synthDir));
   const requests = [];
   const msgHook = (msg) => {
     if (msg.method === 'Network.requestWillBeSent') requests.push(msg.params.request.url);
   };
   const themeName = h.opts.theme || 'dark';
 
-  const srv = await h.serve(bin, ['-example', 'studio', '-no-containers']);
+  const srv = await h.serve(bin, ['-config', demoCfg, '-no-containers']);
   const api = async (p) => (await fetch(srv.base + 'api/v3/memory/' + p)).json();
   const graph = await api('graph');
   const notes = graph.nodes;
@@ -2297,7 +2441,7 @@ async function openTheDemo(ctx) {
   await h.viewport(1512, 982);
   const settled = `!document.documentElement.hasAttribute('data-veil')`;
   const mapReady = `${settled} && document.body.dataset.section === 'memory' && !!document.querySelector('.mem-c3') && document.querySelector('.mem-c3')._mem3.probe().notes > 0`;
-  Object.assign(ctx, { E, bin, requests, themeName, srv, api, graph, notes, byTitle, settled, mapReady });
+  Object.assign(ctx, { E, bin, synthDir, demoCfg, requests, themeName, srv, api, graph, notes, byTitle, settled, mapReady });
 }
 
 // What the steps do to the page and read of it.
@@ -2427,6 +2571,7 @@ async function theLiveSetUp(ctx) {
   await liveWithoutAsys(ctx);
   await aFailingAsys(ctx);
   await authorAliasesMigrateInPlace(ctx);
+  await authorMarksPinSvgAndMap(ctx);
 }
 
 Harness.main(async (h) => {

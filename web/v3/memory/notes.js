@@ -90,22 +90,41 @@ function linksOf(edges) {
   return adj;
 }
 
+/** @param {unknown} raw */
+function aliasesOf(raw) {
+  /** @type {Record<string, string>} */
+  const aliases = {};
+  if (!isRecord(raw)) return aliases;
+  for (const [k, v] of Object.entries(/** @type {Record<string, unknown>} */ (raw))) {
+    if (typeof k === 'string' && typeof v === 'string' && k.trim() && v.trim()) aliases[k] = v;
+  }
+  return aliases;
+}
+
+/** @param {unknown} raw */
+function marksOf(raw) {
+  /** @type {Record<string, { shape: string, tone: string }>} */
+  const marks = {};
+  if (!isRecord(raw)) return marks;
+  for (const [k, v] of Object.entries(/** @type {Record<string, unknown>} */ (raw))) {
+    if (!k.trim() || !isRecord(v)) continue;
+    const rec = /** @type {Record<string, unknown>} */ (v);
+    const shape = typeof rec.shape === 'string' ? rec.shape.trim() : '';
+    const tone = typeof rec.tone === 'string' ? rec.tone.trim() : '';
+    if (shape && tone) marks[k] = { shape, tone };
+  }
+  return marks;
+}
+
 /**
  * The graph the monitor answers with: notes without an id and links to none are left out.
- * @param {{ nodes?: unknown, edges?: unknown, aliases?: unknown }} g
+ * @param {{ nodes?: unknown, edges?: unknown, aliases?: unknown, marks?: unknown }} g
  */
 export function ingest(g) {
   const nodes = (Array.isArray(g.nodes) ? g.nodes : []).filter((n) => n && typeof n.id === 'string').map(noteFrom);
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const edges = (Array.isArray(g.edges) ? g.edges : []).filter((e) => e && byId.has(e.from) && byId.has(e.to) && e.from !== e.to);
-  /** @type {Record<string, string>} */
-  const aliases = {};
-  if (isRecord(g.aliases)) {
-    for (const [k, v] of Object.entries(/** @type {Record<string, unknown>} */ (g.aliases))) {
-      if (typeof k === 'string' && typeof v === 'string' && k.trim() && v.trim()) aliases[k] = v;
-    }
-  }
-  return { nodes, byId, edges, adj: linksOf(edges), aliases };
+  return { nodes, byId, edges, adj: linksOf(edges), aliases: aliasesOf(g.aliases), marks: marksOf(g.marks) };
 }
 
 /**
@@ -117,6 +136,10 @@ export function signatureOf(d) {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([k, v]) => k + '\u0001' + v)
     .join('|');
+  const marks = Object.entries(d.marks || {})
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([k, v]) => k + '\u0001' + v.shape + '\u0001' + v.tone)
+    .join('|');
   return (
     d.nodes
       .map((n) => [n.id, n.status, n.title, n.kind, n.namespace, n.date, n.confidence, n.owner, n.excerpt, n.stamp].join('\u0001'))
@@ -124,7 +147,9 @@ export function signatureOf(d) {
     '#' +
     d.edges.length +
     '#' +
-    aliases
+    aliases +
+    '#' +
+    marks
   );
 }
 

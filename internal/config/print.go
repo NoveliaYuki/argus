@@ -33,6 +33,7 @@ func Effective(c *Config, t *theme.Theme) *Config {
 	out.Roster.Enabled = &rosterOn
 	out.MailPhrases = c.Phrases()
 	out.AuthorAliases = c.NormalizedAuthorAliases()
+	out.AuthorMarks = c.NormalizedAuthorMarks()
 	out.Teams = nil
 	colors := map[string]string{}
 	for _, t := range c.EffectiveTeams() {

@@ -785,24 +785,35 @@ func TestMascotStructuralClasses(t *testing.T) {
 	faceWithClasses := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">` +
 		`<g class="m-look"><circle cx="50" cy="60" r="2" fill="#000"/></g>` +
 		`<ellipse class="m-blush" cx="42" cy="70" rx="4" ry="2" fill="#fbb"/>` +
+		`<path class="m-tear" d="M44 72 Q46 76 44 80 Z" fill="#58a6ff"/>` +
+		`</svg>`
+	tearSVG := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">` +
+		`<path class="m-tear" d="M44 72 Q46 76 44 80 Z" fill="#58a6ff"/>` +
 		`</svg>`
 
 	th := baseTheme()
 	th["mascot"] = map[string]any{
 		"body":     "char/round.svg",
 		"flatBody": "char/flat.svg",
-		"faces":    map[string]any{"bright": "char/expr-bright.svg"},
+		"faces": map[string]any{
+			"bright": "char/expr-bright.svg",
+			"sad":    "char/expr-sad.svg",
+		},
 	}
 	files := packFiles(th)
 	files["char/round.svg"] = bodyWithClasses
 	files["char/flat.svg"] = bodyWithClasses
 	files["char/expr-bright.svg"] = faceWithClasses
+	files["char/expr-sad.svg"] = tearSVG
 	p := mustLoad(t, files)
 	if !strings.Contains(p.Drawings["char/round.svg"], `class="m-outline"`) {
 		t.Errorf("body lost m-outline class: %s", p.Drawings["char/round.svg"])
 	}
-	if !strings.Contains(p.Drawings["char/expr-bright.svg"], `class="m-look"`) || !strings.Contains(p.Drawings["char/expr-bright.svg"], `class="m-blush"`) {
+	if !strings.Contains(p.Drawings["char/expr-bright.svg"], `class="m-look"`) || !strings.Contains(p.Drawings["char/expr-bright.svg"], `class="m-blush"`) || !strings.Contains(p.Drawings["char/expr-bright.svg"], `class="m-tear"`) {
 		t.Errorf("face lost structural classes: %s", p.Drawings["char/expr-bright.svg"])
+	}
+	if !strings.Contains(p.Drawings["char/expr-sad.svg"], `class="m-tear"`) {
+		t.Errorf("sad face lost m-tear class: %s", p.Drawings["char/expr-sad.svg"])
 	}
 
 	// Arbitrary m-* classes remain rejected in mascot drawings.
@@ -822,6 +833,11 @@ func TestMascotStructuralClasses(t *testing.T) {
 	files["items/hat.svg"] = bodyWithClasses
 	if got := loadProblems(t, files); !strings.Contains(got, `the class "m-outline" is not allowed`) {
 		t.Errorf("m-outline in items drawing: got %s", got)
+	}
+	files = packFiles(baseTheme())
+	files["items/hat.svg"] = tearSVG
+	if got := loadProblems(t, files); !strings.Contains(got, `the class "m-tear" is not allowed`) {
+		t.Errorf("m-tear in items drawing: got %s", got)
 	}
 
 	// Structural mascot classes remain rejected when a file under char/ is referenced by an item.

@@ -111,6 +111,7 @@ func Parse(data []byte) (*Config, error) {
 		return nil, ps
 	}
 	c.AuthorAliases = c.NormalizedAuthorAliases()
+	c.AuthorMarks = c.NormalizedAuthorMarks()
 	return &c, nil
 }
 

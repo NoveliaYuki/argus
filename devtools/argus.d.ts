@@ -1952,6 +1952,12 @@ interface MemEdge {
   type: string;
 }
 
+/** A pinned shape and colour tone for a Memory author mark. */
+interface MemAuthorMark {
+  shape: string;
+  tone: string;
+}
+
 // --- The vendored KaTeX (web/vendor/katex, a classic script) ----------------
 
 interface Window {

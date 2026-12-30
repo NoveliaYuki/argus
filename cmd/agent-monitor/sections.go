@@ -182,6 +182,13 @@ func (m *monitor) addMemory() {
 	if m.home != "" {
 		store = filepath.Join(m.home, "memory", "store")
 	}
+	var authorMarks map[string]memory.AuthorMark
+	if norm := cfg.NormalizedAuthorMarks(); len(norm) > 0 {
+		authorMarks = make(map[string]memory.AuthorMark, len(norm))
+		for k, v := range norm {
+			authorMarks[k] = memory.AuthorMark{Shape: v.Shape, Tone: v.Tone}
+		}
+	}
 	memorySvc := memory.New(memory.Options{
 		Bin:           cfg.Work.Asys.Bin,
 		Env:           cfg.Work.Asys.Env,
@@ -189,6 +196,7 @@ func (m *monitor) addMemory() {
 		Demo:          cfg.SourceKind() == config.SourceDemo,
 		Timeout:       time.Duration(cfg.WorkTimeout()) * time.Second,
 		AuthorAliases: cfg.NormalizedAuthorAliases(),
+		AuthorMarks:   authorMarks,
 		Log:           m.logger,
 		Now:           now,
 	})

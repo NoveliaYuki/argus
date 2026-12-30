@@ -68,6 +68,7 @@ func Validate(c *Config, raw any) Problems {
 	validateUI(c.UI, &ps)
 	validatePhrases(c.MailPhrases, &ps)
 	validateAuthorAliases(c.AuthorAliases, &ps)
+	validateAuthorMarks(c.AuthorMarks, &ps)
 	validateBots(c, &ps)
 	validateTeams(c, &ps)
 	validateProjects(c, &ps)
@@ -462,6 +463,32 @@ func validateAuthorAliases(m map[string]string, ps *Problems) {
 		where := "authorAliases." + from
 		checkText(where, from, maxName, ps)
 		checkText(where, to, maxName, ps)
+	}
+}
+
+func validateAuthorMarks(m map[string]AuthorMark, ps *Problems) {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		author := strings.TrimSpace(k)
+		if author == "" {
+			ps.add("authorMarks", "has an empty author name")
+			continue
+		}
+		where := "authorMarks." + author
+		checkText(where, author, maxName, ps)
+		v := m[k]
+		shape := strings.TrimSpace(v.Shape)
+		if !slices.Contains(AuthorMarkShapes, shape) {
+			ps.add(where+".shape", fmt.Sprintf("must be one of %s (got %q)", strings.Join(AuthorMarkShapes, ", "), shape))
+		}
+		tone := strings.TrimSpace(v.Tone)
+		if !slices.Contains(AuthorMarkTones, tone) {
+			ps.add(where+".tone", fmt.Sprintf("must be one of %s (got %q)", strings.Join(AuthorMarkTones, ", "), tone))
+		}
 	}
 }
 

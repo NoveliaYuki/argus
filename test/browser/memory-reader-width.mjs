@@ -18,6 +18,7 @@
 import { writeFileSync, mkdirSync, chmodSync } from 'node:fs';
 import path from 'node:path';
 import { Harness, sleep } from './lib/harness.mjs';
+import { writeSynthPack } from './lib/synth-pack.mjs';
 
 const NOTES = 200;
 const LONG = 'invented-0000';
@@ -88,9 +89,11 @@ async function serveNotes(h) {
     );
   writeFileSync(asys, `#!/bin/sh\ncase "$2" in graph) cat '${data}';; read) cat '${notesDir}'/"$3";; esac\n`);
   chmodSync(asys, 0o755);
+  const synthDir = writeSynthPack(path.join(h.work, 'synth-theme'));
   const cfg = h.writeConfig('reader-width', {
     version: 1,
     source: { orcaCommand: path.join(dir, 'no-such-orca'), botsDir: bots },
+    theme: { dir: synthDir },
     bots: [{ id: 'a', name: 'A' }],
     work: { asys: { bin: asys } },
   });
