@@ -1,0 +1,14 @@
+title = "agent-monitor gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Vendored third-party bundles, dependencies, and build outputs"
+paths = [
+    '''^internal/prdrafts/thirdparty/''',
+    '''^devtools/node_modules/''',
+    '''^build/''',
+    '''^bin/''',
+    '''^dist/''',
+]

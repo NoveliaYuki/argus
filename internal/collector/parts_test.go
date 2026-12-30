@@ -12,7 +12,7 @@ import (
 )
 
 func TestHelperDetailsAndEvents(t *testing.T) {
-	secret := "sk-abcdefghijklmnop1234567890ABCD"
+	secret := "sk-abcdefghijklmnop1234567890ABCD" //gitleaks:allow
 	c, src, clk := newTest(t)
 	sub, _ := c.Subscribe()
 	defer sub.Close()

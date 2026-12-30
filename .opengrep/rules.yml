@@ -1,0 +1,299 @@
+rules:
+  # --- Go security rules (ERROR level) ---
+
+  - id: go-exec-shell-string
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Avoid running a shell with -c and a dynamic command string; pass the
+      program and its arguments directly to exec.Command / exec.CommandContext.
+    metadata:
+      category: security
+      cwe: "CWE-78: OS Command Injection"
+    patterns:
+      - pattern-either:
+          - pattern: exec.Command("$SHELL", "-c", $CMD, ...)
+          - pattern: exec.CommandContext($CTX, "$SHELL", "-c", $CMD, ...)
+      - metavariable-regex:
+          metavariable: $SHELL
+          regex: '^(/usr)?(/bin/)?(sh|bash|zsh|dash|ksh)$'
+      - pattern-not: exec.Command("$SHELL", "-c", "...", ...)
+      - pattern-not: exec.CommandContext($CTX, "$SHELL", "-c", "...", ...)
+
+  - id: go-tls-insecure-skip-verify
+    languages: [go]
+    severity: ERROR
+    message: >-
+      InsecureSkipVerify disables TLS certificate verification.
+    metadata:
+      category: security
+      cwe: "CWE-295: Improper Certificate Validation"
+    pattern: |
+      &tls.Config{..., InsecureSkipVerify: true, ...}
+
+  - id: go-http-cors-header
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Do not send Access-Control-* CORS headers; this service is loopback-only
+      and must reject cross-origin reads.
+    metadata:
+      category: security
+      cwe: "CWE-942: Permissive Cross-domain Policy"
+    patterns:
+      - pattern-either:
+          - pattern: $H.Set("$KEY", ...)
+          - pattern: $H.Add("$KEY", ...)
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: '^(?i)access-control-'
+
+  - id: go-http-listen-and-serve
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Use a loopback-checked net.Listener instead of http.ListenAndServe or
+      http.ListenAndServeTLS so the server cannot bind a non-loopback address.
+    metadata:
+      category: security
+      cwe: "CWE-668: Exposure of Resource to Wrong Sphere"
+    pattern-either:
+      - pattern: http.ListenAndServe(...)
+      - pattern: http.ListenAndServeTLS(...)
+
+  - id: go-net-listen-non-loopback
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Avoid binding TCP listeners to all interfaces (0.0.0.0, [::], or bare
+      :port); bind 127.0.0.1 explicitly.
+    metadata:
+      category: security
+      cwe: "CWE-668: Exposure of Resource to Wrong Sphere"
+    patterns:
+      - pattern: net.Listen($NET, "$ADDR")
+      - metavariable-regex:
+          metavariable: $ADDR
+          regex: '^(:[0-9]+|0\.0\.0\.0:.*|\[::\]:.*|:::[0-9]+)$'
+
+  - id: go-weak-crypto-hash
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Avoid weak cryptographic hashes (MD5, SHA-1); use SHA-256 or stronger.
+    metadata:
+      category: security
+      cwe: "CWE-328: Use of Weak Hash"
+    pattern-either:
+      - pattern: md5.New()
+      - pattern: md5.Sum(...)
+      - pattern: sha1.New()
+      - pattern: sha1.Sum(...)
+
+  - id: go-weak-crypto-cipher
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Avoid weak symmetric ciphers (DES, 3DES, RC4); use AES-GCM or
+      ChaCha20-Poly1305.
+    metadata:
+      category: security
+      cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+    pattern-either:
+      - pattern: des.NewCipher(...)
+      - pattern: des.NewTripleDESCipher(...)
+      - pattern: rc4.NewCipher(...)
+
+  - id: go-html-template-unescaped
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Bypassing html/template escaping with raw HTML/JS/CSS/URL types risks
+      XSS; pass structured data instead.
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    pattern-either:
+      - pattern: template.HTML(...)
+      - pattern: template.HTMLAttr(...)
+      - pattern: template.JS(...)
+      - pattern: template.JSStr(...)
+      - pattern: template.CSS(...)
+      - pattern: template.URL(...)
+
+  - id: go-sql-string-formatting
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Avoid building SQL queries with fmt.Sprintf or string concatenation; use
+      parameterized placeholders.
+    metadata:
+      category: security
+      cwe: "CWE-89: SQL Injection"
+    pattern-either:
+      - pattern: $DB.Query(fmt.Sprintf(...), ...)
+      - pattern: $DB.QueryContext($CTX, fmt.Sprintf(...), ...)
+      - pattern: $DB.Exec(fmt.Sprintf(...), ...)
+      - pattern: $DB.ExecContext($CTX, fmt.Sprintf(...), ...)
+      - pattern: $DB.QueryRow(fmt.Sprintf(...), ...)
+      - pattern: $DB.QueryRowContext($CTX, fmt.Sprintf(...), ...)
+
+  - id: go-world-writable-perm
+    languages: [go]
+    severity: ERROR
+    message: >-
+      Avoid world-writable file permissions (0o777, 0o666); use restrictive
+      modes such as 0o600 or 0o700.
+    metadata:
+      category: security
+      cwe: "CWE-732: Incorrect Permission Assignment"
+    pattern-either:
+      - pattern: os.Chmod($P, 0777)
+      - pattern: os.Chmod($P, 0o777)
+      - pattern: os.Chmod($P, 0666)
+      - pattern: os.Chmod($P, 0o666)
+      - pattern: os.WriteFile($P, $B, 0777)
+      - pattern: os.WriteFile($P, $B, 0o777)
+      - pattern: os.WriteFile($P, $B, 0666)
+      - pattern: os.WriteFile($P, $B, 0o666)
+      - pattern: os.MkdirAll($P, 0777)
+      - pattern: os.MkdirAll($P, 0o777)
+
+  # --- JavaScript / TypeScript security rules (ERROR level) ---
+
+  - id: js-eval-code
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Avoid eval and the Function constructor; they execute arbitrary strings
+      and violate the strict Content-Security-Policy.
+    metadata:
+      category: security
+      cwe: "CWE-95: Eval Injection"
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: window.eval(...)
+      - pattern: new Function(...)
+      - pattern: Function(...)
+
+  - id: js-timer-string-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Avoid passing a string to setTimeout or setInterval; pass a function.
+    metadata:
+      category: security
+      cwe: "CWE-95: Eval Injection"
+    pattern-either:
+      - pattern: setTimeout("...", ...)
+      - pattern: setInterval("...", ...)
+
+  - id: js-javascript-uri
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Avoid javascript: URIs in navigation or element attributes.
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    patterns:
+      - pattern-either:
+          - pattern: $EL.href = "$URL"
+          - pattern: $EL.src = "$URL"
+          - pattern: $EL.setAttribute("href", "$URL")
+          - pattern: $EL.setAttribute("src", "$URL")
+          - pattern: location.assign("$URL")
+          - pattern: location.replace("$URL")
+          - pattern: window.open("$URL", ...)
+      - metavariable-regex:
+          metavariable: $URL
+          regex: '^(?i)\s*javascript:'
+
+  - id: js-child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Avoid child_process.exec / execSync (runs through a shell); use
+      execFile / execFileSync / spawn with an argument array.
+    metadata:
+      category: security
+      cwe: "CWE-78: OS Command Injection"
+    pattern-either:
+      - pattern: |
+          import { ..., exec, ... } from 'child_process'
+          ...
+          exec(...)
+      - pattern: |
+          import { ..., execSync, ... } from 'child_process'
+          ...
+          execSync(...)
+      - pattern: |
+          import { ..., exec, ... } from 'node:child_process'
+          ...
+          exec(...)
+      - pattern: |
+          import { ..., execSync, ... } from 'node:child_process'
+          ...
+          execSync(...)
+      - pattern: child_process.exec(...)
+      - pattern: child_process.execSync(...)
+
+  - id: js-tls-reject-unauthorized-false
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      rejectUnauthorized: false disables TLS certificate verification.
+    metadata:
+      category: security
+      cwe: "CWE-295: Improper Certificate Validation"
+    pattern: "{ ..., rejectUnauthorized: false, ... }"
+
+  - id: js-innerhtml-from-location
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Do not write URL or document referrer data into innerHTML, outerHTML, or
+      insertAdjacentHTML.
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    pattern-either:
+      - pattern: $EL.innerHTML = <... location.search ...>
+      - pattern: $EL.innerHTML = <... location.hash ...>
+      - pattern: $EL.innerHTML = <... location.href ...>
+      - pattern: $EL.innerHTML = <... document.URL ...>
+      - pattern: $EL.innerHTML = <... document.referrer ...>
+      - pattern: $EL.outerHTML = <... location.search ...>
+      - pattern: $EL.outerHTML = <... location.hash ...>
+      - pattern: $EL.outerHTML = <... location.href ...>
+      - pattern: $EL.insertAdjacentHTML($POS, <... location.search ...>)
+      - pattern: $EL.insertAdjacentHTML($POS, <... location.hash ...>)
+      - pattern: $EL.insertAdjacentHTML($POS, <... location.href ...>)
+
+  - id: js-postmessage-wildcard-origin
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Avoid postMessage with wildcard targetOrigin '*'; specify an exact
+      origin. (The sandboxed mermaid iframe has an opaque origin and is the
+      only allowlisted exception.)
+    metadata:
+      category: security
+      cwe: "CWE-345: Insufficient Verification of Data Authenticity"
+    paths:
+      exclude:
+        - web/sections/prdiagrams.js
+        - internal/prdrafts/frame/mermaid-frame.js
+    pattern: $WIN.postMessage($MSG, "*")
+
+  - id: js-proto-pollution
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Avoid mutating __proto__ or constructor.prototype directly.
+    metadata:
+      category: security
+      cwe: "CWE-1321: Prototype Pollution"
+    pattern-either:
+      - pattern: $OBJ.__proto__ = ...
+      - pattern: $OBJ.constructor.prototype[$K] = ...

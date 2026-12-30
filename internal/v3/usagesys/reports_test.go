@@ -168,7 +168,8 @@ const savedWeek = `{"week":"2026-12-07","week_start":"2026-12-07T00:00:00Z","wee
   "tasks":[{"task":"T-42","input":1,"cache_write":1,"cache_read":1,"output":1,"calls":1}]},
  "failures":{"from":"2026-12-07T00:00:00Z","to":"2026-12-14T00:00:00Z","total":3,"by_class":{"env":2,"cosmic":1},"by_agent":{"claude":3},
   "by_day":[{"day":"2026-12-08","total":3,"by_class":{"env":2}}],
-  "causes":[{"class":"cosmic","cause":"token=abc123456789 leaked","count":1,"agents":{"claude":1},"first":"2026-12-08T01:00:00Z","last":"2026-12-08T02:00:00Z","jobs":["J-57"],"example":"e","repair_task":null},
+  "causes":[{"class":"cosmic","cause":"` + "token=abc123456789 leaked" + //gitleaks:allow
+	`","count":1,"agents":{"claude":1},"first":"2026-12-08T01:00:00Z","last":"2026-12-08T02:00:00Z","jobs":["J-57"],"example":"e","repair_task":null},
    {"class":"env","cause":"disk full","count":2,"jobs":["J-58"],"repair_task":"T-47"}],"causes_not_shown":0},
  "checks":{"days":[{"day":"2026-12-13","at":"2026-12-13T06:00:00Z","flagged":8,"by_kind":{"stalled":1}}]}}`
 

@@ -18,7 +18,7 @@ var secretCases = []struct {
 	name, in, secret string
 }{
 	{"sk prefix", "key is " + tok("sk-", "abcdefghijklmnop1234567890XYZ") + " ok", tok("sk-", "abcdefghijklmnop1234567890XYZ")},
-	{"sk prefix with sub-prefix", "use " + tok("sk-", "ant-", "api03-", "Zz9Yy8Xx7Ww6Vv5Uu4Tt3Ss2Rr1Qq0Pp") + " now", tok("sk-", "ant-", "api03-", "Zz9Yy8Xx7Ww6Vv5Uu4Tt3Ss2Rr1Qq0Pp")},
+	{"sk prefix with sub-prefix", "use " + tok("sk-", "ant-", "api03-", "Zz9Yy8Xx7Ww6Vv5Uu4Tt3Ss2Rr1Qq0Pp") + " now", tok("sk-", "ant-", "api03-", "Zz9Yy8Xx7Ww6Vv5Uu4Tt3Ss2Rr1Qq0Pp")}, //gitleaks:allow
 	{"project key", tok("sk-", "proj-", "AbCdEfGhIjKlMnOpQrStUv"), tok("sk-", "proj-", "AbCdEfGhIjKlMnOpQrStUv")},
 	{"stripe live", tok("sk_", "live_", "51Hx9TestInventedValue00"), tok("sk_", "live_", "51Hx9TestInventedValue00")},
 	{"stripe publishable", tok("pk_", "test_", "InventedValue1234567"), tok("pk_", "test_", "InventedValue1234567")},
@@ -38,7 +38,7 @@ var secretCases = []struct {
 	{"pypi", tok("pypi", "-", "AgEIcHlwaS5vcmcInventedValue0123456789"), tok("pypi", "-", "AgEIcHlwaS5vcmcInventedValue0123456789")},
 	{"hugging face", tok("hf", "_", "InventedInventedInvented123"), tok("hf", "_", "InventedInventedInvented123")},
 	{"sendgrid", tok("SG", ".", "InventedValue0123456.InventedValue6543210"), tok("SG", ".", "InventedValue0123456.InventedValue6543210")},
-	{"jwt", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.InventedSignature0123", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.InventedSignature0123"},
+	{"jwt", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.InventedSignature0123", "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.InventedSignature0123"}, //gitleaks:allow
 	{"bearer header", "Authorization: Bearer abc.DEF-123_456~xyz", "abc.DEF-123_456~xyz"},
 	{"basic header", "sent Basic dXNlcjpwYXNzd29yZA== to it", "dXNlcjpwYXNzd29yZA=="},
 	{"url password", "clone https://alice:Hunter2Invented@example.com/repo.git", "Hunter2Invented"},
@@ -92,7 +92,7 @@ func TestStringKeepsContextAroundSecrets(t *testing.T) {
 		"password = invented-secret-value":                                           "password = [redacted]",
 		"see " + tok("AK", "IA", "ABCDEFGHIJKLMNOP") + " now":                        "see [redacted] now",
 		"token=" + tok("ghp", "_", "aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789"):           "token=[redacted]",
-		"-----BEGIN RSA PRIVATE KEY-----\nMIIB\n-----END RSA PRIVATE KEY----- after": "[redacted] after",
+		"-----BEGIN RSA PRIVATE KEY-----\nMIIB\n-----END RSA PRIVATE KEY----- after": "[redacted] after", //gitleaks:allow
 	}
 	for in, want := range cases {
 		if got := String(in); got != want {
@@ -103,9 +103,9 @@ func TestStringKeepsContextAroundSecrets(t *testing.T) {
 
 func TestPrivateKeyBlocks(t *testing.T) {
 	inputs := []string{
-		"x -----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY----- y",
-		"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----",
-		"-----BEGIN EC PRIVATE KEY-----\ncut off here without an end",
+		"x -----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY----- y",     //gitleaks:allow
+		"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----", //gitleaks:allow
+		"-----BEGIN EC PRIVATE KEY-----\ncut off here without an end",                                      //gitleaks:allow
 		"-----BEGIN PGP PRIVATE KEY BLOCK-----\nlQOYBF\n-----END PGP PRIVATE KEY BLOCK-----",
 	}
 	for _, in := range inputs {
