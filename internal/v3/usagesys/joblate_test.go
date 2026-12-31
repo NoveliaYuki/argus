@@ -167,11 +167,13 @@ func TestTheJobsOfTheWeekBeforeAreNotShownAsThisWeeks(t *testing.T) {
 	}
 	// The week turns within the minute the report is kept for.
 	r.now = r.now.Add(30 * time.Second)
+	runlimit.Hurry()
 	if v := r.hung(); !v.JobsPending || v.JobsWeek != nil {
 		t.Fatalf("after the turn: pending %v, %s", v.JobsPending, asJSON(t, v.JobsWeek))
 	}
 	r.fails("the database is locked")
 	r.release()
+	runlimit.Hurry()
 	if v := r.quick(); v.JobsWeek != nil || v.Errors["jobs_week"] == "" {
 		t.Fatalf("a failed report after the turn: %s %v", asJSON(t, v.JobsWeek), v.Errors)
 	}
@@ -179,11 +181,13 @@ func TestTheJobsOfTheWeekBeforeAreNotShownAsThisWeeks(t *testing.T) {
 	r.remove("usage-report-job.err")
 	r.write("usage-report-job.json", reportOf("2026-12-14"))
 	r.now = r.now.Add(2 * time.Minute)
+	runlimit.Hurry()
 	if v := r.quick(); !v.JobsPending || v.JobsWeek != nil {
 		t.Fatalf("a report of the week before: pending %v, %s", v.JobsPending, asJSON(t, v.JobsWeek))
 	}
 	r.write("usage-report-job.json", reportOf("2026-12-21"))
 	r.now = r.now.Add(2 * time.Minute)
+	runlimit.Hurry()
 	if v := r.quick(); v.JobsPending || jobsOf(v) != 3 {
 		t.Errorf("the new week's report: pending %v, %s", v.JobsPending, asJSON(t, v.JobsWeek))
 	}

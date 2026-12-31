@@ -59,8 +59,8 @@ help: ## list the targets
 
 all: check build ## check and build
 
-check: check-begin fmt vet cross types lint cover browser-parse privacy ## the fast gates: format, vet, builds, types, lint, tests with coverage, scripts, privacy
-	@$(MAKE) -C app vet cover
+check: check-begin ## the fast gates: format, vet, builds, types, lint, tests with coverage, scripts, privacy
+	@GO="$(GO)" NODE="$(NODE)" COVER_MIN="$(COVER_MIN)" TEST_TIMEOUT="$(TEST_TIMEOUT)" sh scripts/check-parallel.sh
 	@sh scripts/checked.sh end
 
 # Notes the commit before the gates run: `make check` records it for

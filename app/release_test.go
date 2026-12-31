@@ -411,9 +411,18 @@ func TestMakeCheckRecordsTheCommitItPassedOn(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"\ncheck: check-begin ", "\t@sh scripts/checked.sh begin\n", "cover\n\t@sh scripts/checked.sh end\n"} {
+	for _, want := range []string{"\ncheck: check-begin ", "\t@sh scripts/checked.sh begin\n", "sh scripts/check-parallel.sh\n\t@sh scripts/checked.sh end\n"} {
 		if !strings.Contains(string(makefile), want) {
 			t.Errorf("the Makefile is without %q", want)
+		}
+	}
+	parallel, err := os.ReadFile("../scripts/check-parallel.sh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"run_gate app ", `-C "$repo/app" vet cover`} {
+		if !strings.Contains(string(parallel), want) {
+			t.Errorf("scripts/check-parallel.sh is without %q", want)
 		}
 	}
 }

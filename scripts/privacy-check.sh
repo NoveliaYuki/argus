@@ -230,26 +230,238 @@ HITS="$WORK/hits"
 : >"$HITS"
 cd "$REPO"
 git ls-files -z --cached --others --exclude-standard | tr '\0' '\n' >"$WORK/files"
+
+# Keep only existing regular files once so every pass works on the same list.
+# Note: "./" prefix avoids special handling for paths starting with "-" or '"' or containing "=".
+: >"$WORK/reg"
+: >"$WORK/reg_dot"
 files=0
 while IFS= read -r f; do
 	[ -f "$f" ] || continue
+	printf '%s\n' "$f" >>"$WORK/reg"
+	printf './%s\n' "$f" >>"$WORK/reg_dot"
 	files=$((files + 1))
-	shown="$(printf '%s' "$f" | mask)"
-	if [ -s "$WORK/same" ] && grep -q -x -F -- "$(git hash-object --no-filters -- "$f")" "$WORK/same"; then
-		printf 'tree: %s: the same content as a file of the private theme\n' "$shown" >>"$HITS"
-		continue
-	fi
-	n=""
-	if [ -s "$WORK/lines" ]; then
-		n="$(LC_ALL=C grep -n -I -F -f "$WORK/lines" -- "$f" 2>/dev/null | cut -d: -f1 | tr '\n' ' ' | sed 's/ $//')" || true
-	fi
-	if [ -n "$n" ]; then
-		printf 'tree: %s: line %s\n' "$shown" "$n" >>"$HITS"
-	elif [ -s "$WORK/flat" ] && LC_ALL=C grep -I -q . -- "$f" 2>/dev/null &&
-		tr -s '[:space:]' ' ' <"$f" | LC_ALL=C grep -q -F -f "$WORK/flat"; then
-		printf 'tree: %s: path data of a private drawing, spread over other lines\n' "$shown" >>"$HITS"
-	fi
 done <"$WORK/files"
+
+# 2a. Exact content matches (batched git hash-object instead of one call per file).
+: >"$WORK/hit_same"
+: >"$WORK/reg_nosame"
+if [ -s "$WORK/same" ] && [ -s "$WORK/reg" ]; then
+	git hash-object --no-filters --stdin-paths <"$WORK/reg_dot" >"$WORK/hashes"
+	awk -v same_file="$WORK/same" -v reg_file="$WORK/reg" \
+		-v hits_out="$WORK/hit_same" -v rest_out="$WORK/reg_nosame" '
+		BEGIN {
+			while ((getline h < same_file) > 0) same[h] = 1
+			close(same_file)
+		}
+		{
+			if ((getline f < reg_file) <= 0) exit 2
+			if ($0 in same) print f >> hits_out
+			else print f >> rest_out
+		}
+	' "$WORK/hashes"
+else
+	cp "$WORK/reg" "$WORK/reg_nosame"
+fi
+
+# 2b/2c helper: filter to non-empty text files once (same binary handling as -I).
+: >"$WORK/text_nosame"
+if { [ -s "$WORK/lines" ] || [ -s "$WORK/flat" ]; } && [ -s "$WORK/reg_nosame" ]; then
+	awk '{ print "./" $0 }' "$WORK/reg_nosame" | tr '\n' '\0' |
+		LC_ALL=C xargs -0 grep -l -I . -- 2>/dev/null >"$WORK/text_nosame" || true
+fi
+
+# 2b. Line matches: exact literal substring search using a strided k-gram hash
+# index in awk (O(1) per stride instead of BSD grep -F -f's O(patterns*bytes)).
+# Prints pairs of lines: "<n1> <n2> ..." then "<path>".
+: >"$WORK/hit_lines"
+: >"$WORK/hit_lines_detail"
+if [ -s "$WORK/lines" ] && [ -s "$WORK/text_nosame" ]; then
+	tr '\n' '\0' <"$WORK/text_nosame" | LC_ALL=C xargs -0 awk -v pat_file="$WORK/lines" '
+		BEGIN {
+			K = 16
+			np = 0
+			minlen = 0
+			while ((getline p < pat_file) > 0) {
+				if (p == "") continue
+				np++
+				pat[np] = p
+				l = length(p)
+				plen[np] = l
+				if (minlen == 0 || l < minlen) minlen = l
+			}
+			close(pat_file)
+			if (np == 0) exit 0
+			if (minlen < K) K = minlen
+			S = minlen - K + 1
+			for (i = 1; i <= np; i++) {
+				p = pat[i]
+				for (o = 1; o <= S; o++) {
+					g = substr(p, o, K)
+					nb++
+					b_id[nb] = i
+					b_off[nb] = o
+					b_next[nb] = head[g]
+					head[g] = nb
+				}
+			}
+		}
+		function has_match(text,    L, lim, t, g, e, id, off) {
+			L = length(text)
+			if (L < minlen) return 0
+			lim = L - K + 1
+			for (t = 1; t <= lim; t += S) {
+				g = substr(text, t, K)
+				if (g in head) {
+					for (e = head[g]; e != ""; e = b_next[e]) {
+						id = b_id[e]
+						off = b_off[e]
+						if (t >= off && t - off + plen[id] <= L && substr(text, t - off + 1, plen[id]) == pat[id]) {
+							return 1
+						}
+					}
+				}
+			}
+			return 0
+		}
+		function flush() {
+			if (nums != "") {
+				sub(/^\.\//, "", cur)
+				print nums
+				print cur
+			}
+		}
+		FNR == 1 {
+			flush()
+			cur = FILENAME
+			nums = ""
+		}
+		{
+			if (has_match($0)) nums = (nums == "" ? FNR : nums " " FNR)
+		}
+		END { flush() }
+	' >"$WORK/hit_lines_detail"
+	awk 'NR % 2 == 0' "$WORK/hit_lines_detail" >"$WORK/hit_lines"
+fi
+
+# Build remaining text file list (neither same-content nor line-matched).
+: >"$WORK/text_left"
+if [ -s "$WORK/hit_lines" ] && [ -s "$WORK/text_nosame" ]; then
+	awk -v skip_file="$WORK/hit_lines" '
+		BEGIN {
+			while ((getline s < skip_file) > 0) skip["./" s] = 1
+			close(skip_file)
+		}
+		!($0 in skip) { print }
+	' "$WORK/text_nosame" >"$WORK/text_left"
+else
+	cp "$WORK/text_nosame" "$WORK/text_left"
+fi
+
+# 2c. Flattened drawing path matches: same strided k-gram hash index over
+# whitespace-collapsed text with a bounded sliding buffer to avoid O(n^2) growth.
+: >"$WORK/hit_flat"
+if [ -s "$WORK/flat" ] && [ -s "$WORK/text_left" ]; then
+	tr '\n' '\0' <"$WORK/text_left" | LC_ALL=C xargs -0 awk -v pat_file="$WORK/flat" '
+		BEGIN {
+			K = 16
+			np = 0
+			minlen = 0
+			maxlen = 0
+			while ((getline p < pat_file) > 0) {
+				if (p == "") continue
+				np++
+				pat[np] = p
+				l = length(p)
+				plen[np] = l
+				if (minlen == 0 || l < minlen) minlen = l
+				if (l > maxlen) maxlen = l
+			}
+			close(pat_file)
+			if (np == 0) exit 0
+			if (minlen < K) K = minlen
+			S = minlen - K + 1
+			flush_at = maxlen + 65536
+			for (i = 1; i <= np; i++) {
+				p = pat[i]
+				for (o = 1; o <= S; o++) {
+					g = substr(p, o, K)
+					nb++
+					b_id[nb] = i
+					b_off[nb] = o
+					b_next[nb] = head[g]
+					head[g] = nb
+				}
+			}
+		}
+		function has_match(text,    L, lim, t, g, e, id, off) {
+			L = length(text)
+			if (L < minlen) return 0
+			lim = L - K + 1
+			for (t = 1; t <= lim; t += S) {
+				g = substr(text, t, K)
+				if (g in head) {
+					for (e = head[g]; e != ""; e = b_next[e]) {
+						id = b_id[e]
+						off = b_off[e]
+						if (t >= off && t - off + plen[id] <= L && substr(text, t - off + 1, plen[id]) == pat[id]) {
+							return 1
+						}
+					}
+				}
+			}
+			return 0
+		}
+		function emit(name) {
+			sub(/^\.\//, "", name)
+			print name
+		}
+		FNR == 1 {
+			if (cur != "" && !found && has_match(buf)) emit(cur)
+			cur = FILENAME
+			buf = ""
+			found = 0
+		}
+		found { next }
+		{
+			line = $0
+			gsub(/[[:space:]]+/, " ", line)
+			sub(/^ /, "", line)
+			sub(/ $/, "", line)
+			if (line != "") {
+				buf = (buf == "" ? line : buf " " line)
+				if (length(buf) >= flush_at) {
+					if (has_match(buf)) {
+						found = 1
+						emit(cur)
+						buf = ""
+					} else if (maxlen > 1) {
+						buf = substr(buf, length(buf) - maxlen + 2)
+					} else {
+						buf = ""
+					}
+				}
+			}
+		}
+		END {
+			if (cur != "" && !found && has_match(buf)) emit(cur)
+		}
+	' >"$WORK/hit_flat"
+fi
+
+# Record hits in deterministic order, running mask only on actual hits.
+while IFS= read -r f; do
+	shown="$(printf '%s' "$f" | mask)"
+	printf 'tree: %s: the same content as a file of the private theme\n' "$shown" >>"$HITS"
+done <"$WORK/hit_same"
+while IFS= read -r n && IFS= read -r f; do
+	shown="$(printf '%s' "$f" | mask)"
+	printf 'tree: %s: line %s\n' "$shown" "$n" >>"$HITS"
+done <"$WORK/hit_lines_detail"
+while IFS= read -r f; do
+	shown="$(printf '%s' "$f" | mask)"
+	printf 'tree: %s: path data of a private drawing, spread over other lines\n' "$shown" >>"$HITS"
+done <"$WORK/hit_flat"
 
 # The work folder must still be here: never read a missing file as "no hits".
 [ -f "$HITS" ] || { echo "privacy-check: its work folder vanished while it ran" >&2; exit 2; }

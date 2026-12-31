@@ -7,6 +7,7 @@ them); the Go tests of the scripts are in `internal/tooling`.
 | --- | --- | --- |
 | `build.sh` | `make build` | builds `bin/agent-monitor` (`GOOS`, `GOARCH`, `VERSION`) |
 | `install-app.sh` | `make install-app` | builds Argus.app and installs it to `~/Applications` (`APP_DIR`, `VERSION`; `--dry-run`) |
+| `check-parallel.sh` | `make check` | runs the independent check gates in parallel with buffered output (failures last) |
 | `privacy-check.sh` | `make privacy` (part of `make check`) | no private theme pack content or forbidden term in the working tree |
 | `scan-forbidden.sh` | `make scan TERMS=...`, `privacy-check.sh` | the forbidden-terms scan of the tree and the git history |
 | `acceptance-check.sh` | `make acceptance` | idle CPU and no outbound connection of a running binary |
