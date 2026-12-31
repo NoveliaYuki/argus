@@ -200,7 +200,8 @@ html[data-standalone] .topbar {
   }
   #section-agents .seg-btn,
   .seg-btn,
-  .mem-hscope .mem-seg-btn {
+  .mem-hscope .mem-seg-btn,
+  .mem-controls .mem-seg-btn {
     min-width: 44px;
     min-height: 44px;
   }

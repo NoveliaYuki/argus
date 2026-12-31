@@ -3,6 +3,7 @@
 
 import { excerptWords, isRecord, prefs } from '../../app/util.js';
 import { kindOf, STATUSES } from './common.js';
+import { linksMode } from './links.js';
 
 // The most notes the server answers a search with (SearchLimit): a full answer may have left some out.
 const SEARCH_LIMIT = 60;
@@ -19,7 +20,8 @@ export const modeWords = (mode) => (Object.hasOwn(SEARCH_WORDS, mode) ? SEARCH_W
 
 /**
  * What the settings kept from another time say; anything else reads as the page's own choice.
- * @returns {{ view: 'map' | 'table', semantic: boolean, left: boolean, right: boolean, status: string[] }}
+ * @returns {{ view: 'map' | 'table', semantic: boolean, left: boolean, right: boolean, status: string[],
+ *   links: ReturnType<typeof linksMode> }}
  */
 export function storedSettings() {
   return {
@@ -28,6 +30,7 @@ export function storedSettings() {
     left: prefs.get('v3.memory.left', true) !== false,
     right: prefs.get('v3.memory.right', true) !== false,
     status: statusesIn(prefs.get('v3.memory.status', [])),
+    links: linksMode(prefs.get('v3.memory.links')),
   };
 }
 

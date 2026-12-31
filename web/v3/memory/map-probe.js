@@ -3,6 +3,7 @@
 import { KINDS } from './common.js';
 import { at, project, updateCam } from './map-camera.js';
 import { draw, markHalf, reachOf } from './map-draw.js';
+import { brightness, focusOf } from './links.js';
 import { screenOf } from './map-hands.js';
 
 /**
@@ -18,13 +19,15 @@ function itemPoint(S, id) {
   const it = S.items.get(id);
   return it ? [it.x, it.y, it.z] : null;
 }
-// the opacity a note's mark is drawn with now (1 lit, low when dimmed by a selection or a search)
+// the opacity a note's mark is drawn with now (1 lit, low when dimmed by a selection, the pointer or a search)
 function markAlpha(S, id) {
-  const it = S.items.get(id);
-  if (!it) return -1;
-  if (S.selected && id !== S.selected && !S.linkedSet.has(id)) return 0.12;
-  if (S.matches && !(/** @type {Set<string>} */ (S.matches).has(id))) return 0.25;
-  return 1;
+  if (!S.items.get(id)) return -1;
+  const focus = focusOf(S);
+  return brightness(focus.dim, focus.lit(id), !!S.matches && !(/** @type {Set<string>} */ (S.matches).has(id)));
+}
+// the lines the last frame drew between marks
+function lines(S) {
+  return S.lines.map((l) => ({ ...l }));
 }
 // the height of each day's level, oldest first
 function levels(S) {
@@ -177,6 +180,7 @@ function probe(S) {
     kinds: [...new Set(S.list.map((it) => it.data.kind))].sort(),
     matches: S.matches ? [...S.matches] : null,
     linked: S.linked.map((l) => l.id),
+    linkMode: S.linkMode,
     shaded: [...S.shaded].sort(), // the floor tiles the last frame shaded as used, "column|row"
     idle: !S.raf && !S.anim && !S.glide && !S.fade.timer,
     hover: S.hover,
@@ -217,6 +221,7 @@ const PROBES = {
   itemPoint,
   screenOf,
   markAlpha,
+  lines,
   levels,
   floors,
   floor,

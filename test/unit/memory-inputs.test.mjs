@@ -172,9 +172,9 @@ test('an address ticks only the statuses there are', () => {
 });
 
 test('settings that are no settings read as the page chooses', () => {
-  const usual = { view: 'map', semantic: false, left: true, right: true, status: [] };
+  const usual = { view: 'map', semantic: false, left: true, right: true, status: [], links: 'chains' };
   for (const raw of ['{', '"x"', '[]', 'null', JSON.stringify(markup), '{"__proto__":{}}']) {
-    for (const key of ['view', 'semantic', 'left', 'right', 'status']) keep('v3.memory.' + key, raw);
+    for (const key of ['view', 'semantic', 'left', 'right', 'status', 'links']) keep('v3.memory.' + key, raw);
     assert.deepEqual(storedSettings(), usual, raw);
   }
 });

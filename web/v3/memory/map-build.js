@@ -15,9 +15,22 @@ const FIT_TURNS = 12,
   FIT_TILT = 0.6; // the turns and the tilt Fit leaves room for
 const NARROW_TOP = 56; // the room of the two buttons over the table of a narrow map
 
+// The notes linked to one: its related ones, and after them any other a line joins it to.
+function linkedTo(S, id) {
+  const related = relatedOf(id, S.nodes, S.rawEdges),
+    have = new Set([id, ...related.map((l) => l.id)]);
+  for (const e of S.links) {
+    const other = e.from === id ? e.to : e.to === id ? e.from : null;
+    if (other && !have.has(other)) {
+      have.add(other);
+      related.push({ id: other, type: e.type });
+    }
+  }
+  return related.filter((l) => S.items.has(l.id));
+}
 /** Finds the notes linked to the chosen one. */
 export function paintSelection(S) {
-  S.linked = S.selected ? relatedOf(S.selected, S.nodes, S.rawEdges).filter((l) => S.items.has(l.id)) : [];
+  S.linked = S.selected ? linkedTo(S, S.selected) : [];
   S.linkedSet = new Set(S.linked.map((l) => l.id));
   S.fade.titles.clear(); // other notes are linked: their titles find their places anew
   S.fade.chosen = null;
