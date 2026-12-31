@@ -1695,6 +1695,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
   padding: 16px 18px;
   border: 1px solid var(--v3-violet);
   border-radius: 6px;
@@ -1713,16 +1714,63 @@
 }
 .dc-question {
   margin: 0;
+  min-width: 0;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
 }
 .dc-quote {
   margin: 0;
+  min-width: 0;
   padding: 4px 12px;
   border-left: 2px solid var(--v3-border);
   color: var(--v3-text-2);
   font-style: italic;
+}
+.dc-question.md {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.dc-question.md:has(> :nth-child(2)) {
+  font-weight: 400;
+}
+.dc-question.md strong {
+  font-weight: 700;
+}
+.dc-quote.md {
+  font-size: inherit;
+  line-height: 1.45;
+  color: var(--v3-text-2);
+}
+.ag-dr-question.md {
+  min-width: 0;
+  font-size: inherit;
+  line-height: 1.45;
+}
+.dc-question.md > :first-child,
+.dc-quote.md > :first-child,
+.ag-dr-question.md > :first-child {
+  margin-top: 0;
+}
+.dc-question.md > :last-child,
+.dc-quote.md > :last-child,
+.ag-dr-question.md > :last-child {
+  margin-bottom: 0;
+}
+.dc-question.md code,
+.dc-question.md pre,
+.dc-quote.md code,
+.dc-quote.md pre,
+.ag-dr-question.md code,
+.ag-dr-question.md pre {
+  font-weight: 400;
+}
+.dc-question.md pre,
+.dc-quote.md pre,
+.ag-dr-question.md pre {
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 .dc-recnote {
   margin: 0;
@@ -2080,6 +2128,11 @@ a.dc-taskrow:hover {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88em;
 }
+.md .md-code-wrap {
+  position: relative;
+  margin: 0.6em 0;
+  min-width: 0;
+}
 .md pre,
 .md .md-code {
   padding: 10px 12px;
@@ -2087,6 +2140,46 @@ a.dc-taskrow:hover {
   border-radius: 6px;
   background: var(--v3-canvas);
   overflow: auto;
+}
+.md .md-code-wrap > .md-code {
+  margin: 0;
+  padding-right: 64px;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.md .md-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--v3-border);
+  border-radius: 4px;
+  background: var(--v3-panel);
+  color: var(--v3-text-2);
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+.md .md-copy:hover {
+  background: var(--v3-raised);
+  border-color: var(--v3-muted);
+  color: var(--v3-text);
+}
+.md .md-copy:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 1px;
+}
+.md .md-copy[data-copied="1"] {
+  border-color: var(--v3-ok);
+  color: var(--v3-ok);
 }
 .md pre code {
   padding: 0;

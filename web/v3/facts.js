@@ -3,6 +3,7 @@
 
 import { ms } from '../app/util.js';
 import { tokens, yesText } from './common.js';
+import { plainMarkdown } from './markdown.js';
 
 /** Whether a diagram of so many cards is a crowd, which is built and painted with more care. */
 export const isCrowd = (cards) => cards > 40;
@@ -51,7 +52,7 @@ function countLine(b) {
 
 /** What the pointer over a slime says: the facts of a Professional box. */
 export function factsOf(b) {
-  const needs = b.needs && b.needs.length ? 'Needs you: ' + yesText(b.needs[0].question, b.needs[0].reason) : '';
+  const needs = b.needs && b.needs.length ? 'Needs you: ' + plainMarkdown(yesText(b.needs[0].question, b.needs[0].reason)) : '';
   const note = b.note ? '“' + b.note + '”' : '';
   const lines = [stateLine(b), metaOf(b), b.task, progressLine(b.progress), note, countLine(b), needs].filter(Boolean);
   return { title: b.name === b.role ? b.name : b.name + ' · ' + b.role, lines };

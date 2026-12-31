@@ -37,6 +37,7 @@ const TAGS = Object.freeze([
   'a',
   'span',
   'div',
+  'button',
   'input',
 ]);
 
@@ -223,17 +224,81 @@ const tableAt = (lines, i) =>
 // Each reader below adds the block that starts at line i to `into` and returns
 // the line after it.
 
+function fallbackCopy(text) {
+  if (!document.body || typeof document.createElement !== 'function') return false;
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  ta.style.pointerEvents = 'none';
+  document.body.append(ta);
+  ta.select();
+  try {
+    return typeof document.execCommand === 'function' && document.execCommand('copy');
+  } finally {
+    ta.remove();
+  }
+}
+
+async function copyText(text) {
+  const clip = typeof navigator !== 'undefined' ? navigator.clipboard : null;
+  if (clip && typeof clip.writeText === 'function') {
+    try {
+      await clip.writeText(text);
+      return true;
+    } catch {
+      return fallbackCopy(text);
+    }
+  }
+  return fallbackCopy(text);
+}
+
+function setCopiedState(btn, copied) {
+  btn.textContent = copied ? 'Copied' : 'Copy';
+  btn.setAttribute('aria-label', copied ? 'Copied' : 'Copy code');
+  if (copied) btn.dataset.copied = '1';
+  else delete btn.dataset.copied;
+}
+
+function copyButton(code) {
+  const btn = mk('button', 'md-copy');
+  btn.setAttribute('type', 'button');
+  btn.setAttribute('aria-label', 'Copy code');
+  btn.textContent = 'Copy';
+  let timer = 0;
+  btn.addEventListener('click', () => {
+    void copyText(code.textContent || '').then((ok) => {
+      if (!ok) return;
+      clearTimeout(timer);
+      setCopiedState(btn, true);
+      timer = setTimeout(() => {
+        setCopiedState(btn, false);
+        timer = 0;
+      }, 1500);
+    });
+  });
+  return btn;
+}
+
 function codeBlock(lines, i, into, /** @type {RegExpExecArray} */ start) {
   const [, indent, fence, lang] = start;
   const body = [];
   i++;
   while (i < lines.length && !closes(lines[i], fence)) body.push(dedent(lines[i++], spaced(indent).length));
+  const text = body.join('\n');
   const pre = mk('pre', 'md-code');
   const code = mk('code');
   if (lang) pre.dataset.lang = lang.slice(0, 20);
-  code.textContent = body.join('\n');
+  code.textContent = text;
   pre.append(code);
-  into.append(pre);
+  if (!text.trim()) {
+    into.append(pre);
+    return i + 1;
+  }
+  const wrap = mk('div', 'md-code-wrap');
+  wrap.append(pre, copyButton(code));
+  into.append(wrap);
   return i + 1;
 }
 
@@ -451,6 +516,64 @@ function list(lines, i, into, depth) {
   if (ordered && parseInt(first[2], 10) !== 1) ul.setAttribute('start', String(parseInt(first[2], 10)));
   into.append(ul);
   return i;
+}
+
+const firstDefined = (list) => list.find((v) => v != null);
+
+function plainMatch(m) {
+  if (m[2] != null) return m[2].replace(/^ (.*) $/, '$1');
+  const inner = firstDefined([m[3], m[4], m[5], m[6], m[7]]);
+  if (inner != null) return plainInline(inner);
+  if (m[9] != null) return m[8] === '!' ? m[9] : plainInline(m[9] || m[10]);
+  return m[0];
+}
+
+function plainInline(text) {
+  const re = new RegExp(INLINE.source, 'g');
+  let out = '';
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out += text.slice(last, m.index);
+    last = m.index + m[0].length;
+    out += plainMatch(m);
+  }
+  return out + text.slice(last);
+}
+
+function stripBlock(line, state) {
+  if (state.fence) {
+    if (closes(line, state.fence)) {
+      state.fence = '';
+      return '';
+    }
+    return line.trim();
+  }
+  const fence = RE.fence.exec(line);
+  if (fence) {
+    state.fence = fence[2];
+    return '';
+  }
+  if (RE.hr.test(line) || RE.tableSep.test(line)) return '';
+  const heading = RE.heading.exec(line);
+  if (heading) return plainInline(heading[2].trimEnd());
+  return plainInline(line.replace(/^\s{0,3}>\s?/, '').replace(/^\s*(?:[-*+]|\d{1,9}[.)])\s+(?:\[[ xX]\]\s+)?/, ''));
+}
+
+/**
+ * A Markdown text flattened to plain single-line text for compact previews.
+ * @param {string | null | undefined} src
+ * @returns {string}
+ */
+export function plainMarkdown(src) {
+  const state = { fence: '' };
+  return String(src == null ? '' : src)
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((line) => stripBlock(line, state))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**

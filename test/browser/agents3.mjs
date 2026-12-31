@@ -1175,6 +1175,135 @@ async function kindOfYesOnCanvas(ctx) {
   await E(readBoth);
 }
 
+const Q_CODE = 'git fetch origin\ngit checkout feat/question-md-long-branch-name-to-scroll-cleanly\ngit rebase origin/main\ngit status -s';
+const Q_MD = [
+  'Run these **four commands** (`zsh`) and see [docs](https://example.org/guide):',
+  '',
+  '```bash',
+  Q_CODE,
+  '```',
+  '',
+  '- confirm `clean` tree',
+  '- ignore <img src=x onerror="window.__xss=1">',
+].join('\n');
+
+const drawerOk = (dr, copied, got) =>
+  [dr.xss === 0, dr.imgs === 0, dr.pre, dr.btn, dr.type === 'button', dr.label === 'Copy code', dr.overflow, dr.scrolls, copied].every(
+    Boolean,
+  ) && got === Q_CODE;
+
+async function checkDrawerMarkdown(ctx) {
+  const { h, E } = ctx;
+  const badge = `.ag-box[data-id="c:North"] .ag-need`;
+  h.check(
+    'the canvas badge aria-label strips markdown fences and bold markers',
+    await h.until(
+      `(() => { const s = (document.querySelector('${badge}') || {}).getAttribute?.('aria-label') || ''; return s.includes('four commands') && !s.includes('\`\`\`') && !s.includes('**'); })()`,
+      8000,
+    ),
+    await E(`document.querySelector('${badge}')?.getAttribute('aria-label') || ''`),
+  );
+  await E(`document.querySelector('.ag-box[data-id="c:North"] .ag-open').click()`);
+  await h.until(`!!document.querySelector('.ag-drawer .ag-dr-question.md .md-copy')`, 8000);
+  const dr = await E(`(() => {
+    const q = document.querySelector('.ag-drawer .ag-dr-question.md');
+    const pre = q.querySelector('pre.md-code');
+    const btn = q.querySelector('button.md-copy');
+    const drawer = document.querySelector('.ag-drawer');
+    return { xss: window.__xss || 0, imgs: q.querySelectorAll('img,script').length, pre: !!pre, btn: !!btn, type: btn.type, label: btn.getAttribute('aria-label'), overflow: drawer.scrollWidth <= drawer.clientWidth + 1, scrolls: pre.scrollWidth >= pre.clientWidth, copiedText: null };
+  })()`);
+  await E(`document.querySelector('.ag-drawer .ag-dr-question.md .md-copy').click()`);
+  const copied = await h.until(`document.querySelector('.ag-drawer .ag-dr-question.md .md-copy').dataset.copied === '1'`, 4000);
+  const got = await E(`window.__mdCopied.at(-1)`);
+  h.check(
+    'the drawer renders safe markdown code blocks with a copy button that copies exact code',
+    drawerOk(dr, copied, got),
+    JSON.stringify({ dr, copied, got }),
+  );
+  if (h.opts.out) await h.shot('question-md-drawer-' + (h.opts.theme || 'dark'));
+  await h.key('Escape');
+}
+
+async function checkTaskMarkdown(ctx) {
+  const { h, E } = ctx;
+  await E(`location.hash = '#/agents/task/T-41'`);
+  await h.until(
+    `!!document.querySelector('.dc-needs .dc-question.md .md-copy') && !!document.querySelector('.dc-needs .dc-quote.md')`,
+    8000,
+  );
+  const info = await E(`(() => {
+    const q = document.querySelector('.dc-needs .dc-question.md');
+    const qt = document.querySelector('.dc-needs .dc-quote.md');
+    return { xss: window.__xss || 0, imgs: q.querySelectorAll('img,script').length, strong: q.querySelectorAll('strong').length, items: q.querySelectorAll('li').length, quoteStrong: qt.querySelectorAll('strong').length, quoteCode: qt.querySelectorAll('code').length };
+  })()`);
+  await E(`document.querySelector('.dc-needs .dc-question.md .md-copy').click()`);
+  const copied = await h.until(`document.querySelector('.dc-needs .dc-question.md .md-copy').dataset.copied === '1'`, 4000);
+  const got = await E(`window.__mdCopied.at(-1)`);
+  h.check(
+    'the task Needs you panel renders safe markdown, quote markdown, and copies exact code',
+    info.xss === 0 &&
+      info.imgs === 0 &&
+      info.strong === 1 &&
+      info.items === 2 &&
+      info.quoteStrong === 1 &&
+      info.quoteCode === 1 &&
+      copied &&
+      got === Q_CODE,
+    JSON.stringify({ info, copied, got }),
+  );
+  if (h.opts.out) await h.shot('question-md-task-' + (h.opts.theme || 'dark'));
+}
+
+async function questionMarkdown(ctx) {
+  const { h, E, canvasReady } = ctx;
+  await E(`location.hash = '#/agents'`);
+  await h.until(canvasReady, 8000);
+  await E(`import('/app/store.js').then((s) => (s.holdForTest(true), true))`);
+  await E(`(() => {
+    const real = window.fetch;
+    window.__mdFetch = real;
+    window.__mdCopied = [];
+    window.__mdClip = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => window.__mdCopied.push(t) } });
+    const qText = ${JSON.stringify(Q_MD)};
+    const quote = 'Context from **previous run** (\`check-1\`)';
+    window.fetch = async (u, o) => {
+      const r = await real.call(window, u, o);
+      const url = String(u);
+      if (!/\\/api\\/(v3\\/pipeline|v3\\/task\\/T-41|work)(\\?|$)/.test(url)) return r;
+      const d = await r.json();
+      if (url.includes('/api/v3/task/T-41')) {
+        if (d.needs_owner) Object.assign(d.needs_owner, { question: qText, quote });
+      } else if (url.includes('pipeline')) {
+        for (const t of d.lanes.find((l) => l.name === 'North').tasks) {
+          if (t.needs_owner) Object.assign(t.needs_owner, { question: qText, quote });
+        }
+      } else {
+        for (const q of d.needs_owner) {
+          if (q.coordinator === 'North') Object.assign(q, { question: qText, quote });
+        }
+      }
+      return new Response(JSON.stringify(d), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  })()`);
+  const readBoth = `Promise.all([import('/v3/work-store.js'), import('/v3/data.js')]).then((ms) => Promise.all(ms.map((m) => m.refresh()))).then(() => true)`;
+  await E(readBoth);
+  try {
+    await checkDrawerMarkdown(ctx);
+    await checkTaskMarkdown(ctx);
+  } finally {
+    await E(`(() => {
+      window.fetch = window.__mdFetch;
+      if (window.__mdClip) Object.defineProperty(navigator, 'clipboard', window.__mdClip);
+      else delete navigator.clipboard;
+    })()`);
+    await E(`import('/app/store.js').then((s) => (s.holdForTest(false), true))`);
+    await E(`location.hash = '#/agents'`);
+    await h.until(canvasReady, 8000);
+    await E(readBoth);
+  }
+}
+
 async function taskShowsQuestion(ctx) {
   const { h, E } = ctx;
   await E(`location.hash = '#/agents/task/T-41'`);
@@ -1672,6 +1801,7 @@ async function theDocuments(ctx) {
   await orchestratorDocument(ctx);
   await plainWords(ctx);
   await kindOfYesOnCanvas(ctx);
+  await questionMarkdown(ctx);
   await taskShowsQuestion(ctx);
   await documentDoubleClick(ctx);
   await documentWordsAlone(ctx);
