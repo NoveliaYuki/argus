@@ -50,6 +50,7 @@ const (
 	EventMemory   = "memory"
 	EventUsage    = "usage"
 	EventSystem   = "system"
+	EventExpenses = "expenses"
 	EventJob      = "job"    // the document of a job that was read
 	EventPushes   = "pushes" // which of the five above the server follows
 )

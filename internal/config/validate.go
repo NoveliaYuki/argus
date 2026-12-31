@@ -61,6 +61,7 @@ func Validate(c *Config, raw any) Problems {
 	}
 	validateBoard(c.Board, &ps)
 	validateSuites(c.Suites, &ps)
+	validateExpenses(c.Expenses, top, &ps)
 	validateWork(c.Work, &ps)
 	validateAccess(c.Access, &ps)
 	validateWeather(&c.Weather, &ps)
@@ -232,6 +233,21 @@ func validateSuites(b Suites, ps *Problems) {
 		if strings.HasSuffix(b.Command, "/") || strings.HasSuffix(b.Command, `\`) {
 			ps.add("suites.command", "is a folder; give the path of the queue tool itself")
 		}
+	}
+}
+
+// validateExpenses checks expenses.file and expenses.fallbackFxRate.
+func validateExpenses(e ExpensesConfig, top map[string]any, ps *Problems) {
+	if e.File != "" {
+		checkPath("expenses.file", e.File, ps)
+	}
+	ex, _ := top["expenses"].(map[string]any)
+	_, set := ex["fallbackFxRate"]
+	if !set && e.FallbackFXRate == 0 {
+		return
+	}
+	if e.FallbackFXRate <= 0 || e.FallbackFXRate > MaxFallbackFXRate {
+		ps.add("expenses.fallbackFxRate", fmt.Sprintf("is %v; it must be greater than 0 and at most %v (leave it out for %v)", e.FallbackFXRate, MaxFallbackFXRate, DefaultFallbackFXRate))
 	}
 }
 

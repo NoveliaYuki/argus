@@ -61,10 +61,10 @@ function freshRows() {
 // The sources each page shows, by section; an opened page belongs to its
 // section and is made from the same ones. The agents' canvas and documents and
 // the System page come from the files the work feed reads.
-// Usage and Memory have no line in the table: the server reads them when the
-// page asks, which it does when told that their files changed (on its own
-// timer where they are not watched). The newest check of any source stands for
-// them: it shows that the monitor is there to tell of a change.
+// Usage, Expenses, and Memory have no line in the table: the server reads them
+// when the page asks, which it does when told that their files changed (on its
+// own timer where they are not watched). The newest check of any source stands
+// for them: it shows that the monitor is there to tell of a change.
 /** @type {Record<string, string[]>} */
 const PAGE_SOURCES = { agents: ['work'], containers: ['containers'], 'pr-previews': ['drafts'], system: ['work'] };
 

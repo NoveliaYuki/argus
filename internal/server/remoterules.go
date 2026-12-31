@@ -45,6 +45,7 @@ var remoteRules = map[string]bool{
 	"GET /api/v3/documents/{id}": false,
 	"GET /api/v3/usage":          true,
 	"GET /api/v3/system":         true,
+	"GET /api/v3/expenses":       true,
 	// The reports: past weeks, failures and the daily check, read only.
 	"GET /api/v3/reports/weeks":        true,
 	"GET /api/v3/reports/weeks/{week}": true,

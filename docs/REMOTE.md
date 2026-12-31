@@ -79,6 +79,7 @@ before the route's handler runs, so nothing changes and no command runs.
 | `GET /api/v3/documents/{id}` | refused | the titles of a task's reports, also of a confidential project |
 | `GET /api/v3/usage` | allowed | the usage page |
 | `GET /api/v3/system` | allowed | the system page |
+| `GET /api/v3/expenses` | allowed | the spend tracker ledger (read only) |
 | `GET /api/v3/reports/weeks` | allowed | past weeks |
 | `GET /api/v3/reports/weeks/{week}` | allowed | one past week |
 | `GET /api/v3/reports/failures` | allowed | failures of the last 7 days |

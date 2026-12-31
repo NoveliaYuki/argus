@@ -51,6 +51,7 @@ func Schema() obj {
 			"prDrafts":      prDraftsSchema(),
 			"board":         boardSchema(),
 			"suites":        suitesSchema(),
+			"expenses":      expensesSchema(),
 			"work":          workSchema(),
 			"access":        accessSchema(),
 			"roster":        rosterSchema(),
@@ -133,6 +134,13 @@ func suitesSchema() obj {
 	return object("The machine-wide queue of full test suites. Both settings apply at once on a reload.", obj{
 		"dir":     pathProp("The folder that holds queue.json (version, max_parallel, running, waiting, history). Only read. Empty: no queue."),
 		"command": pathProp("The queue tool the owner's three actions (reorder, cancel, power mode) run through, with a fixed list of arguments and never through a shell. Empty: the queue is watch-only."),
+	})
+}
+
+func expensesSchema() obj {
+	return object("The read-only spend tracker ledger. Both settings apply at once on a reload.", obj{
+		"file":           pathProp("Local JSON expense ledger file. Empty: empty ledger (demo mode serves invented data)."),
+		"fallbackFxRate": obj{"type": "number", "exclusiveMinimum": 0, "maximum": MaxFallbackFXRate, "default": DefaultFallbackFXRate, "description": "EUR per 1 USD fallback rate used when the cached/live FX rate is unavailable."},
 	})
 }
 

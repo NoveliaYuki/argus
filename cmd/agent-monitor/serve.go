@@ -24,6 +24,7 @@ import (
 	"agentmonitor/internal/suites"
 	"agentmonitor/internal/theme"
 	"agentmonitor/internal/v3"
+	"agentmonitor/internal/v3/expenses"
 	"agentmonitor/internal/v3/memory"
 	"agentmonitor/internal/v3/usagesys"
 	"agentmonitor/internal/work"
@@ -84,6 +85,7 @@ type monitor struct {
 	home      string     // the work system's home, "" when none is followed
 	memory    *memory.Service
 	usage     *usagesys.Service
+	expenses  *expenses.Service
 }
 
 func (m *monitor) onStop(f func()) { m.stops = append(m.stops, f) }

@@ -163,6 +163,12 @@ export const checks = [
     about: 'what Usage and System say is true and quiet: crafted answers shaped as the live ones are, over invented data',
   },
   {
+    name: 'expenses',
+    light: true,
+    about:
+      'the read-only Expenses tab on demo data: dual-axis stacked bars + cumulative SVG curve, USD/EUR toggle, By Org/By Kind switch, org/kind/agent/search filters, sorting, resizable read-only detail drawer with locked FX rate and Markdown reason/how, dark and light themes',
+  },
+  {
     name: 'memory',
     light: true,
     about:

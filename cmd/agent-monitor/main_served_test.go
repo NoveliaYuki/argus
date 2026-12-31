@@ -41,6 +41,8 @@ var productRoutes = []string{
 	"GET /api/v3/memory/graph", "GET /api/v3/memory/note/{id}", "GET /api/v3/memory/search",
 	// The v3 Usage and System pages.
 	"GET /api/v3/usage", "GET /api/v3/system",
+	// The v3 Expenses page (read-only).
+	"GET /api/v3/expenses",
 	// The reports: past weeks, failures and the daily check.
 	"GET /api/v3/reports/weeks", "GET /api/v3/reports/weeks/{week}", "GET /api/v3/reports/failures", "GET /api/v3/reports/checks",
 	// The releases the desktop app updates itself from.
@@ -95,6 +97,9 @@ var productFiles = []string{
 	"v3/usage/usage.js", "v3/usage/usage.css", "v3/usage/charts.js", "v3/usage/ui.js",
 	"v3/usage/week.js", "v3/usage/spend.js", "v3/usage/breakdown.js", "v3/usage/picker.js", "v3/system/system.js", "v3/system/system.css", "v3/system/words.js",
 	"v3/system/week.js", "v3/system/health.js", "v3/system/checks.js", "v3/system/deaths.js", "v3/system/logs.js", "v3/system/cards.js", "v3/system/vault.js",
+	// The v3 Expenses page (read-only).
+	"v3/expenses/expenses.js", "v3/expenses/expenses.css", "v3/expenses/model.js",
+	"v3/expenses/chart.js", "v3/expenses/detail.js",
 }
 
 // Paths that once served review and test pages; they must stay gone.

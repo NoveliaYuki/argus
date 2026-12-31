@@ -76,7 +76,7 @@ func TestEveryStreamMessageHasOneRevKey(t *testing.T) {
 		c.encodeBytes(EventState, mustJSON(c.stateLocked(now))),
 		{Event: EventEntities, Data: mustJSON(delta), Rev: delta.Rev, At: now},
 	}
-	for _, ev := range []string{EventWork, EventPipeline, EventMemory, EventUsage, EventSystem} {
+	for _, ev := range []string{EventWork, EventPipeline, EventMemory, EventUsage, EventSystem, EventExpenses} {
 		msgs = append(msgs, c.encode(ev, struct{}{}), c.encode(ev, map[string]int{"n": 1}))
 	}
 	c.mu.Unlock()
@@ -95,7 +95,7 @@ func TestEveryStreamMessageHasOneRevKey(t *testing.T) {
 		}
 	}
 	for _, ev := range []string{EventSnapshot, EventState, EventActivity, EventBoard, EventSuites, EventBoardAct,
-		EventHeartbeat, EventEntities, EventWork, EventPipeline, EventMemory, EventUsage, EventSystem} {
+		EventHeartbeat, EventEntities, EventWork, EventPipeline, EventMemory, EventUsage, EventSystem, EventExpenses} {
 		if !seen[ev] {
 			t.Errorf("no %s message was checked", ev)
 		}

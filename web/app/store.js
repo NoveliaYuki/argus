@@ -395,7 +395,7 @@ const builtIn = {
 // event a name counts as pushed only once it came in this server run; until
 // then it is polled at its own rate.
 
-const PUSHED = new Set(['work', 'pipeline', 'memory', 'usage', 'system', 'job']);
+const PUSHED = new Set(['work', 'pipeline', 'memory', 'usage', 'system', 'expenses', 'job']);
 const heard = new Set(); // pushed names that came in this server run
 let followed = /** @type {Set<string> | null} */ (null); // the names the server says it follows (null: it has not said)
 /** @typedef {{ epoch?: string, rev: number }} Stamp */

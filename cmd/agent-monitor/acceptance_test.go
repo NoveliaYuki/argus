@@ -617,6 +617,7 @@ func TestNoOutboundCode(t *testing.T) {
 		"internal/stacks/detect.go":     "a port probe of this computer's own loopback address (Add from repository)",
 		"internal/weather/weather.go":   "the optional weather mood",
 		"internal/avatar/avatar.go":     "the owner's GitHub picture (prDrafts.author)",
+		"internal/v3/expenses/fx.go":    "the standalone expenses CLI's daily cached ECB/Frankfurter FX lookup (never called by the monitor server)",
 		"internal/server/server.go":     "the listener on 127.0.0.1",
 		"internal/server/remote.go":     "the remote listener on 127.0.0.1",
 		"cmd/agent-monitor/doctor.go":   "doctor's probe of the configured port on 127.0.0.1",

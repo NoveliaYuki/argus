@@ -1958,6 +1958,56 @@ interface MemAuthorMark {
   tone: string;
 }
 
+// --- The read-only Expenses ledger (/api/v3/expenses, web/v3/expenses) ------
+
+interface ExpenseOrg {
+  id: string;
+  name: string;
+  color: string;
+  monthlyBudgetUsd?: number;
+  notes?: string;
+}
+
+interface ExpenseKind {
+  id: string;
+  label: string;
+  color: string;
+}
+
+interface ExpenseEntry {
+  id: string;
+  timestamp: string;
+  title: string;
+  amountOriginal: number;
+  currency: string;
+  fxRate: number;
+  fxSource: string;
+  amountUsd: number;
+  amountEur: number;
+  organizationId: string;
+  kindId: string;
+  agent: string;
+  provider?: string;
+  model?: string;
+  reason: string;
+  how: string;
+  reference?: string;
+  billing?: string;
+  tags?: string[];
+}
+
+interface ExpensesView {
+  version: number;
+  origin: string;
+  configured: boolean;
+  exists: boolean;
+  fallbackFxRate: number;
+  organizations: ExpenseOrg[];
+  kinds: ExpenseKind[];
+  entries: ExpenseEntry[];
+  error?: string;
+}
+
 // --- The vendored KaTeX (web/vendor/katex, a classic script) ----------------
 
 interface Window {
