@@ -254,6 +254,8 @@ export const AUTHOR_SHAPES = [
 ];
 /** The colours of the author marks, by token name. */
 export const AUTHOR_TONES = ['accent', 'warn', 'violet', 'ok', 'text-2', 'cyan', 'bad', 'muted'];
+const AUTHOR_SHAPE_BY_NAME = new Map(AUTHOR_SHAPES.map((sh) => [sh.name, sh]));
+const AUTHOR_MARK_TONES = new Set([...AUTHOR_TONES, 'pink']);
 
 // An author keeps one shape and colour for good: the page's settings hold the authors in the order
 // they were given a pair, a newcomer takes the next free one (several at once in the order of their
@@ -261,15 +263,73 @@ export const AUTHOR_TONES = ['accent', 'warn', 'violet', 'ok', 'text-2', 'cyan',
 const AUTHORS_KEY = 'v3.memory.authors';
 const authors = new Map();
 const aliasMap = new Map();
+const markMap = new Map();
+const pinnedPairs = new Set();
+const resolvedStyles = new Map();
+let stylesDirty = true;
+const pairKey = (st) => st.shape.name + '\0' + st.tone;
+function slotStyle(i) {
+  const n = AUTHOR_SHAPES.length;
+  // ten shapes over eight colours give forty pairs; the next forty shift the colour by one
+  // the sixth author alone is pink: its cyan was too near the blue, and every later author keeps the colour it had
+  return { shape: AUTHOR_SHAPES[i % n], tone: i === 5 ? 'pink' : AUTHOR_TONES[(i + Math.floor(i / 40)) % AUTHOR_TONES.length] };
+}
 function setAliases(aliases) {
   if (aliases === undefined) return;
   aliasMap.clear();
+  stylesDirty = true;
   if (!isRecord(aliases)) return;
   for (const [k, v] of Object.entries(aliases)) {
     if (typeof k !== 'string' || typeof v !== 'string') continue;
     const from = k.trim();
     const to = v.trim();
     if (from && to && from !== to) aliasMap.set(from, to);
+  }
+}
+function parseMark(v) {
+  if (!isRecord(v)) return null;
+  const shape = typeof v.shape === 'string' ? AUTHOR_SHAPE_BY_NAME.get(v.shape.trim()) : undefined;
+  const tone = typeof v.tone === 'string' ? v.tone.trim() : '';
+  return shape && AUTHOR_MARK_TONES.has(tone) ? { shape, tone } : null;
+}
+function applyMark(k, v, directOnly) {
+  const rawKey = typeof k === 'string' ? k.trim() : '';
+  if (!rawKey) return;
+  const c = canon(rawKey);
+  if ((c === rawKey) !== directOnly || markMap.has(c)) return;
+  const st = parseMark(v);
+  if (!st) return;
+  markMap.set(c, st);
+  pinnedPairs.add(pairKey(st));
+}
+function setMarks(marks) {
+  if (marks === undefined) return;
+  markMap.clear();
+  pinnedPairs.clear();
+  stylesDirty = true;
+  if (!isRecord(marks)) return;
+  const entries = Object.entries(marks);
+  // Direct canonical keys win over aliased legacy keys if both are present.
+  for (const directOnly of [true, false]) for (const [k, v] of entries) applyMark(k, v, directOnly);
+}
+function freeSlotStyle(idx, used) {
+  for (let off = 0; off < 360; off++) {
+    const candidate = slotStyle(idx + off);
+    const key = pairKey(candidate);
+    if (!used.has(key)) {
+      used.add(key);
+      return candidate;
+    }
+  }
+  return slotStyle(idx);
+}
+function resolveStyles() {
+  resolvedStyles.clear();
+  stylesDirty = false;
+  if (!pinnedPairs.size) return;
+  const used = new Set(pinnedPairs);
+  for (const [owner, idx] of authors) {
+    resolvedStyles.set(owner, markMap.get(owner) || freeSlotStyle(idx, used));
   }
 }
 function canon(owner) {
@@ -302,16 +362,20 @@ function remember(newcomers) {
   for (const o of newcomers) put(o);
   authors.clear();
   for (const o of next) authors.set(o, authors.size);
+  stylesDirty = true;
   if (newcomers.length || !sameList(kept, next)) prefs.set(AUTHORS_KEY, next);
 }
 /**
  * Gives every author of these notes their shape and colour. When aliases is given,
  * legacy names map to their canonical names and kept authors are migrated in place.
+ * When marks is given, listed authors are pinned to that exact shape and colour tone.
  * @param {{ owner: string, date?: string }[]} notes
  * @param {Record<string, string>} [aliases]
+ * @param {Record<string, { shape: string, tone: string }>} [marks]
  */
-export function registerAuthors(notes, aliases) {
+export function registerAuthors(notes, aliases, marks) {
   setAliases(aliases);
+  setMarks(marks);
   remember([]);
   const first = new Map();
   for (const n of notes) {
@@ -329,11 +393,12 @@ export function registerAuthors(notes, aliases) {
 export function authorStyle(owner) {
   const c = canon(owner);
   if (!authors.has(c)) remember([c]);
-  const i = authors.get(c),
-    n = AUTHOR_SHAPES.length;
-  // ten shapes over eight colours give forty pairs; the next forty shift the colour by one
-  // the sixth author alone is pink: its cyan was too near the blue, and every later author keeps the colour it had
-  return { shape: AUTHOR_SHAPES[i % n], tone: i === 5 ? 'pink' : AUTHOR_TONES[(i + Math.floor(i / 40)) % AUTHOR_TONES.length] };
+  if (pinnedPairs.size) {
+    if (stylesDirty) resolveStyles();
+    const st = resolvedStyles.get(c);
+    if (st) return st;
+  }
+  return slotStyle(authors.get(c));
 }
 /**
  * An author's mark for chips, lists and the table; in outline for a note that is no longer current.

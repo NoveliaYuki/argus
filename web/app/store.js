@@ -405,6 +405,7 @@ const loops = new Set();
 const revs = new Map(); // the newest rev applied, by event name
 let epoch = '';
 let openedAt = 0;
+let reopened = false;
 
 /**
  * False for a message older than one of its kind already applied. Another
@@ -416,11 +417,18 @@ let openedAt = 0;
 function inOrder(name, data) {
   if (!data || !data.epoch) return true;
   if (data.epoch !== epoch) {
+    const restarted = !!epoch;
+    const tellNow = restarted && !reopened;
     epoch = data.epoch;
+    reopened = false;
     revs.clear();
     heard.clear();
     tokenPromise = null;
-    for (const l of loops) l.replan();
+    if (restarted) covered = null;
+    for (const l of loops) {
+      l.replan();
+      if (tellNow && l.name !== name) l.tell();
+    }
   } else if (data.rev < /** @type {number} */ (revs.get(name))) return false;
   revs.set(name, data.rev);
   return true;
@@ -429,6 +437,7 @@ function inOrder(name, data) {
 // A new stream may have missed stamps: what was read before it opened is read again.
 function opened() {
   openedAt = performance.now();
+  reopened = true;
   followed = null; // the server says again what it follows
   for (const l of loops) l.opened();
 }

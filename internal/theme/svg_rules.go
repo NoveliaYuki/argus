@@ -148,6 +148,7 @@ var mascotClasses = map[string]bool{
 	"m-outline": true,
 	"m-look":    true,
 	"m-blush":   true,
+	"m-tear":    true,
 }
 
 // checkAttrValue checks an attribute's value by its kind; "" when fine.
@@ -177,7 +178,7 @@ func classFault(name, v string, allowMascot bool) string {
 		}
 		if !classRe.MatchString(c) {
 			if allowMascot {
-				return fmt.Sprintf("the class %q is not allowed: the pack's classes start with \"t-\" (letters, digits, '_' and '-'), or m-outline, m-look, m-blush in mascot drawings", short(c))
+				return fmt.Sprintf("the class %q is not allowed: the pack's classes start with \"t-\" (letters, digits, '_' and '-'), or m-outline, m-look, m-blush, m-tear in mascot drawings", short(c))
 			}
 			return fmt.Sprintf("the class %q is not allowed: the pack's classes start with \"t-\" (letters, digits, '_' and '-')", short(c))
 		}

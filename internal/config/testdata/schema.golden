@@ -70,6 +70,54 @@
       "description": "Optional map of legacy Memory author names to their current names, so renamed authors keep their shape and colour on the Memory map. Empty keys and values are ignored. Changing it needs a restart.",
       "type": "object"
     },
+    "authorMarks": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "description": "A pinned Memory author mark.",
+        "properties": {
+          "shape": {
+            "enum": [
+              "circle",
+              "diamond",
+              "triangle",
+              "square",
+              "pentagon",
+              "star",
+              "down-triangle",
+              "plus",
+              "hourglass",
+              "cross"
+            ],
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "accent",
+              "warn",
+              "violet",
+              "ok",
+              "text-2",
+              "cyan",
+              "pink",
+              "bad",
+              "muted"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "shape",
+          "tone"
+        ],
+        "type": "object"
+      },
+      "description": "Optional map of Memory author names to pinned shape and colour tone pairs for the Memory map. Changing it needs a restart.",
+      "propertyNames": {
+        "maxLength": 64,
+        "minLength": 1
+      },
+      "type": "object"
+    },
     "board": {
       "additionalProperties": false,
       "description": "The task board the server reads; no page draws it. Both settings apply at once on a reload.",

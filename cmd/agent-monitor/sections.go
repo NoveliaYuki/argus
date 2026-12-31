@@ -189,11 +189,29 @@ func (m *monitor) addMemory() {
 		Demo:          cfg.SourceKind() == config.SourceDemo,
 		Timeout:       time.Duration(cfg.WorkTimeout()) * time.Second,
 		AuthorAliases: cfg.NormalizedAuthorAliases(),
+		AuthorMarks:   memoryAuthorMarks(cfg),
 		Log:           m.logger,
 		Now:           now,
 	})
 	memorySvc.Register(m.srv)
 	m.memory = memorySvc
+	m.coll.SetOnConfigReload(func(reloaded *config.Config) {
+		if memorySvc.UpdateConfig(reloaded.NormalizedAuthorAliases(), memoryAuthorMarks(reloaded)) {
+			m.coll.Publish(collector.EventMemory, nil)
+		}
+	})
+}
+
+func memoryAuthorMarks(cfg *config.Config) map[string]memory.AuthorMark {
+	norm := cfg.NormalizedAuthorMarks()
+	if len(norm) == 0 {
+		return nil
+	}
+	out := make(map[string]memory.AuthorMark, len(norm))
+	for k, v := range norm {
+		out[k] = memory.AuthorMark{Shape: v.Shape, Tone: v.Tone}
+	}
+	return out
 }
 
 // addUsage registers the Usage and System pages, read from agent-sys's usage

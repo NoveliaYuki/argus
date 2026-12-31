@@ -89,6 +89,9 @@ type Config struct {
 	// renamed authors keep their shape and colour on the Memory map. Read at
 	// start; empty keys and values are ignored.
 	AuthorAliases map[string]string `json:"authorAliases,omitempty"`
+	// AuthorMarks pins the shape and colour tone of Memory author marks by
+	// author name. Read at start.
+	AuthorMarks map[string]AuthorMark `json:"authorMarks,omitempty"`
 	// Teams gives optional labels and colours to team keys used by bots.
 	Teams []Team `json:"teams,omitempty"`
 	// Projects group bots under the top bot; each bot of a project names
@@ -729,6 +732,34 @@ func (c *Config) NormalizedAuthorAliases() map[string]string {
 			out = make(map[string]string)
 		}
 		out[k] = v
+	}
+	return out
+}
+
+// AuthorMark pins the shape and colour tone of a Memory author's mark.
+type AuthorMark struct {
+	Shape string `json:"shape"`
+	Tone  string `json:"tone"`
+}
+
+// AuthorMarkShapes lists the valid shape names for authorMarks.
+var AuthorMarkShapes = []string{"circle", "diamond", "triangle", "square", "pentagon", "star", "down-triangle", "plus", "hourglass", "cross"}
+
+// AuthorMarkTones lists the valid colour tone names for authorMarks.
+var AuthorMarkTones = []string{"accent", "warn", "violet", "ok", "text-2", "cyan", "pink", "bad", "muted"}
+
+// NormalizedAuthorMarks returns AuthorMarks with surrounding spaces trimmed
+// from author keys, shapes and tones; nil when empty.
+func (c *Config) NormalizedAuthorMarks() map[string]AuthorMark {
+	if len(c.AuthorMarks) == 0 {
+		return nil
+	}
+	out := make(map[string]AuthorMark, len(c.AuthorMarks))
+	for k, v := range c.AuthorMarks {
+		out[strings.TrimSpace(k)] = AuthorMark{
+			Shape: strings.TrimSpace(v.Shape),
+			Tone:  strings.TrimSpace(v.Tone),
+		}
 	}
 	return out
 }

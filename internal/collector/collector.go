@@ -182,6 +182,7 @@ type Collector struct {
 	cfgFolders string // what cfgWatch follows (folderKey)
 
 	mu            sync.Mutex
+	onReload      func(*config.Config)
 	startCfg      *config.Config
 	cfg           *config.Config
 	views         []model.BotView
@@ -395,6 +396,14 @@ func (c *Collector) noteThemeLocked() {
 	}
 }
 
+// SetOnConfigReload registers a function called outside the collector lock
+// after a configuration reload succeeds.
+func (c *Collector) SetOnConfigReload(fn func(*config.Config)) {
+	c.mu.Lock()
+	c.onReload = fn
+	c.mu.Unlock()
+}
+
 // checkSettings applies a changed configuration file and a changed theme
 // pack. It runs only where a page watches (or asked for a snapshot), so
 // nothing is looked at while nobody watches. The pack is loaded outside
@@ -402,8 +411,12 @@ func (c *Collector) noteThemeLocked() {
 func (c *Collector) checkSettings() {
 	if c.configDue() {
 		c.mu.Lock()
-		c.checkConfigLocked()
+		reloaded := c.checkConfigLocked()
+		onReload := c.onReload
 		c.mu.Unlock()
+		if reloaded != nil && onReload != nil {
+			onReload(reloaded)
+		}
 		c.refollowConfig()
 	}
 	if c.opts.Theme == nil {
@@ -429,9 +442,14 @@ func (c *Collector) checkSettings() {
 // after a change gets the new default before its first paint.
 func (c *Collector) UITheme() string {
 	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.checkConfigLocked()
-	return c.cfg.UITheme()
+	reloaded := c.checkConfigLocked()
+	onReload := c.onReload
+	theme := c.cfg.UITheme()
+	c.mu.Unlock()
+	if reloaded != nil && onReload != nil {
+		onReload(reloaded)
+	}
+	return theme
 }
 
 // Interval returns the time between readings while watched: the one given
@@ -579,15 +597,16 @@ func (c *Collector) Peek() model.Snapshot {
 	return c.snapshotLocked()
 }
 
-// checkConfigLocked applies a changed configuration file.
-func (c *Collector) checkConfigLocked() {
+// checkConfigLocked applies a changed configuration file and returns the
+// merged configuration when a reload succeeded.
+func (c *Collector) checkConfigLocked() *config.Config {
 	w := c.opts.Watcher
 	if w == nil {
-		return
+		return nil
 	}
 	nc, changed, err := w.Check()
 	if !changed {
-		return
+		return nil
 	}
 	var (
 		merged  *config.Config
@@ -612,7 +631,7 @@ func (c *Collector) checkConfigLocked() {
 		}
 		c.notices["config"] = model.Notice{ID: "config", Level: "warn", Text: redact.Line("The configuration file has a problem, so the last good settings stay in use: "+msg, 300)}
 		c.opts.Log.Printf("configuration not reloaded: %s", redact.Line(msg, 300))
-		return
+		return nil
 	}
 	delete(c.notices, "config")
 	c.noteRosterLocked(w.RosterNote())
@@ -624,6 +643,7 @@ func (c *Collector) checkConfigLocked() {
 		delete(c.notices, "restart")
 	}
 	c.opts.Log.Printf("configuration reloaded from %s", w.Path())
+	return merged
 }
 
 // noteRosterLocked shows (or, with "", clears) the notice about a problem

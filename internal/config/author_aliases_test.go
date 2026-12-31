@@ -74,14 +74,13 @@ func TestAuthorAliasesValidationAndReload(t *testing.T) {
 
 	a := &Config{Version: Version, Bots: []Bot{{ID: "top"}}, AuthorAliases: map[string]string{"OldNorth": "North"}}
 	b := &Config{Version: Version, Bots: []Bot{{ID: "top"}}, AuthorAliases: map[string]string{"OldHarbor": "Harbor"}}
-	_, restart := Merge(a, b)
-	found := false
+	merged, restart := Merge(a, b)
 	for _, r := range restart {
 		if r == "authorAliases" {
-			found = true
+			t.Fatalf("authorAliases should hot-reload without restart, got %v", restart)
 		}
 	}
-	if !found {
-		t.Fatalf("expected authorAliases in restart list, got %v", restart)
+	if !maps.Equal(merged.AuthorAliases, b.AuthorAliases) {
+		t.Fatalf("merged AuthorAliases = %v, want %v", merged.AuthorAliases, b.AuthorAliases)
 	}
 }

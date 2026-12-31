@@ -14,6 +14,7 @@ import {
   shortNs,
   PROJECT,
   authorMark,
+  authorStyle,
   plural,
   todayNumber,
   h,
@@ -222,8 +223,9 @@ function build(view, body, notes) {
   return dates;
 }
 
-// Which values there are: the facets are drawn anew when this changes.
+// Which values there are (and each owner's mark): the facets are drawn anew when this changes.
 function signature(notes) {
+  const owners = [...new Set(notes.map((n) => n.owner))].sort();
   return (
     notes
       .map((n) => n.namespace + '|' + n.owner + '|' + (n.task || ''))
@@ -233,6 +235,13 @@ function signature(notes) {
     '#' +
     confidenceValues(notes)
       .map((c) => c.key)
+      .join(';') +
+    '#' +
+    owners
+      .map((o) => {
+        const st = authorStyle(o);
+        return o + ':' + st.shape.name + ':' + st.tone;
+      })
       .join(';')
   );
 }

@@ -12,9 +12,10 @@
 // so are the table's marks; and a change of the look or of the theme pack
 // leaves the map as it was.
 
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { Harness, repo, sleep, setAppearance } from './lib/harness.mjs';
+import { Harness, sleep, setAppearance } from './lib/harness.mjs';
+import { writeSynthPack } from './lib/synth-pack.mjs';
 
 const M = `document.querySelector('.mem-c3')._mem3`;
 const shown = `document.body.dataset.section === 'memory' && !!document.querySelector('.mem-c3') && ${M}.probe().notes > 0 && ${M}.probe().idle`;
@@ -22,7 +23,14 @@ const shown = `document.body.dataset.section === 'memory' && !!document.querySel
 async function openTheDemo(ctx) {
   const { h } = ctx;
   const bin = h.build();
-  const srv = await h.serve(bin, ['-example', 'studio', '-no-containers']);
+  const synthDir = writeSynthPack(path.join(h.work, 'synth-theme'));
+  const demoCfg = h.writeConfig('memory-theme-demo', {
+    version: 1,
+    source: { kind: 'demo', seed: 5 },
+    theme: { dir: synthDir },
+    bots: [{ id: 'scout', name: 'Scout' }],
+  });
+  const srv = await h.serve(bin, ['-config', demoCfg, '-no-containers']);
   const graph = await (await fetch(srv.base + 'api/v3/memory/graph')).json();
   const note = graph.nodes.find((n) => n.status === 'active').id;
   await h.browser({ ready: false });
@@ -175,8 +183,7 @@ async function theLookChangedAway(ctx) {
 // The theme pack: changed while another page is shown, and back.
 async function thePackChanged(ctx) {
   const { h, E, bin, settle, picture, go, load, asWebKit, same } = ctx;
-  const pack = path.join(h.work, 'pack');
-  cpSync(path.join(repo, 'themes', 'example'), pack, { recursive: true });
+  const pack = writeSynthPack(path.join(h.work, 'pack'));
   const own = await h.serve(bin, [
     '-config',
     h.writeConfig('pack', { version: 1, source: { kind: 'demo', seed: 3 }, theme: { dir: pack }, bots: [{ id: 'scout', name: 'Scout' }] }),
