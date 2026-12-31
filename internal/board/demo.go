@@ -298,9 +298,10 @@ func demoSheet(c Card) Detail {
 	det := Detail{Card: c, Moves: []Event{}, OutOfScope: []string{"Anything outside the pages named in the area."},
 		Notes: []string{}, Proof: []string{}, Review: []string{}, History: []string{}}
 	words := demoWords[seed%len(demoWords)]
-	det.Words = []Words{{Time: tptr(t0), Hash: fmt.Sprintf("%012x", seed*2654435761%0xffffffffffff), Text: words}}
+	const hashMask int64 = 0xffffffffffff
+	det.Words = []Words{{Time: tptr(t0), Hash: fmt.Sprintf("%012x", (int64(seed)*2654435761)%hashMask), Text: words}}
 	if c.Revision > 1 {
-		det.Words = append(det.Words, Words{Time: tptr(t0.Add(40 * time.Minute)), Hash: fmt.Sprintf("%012x", seed*40503%0xffffffffffff),
+		det.Words = append(det.Words, Words{Time: tptr(t0.Add(40 * time.Minute)), Hash: fmt.Sprintf("%012x", (int64(seed)*40503)%hashMask),
 			Text: "actually keep the old colours, only change the spacing"})
 		det.Notes = append(det.Notes, "Revision 2: the owner changed what to do while it was being built.")
 	}

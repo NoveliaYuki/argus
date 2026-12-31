@@ -5,11 +5,9 @@ import (
 	"log"
 	"sync/atomic"
 
-	"agentmonitor/app/internal/menu"
 	"agentmonitor/app/internal/navigation"
 	"agentmonitor/app/internal/page"
 	"agentmonitor/app/internal/updating"
-	"agentmonitor/app/internal/window"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/protocol"
@@ -17,7 +15,7 @@ import (
 
 // build is what the app a person uses and the test build do differently.
 type build struct {
-	// places keeps the window's size and place.
+	// places keeps the window's size and place, on a Mac.
 	places mygo.WindowStateStore
 	// themes keeps the theme the server named last.
 	themes themes
@@ -35,7 +33,8 @@ type build struct {
 	// refuse is what happens instead of a window that cannot be kept on the
 	// app's page.
 	refuse func()
-	// areas is the usable area of each screen a window can fill (connect.go).
+	// areas is the usable area of each screen a window can fill, on a Mac
+	// (connect_darwin.go).
 	areas func(*mygo.Window) []mygo.Rectangle
 	// releases, when set, is where newer versions are read from.
 	releases mygo.UpdateSource
@@ -54,12 +53,13 @@ type app struct {
 	build   *build
 	handler *page.Handler
 	window  atomic.Pointer[mygo.Window]
-	filler  window.Filler
 	// updater, when set, looks for newer versions (updates.go).
 	updater *updating.Updater
 	// unhear takes the listener for a second start, which launch puts on the
 	// running app, off again.
 	unhear func()
+	// local is what only one system's app holds.
+	local
 }
 
 // launch names the app, hears second starts and, unless this is one, has
@@ -82,10 +82,8 @@ func (a *app) launch(name string, alone bool, ready func(), lock func() bool) bo
 	return true
 }
 
-// start readies the window of the assembled app.
-func (a *app) start() {
-	mygo.App.SetWindowStateStore(a.filler.Keeping(a.build.places))
-	mygo.App.SetMenu(menu.New(a.front, a.askForUpdates))
+// serve makes the window once the app is ready to.
+func (a *app) serve() {
 	mygo.App.OnQuit(a.handler.End)
 	served := protocol.Handle(page.Scheme, a.handler)
 	mygo.App.WhenReady(func() { a.openWindow(served) })
@@ -99,8 +97,8 @@ func (a *app) openWindow(served error) {
 		return
 	}
 	// Before the page arrives the window shows its own colour: the theme last
-	// known, so that nothing waits for the server (connect.go corrects it).
-	options := window.Options(a.build.themes.Theme())
+	// known, so that nothing waits for the server (attach corrects it).
+	options := a.options(a.build.themes.Theme())
 	if a.build.options != nil {
 		a.build.options(&options)
 	}
@@ -111,9 +109,7 @@ func (a *app) openWindow(served error) {
 	}
 	rule := navigation.Install(kept, page.Scheme, page.Host, a.openLink)
 	openRuled(rule, func() {
-		a.stay(w)
-		a.connect(w)
-		a.watchVersions()
+		a.attach(w)
 		w.OnReadyToShow(func() { a.build.show(w) })
 		if err := w.Page().LoadURL(page.Origin + "/"); err != nil {
 			log.Printf("the page was not loaded: %v", err)

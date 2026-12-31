@@ -4,10 +4,23 @@ import (
 	"log"
 
 	"agentmonitor/app/internal/page"
+	"agentmonitor/app/internal/updating"
 	"agentmonitor/app/internal/window"
 
 	"github.com/egoist/mygo"
 )
+
+// defaultPort is the server's usual port. A build with the updates key sets
+// 7850 (or the port of updates.url) with MYGO_LDFLAGS="-X main.defaultPort=<port>"
+// (scripts/bundle.sh, scripts/release.sh).
+var defaultPort = "7842"
+
+func newHandler() *page.Handler { return page.New(page.UpstreamPort(defaultPort), false) }
+
+// services are what the page may call (mygo.Bind).
+func services(a *app) []any {
+	return []any{&page.Downloads{Handler: a.handler}, &page.Filling{Handler: a.handler}, &updating.Updating{Updater: a.updater}}
+}
 
 // connect gives the page what it asks of its window, and the window what the
 // server's answers say of it, before the page is loaded.

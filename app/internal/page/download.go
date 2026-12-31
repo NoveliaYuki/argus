@@ -1,10 +1,9 @@
 package page
 
 // A download of the page (the container log) is fetched from the server by the
-// app and written to the Downloads folder. It never replaces a file, has its
-// name only once it is whole (see keep), and nothing is opened. MyGo's web view
-// saves nothing of the app's own scheme, so the page asks for it
-// (shell/download.js).
+// app. It never replaces a file, has its name only once it is whole (see keep),
+// and nothing is opened. MyGo's web view saves nothing of the app's own scheme,
+// so the page asks for it (shell/download.js).
 
 import (
 	"context"
@@ -12,7 +11,6 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
-	"log"
 	"mime"
 	"net/http"
 	"net/url"
@@ -24,8 +22,6 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
-
-	"github.com/egoist/mygo"
 )
 
 // maxName is the longest name a saved file gets, in bytes, before the number
@@ -142,7 +138,7 @@ func (h *Handler) End() {
 // file. Only the addresses that are passed on to the server can be saved.
 func (h *Handler) save(ctx context.Context, address, dir string) (string, error) {
 	u, err := url.Parse(address)
-	if err != nil || u.Scheme+"://"+u.Host != Origin || !passedOn(path.Clean(u.Path)) || h.badPort() {
+	if err != nil || u.Scheme+"://"+u.Host != h.system.origin || !passedOn(path.Clean(u.Path)) || h.badPort() {
 		return "", fmt.Errorf("not something to save: %q", address)
 	}
 	if !h.downloading.begin() {
@@ -186,22 +182,27 @@ func (h *Handler) save(ctx context.Context, address, dir string) (string, error)
 	return keep(f.Name(), dir, safeName(name))
 }
 
-// Downloads is the service the page calls (mygo.Bind): Downloads.Save.
-type Downloads struct{ Handler *Handler }
-
-// Save keeps what an address of the page answers in the Downloads folder and
-// says in the window how that went.
-func (d *Downloads) Save(address string) {
-	dir, err := mygo.App.Path(mygo.PathDownloads)
-	var name string
-	if err == nil {
-		name, err = d.Handler.save(context.Background(), address, dir)
-	}
+// saveAs fetches an address into a folder of its own under root and hands the
+// file to ask, which lets the person choose where a copy goes and returns ""
+// when they chose nowhere. It returns the file's name, or "" then. The folder
+// is removed afterwards.
+func (h *Handler) saveAs(ctx context.Context, address, root string, ask func(path, name string) (string, error)) (string, error) {
+	dir, err := os.MkdirTemp(root, "argus-save-*")
 	if err != nil {
-		log.Printf("the download was not saved: %v", err)
-		d.Handler.Notice(NotSaved)
-		return
+		return "", err
 	}
-	log.Printf("saved %s", name)
-	d.Handler.Notice("Saved " + filepath.Base(name) + " to " + filepath.Base(dir))
+	defer func() { _ = os.RemoveAll(dir) }() // ours
+	path, err := h.save(ctx, address, dir)
+	if err != nil {
+		return "", err
+	}
+	to, err := ask(path, filepath.Base(path))
+	if err != nil || to == "" {
+		return "", err
+	}
+	return filepath.Base(path), nil
 }
+
+// Downloads is the service the page calls (mygo.Bind): Downloads.Save, which
+// each system does its own way (download_darwin.go, download_android.go).
+type Downloads struct{ Handler *Handler }

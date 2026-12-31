@@ -284,8 +284,11 @@ function filesOf(of) {
 /** @returns {boolean} whether every Go file is read by one of the runs */
 function everyFileRead() {
   const read = new Set(runs.filter(there).flatMap(filesOf));
-  // Elsewhere than on a Mac the driver is not read.
-  const unread = goFiles().filter((file) => !read.has(file) && (mac || !file.startsWith('app/')));
+  // Elsewhere than on a Mac the driver is not read; Android files require cgo
+  // and the NDK, which are vetted separately with `go -C app vet`.
+  const unread = goFiles().filter(
+    (file) => !read.has(file) && (mac || !file.startsWith('app/')) && !(file.startsWith('app/') && file.endsWith('_android.go')),
+  );
   for (const file of unread) console.log(`${file}: no run of make lint reads this file, give devtools/lint.mjs one that does`);
   return unread.length === 0;
 }

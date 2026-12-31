@@ -268,9 +268,19 @@ func TestABadPortSettingShowsOnThePage(t *testing.T) {
 		t.Fatalf("the page: %d %q", res.StatusCode, body)
 	}
 	for _, path := range []string{"/shell/ready", "/api/snapshot", "/theme/x"} {
-		if res, _ := ask(t, "GET", s.URL+path, nil); res.StatusCode != 502 {
+		res, body := ask(t, "GET", s.URL+path, nil)
+		if res.StatusCode != 502 {
 			t.Errorf("%s: %d", path, res.StatusCode)
 		}
+		if path != "/shell/ready" && !strings.Contains(body, h.system.badSetting) {
+			t.Errorf("%s body = %q, want %q", path, body, h.system.badSetting)
+		}
+	}
+	phone := NewPhone(0, false)
+	ps := httptest.NewServer(phone)
+	t.Cleanup(ps.Close)
+	if res, body := ask(t, "GET", ps.URL+"/api/snapshot", nil); res.StatusCode != 502 || !strings.Contains(body, phone.system.badSetting) {
+		t.Errorf("phone /api/snapshot: %d %q, want %q", res.StatusCode, body, phone.system.badSetting)
 	}
 }
 

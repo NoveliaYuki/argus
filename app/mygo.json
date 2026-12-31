@@ -22,5 +22,13 @@
       "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
       "LSUIElement": false
     }
+  },
+  "android": {
+    "identifier": "io.github.noveliayuki.argus",
+    "minSdk": 26,
+    "adaptiveIcon": { "foreground": "resources/icon.png", "background": "#6470c4" },
+    "splash": "#f6f8fa",
+    "splashDark": "#22272e",
+    "disableNavigationBarContrast": true
   }
 }

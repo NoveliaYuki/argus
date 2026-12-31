@@ -28,6 +28,81 @@ let lookFailed = false; // a switch made here did not come, and nothing has chan
 /** @type {HTMLElement} */ let lookWrap;
 /** @type {HTMLElement} */ let resetBtn;
 /** @type {ReturnType<typeof powerGroup>} */ let power;
+/** @type {HTMLElement} */ let serverWrap;
+/** @type {HTMLInputElement} */ let serverInput;
+/** @type {HTMLElement} */ let serverErr;
+let serverSupported = false;
+
+/** Returns the app bridge's call function when exposed (e.g. inside the phone app). */
+function bridgeCall() {
+  const b = /** @type {{ call?: (name: string, ...args: unknown[]) => Promise<unknown> } | undefined} */ (
+    /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (window)).mygo
+  );
+  return typeof b?.call === 'function' ? b.call.bind(b) : null;
+}
+
+function serverGroup() {
+  serverInput = /** @type {HTMLInputElement} */ (
+    el('input.prefs-server-input', {
+      type: 'url',
+      id: 'prefs-server-input',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      spellcheck: 'false',
+      inputmode: 'url',
+      'aria-labelledby': 'prefs-server-title',
+    })
+  );
+  const save = el('button.gh-btn.gh-btn-sm.gh-btn-primary', { type: 'submit', text: 'Save' });
+  serverErr = el('p.prefs-server-err', { role: 'alert', hidden: true });
+  const form = el('form.prefs-server-form', null, serverInput, save);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const call = bridgeCall();
+    if (!call) return;
+    serverErr.hidden = true;
+    serverErr.textContent = '';
+    call('Server.Set', serverInput.value).then(
+      (saved) => {
+        if (typeof saved === 'string') serverInput.value = saved;
+        window.dispatchEvent(new CustomEvent('argus:server-changed'));
+        window.dispatchEvent(new CustomEvent('argus:refresh'));
+      },
+      (err) => {
+        serverErr.textContent = err instanceof Error ? err.message : String(err);
+        serverErr.hidden = false;
+      },
+    );
+  });
+  serverWrap = el(
+    'section.prefs-group.prefs-server',
+    { 'aria-labelledby': 'prefs-server-title', hidden: true },
+    el('h3.prefs-group-title', { id: 'prefs-server-title', text: 'Monitor server' }),
+    form,
+    serverErr,
+  );
+  return serverWrap;
+}
+
+function syncServer() {
+  const call = bridgeCall();
+  if (!call) {
+    serverWrap.hidden = true;
+    return;
+  }
+  call('Server.Get').then(
+    (url) => {
+      serverSupported = true;
+      serverWrap.hidden = false;
+      serverErr.hidden = true;
+      serverErr.textContent = '';
+      if (typeof url === 'string' && document.activeElement !== serverInput) serverInput.value = url;
+    },
+    () => {
+      if (!serverSupported) serverWrap.hidden = true;
+    },
+  );
+}
 
 // A tiny picture of the page in one theme: top bar, rail and two cards
 // with a slime each, drawn with that theme's own tokens (data-theme on the
@@ -141,6 +216,7 @@ function build() {
     lookGroup(),
   );
   power = powerGroup();
+  const server = serverGroup();
   const made = (dialog = /** @type {HTMLDialogElement} */ (
     el(
       'dialog.prefs',
@@ -149,7 +225,7 @@ function build() {
         'div.prefs-box',
         null,
         el('header.prefs-head', null, el('h2.prefs-title', { id: 'prefs-title', text: 'Settings' }), close),
-        el('div.prefs-body', null, appearance, power.section),
+        el('div.prefs-body', null, appearance, server, power.section),
       ),
     )
   ));
@@ -191,6 +267,7 @@ function build() {
 function sync() {
   if (!dialog) return;
   syncLook();
+  syncServer();
   const c = choice();
   for (const [k, r] of Object.entries(radios)) {
     r.checked = k === c;

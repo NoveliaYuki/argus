@@ -24,8 +24,9 @@ import (
 	"agentmonitor/web"
 )
 
-// The scheme, host and origin the page has inside the window: MyGo's own, on
-// every system alike. WebKit keeps a page's stored preferences by origin.
+// The scheme, host and origin of the page's address inside the window: MyGo's
+// own, on every system alike. WebKit keeps a page's stored preferences by
+// origin. What the page's requests name as their origin differs (system.go).
 const (
 	Scheme = "mygo"
 	Host   = "localhost"
@@ -50,12 +51,18 @@ type Handler struct {
 	downloading downloading
 	files       fs.FS
 	frame       http.Handler
+	system      system
+	// streams are those the page named (stream.go).
+	streams streams
 	// Fill does what a double-click on the bar does.
 	Fill func()
 	// Say shows a short line in the window (notice.go).
 	Say func(string)
 	// Themed is told the theme of each answer Theme gets.
 	Themed func(theme string)
+	// Painted is told the theme and the top bar's colour the page shows
+	// (bars.go).
+	Painted func(theme, colour string)
 	// Back is told when the pages have the monitor again (release.go).
 	Back func()
 	// heard is set while the live stream was not seen to break.
@@ -71,8 +78,9 @@ func upstreamURL(port int) *url.URL {
 // asks no server. A read-only handler sends on nothing but GET and HEAD.
 func New(port int, readOnly bool) *Handler {
 	h := &Handler{
-		files: web.FS(),
-		frame: diagramFrame(),
+		files:  web.FS(),
+		frame:  diagramFrame(),
+		system: native,
 		client: &http.Client{
 			Timeout: 2 * time.Second,
 			CheckRedirect: func(*http.Request, []*http.Request) error {
@@ -93,6 +101,12 @@ func New(port int, readOnly bool) *Handler {
 			p.SetURL(to) // also sets Host to the server's own address
 			p.Out.Host = to.Host
 			p.Out.Header.Del("Accept-Encoding")
+			if h.system.namedStreams {
+				if q := p.Out.URL.Query(); q.Has(streamParam) {
+					q.Del(streamParam)
+					p.Out.URL.RawQuery = q.Encode()
+				}
+			}
 			// The server accepts changes only from its own origin. The
 			// request was checked in ServeHTTP to name no other place; the
 			// app speaks for the page only when it carries the token header.
@@ -110,6 +124,14 @@ func New(port int, readOnly bool) *Handler {
 			http.Error(w, "the monitor does not answer", http.StatusBadGateway)
 		},
 	}
+	return h
+}
+
+// NewPhone is New with what a phone's web view needs, on any computer: the
+// page at Android's origin, padded event streams that the page names.
+func NewPhone(port int, readOnly bool) *Handler {
+	h := New(port, readOnly)
+	h.system = androidSystem()
 	return h
 }
 
@@ -135,14 +157,14 @@ func ownChange(r *http.Request) bool {
 // fromPage reports whether a request can have come from the page in the
 // window: it is for the window's host, and nothing about it names another
 // origin or another site.
-func fromPage(r *http.Request) bool {
+func (h *Handler) fromPage(r *http.Request) bool {
 	if r.Host != Host {
 		return false
 	}
-	if o := r.Header.Get("Origin"); o != "" && o != Origin {
+	if o := r.Header.Get("Origin"); o != "" && o != h.system.origin {
 		return false
 	}
-	if ref := r.Header.Get("Referer"); ref != "" && !strings.HasPrefix(ref, Origin+"/") {
+	if ref := r.Header.Get("Referer"); ref != "" && !strings.HasPrefix(ref, h.system.origin+"/") {
 		return false
 	}
 	switch r.Header.Get("Sec-Fetch-Site") {
@@ -180,19 +202,19 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	safe := r.Method == http.MethodGet || r.Method == http.MethodHead
 	switch {
 	case passedOn(r.URL.Path):
-		if !fromPage(r) {
+		if !h.fromPage(r) {
 			http.Error(w, "cross-origin request refused", http.StatusForbidden)
 			return
 		}
 		if h.badPort() {
-			http.Error(w, "the port setting cannot be used", http.StatusBadGateway)
+			http.Error(w, h.system.badSetting, http.StatusBadGateway)
 			return
 		}
 		if h.readOnly.Load() && !safe {
 			http.Error(w, "this window only reads", http.StatusForbidden)
 			return
 		}
-		h.proxy.ServeHTTP(w, r)
+		h.pass(w, r)
 	case !safe:
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 	case r.URL.Path == prdrafts.MermaidFramePath:
@@ -208,6 +230,22 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	default:
 		h.serveFile(w, r)
 	}
+}
+
+// pass hands a request to the server, with what the system's web view needs of
+// an event stream.
+func (h *Handler) pass(w http.ResponseWriter, r *http.Request) {
+	if h.system.namedStreams {
+		if name := r.URL.Query().Get(streamParam); name != "" {
+			ctx, done := h.streams.begin(r.Context(), name)
+			defer done()
+			r = r.WithContext(ctx)
+		}
+	}
+	if h.system.padding != nil {
+		w = &padded{ResponseWriter: w, pad: h.system.padding}
+	}
+	h.proxy.ServeHTTP(w, r)
 }
 
 // badPort reports that no port could be taken from the settings (port.go):
@@ -297,10 +335,10 @@ func (h *Handler) serveFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if name == "shell/offline.html" && h.badPort() {
-		data = bytes.Replace(data, []byte(">Not connected<"), []byte(">The port setting cannot be used<"), 1)
+		data = bytes.Replace(data, []byte(">Not connected<"), []byte(">"+h.system.badSetting+"<"), 1)
 	}
 	if name == "index.html" || name == "shell/offline.html" {
-		data = insert(stampTheme(data, theme), "</head>", windowParts, false)
+		data = insert(stampTheme(data, theme), "</head>", h.system.parts, false)
 	}
 	header.Set("Content-Type", server.ContentType(name))
 	header.Set("Cache-Control", "no-cache")
@@ -325,20 +363,6 @@ func (h *Handler) file(name string) ([]byte, error) {
 	}
 	return fs.ReadFile(h.files, name)
 }
-
-// windowParts go at the end of <head>: the window's stylesheet, the
-// double-click of the bar, downloads, the menus, the focus that comes without a
-// key, the app's one short line and the popup about versions. The scripts call
-// the bridge by name (window.mygo.call, window.mygo.on): the pages have no
-// build step that could compile MyGo's typed bindings.
-const windowParts = `<link rel="stylesheet" href="shell/window.css">
-<script src="shell/fill.js"></script>
-<script src="shell/download.js"></script>
-<script src="shell/menu.js"></script>
-<script src="shell/keys.js"></script>
-<script src="shell/notice.js" defer></script>
-<script src="shell/update.js" defer></script>
-`
 
 // frameOnly takes the one route of the PR previews that is a page and not
 // data: the sandboxed diagram frame, which a server started with -no-web

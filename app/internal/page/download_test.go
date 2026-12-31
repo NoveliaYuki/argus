@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
@@ -309,5 +310,42 @@ func TestAWholeFileTakesAFreeName(t *testing.T) {
 		if _, err := os.Lstat(filepath.Join(dir, "other.log")); err == nil {
 			t.Errorf("%s: the name of a file that is not there is left taken", name)
 		}
+	}
+}
+
+// Where the person chooses the place: they are asked with the whole file, which
+// is gone afterwards, and choosing nowhere is no failure.
+func TestASaveAsAsksWithTheWholeFile(t *testing.T) {
+	h := handlerOf(t, androidSystem(), func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Disposition", `attachment; filename="web.log"`)
+		_, _ = io.WriteString(w, "the log")
+	})
+	address := "https://mygo.localhost/api/containers/a/log.txt"
+	root := t.TempDir()
+	for _, c := range []struct {
+		to, want string
+		err      error
+	}{{"content://chosen", "web.log", nil}, {"", "", nil}, {"", "", errors.New("no picker")}} {
+		var got []byte
+		name, err := h.saveAs(t.Context(), address, root, func(path, name string) (string, error) {
+			got, _ = os.ReadFile(path)
+			if name != "web.log" {
+				t.Errorf("offered %q", name)
+			}
+			return c.to, c.err
+		})
+		if name != c.want || err != c.err || string(got) != "the log" {
+			t.Errorf("%q, %v, %q", name, err, got)
+		}
+		if left, _ := os.ReadDir(root); len(left) != 0 {
+			t.Errorf("left %v", left)
+		}
+	}
+	never := func(string, string) (string, error) { t.Error("asked"); return "", nil }
+	if _, err := h.saveAs(t.Context(), "mygo://localhost/api/x", root, never); err == nil {
+		t.Error("another origin's address was saved")
+	}
+	if _, err := h.saveAs(t.Context(), address, filepath.Join(root, "none"), never); err == nil {
+		t.Error("saved with nowhere to write")
 	}
 }

@@ -103,6 +103,19 @@ Security, and choose Open Anyway, or run this with the path of your copy:
 
     xattr -dr com.apple.quarantine "$HOME/Applications/Argus.app"
 
+## Android
+
+The same module builds an Android app, with the same pages. It needs a JDK 17
+or newer and the Android SDK with its NDK. From the repository's root:
+
+    go -C app tool mygo build -platform android/arm64 -version 1.2.0
+
+It connects to a configurable monitor server URL (`https://<host>[:<port>]`,
+for example over Tailscale, or a loopback/emulator `http://` address via
+`adb reverse`), editable live from Settings (**Monitor server**) or the "Not
+connected" screen. How to build, sign and connect it is in
+[../app/README.md](../app/README.md#building-the-android-app).
+
 ## Building it
 
 See [../app/README.md](../app/README.md) for the code and
