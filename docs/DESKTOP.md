@@ -58,7 +58,7 @@ The port is the first of these that is set:
    `--port=<number>`.
 
 A monitor on its own default, 7842, is therefore not found by itself: name
-that port in `settings.json`. Updates come from the same port.
+that port in `settings.json`.
 
 An app opened from Finder, the Dock or Spotlight does not see the variables of
 your shell, so use `settings.json` for an installed app. The app reads the

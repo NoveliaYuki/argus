@@ -156,9 +156,6 @@ type apiInspect struct {
 			Status string `json:"Status"`
 		} `json:"Health"`
 	} `json:"State"`
-	Config struct {
-		Tty bool `json:"Tty"`
-	} `json:"Config"`
 }
 
 func (c *client) inspect(ctx context.Context, id string) (apiInspect, error) {

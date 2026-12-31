@@ -193,7 +193,7 @@ func TestAWindowThatIsGoneIsToldNothing(t *testing.T) {
 	}
 }
 
-// The shipped app (hook.go) starts without a home, remembering nothing; its
+// The shipped app (hook_darwin.go) starts without a home, remembering nothing; its
 // way to the front shows a hidden window, and without the navigation rule it
 // says why and asks to quit.
 func TestTheShippedAppShowsAndRefuses(t *testing.T) {

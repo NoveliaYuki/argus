@@ -24,8 +24,7 @@
 #       idle cost    idle-spin-professional-14 idle-spin-professional-25
 #                    idle-spin-slimes-14 idle-spin-slimes-25
 #                    idle idle-slimes idle-still causes causes-layers clock
-#                    controls final groups layered many memory spike sweep
-#                    tune ways
+#                    controls final groups layered many memory spike ways
 #       frame times  canvas frames live-pan many-canvas pan-both pointer
 #                    perf-cards perf-causes perf-diagram-real perf-first
 #                    perf-map perf-pages perf-scroll perf-zoom-25 perf-zoom-60

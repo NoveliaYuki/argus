@@ -215,7 +215,6 @@ type chatsResult struct {
 		ID             text   `json:"id"`
 		LastActivityAt millis `json:"lastActivityAt"`
 		LastSaid       text   `json:"lastSaid"`
-		Closed         bool   `json:"closed"`
 	} `json:"chats"`
 }
 
