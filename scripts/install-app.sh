@@ -14,7 +14,7 @@
 #                install without touching the real one.
 #   VERSION      the version stamped into the app (default: the newest release
 #                in CHANGELOG.md; without one, the commit's date). The app
-#                offers a newer release of the monitor's in a popup.
+#                offers a newer GitHub release in a popup.
 #   LSREGISTER   the lsregister program (default: the one of macOS); tests
 #                point it at a stand-in
 #

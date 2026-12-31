@@ -39,12 +39,11 @@ const runs = [
   { dir: '.', system: 'windows', tags: '', ships: false, read: all },
   { dir: 'app', system: 'darwin', tags: '', ships: true, read: all },
   ...(mac ? [{ dir: 'app', system: 'darwin', tags: 'drive', ships: false, read: all }] : []),
-  // What those leave out: the BSD watcher, the tests of a race build, the lock
-  // of the other systems and the example's generator, which is built by name.
+  // What those leave out: the BSD watcher, the tests of a race build and the lock
+  // of the other systems.
   { dir: '.', system: 'freebsd', tags: '', ships: false, read: ['./internal/filewatch'] },
   { dir: '.', system: 'darwin', tags: 'race', ships: false, read: ['./internal/collector', './internal/prdrafts'] },
   { dir: '.', system: 'solaris', arch: 'amd64', tags: '', ships: false, read: ['./internal/activity'] },
-  { dir: 'examples/glowfin', system: 'darwin', tags: '', ships: false, read: ['gen.go'] },
   { dir: 'devtools', system: 'darwin', tags: '', ships: false, read: ['funclit.go'] },
 ];
 

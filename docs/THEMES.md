@@ -270,9 +270,7 @@ Under reduced motion there is one plain hop of the same height, without
 squash or beats; the slime has the class `m-assist-still` and the four
 numbers stay 0, so an item that moves only by them stays still; the
 companions of the slime (which stay at their place under reduced motion)
-make the same hop, so a ring above its head stays above it. The
-`example` pack's `fins` is a small worked example (`items/fins.svg`, the
-`t-fin` rules of `theme.css`).
+make the same hop, so a ring above its head stays above it.
 
 ### A roaming companion: `roam`
 
@@ -310,16 +308,12 @@ them are accepted and never match. The fields are accepted and checked:
 | `face` | `"left"` or `"right"`. |
 | `launch`, `land` | 0 to 3 seconds. |
 
-The `example` pack's `moth` is a small worked example (`items/moth.svg`
-and `items/moth-rest.svg`, the `t-moth` rules of `theme.css`).
-
 ### Items made of pictures
 
 A part may be **pictures** (real art, for example from an image generator)
 instead of an SVG drawing: `"pictures"` takes the place of `"drawing"`.
 Pictures are sprite sheets, PNG (or still WebP) files laid out in a grid,
-one per clip. The `example` pack's `glowfin` (an invented creature; its frames
-are drawn by `examples/glowfin/gen.go`) is the worked example.
+one per clip. An example, for an invented creature called `glowfin`:
 
 ```json
 "glowfin": {

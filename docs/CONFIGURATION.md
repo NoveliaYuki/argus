@@ -694,7 +694,7 @@ moods and motion, the layout and every interaction.
 | Setting | Meaning |
 | --- | --- |
 | `dir` | A theme pack in a folder of yours: a full path (or `~/...`). Only `theme.json` and the files it names are read, never anything else of the folder, and never through a link that leads out of it. |
-| `builtin` | A pack built into the program: `default` (the app's own logo and a few plain items) or `example` (a small documented pack of invented items). |
+| `builtin` | A pack built into the program: `default` or `example`. Both are empty placeholders with no slime designs ([THEMES.md](THEMES.md)). |
 
 Give one of the two, not both; without a `theme` setting the built-in
 `default` is used. A change of the setting applies on the reload, without

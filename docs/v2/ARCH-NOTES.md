@@ -129,8 +129,8 @@ images. Files:
 | `web/slimes/engine/mascots.css` | Mood switching and the motion (`m-breathe`, `m-hop`, `m-float`, `m-orbit`, `m-tear`, `m-z`, ...); `prefers-reduced-motion` switches it off. |
 | `web/slimes/engine/pictures.js` | Items made of **pictures** (sprite sheets, theme-pack feature "pictures"): one nested `<svg>` clips a frame out of the sheet of the clip that plays and the script moves the sheet. Clips follow the slime's states, joined by poses; plays only while the page is visible and the picture on screen; reduced motion shows the first `sleep` frame. |
 | `web/slimes/engine/outfits.js`, `outfit-*.js`, `outfits.css` | The logo's outfits for the night and the weather. |
-| `themes/default/`, `themes/example/` (`theme.json`, `items/*.svg`, `logo/*.svg`, `theme.css`) | The **designs**: what a slime wears or holds (items), the logo and its outfits, and the pack's own animation CSS. Served read-only at `/theme/`; the engine fetches `/theme/` (an absolute path). |
-| `themes/example/pics/*.png`, `internal/pics`, `cmd/themetool` | The picture side of theme packs: example sprite sheets, the Go checks of the sheets a pack names (signature, size, no animation, metadata stripped), and the pack tool that turns folders of frames into sheets. |
+| A theme pack (`theme.json`, `items/*.svg`, `logo/*.svg`, `theme.css`; the built-in `themes/default/` and `themes/example/` are empty) | The **designs**: what a slime wears or holds (items), the logo and its outfits, and the pack's own animation CSS. Served read-only at `/theme/`; the engine fetches `/theme/` (an absolute path). |
+| `internal/pics`, `cmd/themetool` | The picture side of theme packs: the Go checks of the sheets a pack names (signature, size, no animation, metadata stripped), and the pack tool that turns folders of frames into sheets. |
 | `web/app/logo-outfits.js`, `logo.js`, `shell.js` | The logo slime and its mood (`computeLogoMood`), empty-state slimes (`emptyState`). |
 
 Configuration chooses the look: a bot's `item` and `character` (`slime`),
