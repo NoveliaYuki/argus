@@ -3,6 +3,15 @@
 What changed in Argus, newest first, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.7] - 2026-12-31
+
+### Added
+
+- Bot "Needs you" questions in task panels and the Agents drawer render safe
+  Markdown (fenced code blocks, inline code, lists, bold, links) with a
+  one-click Copy button on fenced code blocks; compact card previews strip
+  Markdown to plain single-line text.
+
 ## [0.1.6] - 2026-12-30
 
 ### Fixed

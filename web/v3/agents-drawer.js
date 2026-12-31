@@ -14,6 +14,7 @@ import { follow, openThing, readResult } from '../app/store.js';
 import { createResizer } from '../app/resize.js';
 import { fetchDoc, pipe, findTask, refresh } from './data.js';
 import { routeOf, statusKey, yesText } from './common.js';
+import { renderMarkdown } from './markdown.js';
 import { answerTakesWords } from './work-store.js';
 import { answerable, askedOf } from './answers.js';
 
@@ -132,10 +133,9 @@ function question(n) {
   const own = n.task + '-' + askedOf(n.q);
   const box = /** @type {Kept} */ (el('div.ag-dr-q', { 'data-task': n.task, 'data-key': own }));
   box.said = JSON.stringify([n.question, n.options, n.q.since, answerTakesWords()]);
-  box.append(
-    el('div.ag-dr-qhead', null, el('b', { text: n.task }), el('span', { text: n.title || '' })),
-    el('p.ag-dr-question', { text: yesText(n.question, n.reason) }),
-  );
+  const body = el('div.ag-dr-question.md');
+  body.append(...renderMarkdown(yesText(n.question, n.reason)).childNodes);
+  box.append(el('div.ag-dr-qhead', null, el('b', { text: n.task }), el('span', { text: n.title || '' })), body);
   const name = 'dq-' + own;
   const group = el('div.ag-dr-options', { role: 'radiogroup', 'aria-label': 'Options for ' + n.task });
   (n.options || []).forEach((o, i) => {

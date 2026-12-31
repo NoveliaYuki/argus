@@ -5,6 +5,7 @@ import { el, ms, now, shortDuration, plural, agoWords } from '../app/util.js';
 import { isQuiet, isSolo } from './layout.js';
 import { proTitle } from './pro-title.js';
 import { v3icons, routeOf, glyphs, glyphOf, stateMark, modelFamily, yesText, workerIco, workerMark, workerSvg } from './common.js';
+import { plainMarkdown } from './markdown.js';
 import { slimes } from '../app/slimes.js';
 import { openWords } from './facts.js';
 import { facts, hideTip, paintHot, rests, select, showTip, shutFacts } from './canvas-hover.js';
@@ -308,7 +309,7 @@ function paintSlime(/** @type {Diagram} */ cv, entry, b) {
 // The badge: only when the owner must act.
 function needEl(/** @type {Diagram} */ cv, needs) {
   const n = needs[0],
-    said = yesText(n.question, n.reason);
+    said = plainMarkdown(yesText(n.question, n.reason));
   const need = el('a.ag-need', {
     href: routeOf('task', n.task),
     'aria-label': needs.length + (needs.length === 1 ? ' question needs you: ' : ' questions need you, the first: ') + said,

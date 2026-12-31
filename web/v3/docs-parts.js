@@ -9,6 +9,7 @@ import { sadNote } from '../app/shell.js';
 import { answerTakesWords } from './work-store.js';
 import { answerable, askedOf } from './answers.js';
 import { v3icons, badge, statusInfo, statusKey, dur, routeOf, stepSeconds, reasonWords, yesText, classWords } from './common.js';
+import { renderMarkdown } from './markdown.js';
 
 /**
  * What the views read of the open documents.
@@ -168,6 +169,12 @@ export function stepItem(docs, s) {
   return { tone: info.tone, body: a };
 }
 
+function mdNode(spec, src) {
+  const node = el(spec);
+  node.append(...renderMarkdown(src).childNodes);
+  return node;
+}
+
 // The question as asked, under who waits and since when.
 function questionParts(/** @type {NeedsOwner} */ q) {
   const head = el(
@@ -177,8 +184,8 @@ function questionParts(/** @type {NeedsOwner} */ q) {
     q.reason ? el('span.dc-needs-reason', { text: reasonWords(q.reason) }) : null,
     agoOf(q.since) ? el('span.dc-muted', null, 'asked ', agoOf(q.since)) : null,
   );
-  const quote = q.quote || q.about ? el('blockquote.dc-quote', { text: q.quote || yesText(q.about, q.reason) }) : null;
-  return [head, el('p.dc-question', { text: yesText(q.question, q.reason) }), ...(quote ? [quote] : [])];
+  const quote = q.quote || q.about ? mdNode('blockquote.dc-quote.md', q.quote || yesText(q.about, q.reason)) : null;
+  return [head, mdNode('div.dc-question.md', yesText(q.question, q.reason)), ...(quote ? [quote] : [])];
 }
 
 // The options as radio buttons, the recommended one marked.
