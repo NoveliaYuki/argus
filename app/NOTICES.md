@@ -10,7 +10,7 @@ web view (WebKit) are not listed.
 | --- | --- | --- | --- |
 | github.com/egoist/mygo | v1.0.0-beta.19 | MIT | `LICENSE` |
 | github.com/ebitengine/purego | v0.11.3 | Apache-2.0 | `LICENSE` |
-| golang.org/x/text | v0.43.0 | BSD-3-Clause | `LICENSE`, `PATENTS` |
+| golang.org/x/text | v0.45.0 | BSD-3-Clause | `LICENSE`, `PATENTS` |
 
 The list is what `go version -m` says of the built app
 (`build/argus.noindex/Argus.app/Contents/MacOS/Argus`); the licence is

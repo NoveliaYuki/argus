@@ -3,7 +3,7 @@
 # gate's output buffered in deterministic order.
 #
 # Output order when all gates pass matches the sequential `make check`:
-#   fmt, vet, cross, types, lint, cover, browser-parse, privacy, app
+#   fmt, vet, cross, types, lint, cover, browser-parse, privacy, security, app
 #
 # When any gate fails, passing gates print first and failing gates print last
 # (under clear headers) so tail-based callers always see the failure details.
@@ -38,7 +38,7 @@ trap 'interrupted=1; exit 143' TERM
 # Make flags from a parent `make -j` must not leak into independent sub-makes.
 unset MAKEFLAGS MFLAGS
 
-order="fmt vet cross types lint cover browser-parse privacy app"
+order="fmt vet cross types lint cover browser-parse privacy security app"
 
 run_gate() {
 	name="$1"
@@ -57,6 +57,7 @@ cover_min="${COVER_MIN:-90}"
 test_timeout="${TEST_TIMEOUT:-20m}"
 priv_theme="${AGENT_MONITOR_PRIVATE_THEME:-}"
 priv_terms="${AGENT_MONITOR_FORBIDDEN_TERMS:-}"
+security_strict="${SECURITY_STRICT:-1}"
 
 run_gate fmt "$make_bin" --no-print-directory -C "$repo" fmt \
 	"NODE=$node_var"
@@ -75,6 +76,11 @@ run_gate browser-parse "$make_bin" --no-print-directory -C "$repo" browser-parse
 run_gate privacy "$make_bin" --no-print-directory -C "$repo" privacy \
 	"AGENT_MONITOR_PRIVATE_THEME=$priv_theme" \
 	"AGENT_MONITOR_FORBIDDEN_TERMS=$priv_terms"
+if [ "$security_strict" = "0" ]; then
+	run_gate security sh "$repo/scripts/security-check.sh" --full
+else
+	run_gate security sh "$repo/scripts/security-check.sh" --full --strict
+fi
 run_gate app "$make_bin" --no-print-directory -C "$repo/app" vet cover \
 	"GO=$go_var" "COVER_MIN=$cover_min" "TEST_TIMEOUT=$test_timeout"
 

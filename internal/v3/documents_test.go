@@ -639,7 +639,7 @@ func TestAnEmptyAnswerIsNotKeptForEver(t *testing.T) {
 // A name that redaction changes is none: it is not offered and cannot be
 // asked for. A title taken from a file name is redacted as any other.
 func TestNamesAndTitlesAreRedacted(t *testing.T) {
-	const key = "ghp_Inv3ntedK3y0000"
+	const key = "ghp_Inv3ntedK3y0000" //gitleaks:allow
 	body := map[string]json.RawMessage{"result": json.RawMessage(`"notes/` + key + `.md and plain.md"`),
 		"delivered": json.RawMessage(`"` + key + `.md"`)}
 	if got := named(body); !slices.Equal(got, []string{"plain.md"}) {

@@ -432,7 +432,7 @@ func TestMarkdownRedacts(t *testing.T) {
 		"ghp&#95;" + "Ab3dEf6hIj9kLm2nOp5qRs8tUv1wXy4zAb7d",
 		"ghp\\_" + "Ab3dEf6hIj9kLm2nOp5qRs8tUv1wXy4zAb7d",
 		"sk&#45;" + "proj-Zq8Xv2Lm5Nb7Kc4Jd1Hf6Gs9Ta3Wy0Ue",
-		"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQ\n-----END OPENSSH PRIVATE KEY-----",
+		"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQ\n-----END OPENSSH PRIVATE KEY-----", //gitleaks:allow
 	}
 	for _, in := range inputs {
 		out := RenderMarkdown(in)

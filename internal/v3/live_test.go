@@ -254,7 +254,7 @@ func TestLiveCoalescesAndCaches(t *testing.T) {
 func TestLiveRedactsText(t *testing.T) {
 	const secret = "ghp_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789"
 	const sha = "0123456789abcdef0123456789abcdef01234567"
-	bin, _, _ := fakeAsys(t, `echo '{"schema":1,"md":"token `+secret+` and commit `+sha+`","log_tail":{"stdout":"AKIAABCDEFGHIJKLMNOP"}}'`)
+	bin, _, _ := fakeAsys(t, `echo '{"schema":1,"md":"token `+secret+` and commit `+sha+`","log_tail":{"stdout":"AKIAABCDEFGHIJKLMNOP"}}'`) //gitleaks:allow
 	_, ts := newServer(t, liveOpts(bin))
 	res, err := http.Get(ts.URL + "/api/v3/job/J-1")
 	if err != nil {
@@ -271,7 +271,7 @@ func TestLiveRedactsText(t *testing.T) {
 		}
 	}
 	body := sb.String()
-	if strings.Contains(body, secret) || strings.Contains(body, "AKIAABCDEFGHIJKLMNOP") || !strings.Contains(body, sha) {
+	if strings.Contains(body, secret) || strings.Contains(body, "AKIAABCDEFGHIJKLMNOP") || !strings.Contains(body, sha) { //gitleaks:allow
 		t.Errorf("redaction: %s", body)
 	}
 }

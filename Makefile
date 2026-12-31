@@ -47,7 +47,7 @@ ESLINT = devtools/node_modules/eslint/bin/eslint.js
 export AGENT_MONITOR_PRIVATE_THEME AGENT_MONITOR_FORBIDDEN_TERMS
 TERMS ?= $(AGENT_MONITOR_FORBIDDEN_TERMS)
 
-.PHONY: help all check check-begin fmt format vet cross test cover devtools types lint lint-prune lint-suppress privacy build install-app clean browser-check browser-parse check-times freshness acceptance scan browser-cover browser-cover-join
+.PHONY: help all check check-begin fmt format vet cross test cover devtools types lint lint-prune lint-suppress privacy install-hooks security-precommit security security-trivy security-trivy-weekly security-opengrep build install-app clean browser-check browser-parse check-times freshness acceptance scan browser-cover browser-cover-join
 
 .DEFAULT_GOAL := all
 
@@ -140,6 +140,29 @@ lint-suppress: ## record anew what ESLint finds of one rule (RULE=name), for cod
 # tree; the inputs come from the environment or local.mk (see the script).
 privacy: ## no private theme pack content or forbidden term in the tree
 	./scripts/privacy-check.sh
+
+# Secret scanning (gitleaks), dependency vulnerabilities (trivy), and Go/JS
+# static analysis (opengrep). See scripts/security-check.sh --help.
+SECURITY_STRICT ?= 1
+SECURITY_STRICT_FLAG = $(if $(filter 0,$(SECURITY_STRICT)),,--strict)
+
+install-hooks: ## point git at .githooks/ for pre-commit checks
+	git config core.hooksPath .githooks
+
+security-precommit: ## fast staged secret scan (gitleaks protect --staged)
+	./scripts/security-check.sh --precommit $(SECURITY_STRICT_FLAG)
+
+security: ## full security check (gitleaks, trivy, opengrep)
+	./scripts/security-check.sh --full $(SECURITY_STRICT_FLAG)
+
+security-trivy: ## fixable HIGH/CRITICAL scan on go.mod and app/go.mod
+	./scripts/security-check.sh --trivy $(SECURITY_STRICT_FLAG)
+
+security-trivy-weekly: ## weekly full trivy scan (updates DB, all severities)
+	./scripts/security-check.sh --trivy-weekly $(SECURITY_STRICT_FLAG)
+
+security-opengrep: ## tuned Error-level Go/JS opengrep rules
+	./scripts/security-check.sh --opengrep $(SECURITY_STRICT_FLAG)
 
 build: ## build bin/agent-monitor (GOOS, GOARCH and VERSION are honoured)
 	./scripts/build.sh
