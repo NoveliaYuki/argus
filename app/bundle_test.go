@@ -211,10 +211,32 @@ func (r *bundleRig) checkPortOfTheUpdatesKey(t *testing.T) {
 			t.Errorf("%s was not refused: %v %s", url, err, said)
 		}
 	}
+	r.checkGitHubUpdatesKey(t, config)
 	// Without the key there is nothing to agree with.
 	write(t, config, 0o600, `{"updates": {"url": "https://127.0.0.1:7901/updates"}}`)
 	if said, err := r.bundle(t); err != nil || !strings.Contains(said, "server port 7842)") {
 		t.Errorf("without a key: %v %s", err, said)
+	}
+}
+
+func (r *bundleRig) checkGitHubUpdatesKey(t *testing.T, config string) {
+	t.Helper()
+	// With updates.github there is no URL port: default is 7850, and --port overrides it.
+	write(t, config, 0o600, `{"updates": {"publicKey": "invented", "github": "NoveliaYuki/argus"}}`)
+	for _, c := range []bundleCase{
+		{nil, "Argus.app", ".", "", "-X main.defaultPort=7850", "0"},
+		{[]string{"--port=7905"}, "Argus.app", ".", "", "-X main.defaultPort=7905", "0"},
+	} {
+		said, err := r.bundle(t, c.args...)
+		if err != nil {
+			t.Fatalf("github %q: %v %s", c.args, err, said)
+		}
+		r.checkAsked(t, c)
+	}
+	write(t, config, 0o600, `{"updates": {"publicKey": "invented", "github": "bad"}}`)
+	said, err := r.bundle(t)
+	if _, built := os.Stat(r.asked); err == nil || built == nil || !strings.Contains(said, "updates.github in") {
+		t.Errorf("bad updates.github was not refused: %v %s", err, said)
 	}
 }
 

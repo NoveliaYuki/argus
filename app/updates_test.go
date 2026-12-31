@@ -175,7 +175,7 @@ func TestTheAssembledAppCanUpdate(t *testing.T) {
 	mygo.RunOnMain(a.assemble)
 	w := opened(t, a)
 	defer w.Destroy()
-	if a.updater == nil || a.build.releases != (page.Releases{Handler: a.handler}) || a.build.relaunch == nil {
+	if a.updater == nil || a.build.releases != nil || a.build.check == nil || a.build.relaunch == nil {
 		t.Fatalf("the app cannot update: %+v", a.build)
 	}
 	if a.handler.Back == nil {
@@ -194,4 +194,47 @@ func TestTheAssembledAppCanUpdate(t *testing.T) {
 		}
 	}()
 	mygo.Bind(&updating.Updating{Updater: a.updater})
+}
+
+// Production builds leave releases nil so MyGo uses its native GitHub
+// Releases updater: newest must still call check, and only return
+// ErrUpdatesDisabled when check itself is nil. Background errors stay silent;
+// manual checks report NotChecked.
+func TestNativeUpdaterWithNilReleases(t *testing.T) {
+	called := 0
+	var gotErr error
+	a := &app{build: &build{check: func(context.Context) (*mygo.Update, error) {
+		called++
+		if gotErr != nil {
+			return nil, gotErr
+		}
+		return &mygo.Update{Version: "0.2.0", Notes: "Signed GitHub release"}, nil
+	}}}
+	rel, err := a.newest(t.Context())
+	if err != nil || rel == nil || rel.Version != "0.2.0" || called != 1 {
+		t.Fatalf("newest with nil releases: rel=%+v err=%v called=%d", rel, err, called)
+	}
+	// Missing check disables updates.
+	disabled := &app{build: &build{}}
+	if _, err := disabled.newest(t.Context()); err != mygo.ErrUpdatesDisabled {
+		t.Errorf("newest with nil check: got %v, want ErrUpdatesDisabled", err)
+	}
+	// A 404 (no GitHub release yet) is quiet on background checks and clear on manual checks.
+	gotErr = fmt.Errorf("mygo: checking for updates: GET update-darwin-arm64.json: 404 Not Found")
+	var said []string
+	u := updating.New(updating.App{
+		Current: "0.1.0",
+		Check:   a.newest,
+		Say:     func(line string) { said = append(said, line) },
+		Show:    func(updating.State) {},
+		Now:     time.Now,
+	})
+	u.Check(t.Context(), false)
+	if len(said) != 0 {
+		t.Errorf("background 404 said %q", said)
+	}
+	u.Check(t.Context(), true)
+	if !slices.Equal(said, []string{updating.NotChecked}) {
+		t.Errorf("manual 404 said %q, want %q", said, []string{updating.NotChecked})
+	}
 }

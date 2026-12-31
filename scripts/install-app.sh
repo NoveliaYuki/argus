@@ -4,8 +4,9 @@
 #
 #   scripts/install-app.sh [--dry-run]
 #
-# The app asks the monitor on the port of updates.url in app/mygo.json (7850),
-# as every release does; its settings.json names another one (docs/DESKTOP.md).
+# The app asks the monitor on port 7850 (or the port of updates.url in
+# app/mygo.json), as every release does; its settings.json names another one
+# (docs/DESKTOP.md).
 #
 # Environment:
 #   APP_DIR      the folder to install into (default: ~/Applications); it is

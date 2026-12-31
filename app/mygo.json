@@ -8,7 +8,7 @@
   "resourcesExclude": ["AppIcon.icns"],
   "updates": {
     "publicKey": "qoSUeC5WFQDpuxGFiK1G9M/Wvamx7JGb3JNK6aBQ2B8=",
-    "url": "https://127.0.0.1:7850/updates",
+    "github": "NoveliaYuki/argus",
     "changelog": "../CHANGELOG.md",
     "deltas": 0
   },

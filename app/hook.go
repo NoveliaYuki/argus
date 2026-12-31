@@ -17,7 +17,7 @@ func identity() (name string, alone bool) { return "", true }
 
 // prepare connects what only the app a person uses has: the default browser,
 // the remembered window, one running app and a message when it cannot open.
-func prepare(handler *page.Handler) *build {
+func prepare(_ *page.Handler) *build {
 	path, err := window.PlaceFile()
 	if err != nil {
 		log.Printf("the window is not remembered: %v", err)
@@ -30,9 +30,8 @@ func prepare(handler *page.Handler) *build {
 		show:   func(w *mygo.Window) { comeback.BringBack(mygo.App.Show, w) },
 		refuse: func() { refuseToRun(mygo.App.Quit) },
 		areas:  func(*mygo.Window) []mygo.Rectangle { return window.Areas() },
-		// The monitor serves the releases, and checks nothing: MyGo checks
-		// their signatures.
-		releases: page.Releases{Handler: handler},
+		// releases stays nil so MyGo uses the native GitHub Releases updater
+		// configured in mygo.json and verifies signatures against publicKey.
 		check:    mygo.Updater.Check,
 		relaunch: func() { mygo.App.Relaunch() },
 	}

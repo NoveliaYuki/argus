@@ -13,7 +13,7 @@ import (
 )
 
 // defaultPort is the server's usual port. A build with the updates key sets
-// that of updates.url with MYGO_LDFLAGS="-X main.defaultPort=<port>"
+// 7850 (or the port of updates.url) with MYGO_LDFLAGS="-X main.defaultPort=<port>"
 // (scripts/bundle.sh, scripts/release.sh).
 var defaultPort = "7842"
 

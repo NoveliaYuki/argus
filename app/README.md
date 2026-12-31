@@ -8,9 +8,9 @@ module stays standard-library only and free of cgo.
 The app does not start the server. It asks one that already runs on this
 computer (it may run with `-no-web`), on the port the first of these names:
 `ARGUS_UPSTREAM_PORT`, `port` in the app's `settings.json`
-([../docs/DESKTOP.md](../docs/DESKTOP.md)), the build (the port of
-`updates.url` in `mygo.json`, 7850). While none answers, the window shows
-"Not connected" and loads the page as soon as one does.
+([../docs/DESKTOP.md](../docs/DESKTOP.md)), the build (7850 for
+`updates.github`, or the port of `updates.url` in `mygo.json`). While none
+answers, the window shows "Not connected" and loads the page as soon as one does.
 
 ## How it is laid out
 
@@ -49,8 +49,8 @@ The script runs `go tool mygo build`, which packages the app as `mygo.json`
 says, with the icon `resources/AppIcon.icns`
 (`packaging/macos/desktop/make-icon.sh` draws it anew from `web/favicon.svg`).
 The script adds
-the port (that of `updates.url` in `mygo.json`, as a release has it, unless
-`--port` names another) and the version: that of the newest release in
+the port (7850 for `updates.github`, or that of `updates.url` in `mygo.json`,
+unless `--port` names another) and the version: that of the newest release in
 `CHANGELOG.md` (`VERSION` replaces it). `finish.sh` adds the number of commits as the build
 number and the commit for About (with "with uncommitted changes" after it
 when the checkout has any), then signs the app again; `mygo build` runs it
@@ -61,52 +61,46 @@ and not notarized. The script never starts it.
 
 ## Releases
 
-The app updates itself with MyGo's updater. It asks the monitor on this Mac
-(`GET /updates/…`, from the folder the configuration names in `updates.dir`)
-at its start, every hour and when the pages reach the monitor again. A newer
-version is offered in one popup, "Argus 0.2.0 is ready", with **Update** and
-**Later**; "Check for Updates…" in the Argus menu looks at once. While the
-monitor has no manifest yet (204), as before the first release, there is
-nothing newer, and a version already offered stays offered. A monitor that
-cannot serve releases (404: no `updates.dir`, a folder it cannot read) is a
-check that did not happen. An update that was begun and did not come about is
-said once at the next start.
+The app updates itself with MyGo's native GitHub Releases updater configured
+in `app/mygo.json` (`updates.github`: `NoveliaYuki/argus`). Every Mac checks
+the latest signed release on GitHub at startup, every hour, and when the pages
+reach the monitor again. A newer version is offered in one popup, "Argus 0.2.0
+is ready", with **Update** and **Later**; "Check for Updates…" in the Argus
+menu looks at once. Background checks stay quiet when offline or before the
+first release exists; manual checks show a one-line notice. An update that was
+begun and did not come about is said once at the next start.
 
-`app/mygo.json` (`updates`) holds the public key the updates are checked with
-and the address the app asks. Its port is the one every release is built for.
-`mygo build` takes only an HTTPS address; the app asks the monitor over the
-loopback instead, and MyGo checks each file against the key. The private half,
+`app/mygo.json` (`updates`) holds the Ed25519 public key updates are verified
+against and the GitHub repository (`NoveliaYuki/argus`). The private half,
 `mygo-update.key` of `mygo keygen`, stays in a password manager: without it the
-installed app accepts no further update.
+installed app accepts no further update. Test builds (`drive` tag) inject an
+offline local `UpdateSource` (`page.Releases`) and never contact GitHub.
 
 A release is made only from a commit that `make check` passed on. A run that
 ends green on a clean checkout records its commit in the repository's common
 git folder, `argus-checked/`, which every worktree sees; the newest 20 are
 kept.
 
-Once, the version installed by hand:
-
-1. `mkdir -p ~/argus-releases`, add `"updates": { "dir": "~/argus-releases" }`
-   to the monitor's configuration and restart the monitor. Until the folder is
-   there, the app says that it could not check.
-2. On main's tip, after `make check`:
-
-       app/scripts/release.sh 0.1.0 --by-hand
-
-   builds `build/argus.noindex/Argus.app` and tags `v0.1.0`. Put that app in
-   place by hand. An app built without the key cannot update itself.
-
-Each later release: add its section to `CHANGELOG.md`, commit, run
-`make check`, and on main's tip
+To build a signed release (tar.gz, dmg, `update-darwin-arm64.json`,
+`install.sh`, `SHA256SUMS`) and optionally publish it to GitHub Releases:
 
     MYGO_UPDATER_PRIVATE_KEY="$(cat ~/.config/argus-keys/mygo-update.key)" app/scripts/release.sh 0.2.0
+    MYGO_UPDATER_PRIVATE_KEY="$(cat ~/.config/argus-keys/mygo-update.key)" app/scripts/release.sh 0.2.0 --publish
 
-(`--dry-run` builds and signs only). The version must be newer than the last
-`v…` tag. The script writes the archive and then the manifest into
-`~/argus-releases` (`ARGUS_RELEASES` names another folder) and
-tags `v0.2.0`. Nothing is uploaded. `mygo build` makes no delta updates for a
-feed it cannot read over HTTPS, so an update copies the whole app from this
-Mac.
+Options:
+
+- `--dry-run` builds and signs only (writes nothing, makes no tag, never uploads).
+- `--local-dir <dir>` or `--out <dir>` writes artifacts to that folder instead of
+  `ARGUS_RELEASES` or `build/argus.noindex/releases/<version>` (manifest last).
+- `--port=<port>` overrides the default server port (`7850` for `updates.github`).
+- `--skip-dmg` skips building the `.dmg` installer image.
+- `--publish` uploads the artifacts and changelog notes to GitHub release `v<version>`
+  using `gh release create`.
+- `--by-hand` builds `build/argus.noindex/Argus.app` for manual first install and
+  tags `v<version>` without requiring `MYGO_UPDATER_PRIVATE_KEY`.
+
+The version must be newer than the last `v…` tag and have its section in
+`CHANGELOG.md`.
 
 ## Developing
 

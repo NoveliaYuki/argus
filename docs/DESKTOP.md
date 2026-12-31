@@ -27,12 +27,12 @@ The app is built for the Mac you build on, signed ad hoc and copied to
   number of commits, and About names the commit. A build of a checkout with
   uncommitted changes says so after the commit. `VERSION=1.2.3` replaces the
   version.
-- The app updates itself from the monitor: when a newer version was released,
-  a popup offers **Update** or **Later**, and "Check for Updates…" in the Argus
-  menu looks at once. The monitor serves releases from the folder `updates.dir`
-  of its configuration names; [../app/README.md](../app/README.md#releases)
-  says how one is made. Without releases, pull, quit the app (Command-Q) and
-  run the command again.
+- The app updates itself from signed GitHub Releases (`NoveliaYuki/argus`):
+  when a newer version is published, a popup offers **Update** or **Later**,
+  and "Check for Updates…" in the Argus menu looks at once.
+  [../app/README.md](../app/README.md#releases) says how a release is built
+  and published. Without releases, pull, quit the app (Command-Q) and run the
+  command again.
 - To remove it, delete the app and `~/Library/Application Support/Argus`.
 
 The app keeps its window place (`window.json`) and its settings (`settings.json`) in `~/Library/Application Support/Argus`.
@@ -52,9 +52,10 @@ The port is the first of these that is set:
 1. the environment variable `ARGUS_UPSTREAM_PORT`;
 2. `port` in `~/Library/Application Support/Argus/settings.json`, for
    example `{"port": 7901}`;
-3. the port the app was built with: that of `updates.url` in `app/mygo.json`,
-   7850, which `make install-app` and every release use, unless
-   `app/scripts/bundle.sh` was given `--port=<number>`.
+3. the port the app was built with: 7850 for `updates.github` (or the port of
+   `updates.url` in `app/mygo.json`), which `make install-app` and every
+   release use, unless `app/scripts/bundle.sh` or `release.sh` was given
+   `--port=<number>`.
 
 A monitor on its own default, 7842, is therefore not found by itself: name
 that port in `settings.json`. Updates come from the same port.
