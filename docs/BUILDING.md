@@ -30,6 +30,9 @@ The web interface in `web/` and the built-in theme packs in `themes/` are
 embedded into the binary with `go:embed`; there is no build step for them.
 Edit a file under `web/` or `themes/`, rebuild, reload.
 
+The Mac and Android apps are a module of their own in `app/`, with their own
+requirements; [../app/README.md](../app/README.md) says how to build each.
+
 ## Run while developing
 
 ```sh

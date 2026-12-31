@@ -1,6 +1,6 @@
 package main
 
-// What the menus and closing need of the app's one window.
+// The Mac's window: its menus, its place, its title bar and closing.
 
 import (
 	"agentmonitor/app/internal/comeback"
@@ -9,6 +9,25 @@ import (
 
 	"github.com/egoist/mygo"
 )
+
+type local struct{ filler window.Filler }
+
+// start readies the app before it runs.
+func (a *app) start() {
+	mygo.App.SetWindowStateStore(a.filler.Keeping(a.build.places))
+	mygo.App.SetMenu(menu.New(a.front, a.askForUpdates))
+	a.serve()
+}
+
+// options is the window before its page arrives, in the colour of the theme.
+func (a *app) options(theme string) mygo.WindowOptions { return window.Options(theme) }
+
+// attach gives the new window what it does beyond showing its page.
+func (a *app) attach(w *mygo.Window) {
+	a.stay(w)
+	a.connect(w)
+	a.watchVersions()
+}
 
 // menuPage is the window's page, as the menus tell it things and zoom it.
 type menuPage struct {

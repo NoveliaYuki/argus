@@ -34,27 +34,6 @@
   height: var(--topbar-h);
   --app-region: drag;
 }
-/* The app's one short line (notice.js): over the page, out of its way. */
-#argus-notice {
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  z-index: 2147483647;
-  margin: 0;
-  padding: 8px 14px;
-  max-width: 80vw;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  pointer-events: none;
-  background: var(--bg);
-  color: var(--text);
-  font: 13px var(--font);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  box-shadow: 0 4px 16px var(--shadow-pop);
-}
 /* The one popup about versions (update.js): in the corner, over the page and
    out of the way of its fields. It never moves by itself. */
 #argus-update {

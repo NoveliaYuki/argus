@@ -1021,6 +1021,11 @@ export function start() {
   }
   window.addEventListener('focus', () => recheck('focus'));
   window.addEventListener('online', () => recheck('online'));
+  window.addEventListener('argus:server-changed', () => {
+    retryDelay = 1000;
+    setUpdating(true);
+    open();
+  });
   bindLeaving();
   document.addEventListener('visibilitychange', () => (document.hidden ? onHidden() : onShown()));
 }

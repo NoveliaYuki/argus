@@ -159,18 +159,28 @@ async function walkedRow(c, tag, upright, label, line) {
   await leftAndBack(c, upright, label, line, { page, here, behind });
 }
 
+// Back closes what lies over another entry, stepping back to the same extra entry.
+async function closeUnder(c, label, sel, under, here) {
+  const { h, E, back, till, shown, hash, extra, entry } = c;
+  const key = await E('navigation.currentEntry.key');
+  await back();
+  await till(async () => !(await shown(sel)) && (await extra()));
+  h.check(
+    `${label}: back closes it alone`,
+    !(await shown(sel)) && (await shown(under)) && (await hash()) === here,
+    [await shown(sel), await shown(under), await hash()].join(' '),
+  );
+  h.check(
+    `${label}: ... and steps forward to the extra entry it was on, not to a new one`,
+    (await E('navigation.currentEntry.key')) === key,
+    await entry(),
+  );
+}
+
 // Back closes what was opened, twice over, and the page stays.
 async function closedByBack(c, label, { sel, openIt, depth, under }, here) {
-  const { h, back, till, shown, hash, gone, extra, entry, length } = c;
-  if (under) {
-    await back();
-    await till(async () => !(await shown(sel)));
-    h.check(
-      `${label}: back closes it alone`,
-      !(await shown(sel)) && (await shown(under)) && (await hash()) === here,
-      [await shown(sel), await shown(under), await hash()].join(' '),
-    );
-  }
+  const { h, back, shown, hash, gone, extra, entry, length } = c;
+  if (under) await closeUnder(c, label, sel, under, here);
   for (let i = depth - (under ? 1 : 0); i > 0; i--) await back();
   await gone(sel);
   h.check(
@@ -187,6 +197,28 @@ async function closedByBack(c, label, { sel, openIt, depth, under }, here) {
     (await length()) === len && (await hash()) === here,
     len + ' ' + (await length()) + ' ' + (await hash()),
   );
+  if (under) await askedOnTheWay(c, label, { sel, openIt, depth, under });
+}
+
+// Something is asked of back.js while it steps forward to the extra entry
+// again: this listener runs after its own, on the person's back.
+async function askedOnTheWay(c, label, { sel, openIt, depth, under }) {
+  const { h, E, back, till, shown, extra, gone } = c;
+  await openIt();
+  await till(async () => (await shown(sel)) && (await extra()));
+  await E(
+    `import('/app/back.js').then((m) => { window.__ran = []; addEventListener('popstate', () => { m.whenClear(() => window.__ran.push(!!(history.state && history.state.layer))); }, { once: true }); })`,
+  );
+  await back();
+  await till(() => E('window.__ran.length > 0'));
+  h.check(
+    `${label}: what is asked during the step forward runs once, with the extra entry out of the way`,
+    (await E('window.__ran.join()')) === 'false',
+    await E('window.__ran.join()'),
+  );
+  await till(extra);
+  for (let i = depth - 1; i > 0; i--) await back();
+  await gone(under);
 }
 
 // With it open another page is gone to, and the back button returns.

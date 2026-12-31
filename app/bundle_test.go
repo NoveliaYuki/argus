@@ -426,6 +426,7 @@ func TestTheTestBuildIsConfiguredAsTheShippedApp(t *testing.T) {
 		return c
 	}
 	shipped, test := read("."), read("drive")
+	delete(shipped, "android") // the test build is for a Mac only
 	// The shipped app is finished before mygo build archives it for updates.
 	macos := shipped["macos"].(map[string]any)
 	if macos["signCommand"] != "sh scripts/finish.sh %1" {

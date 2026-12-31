@@ -1,5 +1,5 @@
-// Runs shell/fill.js, shell/download.js, shell/menu.js, shell/notice.js and shell/keys.js against a stand-in
-// for the page and says what they asked the app for or did to the focus. Started by scripts_test.go:
+// Runs the scripts of shell/ against a stand-in for the page and says what they
+// asked the app for or did to the focus. Started by scripts_test.go:
 //
 //   node shell-scripts.mjs <page package folder>
 
@@ -348,6 +348,126 @@ assert.deepEqual(fill('dblclick', field, { detail: 2 }), nothing);
   assert.equal(shown.length, 0);
 }
 
+// streams.js: the page says its name as it loads, each stream's begins with it,
+// and closing one says which. The name is when the page began, and a reload's is
+// later than the one before, even when the clock was set back.
+{
+  const called = [];
+  const made = [];
+  const session = new Map();
+  let now = 5000;
+  class EventSource {
+    static CLOSED = 2;
+    constructor(url, options) {
+      made.push([url, options]);
+    }
+    close() {
+      this.closed = true;
+    }
+  }
+  const loaded = (sessionStorage) => {
+    const window = {
+      EventSource,
+      sessionStorage,
+      mygo: {
+        call(...args) {
+          called.push(args);
+        },
+      },
+    };
+    vm.runInNewContext(readFileSync(join(dir, 'shell', 'streams.js'), 'utf8'), {
+      window,
+      URL,
+      location: new URL('https://mygo.localhost/#/agents'),
+      Date: { now: () => now },
+    });
+    return window;
+  };
+  const storage = {
+    getItem: (key) => session.get(key) ?? null,
+    setItem: (key, value) => session.set(key, String(value)),
+  };
+  const window = loaded(storage);
+  const one = new window.EventSource('/api/stream');
+  const two = new window.EventSource('/api/containers/stream?runtime=x', { withCredentials: true });
+  assert.equal(window.EventSource.CLOSED, 2);
+  assert.ok(one instanceof EventSource);
+  const named = made.map(([url]) => new URL(url));
+  assert.deepEqual(
+    named.map((u) => u.origin + u.pathname),
+    ['https://mygo.localhost/api/stream', 'https://mygo.localhost/api/containers/stream'],
+  );
+  assert.equal(named[1].searchParams.get('runtime'), 'x');
+  assert.deepEqual(made[1][1], { withCredentials: true });
+  const names = named.map((u) => u.searchParams.get('argus-stream'));
+  assert.deepEqual(names, ['5000-1', '5000-2']);
+  assert.deepEqual(called, [['Streams.Page', '5000']]);
+  two.close();
+  assert.deepEqual([two.closed, one.closed, called.slice(1)], [true, undefined, [['Streams.Close', '5000-2']]]);
+
+  // Reloads: at the same moment, after the clock was set back, and later.
+  called.length = 0;
+  loaded(storage);
+  now = 10;
+  loaded(storage);
+  now = 9000;
+  loaded(storage);
+  // A web view that keeps nothing still names its page.
+  loaded(null);
+  assert.deepEqual(
+    called.map(([, page]) => page),
+    ['5001', '5002', '9000', '9000'],
+  );
+}
+
+// bars.js: the app is told the top bar's colour and the theme, once each time
+// they change.
+{
+  const called = [];
+  let changed,
+    loaded,
+    /** @type {string | null} */ theme = null,
+    colour = 'rgb(34, 39, 46)',
+    /** @type {Record<string, unknown> | null} */ bar = null;
+  vm.runInNewContext(readFileSync(join(dir, 'shell', 'bars.js'), 'utf8'), {
+    document: { documentElement: { getAttribute: () => theme }, querySelector: () => bar },
+    MutationObserver: class {
+      constructor(f) {
+        changed = f;
+      }
+      observe(_, options) {
+        assert.equal(JSON.stringify(options), '{"attributes":true,"attributeFilter":["data-theme"]}');
+      }
+    },
+    getComputedStyle: () => ({ backgroundColor: colour }),
+    window: {
+      addEventListener(type, f) {
+        assert.equal(type, 'load');
+        loaded = f;
+      },
+      mygo: {
+        call(...args) {
+          called.push(args);
+        },
+      },
+    },
+  });
+  changed();
+  theme = 'dark';
+  changed(); // no bar yet
+  bar = {};
+  loaded();
+  changed();
+  assert.deepEqual(called, [['Bars.Paint', 'dark', '#22272e']]);
+  theme = 'light';
+  colour = 'rgb(246, 248, 250)';
+  changed();
+  colour = 'transparent';
+  theme = 'dark';
+  changed();
+  assert.deepEqual(called.slice(1), [['Bars.Paint', 'light', '#f6f8fa']]);
+}
+
 // keys.js: the skip link's focus is given back when no Tab brought it, and
 // nothing else is touched.
 {
@@ -674,6 +794,161 @@ assert.deepEqual(fill('dblclick', field, { detail: 2 }), nothing);
   hear({ title: '' });
   assert.equal(body.children.length, 0);
   assert.equal(look, undefined, 'nothing looks once it is gone');
+}
+
+// offline.js: polls once a second with at most one timer and no overlapping
+// checks, and exposes a Server.Get/Server.Set form when window.mygo is present.
+{
+  const flush = () => new Promise((r) => setImmediate(r));
+  class OfflineEl {
+    constructor(tag) {
+      this.tag = tag;
+      /** @type {OfflineEl[]} */ this.children = [];
+      this.attributes = {};
+      this.listeners = {};
+      this.hidden = false;
+      this.textContent = '';
+      this.value = '';
+      this.className = '';
+      this.htmlFor = '';
+      this.id = '';
+      this.type = '';
+    }
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+    addEventListener(type, f) {
+      this.listeners[type] = f;
+    }
+    append(...more) {
+      this.children.push(...more);
+    }
+  }
+  /** @param {{ mygo?: Record<string, unknown> }} opts */
+  const setupOffline = (opts) => {
+    const body = new OfflineEl('body');
+    const timers = new Map();
+    const fetches = [];
+    const cleared = [];
+    let nextTimer = 1;
+    let reloads = 0;
+    const window = opts.mygo ? { mygo: opts.mygo } : {};
+    vm.runInNewContext(readFileSync(join(dir, 'shell', 'offline.js'), 'utf8'), {
+      Error,
+      window,
+      document: { body, createElement: (tag) => new OfflineEl(tag) },
+      location: { reload: () => reloads++ },
+      setTimeout(f, ms) {
+        assert.equal(ms, 1000);
+        const id = nextTimer++;
+        timers.set(id, f);
+        return id;
+      },
+      clearTimeout(id) {
+        cleared.push(id);
+        timers.delete(id);
+      },
+      fetch(url, init) {
+        assert.equal(url, 'shell/ready');
+        assert.equal(init.cache, 'no-store');
+        return new Promise((resolve, reject) => fetches.push({ resolve, reject }));
+      },
+    });
+    const fire = () => {
+      assert.equal(timers.size, 1, 'expected exactly one pending poll timer');
+      const [[id, fn]] = timers.entries();
+      timers.delete(id);
+      fn();
+    };
+    return { body, timers, fetches, cleared, fire, reloads: () => reloads };
+  };
+
+  // Without window.mygo, only polling runs and no form is rendered.
+  const bare = setupOffline({});
+  assert.equal(bare.body.children.length, 0);
+  assert.equal(bare.timers.size, 1);
+  bare.fire();
+  assert.equal(bare.fetches.length, 1);
+  bare.fetches[0].resolve({ ok: false });
+  await flush();
+  assert.equal(bare.timers.size, 1);
+  bare.fire();
+  bare.fetches[1].reject(new Error('offline'));
+  await flush();
+  assert.equal(bare.timers.size, 1);
+  bare.fire();
+  bare.fetches[2].resolve({ ok: true });
+  await flush();
+  assert.equal(bare.reloads(), 1);
+  assert.equal(bare.timers.size, 0);
+
+  // With Server.Get / Server.Set, form renders, validates, saves, and keeps one poll loop.
+  const calls = [];
+  /** @type {(name: string, value?: string) => Promise<unknown>} */
+  let onSet = () => Promise.resolve('');
+  const app = setupOffline({
+    mygo: {
+      call(name, value) {
+        calls.push([name, value]);
+        if (name === 'Server.Get') return Promise.resolve('http://127.0.0.1:7850');
+        return onSet(name, value);
+      },
+    },
+  });
+  await flush();
+  assert.deepEqual(calls, [['Server.Get', undefined]]);
+  const [form] = app.body.children;
+  assert.equal(form.className, 'server-form');
+  const [label, row, err] = form.children;
+  assert.deepEqual([label.textContent, label.htmlFor], ['Monitor server', 'server-url']);
+  const [input, button] = row.children;
+  assert.deepEqual(
+    [input.id, input.type, input.value, button.type, button.textContent],
+    ['server-url', 'url', 'http://127.0.0.1:7850', 'submit', 'Save'],
+  );
+  assert.deepEqual([err.className, err.attributes.role, err.hidden], ['server-err', 'alert', true]);
+  const submit = async (val) => {
+    input.value = val;
+    let prevented = false;
+    form.listeners.submit({ preventDefault: () => (prevented = true) });
+    assert.equal(prevented, true);
+    await flush();
+  };
+
+  // Error from Server.Set (both Error instance and non-Error value).
+  onSet = () => Promise.reject(new Error('plain http is allowed only for loopback hosts'));
+  await submit('http://example.ts.net:7850');
+  assert.deepEqual([err.hidden, err.textContent, app.fetches.length], [false, 'plain http is allowed only for loopback hosts', 0]);
+  onSet = () => Promise.reject('bad url');
+  await submit('ftp://example.ts.net');
+  assert.deepEqual([err.hidden, err.textContent, app.fetches.length], [false, 'bad url', 0]);
+
+  // Saving a valid URL clears the pending timer and triggers one immediate check.
+  onSet = () => Promise.resolve('https://example.ts.net:7850');
+  await submit('https://example.ts.net:7850/');
+  assert.deepEqual([err.hidden, err.textContent, input.value], [true, '', 'https://example.ts.net:7850']);
+  assert.equal(app.timers.size, 0);
+  assert.equal(app.fetches.length, 1);
+
+  // Repeated Save clicks while a check is in flight spawn neither extra fetches nor extra timers.
+  await submit('https://example.ts.net:7851');
+  await submit('https://example.ts.net:7852');
+  assert.equal(app.fetches.length, 1);
+  assert.equal(app.timers.size, 0);
+
+  // Once the in-flight check fails, exactly one timer is scheduled; another Save clears it.
+  app.fetches[0].resolve({ ok: false });
+  await flush();
+  assert.equal(app.timers.size, 1);
+  const [pendingId] = app.timers.keys();
+  await submit('https://example.ts.net:7853');
+  assert.ok(app.cleared.includes(pendingId));
+  assert.equal(app.timers.size, 0);
+  assert.equal(app.fetches.length, 2);
+  app.fetches[1].resolve({ ok: true });
+  await flush();
+  assert.equal(app.reloads(), 1);
+  assert.equal(app.timers.size, 0);
 }
 
 console.log('ok');

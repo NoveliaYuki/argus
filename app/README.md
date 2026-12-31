@@ -1,28 +1,38 @@
 # Argus
 
-The desktop app: the pages in `web/`, in a Mac window made with
-[MyGo](https://github.com/egoist/mygo), pinned to one version in `go.mod`. It
-is a Go module of its own (`agentmonitor/app`, this folder), so the main
-module stays standard-library only and free of cgo.
+The pages in `web/`, in a window made with
+[MyGo](https://github.com/egoist/mygo), pinned to one version in `go.mod`: a
+Mac app and an Android app from one module. It is a Go module of its own
+(`agentmonitor/app`, this folder), so the main module stays standard-library
+only and free of cgo.
 
-The app does not start the server. It asks one that already runs on this
-computer (it may run with `-no-web`), on the port the first of these names:
+The app does not start the server. The Mac app asks one that already runs on
+this computer (it may run with `-no-web`), on the port the first of these names:
 `ARGUS_UPSTREAM_PORT`, `port` in the app's `settings.json`
 ([../docs/DESKTOP.md](../docs/DESKTOP.md)), the build (7850 for
 `updates.github`, or the port of `updates.url` in `mygo.json`). While none
-answers, the window shows "Not connected" and loads the page as soon as one does.
+answers, the window shows "Not connected" and loads the page as soon as one
+does. The Android app looks for it elsewhere
+([Running on Android](#running-on-android)).
 
 ## How it is laid out
 
-A MyGo project: `main.go`, `mygo.json` (name, identifier, icon and the
-Info.plist keys) and `resources/`. What `main.go` wires is in the files beside
-it: `app.go` (the window), `wiring.go` (menus and closing), `connect.go` (what
-the page asks of its window), `updates.go` (newer versions), `refuse.go`, and `hook.go`, which `hook_drive.go`
-replaces in the test build.
+A MyGo project: `main.go`, `mygo.json` (name, identifier, icon, the
+Info.plist keys and the `android` settings) and `resources/`. What `main.go`
+wires is in the files beside it: `app.go` (the window), `updates.go` (newer
+versions), `refuse.go`, and one file per system for what differs.
+`app_darwin.go` (menus and closing), `connect_darwin.go` (what the page asks of
+its window) and `hook_darwin.go`, which `hook_drive.go` replaces in the test
+build, are the Mac's; `app_android.go`, `connect_android.go` and
+`hook_android.go` are the phone's. What the phone's app does with its window is
+in `phone.go`, without that ending, so that it is tested on any computer. In
+`internal/page` the files that only choose a system's values end the same way;
+what they choose between is in files without that ending, so the tests of both
+run on any computer.
 
 | Folder | What is in it |
 | --- | --- |
-| `internal/page` | the one handler behind the window: the embedded pages, `/api` and `/theme` passed on, downloads, the app's line in the window; `shell/` holds what the window adds to a page |
+| `internal/page` | the one handler behind the window: the embedded pages, `/api` and `/theme` passed on, event streams, downloads, the app's line in the window; `shell/` holds what the window adds to a page |
 | `internal/window` | the window's options, its memory and filling a screen |
 | `internal/navigation` | the rule that keeps the window on its page |
 | `internal/menu` | the menus and what their items tell the page |
@@ -37,7 +47,7 @@ The pages and the server's shared code come from the main module, which this
 one reaches with a `replace` directive. Nothing in the main module imports the
 app.
 
-## Building
+## Building the Mac app
 
 Needs Go 1.27.3 or newer and the Xcode command line tools, on a Mac.
 
@@ -58,6 +68,60 @@ too (`macos.signCommand`). The script takes the built app out of LaunchServices.
 and not notarized. The script never starts it.
 
     app/scripts/bundle-check.sh         # check the built app's structure
+
+## Building the Android app
+
+Needs Go 1.27.3 or newer, a JDK 17 or newer and the Android SDK with its NDK
+(Android Studio installs both), named by `ANDROID_HOME` and `JAVA_HOME` if they
+are not where MyGo looks. `go tool mygo doctor` says what is missing. From the
+repository's root:
+
+    go -C app tool mygo build -platform android/arm64 -version 1.2.0
+
+writes `argus-1.2.0.apk`, to install on a device, and `argus-1.2.0.aab`, for a
+store, to `build/argus.noindex/android/`. The first build downloads Gradle and
+its modules, so the computer must be online that once. The version code is made
+from the version (1.2.0 is 10200). The app runs on Android 8 (API 26) or newer.
+
+Without a keystore the build is signed with the debug key, which is enough to
+install it on your own device. To sign with your own, name it in `mygo.json`
+(`android.keystore`, `android.keyAlias`) and give its password in
+`MYGO_ANDROID_KEYSTORE_PASSWORD`. Keep the keystore out of the repository.
+
+A build made like this cannot be debugged, and the app switches the web
+inspector off in every build. An Android system that is itself a debug build
+(`userdebug`, as many emulator images are) turns the inspector on for every
+app whatever the app says. Only `-debug` makes a debuggable APK.
+
+The manifest also asks for `ACCESS_NETWORK_STATE`, `POST_NOTIFICATIONS` and
+`FOREGROUND_SERVICE`, which Argus does not use: the pinned MyGo declares them
+itself and has no supported way to leave them out.
+
+## Running on Android
+
+The app asks the server URL stored as `monitor` in `settings.json` inside its
+user data folder, or the build's default (`http://127.0.0.1:7850`). It accepts:
+
+- an `https://<host>[:<port>]` URL (for example over a private VPN mesh), or
+- a loopback or emulator address (`http://127.0.0.1:<port>`,
+  `http://localhost:<port>`, `http://[::1]:<port>` or `http://10.0.2.2:<port>`).
+
+Plain `http://` to any other host, credentials, paths, query strings and
+fragments are refused. Change the URL live from Settings (**Monitor server**) or
+from the "Not connected" screen; active event streams reconnect immediately.
+
+With a cable or an emulator, `adb` brings the computer's server to the device:
+
+    adb reverse tcp:7842 tcp:7842
+
+Use the server's port on both sides: the server answers only to its own. A
+build can also set its default URL:
+
+    MYGO_LDFLAGS="-X main.defaultAddress=http://127.0.0.1:7842" \
+      go -C app tool mygo build -platform android/arm64 -version 1.2.0
+
+The forwarding ends when the cable is taken out or `adb` restarts; run the
+command again.
 
 ## Releases
 
@@ -129,12 +193,19 @@ They run the scripts of `shell/` with Node 22 or newer, and skip that one test
 when there is no Node. `make check` fails when the tests run less than 90 % of
 the module's statements; the code behind the `drive` tag is not counted.
 
+The tests cover what both systems do. The files that end in `_android.go` are
+only compiled for Android, so vet them with the NDK's compiler after a change:
+
+    GOOS=android GOARCH=arm64 CGO_ENABLED=1 \
+      CC="$ANDROID_HOME/ndk/<version>/toolchains/llvm/prebuilt/<host>/bin/aarch64-linux-android26-clang" \
+      go -C app vet . ./internal/...
+
 `app/scripts/bundle.sh --test` builds an app that runs a scenario file in a
 window nobody sees (`drive/`, see `drive/scenarios/README.md`). It uses
 private web view calls. Its code is behind the `drive` build tag, and a test
 checks that the normal build holds none of it.
 
-## How it behaves
+## How the Mac app behaves
 
 - The window loads `mygo://localhost/`, MyGo's own scheme. One handler
   (`internal/page`) serves the embedded pages and passes `/api` and `/theme`
@@ -203,12 +274,42 @@ the page listens to with `addEventListener`.
 | `argus:refresh` | View > Refresh | Command-R |
 | `argus:back` | View > Back | Command-[ |
 
+## How the Android app behaves
+
+The same pages, the same handler and the same rules for links, navigation and
+requests that change something. What differs:
+
+- The page's origin is `https://mygo.localhost`, as the Android web view loads
+  no scheme of an app's own.
+- There are no menus, no title bar and no window to place. The system's bars
+  take the colour of the page's top bar in light and dark (`shell/bars.js`, which
+  calls `Bars.Paint`), and the page stays clear of them and of the keyboard. The
+  theme is kept for the next start.
+- The system's back button closes what lies over the page first (the rail, a
+  dialog; `web/app/back.js`), then goes to the page before, and on the first
+  page sends the app to the background.
+- The web view hands the page a small piece of an event stream only once more
+  follows, so 4 KiB of comment follow each event.
+- It also never tells the app that the page closed a stream. The page names each
+  stream it opens and says which it closed (`shell/streams.js`, `Streams.Close`).
+  Each page's name is when it began, and it says it as it loads
+  (`Streams.Page`). The app then ends the streams of the page before; a late
+  word or request of an older page changes nothing, in whatever order it
+  arrives. All of them end when the page is lost.
+- If Android ends the page's process, the app opens a new window.
+- A download is saved through the system's "save as" (`page/download_android.go`):
+  the app fetches the whole file first, so a failed download leaves nothing.
+  Cancelling says nothing.
+
 ## Requests that change something
 
-WebKit sends the app neither `Origin` nor fetch metadata. The app therefore:
+WebKit sends the app neither `Origin` nor fetch metadata. Android's web view
+sends `Origin` with some requests and no fetch metadata. The app therefore:
 
-- refuses a request for `/api` or `/theme` whose host is not `localhost`, or
-  that names another origin, site or referrer;
+- refuses a request for `/api` or `/theme` whose host is not `localhost`, which
+  both web views name, or that names a site or referrer, or an origin, other
+  than the page's own (`mygo://localhost` on the Mac, `https://mygo.localhost`
+  on Android);
 - gives the server its own origin only for a POST, PUT, PATCH or DELETE that
   carries the page's session token header. Only a script of the same origin
   can add that header.

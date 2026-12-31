@@ -1,0 +1,7 @@
+/* A phone has no window buttons: the top bar keeps no room for them (app.css).
+   Narrower screens have their own padding (app.css, mobile.css). */
+@media (min-width: 601px) {
+  .topbar {
+    padding-left: 16px;
+  }
+}

@@ -86,9 +86,9 @@ function sync() {
   } else if (!stack.length && held()) travel();
 }
 
-function travel() {
+function travel(to = -1) {
   traveling = true;
-  history.back();
+  history.go(to);
 }
 
 /**
@@ -107,6 +107,9 @@ export function whenClear(fn) {
 window.addEventListener('popstate', (e) => {
   if (traveling) {
     traveling = false;
+    // What waits was asked during a step forward: the extra entry is there
+    // again, so it goes first.
+    if (after.length && held()) return travel();
     const run = after;
     after = [];
     for (const fn of run) fn();
@@ -118,6 +121,9 @@ window.addEventListener('popstate', (e) => {
   if (e.state && e.state.under && stack.length) {
     const top = /** @type {Open} */ (stack.pop());
     top.close(top.node);
+    // More is open: step forward to the extra entry again. A new one, added
+    // with no touch behind it, a phone's browser may skip at the next back.
+    if (openNow().length) return travel(1);
   }
   setTimeout(sync, 0);
 });

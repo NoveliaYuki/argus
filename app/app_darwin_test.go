@@ -61,7 +61,7 @@ func recorded(shown *[]*mygo.Window, refused *int) *build {
 	}
 }
 
-// What the shipped app connects (hook.go): the browser, the window's memory,
+// What the shipped app connects (hook_darwin.go): the browser, the window's memory,
 // one running app and the way to the front.
 func TestTheShippedAppIsWired(t *testing.T) {
 	apptest.Reset()

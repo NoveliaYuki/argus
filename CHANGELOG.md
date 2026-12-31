@@ -3,7 +3,7 @@
 What changed in Argus, newest first, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.9] - 2026-12-31
 
 ### Added
 
@@ -16,6 +16,13 @@ What changed in Argus, newest first, in the form of
 - Standalone `expenses` CLI ledger writer managing organizations, custom kinds,
   and entries with locked daily cached ECB/Frankfurter FX rates, offline
   fallback, and manual override, watched live via SSE.
+- Android app build from the shared `app/` module and embedded web pages, with
+  system bar tinting, back-button handling, save-as downloads, and explicit
+  event-stream closing.
+- Configurable monitor server URL on Android: accepts `https://<host>[:<port>]`
+  or loopback/emulator `http://` addresses, editable live from Settings
+  (**Monitor server**) or the "Not connected" screen with immediate stream
+  reconnection.
 
 ## [0.1.8] - 2026-12-31
 

@@ -870,6 +870,28 @@ button.rail-link:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.prefs-server-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.prefs-server-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px var(--font);
+}
+.prefs-server-err {
+  margin: 6px 0 0;
+  color: var(--red);
+  font-size: 12.5px;
+}
 /* The small pictures of the page: each drawn with its own theme's tokens
    (data-theme on .pv-page). */
 .pv-page {

@@ -28,6 +28,10 @@ var networkFiles = map[string]string{
 // something the program connects to). Add one here when a comment needs it.
 var docsHosts = map[string]bool{}
 
+// appHosts are names the program never connects to: Android's web view shows
+// the app's own pages under this one, and the app answers them itself.
+var appHosts = map[string]bool{"mygo.localhost": true}
+
 var (
 	// scheme://host, with the host cut at the first slash, colon or quote
 	// (a host in square brackets, an IPv6 address, is kept whole).
@@ -95,7 +99,7 @@ func checkAddresses(text string, networkAllowed bool, add complaint) {
 			// not a network address
 		case host == "" && networkAllowed:
 			// "http://" + host: the host is checked below
-		case isLoopback(host), docsHosts[host]:
+		case isLoopback(host), docsHosts[host], appHosts[host]:
 		default:
 			add("%s://%s is not a loopback address", scheme, host)
 		}
