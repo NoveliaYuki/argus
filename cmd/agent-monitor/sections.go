@@ -19,6 +19,7 @@ import (
 	"agentmonitor/internal/stacks"
 	"agentmonitor/internal/updates"
 	"agentmonitor/internal/v3"
+	"agentmonitor/internal/v3/expenses"
 	"agentmonitor/internal/v3/memory"
 	"agentmonitor/internal/v3/usagesys"
 	"agentmonitor/internal/weather"
@@ -36,6 +37,8 @@ func (m *monitor) addSections() {
 	m.addPipeline()
 	m.addMemory()
 	m.addUsage()
+	m.addExpenses()
+	m.addConfigReload()
 	m.addRefreshes()
 	m.addPushes()
 	// The releases the app updates itself from.
@@ -195,9 +198,30 @@ func (m *monitor) addMemory() {
 	})
 	memorySvc.Register(m.srv)
 	m.memory = memorySvc
+}
+
+// addExpenses registers the read-only Expenses page and its file watcher.
+func (m *monitor) addExpenses() {
+	cfg := m.cfg
+	svc := expenses.New(expenses.Options{
+		File:           cfg.ExpensesFile(),
+		FallbackFXRate: cfg.ExpensesFallbackFXRate(),
+		Demo:           cfg.SourceKind() == config.SourceDemo,
+		Now:            now,
+	})
+	svc.Register(m.srv)
+	m.expenses = svc
+	m.coll.AddWatcher(svc)
+}
+
+// addConfigReload updates hot-reloaded v3 services when config.json changes.
+func (m *monitor) addConfigReload() {
 	m.coll.SetOnConfigReload(func(reloaded *config.Config) {
-		if memorySvc.UpdateConfig(reloaded.NormalizedAuthorAliases(), memoryAuthorMarks(reloaded)) {
+		if m.memory != nil && m.memory.UpdateConfig(reloaded.NormalizedAuthorAliases(), memoryAuthorMarks(reloaded)) {
 			m.coll.Publish(collector.EventMemory, nil)
+		}
+		if m.expenses != nil && m.expenses.UpdateConfig(reloaded.ExpensesFile(), reloaded.ExpensesFallbackFXRate()) {
+			m.coll.Publish(collector.EventExpenses, nil)
 		}
 	})
 }
@@ -415,6 +439,9 @@ func (m *monitor) tellPushes(filesFor map[string]*push.Files) {
 		}
 		if m.jobs != nil { // followed once a job's document is read
 			names = append(names, "job")
+		}
+		if m.expenses != nil && (cfg.SourceKind() == config.SourceDemo || m.expenses.File() != "") {
+			names = append(names, "expenses")
 		}
 		return names
 	})

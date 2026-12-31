@@ -225,6 +225,9 @@ weather.timeZone: "No/Where" is not a known time zone (use a name like "Europe/B
     "days": 365,
     "maxMB": 20
   },
+  "expenses": {
+    "fallbackFxRate": 0.92
+  },
   "roster": {
     "enabled": true
   },
@@ -884,6 +887,9 @@ bots[1] ("a").part: project "p" is not split into parts; leave out part (or give
     "days": 365,
     "maxMB": 20
   },
+  "expenses": {
+    "fallbackFxRate": 0.92
+  },
   "roster": {
     "enabled": true
   },
@@ -966,6 +972,9 @@ bots[1] ("a").part: project "p" is not split into parts; leave out part (or give
   "suites": {
     "dir": "/d",
     "command": "/q"
+  },
+  "expenses": {
+    "fallbackFxRate": 0.92
   },
   "work": {
     "command": [

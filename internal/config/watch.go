@@ -188,6 +188,7 @@ func Merge(running, reloaded *Config) (*Config, []string) {
 	// The board's folder and tool apply at once.
 	out.Board = reloaded.Board
 	out.Suites = reloaded.Suites
+	out.Expenses = reloaded.Expenses
 	// The record's limits apply at once; switching it on or off needs a
 	// restart.
 	out.ActivityLog.Days = reloaded.ActivityLog.Days

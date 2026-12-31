@@ -24,6 +24,7 @@ func Effective(c *Config, t *theme.Theme) *Config {
 	out.UI.Theme = c.UITheme()
 	out.Source = effectiveSource(c)
 	out.PRDrafts.StaleFetchHours = c.StaleFetchHours()
+	out.Expenses.FallbackFXRate = c.ExpensesFallbackFXRate()
 	enabled := c.ContainersEnabled()
 	out.Containers.Enabled = &enabled
 	record := c.ActivityLogRecord()

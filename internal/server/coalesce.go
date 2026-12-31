@@ -56,7 +56,7 @@ func (c *coalescer) add(m collector.Message) {
 		c.pending = append(keep, m)
 	case collector.EventState, collector.EventBoard, collector.EventSuites, collector.EventHeartbeat,
 		collector.EventWork, collector.EventPipeline, collector.EventMemory, collector.EventUsage, collector.EventSystem,
-		collector.EventPushes, collector.EventJob:
+		collector.EventExpenses, collector.EventPushes, collector.EventJob:
 		// The newest wins and goes last (it was made after the others).
 		c.drop(m.Event)
 		c.pending = append(c.pending, m)
@@ -91,7 +91,7 @@ func (c *coalescer) add(m collector.Message) {
 func pushed(event string) bool {
 	switch event {
 	case collector.EventWork, collector.EventPipeline, collector.EventMemory, collector.EventUsage,
-		collector.EventSystem, collector.EventPushes, collector.EventJob:
+		collector.EventSystem, collector.EventExpenses, collector.EventPushes, collector.EventJob:
 		return true
 	}
 	return false
@@ -122,7 +122,7 @@ func (c *coalescer) join(m collector.Message, merge func(a, b []byte) ([]byte, b
 func (c *coalescer) hasStamp() bool {
 	for _, m := range c.pending {
 		switch m.Event {
-		case collector.EventWork, collector.EventPipeline, collector.EventMemory, collector.EventUsage, collector.EventSystem, collector.EventJob:
+		case collector.EventWork, collector.EventPipeline, collector.EventMemory, collector.EventUsage, collector.EventSystem, collector.EventExpenses, collector.EventJob:
 			return true
 		}
 	}

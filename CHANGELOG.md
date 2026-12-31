@@ -3,6 +3,20 @@
 What changed in Argus, newest first, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Read-only **Expenses** tab (`#/expenses`) with a live dual-axis SVG chart
+  (stacked period spend bars + smooth cumulative line), USD default with EUR
+  toggle persisted in preferences, time-range switching (`14d|30d|90d|YTD|All`),
+  four summary KPI cards, dynamic org/kind/agent filter chips, free-text search,
+  sortable ledger table, and a resizable read-only detail drawer rendering
+  Reason and What was done as safe Markdown alongside locked FX rate metadata.
+- Standalone `expenses` CLI ledger writer managing organizations, custom kinds,
+  and entries with locked daily cached ECB/Frankfurter FX rates, offline
+  fallback, and manual override, watched live via SSE.
+
 ## [0.1.8] - 2026-12-31
 
 ### Changed

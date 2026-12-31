@@ -56,6 +56,7 @@ GET /api/v3/reports/weeks
 GET /api/v3/reports/weeks/{week}
 GET /api/v3/reports/failures
 GET /api/v3/reports/checks
+GET /api/v3/expenses
 GET /updates/{name...}
 GET /api/containers
 GET /api/containers/stream
@@ -122,6 +123,7 @@ GET /api/v3/reports/weeks
 GET /api/v3/reports/weeks/{week}
 GET /api/v3/reports/failures
 GET /api/v3/reports/checks
+GET /api/v3/expenses
 GET /updates/{name...}
 ## -example solo -port 0 -web-dir ../../web
 exit 0, serves files 1
@@ -183,6 +185,7 @@ GET /api/v3/reports/weeks
 GET /api/v3/reports/weeks/{week}
 GET /api/v3/reports/failures
 GET /api/v3/reports/checks
+GET /api/v3/expenses
 GET /updates/{name...}
 GET /api/containers
 GET /api/containers/stream

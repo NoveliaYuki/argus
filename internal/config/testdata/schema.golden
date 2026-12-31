@@ -269,6 +269,24 @@
       },
       "type": "object"
     },
+    "expenses": {
+      "additionalProperties": false,
+      "description": "The read-only spend tracker ledger. Both settings apply at once on a reload.",
+      "properties": {
+        "fallbackFxRate": {
+          "default": 0.92,
+          "description": "EUR per 1 USD fallback rate used when the cached/live FX rate is unavailable.",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "type": "number"
+        },
+        "file": {
+          "description": "Local JSON expense ledger file. Empty: empty ledger (demo mode serves invented data). A full path (starting with / or ~/).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "logo": {
       "additionalProperties": false,
       "description": "The logo in the top bar.",

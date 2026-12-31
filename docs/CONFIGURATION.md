@@ -106,7 +106,7 @@ printed file can be read back and looks the same.
 
 While running, the monitor notices when the file changes (it looks only
 while a page is open) and reloads the bots, the teams, the projects, the
-mail phrases, the theme, `source.refreshSeconds`, `logo.outfits`, `ui.theme` and the
+mail phrases, the theme, `source.refreshSeconds`, `logo.outfits`, `ui.theme`, `expenses` and the
 history file's `days` and `maxMB` without a restart; the page receives a fresh picture, and a new
 `refreshSeconds` applies from the next slot of the safety net on. A theme
 pack in a folder is looked at the same way (only while a page is open):
@@ -162,6 +162,7 @@ weather mood, `work`, `access`, `updates`, `activityLog.record`, `authorAliases`
 | `ui` | object | dark | The page's default appearance (below). |
 | `board` | object | none (the demo holds an invented board) | The task board the server reads (below). |
 | `suites` | object | none | The machine-wide test queue (below). |
+| `expenses` | object | none (demo data in demo mode) | The read-only spend tracker ledger (below). |
 | `work` | object | none (demo data in demo mode) | The work feed of the agent system (below). |
 | `activityLog` | object | kept 365 days, at most 20 MB | The program's own history file (below). |
 | `updates` | object | none | The folder of the app's releases (below). |
@@ -462,6 +463,19 @@ The machine-wide queue of full test suites ([SUITES.md](SUITES.md) has the forma
 
 ```json
 "suites": { "dir": "~/queue", "command": "/opt/tools/suite-queue" }
+```
+
+### `expenses`
+
+The read-only spend tracker ledger. Both settings apply at once on a reload.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `file` | none | Local JSON expense ledger file (`/` or `~/`). Empty serves an empty ledger (demo mode serves invented data). |
+| `fallbackFxRate` | `0.92` | EUR per 1 USD fallback rate used when the cached/live FX rate is unavailable (must be `> 0` and `<= 100`). |
+
+```json
+"expenses": { "file": "~/expenses/ledger.json", "fallbackFxRate": 0.92 }
 ```
 
 ### `work`

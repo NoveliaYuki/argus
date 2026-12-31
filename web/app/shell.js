@@ -274,6 +274,7 @@ const SERVER_KEYS = {
   drafts: 'pr-previews/list',
   memory: 'memory/graph',
   usage: 'usage/data',
+  expenses: 'expenses/data',
   system: 'system/data',
   containers: 'containers/list',
 };

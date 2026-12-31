@@ -74,6 +74,8 @@ type Config struct {
 	Board Board `json:"board,omitzero"`
 	// Suites is the queue of full test suites (see Suites).
 	Suites Suites `json:"suites,omitzero"`
+	// Expenses configures the read-only spend tracker ledger (see ExpensesConfig).
+	Expenses ExpensesConfig `json:"expenses,omitzero"`
 	// Work is the work feed of the agent system (see Work).
 	Work Work `json:"work,omitzero"`
 	// Access says who besides this computer may open the page (see Access).
@@ -380,6 +382,35 @@ func (c *Config) SuitesDir() string { return ExpandHome(c.Suites.Dir) }
 // SuitesCommand returns suites.command with "~" expanded ("" when not
 // set: the queue is then watch-only).
 func (c *Config) SuitesCommand() string { return ExpandHome(c.Suites.Command) }
+
+// Defaults and limits for the expenses ledger.
+const (
+	DefaultFallbackFXRate = 0.92
+	MaxFallbackFXRate     = 100.0
+)
+
+// ExpensesConfig configures the read-only spend tracker ledger. Both settings
+// apply at once on a reload.
+type ExpensesConfig struct {
+	// File is the path to the local JSON expense ledger (supports ~).
+	// Empty means an empty ledger (demo mode serves invented data).
+	File string `json:"file,omitempty"`
+	// FallbackFXRate is EUR per 1 USD when the cached/live FX rate is
+	// unavailable. Default 0.92.
+	FallbackFXRate float64 `json:"fallbackFxRate,omitempty"`
+}
+
+// ExpensesFile returns expenses.file with "~" expanded ("" when unset).
+func (c *Config) ExpensesFile() string { return ExpandHome(c.Expenses.File) }
+
+// ExpensesFallbackFXRate returns expenses.fallbackFxRate, defaulting to
+// DefaultFallbackFXRate when unset.
+func (c *Config) ExpensesFallbackFXRate() float64 {
+	if c.Expenses.FallbackFXRate > 0 {
+		return c.Expenses.FallbackFXRate
+	}
+	return DefaultFallbackFXRate
+}
 
 // Weather configures the optional weather mood.
 type Weather struct {
