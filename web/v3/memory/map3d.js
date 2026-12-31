@@ -11,7 +11,8 @@
 // projected each frame from the point it names, with the same camera as the marks.
 //
 // Navigation: drag to turn, wheel to zoom, Fit. Click a note: the rest dims and the
-// note and its related notes stay lit, in place.
+// note and its related notes stay lit, in place. With no note chosen, the pointer
+// on one lights it and those a line joins it to (links.js, map-lines.js).
 //
 // The table is built from every note; a filter that leaves one out only takes its
 // mark away, so rows, levels and the other cells stay.
@@ -29,6 +30,7 @@ import { measure, paintSelection, paintVisibility, rebuild, sameSet } from './ma
 import { draw, invalidate, newFade, stopFlight } from './map-draw.js';
 import { closePile, fitView, followKeys, followPointer, forgetPlace, hideTip, html, orbit, zoomBy } from './map-hands.js';
 import { probesOf } from './map-probe.js';
+import { linksMode, mapEdges } from './links.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const icon = (d) => {
@@ -97,6 +99,14 @@ const newPlace = () => ({
   reach: /** @type {number[] | null} */ (null), // the left and right of a whole turn, for names gone out past marks
   around: /** @type {import('./map-centre.js').Around | null} */ (null),
 });
+// The connections between the notes: the edges the map can draw (links.js), which of them it draws at
+// rest, and the lines the last frame drew.
+const newLinks = (mode) => ({
+  rawEdges: /** @type {MemEdge[]} */ ([]),
+  links: /** @type {MemEdge[]} */ ([]),
+  linkMode: linksMode(mode),
+  lines: /** @type {import('./map-lines.js').Line[]} */ ([]),
+});
 // The state of a map nothing was drawn of yet, for the elements it is made of.
 const newMap = (elements, opts) => ({
   ...elements,
@@ -107,7 +117,7 @@ const newMap = (elements, opts) => ({
   dpr: 1,
   set: false,
   nodes: /** @type {MemNote[]} */ ([]),
-  rawEdges: /** @type {MemEdge[]} */ ([]),
+  ...newLinks(opts.links),
   items: /** @type {Map<string, Item>} */ (new Map()),
   list: /** @type {Item[]} */ ([]),
   cells: /** @type {Cell[]} */ ([]),
@@ -274,6 +284,7 @@ function followPage(S) {
 function setData(S, nodes, edges) {
   S.nodes = nodes;
   S.rawEdges = edges;
+  S.links = mapEdges(edges);
   closePile(S);
   // the notes may come before the observer has told the first size: build at the real one, once
   if (!S.set) measure(S);
@@ -300,6 +311,11 @@ function setNotes(S, which, set) {
   }
   invalidate(S);
 }
+// which connections the map draws at rest
+function setLinks(S, mode) {
+  S.linkMode = linksMode(mode);
+  invalidate(S);
+}
 // Clicking a note changes nothing about the camera: the rest dims, the note and its related notes stay lit.
 function select(S, id) {
   S.cursor = null;
@@ -320,7 +336,7 @@ function cover(S, px, hand) {
   glide(S, hand, () => draw(S));
   invalidate(S);
 }
-/** The map of the notes; `opts` holds what it calls: onSelect(id, how) and onBack(). */
+/** The map of the notes; `opts` holds what it calls, onSelect(id, how) and onBack(), and the kept `links` mode. */
 export function createMap3D(opts) {
   const S = newMap(mapElements(), opts),
     { root } = S,
@@ -331,12 +347,14 @@ export function createMap3D(opts) {
   followKeys(S);
   const api = {
     root,
+    controls: S.controls, // the buttons over the map
     setData: (nodes, edges) => setData(S, nodes, edges),
     newDay: () => newDay(S),
     leaveFullscreen: () => fs.exit(),
     setVisible: (set) => setNotes(S, 'visible', set),
     setMatches: (set) => setNotes(S, 'matches', set),
     select: (id) => select(S, id),
+    setLinks: (mode) => setLinks(S, mode),
     hasNote: (id) => S.items.has(id),
     linkedIds: () => S.linked.map((l) => l.id),
     zoomBy(f) {

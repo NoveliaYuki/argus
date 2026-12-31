@@ -182,6 +182,30 @@
   font-weight: 600;
 }
 
+/* the Links switch beside the view switch */
+.mem-linkset {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.mem-linkset-k {
+  color: var(--v3-text-2);
+  font-size: 12px;
+}
+/* among the map's buttons, on a narrow window */
+.mem-controls .mem-seg {
+  background: var(--v3-panel);
+}
+@media (max-width: 420px) {
+  .mem-controls .mem-linkset-k {
+    display: none;
+  }
+  .mem-controls .mem-seg-btn {
+    padding: 4px 8px;
+  }
+}
+
 /* the list opens beside the Filters panel, over the map: it hides nothing of the panel */
 .mem-results {
   position: absolute;

@@ -93,6 +93,7 @@ var productFiles = []string{
 	"v3/memory/map-table.js", "v3/memory/map-camera.js", "v3/memory/map-places.js", "v3/memory/map-border.js", "v3/memory/map-build.js",
 	"v3/memory/map-centre.js", "v3/memory/map-draw.js", "v3/memory/map-hands.js", "v3/memory/map-probe.js",
 	"v3/memory/notes.js", "v3/memory/reading.js", "v3/memory/panels.js", "v3/memory/search.js",
+	"v3/memory/links.js", "v3/memory/map-lines.js",
 	// The v3 Usage and System pages (charts drawn by hand, no library).
 	"v3/usage/usage.js", "v3/usage/usage.css", "v3/usage/charts.js", "v3/usage/ui.js",
 	"v3/usage/week.js", "v3/usage/spend.js", "v3/usage/breakdown.js", "v3/usage/picker.js", "v3/system/system.js", "v3/system/system.css", "v3/system/words.js",

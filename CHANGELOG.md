@@ -3,6 +3,21 @@
 What changed in Argus, newest first, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.10] - 2026-12-31
+
+### Added
+
+- Memory 3D map note connections drawn by strength: replaced notes as solid
+  lines with an arrow from the older note to its replacement, mentions as
+  thinner lines, and notes of one task as dashed lines shown on hover or
+  selection only. Notes of one topic stay in the reader's related list and get
+  no line.
+- Instant hover preview: pointing at a note lights it and its connected notes
+  and dims the others, with no click.
+- A **Links** toggle (`Off` / `Chains` / `Strong`) for the lines drawn at rest,
+  `Chains` by default and kept between visits. On windows narrower than 1024px it
+  stands among the buttons over the map.
+
 ## [0.1.9] - 2026-12-31
 
 ### Added

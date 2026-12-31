@@ -212,6 +212,235 @@ async function theMapOfTheNotes(ctx) {
 }
 
 // the clock moves a week past midnight while the page is open: the floors and the newest list are renamed
+// The connections between the notes, read from the last frame (lines()) against the monitor's own edges:
+// what rests in each mode of the Links switch, what the pointer alone lights, which way a replacement's
+// arrow points, and that no line is of one topic alone.
+const M = `document.querySelector('.mem-c3')._mem3`;
+const LINKS_KEY = 'agent-monitor.v3.memory.links';
+
+async function linkTools(ctx) {
+  const { h, E, graph, clickSel } = ctx;
+  const idle = () => h.until(`${M}.probe().idle`, 8000);
+  const lines = async () => {
+    await idle();
+    return E(`(${M}.redraw(), ${M}.lines())`);
+  };
+  const press = async (n) => {
+    await clickSel(`.mem-seg[aria-label="Links"] .mem-seg-btn:nth-child(${n})`);
+    await idle();
+  };
+  const pressed = () => E(`document.querySelector('.mem-seg[aria-label="Links"] [aria-pressed="true"]')?.textContent`);
+  const kept = () => E(`localStorage.getItem('${LINKS_KEY}')`);
+  const marks = await E(`${M}.marks()`);
+  const at = new Map(marks.map((m) => [m.id, m]));
+  const apart = (a, b) => at.has(a) && at.has(b) && Math.hypot(at.get(a).x - at.get(b).x, at.get(a).y - at.get(b).y) > 60;
+  const joins = (l, e) => (l.tail === e.from && l.head === e.to) || (l.tail === e.to && l.head === e.from);
+  // every line is an edge of the monitor's of its type, a replacement's from the older note to the newer
+  const true_ = (l) =>
+    graph.edges.some((e) => e.type === l.type && (l.type === 'supersedes' ? l.tail === e.to && l.head === e.from : joins(l, e)));
+  const markOf = (id) => (at.get(id)?.crowd ? at.get(id).cell : id);
+  // is there a line for every edge of these types whose marks stand well apart (one for each two marks)
+  const all = (drawn, types) =>
+    graph.edges
+      .filter((e) => types.includes(e.type) && apart(e.from, e.to))
+      .every((e) => drawn.some((l) => [markOf(l.tail), markOf(l.head)].sort().join() === [markOf(e.from), markOf(e.to)].sort().join()));
+  return { idle, lines, press, pressed, kept, marks, at, apart, joins, true_, all };
+}
+
+async function theLinksAtRest(ctx, t) {
+  const { h, E, themeName } = ctx;
+  await h.move(5, 5);
+  const chains = await t.lines();
+  h.check(
+    'Links starts at Chains: the replacements rest on the map, each arrow from the older note to the newer, and nothing else',
+    (await t.pressed()) === 'Chains' &&
+      (await E(`${M}.probe().linkMode`)) === 'chains' &&
+      chains.length > 0 &&
+      chains.every((l) => l.type === 'supersedes' && l.rest && l.arrow && t.true_(l)) &&
+      t.all(chains, ['supersedes']),
+    JSON.stringify([await t.pressed(), chains]),
+  );
+  await h.shot(`mem-chains-${themeName}`);
+  await theStrongAndTheOff(ctx, t, chains);
+}
+
+async function theStrongAndTheOff(ctx, t, chains) {
+  const { h, themeName } = ctx;
+  await t.press(3);
+  const strong = await t.lines();
+  h.check(
+    'Strong adds the mentions, fainter than the replacements, is kept, and draws no line of a task or a topic',
+    (await t.pressed()) === 'Strong' &&
+      (await t.kept()) === '"strong"' &&
+      strong.length > chains.length &&
+      strong.every((l) => ['supersedes', 'mentions'].includes(l.type) && l.rest && t.true_(l)) &&
+      strong.filter((l) => l.type === 'mentions').every((l) => !l.arrow && l.alpha < chains[0].alpha) &&
+      t.all(strong, ['supersedes', 'mentions']),
+    JSON.stringify([chains.length, strong]),
+  );
+  await h.shot(`mem-strong-${themeName}`);
+  await t.press(1);
+  const off = await t.lines();
+  h.check('Off leaves no line at rest, and is kept', off.length === 0 && (await t.kept()) === '"off"', JSON.stringify(off));
+}
+
+// A note alone on its mark, connected by an edge of a line type to one drawn well apart from it.
+function pointable(ctx, t) {
+  const alone = (m) => !m.crowd && t.marks.every((o) => o === m || Math.hypot(o.x - m.x, o.y - m.y) > 2 * (o.r + m.r));
+  const lineEdges = ctx.graph.edges.filter((e) => e.type !== 'same_topic');
+  const found = t.marks
+    .filter(alone)
+    .map((m) => ({ id: m.id, edges: lineEdges.filter((e) => (e.from === m.id || e.to === m.id) && t.apart(e.from, e.to)) }))
+    .filter((c) => c.edges.length);
+  return found.sort((a, b) => b.edges.length - a.edges.length)[0];
+}
+
+async function thePointerPreviews(ctx, t) {
+  const { h, E, themeName, graph } = ctx;
+  const pick = pointable(ctx, t);
+  const other = (e) => (e.from === pick.id ? e.to : e.from);
+  const near = pick.edges.map(other);
+  const xy = await E(`${M}.nodeScreenRect(${JSON.stringify(pick.id)})`);
+  await h.move(xy.x, xy.y);
+  await t.idle();
+  const probe = await E(`${M}.probe()`),
+    alphas = await E(`Object.fromEntries(${M}.marks().map((m) => [m.id, ${M}.markAlpha(m.id)]))`),
+    drawn = await t.lines();
+  const dim = Object.keys(alphas).filter((id) => alphas[id] === 0.25);
+  h.check(
+    'the pointer on a note, with no click, lights it and its connected notes and dims the others',
+    probe.selected === null &&
+      probe.hover === pick.id &&
+      [pick.id, ...near].every((id) => alphas[id] === 1) &&
+      dim.length > 0 &&
+      dim.every((id) => !graph.edges.some((e) => e.type !== 'same_topic' && t.joins({ tail: pick.id, head: id }, e))),
+    JSON.stringify([pick, probe.hover, near.map((id) => alphas[id]), dim.length]),
+  );
+  h.check(
+    'and draws their lines at full strength, also with Off, none of one topic',
+    near.every((id) => drawn.some((l) => t.joins(l, { from: pick.id, to: id }))) &&
+      drawn.every((l) => !l.rest && l.type !== 'same_topic' && t.true_(l)),
+    JSON.stringify(drawn),
+  );
+  await h.shot(`mem-hover-${themeName}`);
+  await E(`location.hash = '#/memory/${pick.id}'`);
+  await h.until(`${M}.probe().selected === ${JSON.stringify(pick.id)}`, 8000);
+  await h.move(5, 5);
+  const chosen = await t.lines(),
+    lit = await E(`${JSON.stringify(near)}.map((id) => ${M}.markAlpha(id))`);
+  h.check(
+    'chosen, the note keeps its connected notes lit and their lines',
+    lit.every((a) => a === 1) && chosen.every((l) => !l.rest && l.type !== 'same_topic' && t.true_(l)) && chosen.length > 0,
+    JSON.stringify([lit, chosen]),
+  );
+  await E(`location.hash = '#/memory'`);
+  await h.until(`${M}.probe().selected === null`, 8000);
+  await t.idle();
+  h.check(
+    'the pointer gone, every mark is lit again and no line is left',
+    (await t.lines()).length === 0 && (await E(`${M}.marks().every((m) => ${M}.markAlpha(m.id) === 1)`)),
+  );
+}
+
+// A note of the same topic that no line joins to it: the reader lists it, the map draws nothing to it.
+async function aTopicIsNoLine(ctx, t) {
+  const { h, E, graph, notes } = ctx;
+  const lined = (a, b) => graph.edges.some((e) => e.type !== 'same_topic' && t.joins({ tail: a, head: b }, e));
+  const topic = graph.edges.find((e) => e.type === 'same_topic' && !lined(e.from, e.to) && t.apart(e.from, e.to));
+  const note = notes.find((n) => n.id === topic.from);
+  const mates = notes.filter((n) => n.namespace === note.namespace && n.id !== note.id && !lined(note.id, n.id));
+  await E(`location.hash = '#/memory/${note.id}'`);
+  await h.until(`${M}.probe().selected === ${JSON.stringify(note.id)} && !!document.querySelector('.mem-reader .mem-links')`, 8000);
+  const drawn = await t.lines();
+  const read = await E(`document.querySelector('.mem-reader section[aria-label="Related notes"]').textContent`);
+  h.check(
+    'notes of one topic are in the related list of the reader and have no line on the map',
+    !drawn.some((l) => l.type === 'same_topic' || t.joins(l, topic)) &&
+      !drawn.some((l) => mates.some((n) => t.joins(l, { from: note.id, to: n.id }))) &&
+      mates.length > 0 &&
+      read.includes('Same topic') &&
+      mates.some((n) => read.includes(n.title)),
+    JSON.stringify([topic, drawn, read.slice(0, 200)]),
+  );
+  const before = await E(`[${M}.probe().selected, ${M}.marks().map((m) => ${M}.markAlpha(m.id))]`);
+  const far = t.marks.find((m) => !m.crowd && m.id !== note.id && before[1][t.marks.indexOf(m)] < 1);
+  const xy = await E(`${M}.nodeScreenRect(${JSON.stringify(far.id)})`);
+  await h.move(xy.x, xy.y);
+  await t.idle();
+  const after = await E(`[${M}.probe().selected, ${M}.marks().map((m) => ${M}.markAlpha(m.id))]`);
+  h.check(
+    'with a note chosen, the pointer on another tells its title and lights nothing else',
+    JSON.stringify(before) === JSON.stringify(after) && (await E(`!!${M}.probe().hover`)),
+    JSON.stringify([before, after]),
+  );
+  await h.move(5, 5);
+  await E(`location.hash = '#/memory'`);
+  await h.until(`${M}.probe().selected === null`, 8000);
+}
+
+async function theLinksOfTheFiltered(ctx, t) {
+  const { h, E, clickSel } = ctx;
+  await t.press(3);
+  const every = (await t.lines()).length;
+  await h.until(`!!document.querySelector('input[data-facet="kind"][data-value="decision"]')`, 8000);
+  await clickSel('input[data-facet="kind"][data-value="decision"]');
+  const drawn = await t.lines(),
+    shown = await E(`${M}.probe().shown`);
+  h.check(
+    'a filter leaves lines only between the notes it leaves',
+    drawn.length < every && drawn.every((l) => shown.includes(l.tail) && shown.includes(l.head)),
+    JSON.stringify([every, drawn.length, shown.length]),
+  );
+  await clickSel('.mem-f-head .mem-link-btn');
+  await t.idle();
+}
+
+// Where the bar has no room for both switches, Links stands among the map's own buttons, and works there.
+async function theLinksOnAPhone(ctx, t) {
+  const { h, E } = ctx;
+  const where = () =>
+    E(`(() => { const set = document.querySelector('.mem-linkset'), r = set.getBoundingClientRect(), more = document.getElementById('tb-more').getBoundingClientRect();
+      return { inMap: !!set.closest('.mem-controls'), inWindow: r.left >= 0 && r.right <= innerWidth, clear: r.top >= more.bottom || r.right <= more.left }; })()`);
+  await h.viewport(390, 844);
+  await h.until(`!!document.querySelector('.mem-controls .mem-linkset')`, 8000);
+  await sleep(600);
+  const phone = await where();
+  await t.press(1);
+  const off = await t.pressed();
+  h.check(
+    'on a phone the Links switch stands among the buttons over the map, inside the window, and works there',
+    phone.inMap && phone.inWindow && phone.clear && off === 'Off' && (await t.lines()).length === 0,
+    JSON.stringify([phone, off]),
+  );
+  await h.viewport(1512, 982);
+  await sleep(600);
+  h.check('and with the room back it is in the bar again', await E(`!!document.querySelector('#topbar .mem-linkset')`));
+}
+
+async function theLinksOfTheMap(ctx) {
+  const { h, srv, mapReady } = ctx;
+  await h.page('Page.navigate', { url: 'about:blank' });
+  await h.page('Page.navigate', { url: srv.base + '#/memory' });
+  await h.until(mapReady, 20000);
+  await sleep(600);
+  const t = await linkTools(ctx);
+  await theLinksAtRest(ctx, t);
+  await thePointerPreviews(ctx, t);
+  await aTopicIsNoLine(ctx, t);
+  await theLinksOfTheFiltered(ctx, t);
+  await theLinksOnAPhone(ctx, t);
+  await t.press(3);
+  await h.page('Page.navigate', { url: 'about:blank' });
+  await h.page('Page.navigate', { url: srv.base + '#/memory' });
+  await h.until(mapReady, 20000);
+  h.check(
+    'the Links mode is the same after a load',
+    (await t.pressed()) === 'Strong' && (await h.evaluate(`${M}.probe().linkMode`)) === 'strong',
+  );
+  await t.press(2);
+  await h.move(5, 5);
+}
+
 async function theDayTurns(ctx) {
   const { h, E } = ctx;
   const dayWords = () =>
@@ -2650,6 +2879,7 @@ async function theMapAndItsFilters(ctx) {
   await theFirstVisit(ctx);
   await theRailAndTheHeader(ctx);
   await theMapOfTheNotes(ctx);
+  await theLinksOfTheMap(ctx);
   await theDayTurns(ctx);
   await theShapesOfTheAuthors(ctx);
   await theEmptyReaderAndTheHeads(ctx);
@@ -2744,6 +2974,8 @@ Harness.main(async (h) => {
     await fullAway('#/memory');
     return fullAway('#/memory/' + byTitle('Weekly budget alerts at 80').id);
   }
+  // The connections between the notes, alone: --only links.
+  if (h.opts.only === 'links') return theLinksOfTheMap(ctx);
   await theMapAndItsFilters(ctx);
   await theSearchAndTheReader(ctx);
   await theTurnedMapAndTheNarrowPage(ctx);

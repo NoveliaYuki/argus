@@ -8,6 +8,8 @@ import { MARK_PX, MARK_REACH } from './map-table.js';
 import { KEPT, hits, layDates, layNames, meets, namedEdges, textWidth } from './map-places.js';
 import { place } from './map-centre.js';
 import { linkedShown } from './map-build.js';
+import { brightness, focusOf } from './links.js';
+import { drawConnections } from './map-lines.js';
 
 /**
  * @typedef {import('./map3d.js').Box} Box
@@ -400,52 +402,26 @@ function keptBoxes(S) {
 }
 // Is the note the chosen one or related to it?
 const isLit = (S, id) => id === S.selected || S.linkedSet.has(id);
-// link lines: only for the selected note
-function drawLinks(S, from) {
-  const { ctx, pal, out } = S;
-  ctx.lineCap = 'round';
-  for (const l of S.linked) {
-    const o = S.items.get(l.id);
-    if (!o || !o.ok) continue;
-    const chain = l.type !== 'same_topic';
-    const mx = (from.x + o.x) / 2,
-      my = (from.y + o.y) / 2 + Math.hypot(from.x - o.x, from.z - o.z) * 0.1,
-      mz = (from.z + o.z) / 2;
-    if (!project(S, mx, my, mz)) continue;
-    const qx = out[0] * 2 - (from.sx + o.sx) / 2,
-      qy = out[1] * 2 - (from.sy + o.sy) / 2;
-    ctx.globalAlpha = chain ? 0.95 : 0.6;
-    ctx.strokeStyle = pal.css(chain ? 'warn' : 'text-2');
-    ctx.lineWidth = chain ? 1.8 : 1.2;
-    ctx.setLineDash(chain ? [] : [3, 4]);
-    ctx.beginPath();
-    ctx.moveTo(from.sx, from.sy);
-    ctx.quadraticCurveTo(qx, qy, o.sx, o.sy);
-    ctx.stroke();
-  }
-  ctx.setLineDash([]);
-  ctx.globalAlpha = 1;
-}
 // one crowd mark per crowded cell, lit when one of its notes is
-function crowdsOf(S) {
+function crowdsOf(S, focus) {
   const crowds = new Map();
   for (const it of S.vis) {
     if (!it.crowd) continue;
     let c = crowds.get(it.cell);
     if (!c) crowds.set(it.cell, (c = { it, lit: false, match: false }));
-    c.lit = c.lit || isLit(S, it.data.id);
+    c.lit = c.lit || focus.lit(it.data.id);
     c.match = c.match || (!!S.matches && S.matches.has(it.data.id));
   }
   return crowds;
 }
 // drop lines to the floor with a small shadow
-function drawDrops(S, G, crowds, hasSel) {
+function drawDrops(S, G, crowds, focus) {
   const { ctx, pal, out } = S;
   for (const it of S.vis) {
     const crowd = it.crowd ? crowds.get(it.cell) : null;
     if ((crowd && crowd.it !== it) || !project(S, it.x, G.yF, it.z)) continue;
-    const dimmed = hasSel && !(crowd ? crowd.lit : isLit(S, it.data.id));
-    ctx.globalAlpha = dimmed ? 0.1 : 0.5 * it.alpha;
+    const dimmed = focus.dim && !(crowd ? crowd.lit : focus.lit(it.data.id));
+    ctx.globalAlpha = dimmed ? focus.dim - 0.02 : 0.5 * it.alpha;
     ctx.strokeStyle = pal.css('muted');
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -459,33 +435,8 @@ function drawDrops(S, G, crowds, hasSel) {
   }
   ctx.lineWidth = 1;
 }
-// A faint link from a superseded note to its replacement: of the chosen note's chain, or of the note the pointer or
-// the keys are on. All of them at once would hide the marks.
-function drawSupersedes(S) {
-  const { ctx, pal } = S;
-  const at = [S.hover, S.cursor];
-  const shown = (e) => at.includes(e.from) || at.includes(e.to) || (!!S.selected && isLit(S, e.from) && isLit(S, e.to));
-  for (const e of S.rawEdges) {
-    if (e.type !== 'supersedes' || !shown(e)) continue;
-    const a = S.items.get(e.from),
-      b = S.items.get(e.to);
-    if (!a?.ok || !b?.ok) continue;
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = pal.css('warn');
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(a.sx, a.sy);
-    ctx.lineTo(b.sx, b.sy);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  ctx.globalAlpha = 1;
-}
-// How bright a mark is beside the chosen note, or else beside the found ones.
-function dimOf(S, hasSel, lit, match) {
-  if (hasSel && !lit) return 0.12;
-  return S.matches && !match ? 0.25 : 1;
-}
+// How bright a mark is beside what stands out, or else beside the found ones.
+const dimOf = (S, focus, lit, match) => brightness(focus.dim, lit, !!S.matches && !match);
 // One note's mark. Superseded or expired: the same shape in outline, fainter when superseded.
 function drawMark(S, it, alpha) {
   const { ctx, pal, dpr } = S,
@@ -555,14 +506,14 @@ function crowdFaces(S, it, k) {
   it.faces.forEach((face, i) => drawFace(S, face, left + i * FACE_STEP * k, y, FACE_R * k));
 }
 // The counts of further authors, over the rings, each as bright as its mark and on whole pixels of the screen.
-function writeMore(S, crowds, hasSel) {
+function writeMore(S, crowds, focus) {
   const { ctx, dpr } = S,
     sharp = (v) => Math.round(v * dpr) / dpr,
     look = { size: MORE_PX, weight: 700, align: 'left', halo: THIN_HALO };
   for (const { it, lit, match } of crowds.values()) {
     if (!it.more) continue;
     const { text, box } = it.more;
-    ctx.globalAlpha = it.alpha * dimOf(S, hasSel, lit, match);
+    ctx.globalAlpha = it.alpha * dimOf(S, focus, lit, match);
     writeText(S, text, sharp(box.x + 0.5), sharp(box.y + MORE_H - 1), look);
   }
   ctx.globalAlpha = 1;
@@ -589,17 +540,17 @@ function drawCrowd(S, it, alpha) {
   S.drawn++;
 }
 // the marks, far to near, and the crowd marks over them
-function drawMarks(S, crowds, hasSel) {
+function drawMarks(S, crowds, focus) {
   const { ctx } = S;
   ctx.lineJoin = 'miter'; // round joins cost more, and these outlines are tiny
   for (const it of S.vis) {
     if (it.crowd) continue;
     const { id } = it.data;
-    drawMark(S, it, it.alpha * dimOf(S, hasSel, isLit(S, id), !!S.matches && S.matches.has(id)));
+    drawMark(S, it, it.alpha * dimOf(S, focus, focus.lit(id), !!S.matches && S.matches.has(id)));
   }
   ctx.textAlign = 'center';
   ctx.font = `700 10px ${S.pal.font}`;
-  for (const { it, lit, match } of crowds.values()) drawCrowd(S, it, it.alpha * dimOf(S, hasSel, lit, match));
+  for (const { it, lit, match } of crowds.values()) drawCrowd(S, it, it.alpha * dimOf(S, focus, lit, match));
   ctx.globalAlpha = 1;
 }
 function ring(S, it, color, width, pad) {
@@ -1084,8 +1035,10 @@ function plateAt(S, it, look, /** @type {Spot} */ { side, step, out, width }) {
   p.pushed = Math.abs(p.x + p.w / 2 - it.sx) > CHOSEN_HOP;
   return p;
 }
+// Is the linked note of the chosen one's chain of replacements?
+const inChain = ({ type }) => type === 'replaced_by' || type === 'replaces';
 function chosenMarks(S, it) {
-  const chain = S.linked.filter((l) => l.type !== 'same_topic').map((l) => nameOf(S.items.get(l.id)));
+  const chain = S.linked.filter(inChain).map((l) => nameOf(S.items.get(l.id)));
   return /** @type {Marks} */ ({
     own: faceOfMark(it),
     lit: litMarks(S).filter((m) => m.name !== nameOf(it)),
@@ -1338,7 +1291,7 @@ function placeRelated(S, seen, pointed, plates) {
     if (!it.ok) fade.titles.delete(id);
     else if (!seen.has(it)) {
       const hidden = plates.some(({ p }) => meets(p, faceOfMark(it)));
-      notes.push({ it, hidden, chain: type !== 'same_topic', shapes: shapesOf(S, font, it.data.title) });
+      notes.push({ it, hidden, chain: inChain({ type }), shapes: shapesOf(S, font, it.data.title) });
     }
   }
   notes.sort((a, b) => Number(b.chain) - Number(a.chain) || a.it.zc - b.it.zc);
@@ -1403,6 +1356,7 @@ export function draw(S, ms) {
   S.frames++;
   if (!G) {
     S.vis = []; // no notes, no marks: what the pointer was told goes with the last of them
+    S.lines = [];
     S.placed();
     return;
   }
@@ -1412,21 +1366,20 @@ export function draw(S, ms) {
   S.vis = placeMarks(S).sort((a, b) => b.zc - a.zc);
   S.placed();
   S.keep = keptBoxes(S);
-  const hasSel = !!S.selected && S.items.has(S.selected),
-    chosen = seenItem(S, S.selected),
+  const chosen = seenItem(S, S.selected),
     hovered = seenItem(S, S.hover),
-    crowds = crowdsOf(S);
-  if (chosen) drawLinks(S, chosen);
-  drawDrops(S, G, crowds, hasSel);
-  drawSupersedes(S);
+    focus = focusOf(S),
+    crowds = crowdsOf(S, focus);
+  drawDrops(S, G, crowds, focus);
+  drawConnections(S, focus, reachOf);
   beginFade(S, ms ?? sinceLast(S, t0));
   layDatesAndNames(S, G);
   const plates = placeTitles(S, chosen, hovered);
   endFade(S); // after all that may be on its way
   drawPlates(S);
-  drawMarks(S, crowds, hasSel);
+  drawMarks(S, crowds, focus);
   drawRings(S, chosen, hovered);
-  writeMore(S, crowds, hasSel);
+  writeMore(S, crowds, focus);
   writeNames(S);
   for (const plate of plates) paintPlate(S, plate);
   S.drawnAt = t0;

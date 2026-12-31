@@ -22,6 +22,7 @@ import { createTable } from './table.js';
 import { createReading } from './reading.js';
 import { createPanels } from './panels.js';
 import { createSearch } from './search.js';
+import { LINK_MODES } from './links.js';
 import { storedSettings, chainIds, addressOf, addressParts, ticksOf } from './notes.js';
 
 const ICON =
@@ -43,6 +44,7 @@ function freshState() {
     filters: Object.assign(emptyFilters(), { status: new Set(kept.status) }),
     aside: /** @type {Set<string> | null} */ (null), // the ticked statuses a task's offer set aside
     view: /** @type {string} */ (kept.view),
+    linkMode: /** @type {string} */ (kept.links), // which connections the map draws at rest
     sort: { key: 'date', dir: 'desc' },
     userSorted: false,
     selected: /** @type {string | null} */ (null),
@@ -288,6 +290,7 @@ function paintView(page) {
   map.root.hidden = S.view !== 'map';
   table.root.hidden = S.view !== 'table';
   for (const [k, b] of Object.entries(page.viewBtns)) b.setAttribute('aria-pressed', String(S.view === k));
+  page.linkSwitch.hidden = S.view !== 'map';
   root.dataset.view = S.view;
 }
 
@@ -297,6 +300,13 @@ function setView(page, v) {
   paintView(page);
   if (v === 'table') page.paintTable();
   page.search.status();
+}
+
+function setLinks(page, mode) {
+  page.S.linkMode = mode;
+  prefs.set('v3.memory.links', mode);
+  page.map.setLinks(mode);
+  for (const [k, b] of Object.entries(page.linkBtns)) b.setAttribute('aria-pressed', String(mode === k));
 }
 
 function paintTable(page) {
@@ -519,6 +529,7 @@ function bindKeys(page) {
 // each. Selecting never moves the map's camera.
 function createViews(page) {
   page.map = createMap3D({
+    links: page.S.linkMode,
     onSelect: (id, o) => select(page, id, o || {}),
     onBack: () => back(page),
     firstNote: () => {
@@ -574,13 +585,34 @@ function viewSwitch(page) {
   return seg;
 }
 
+// Which connections the map draws at rest: the Links switch, shown with the map.
+function linksSwitch(page) {
+  const seg = h('div', 'mem-seg', { role: 'group', 'aria-label': 'Links' });
+  for (const { key, label } of LINK_MODES) {
+    const b = h('button', 'mem-seg-btn', { type: 'button', 'aria-pressed': String(page.S.linkMode === key) }, label);
+    b.addEventListener('click', () => setLinks(page, key));
+    page.linkBtns[key] = b;
+    seg.append(b);
+  }
+  return h('div', 'mem-linkset', null, h('span', 'mem-linkset-k', { 'aria-hidden': 'true' }, 'Links'), seg);
+}
+
+// The switches stand in the bar; where the window is too narrow for both, the Links switch goes to
+// the map's own buttons.
+const NARROW_BAR = '(max-width: 1023px)';
+function placeSwitches(page, narrow) {
+  page.ctx.header.set({ controls: narrow ? [page.viewSeg] : [page.viewSeg, page.linkSwitch] });
+  if (narrow) page.map.controls.prepend(page.linkSwitch);
+}
+
 // Builds the page's pieces into the section.
 function assemble(page) {
   const { ctx, root } = page;
   createViews(page);
   page.search = createSearch(page);
   createFilters(page);
-  const seg = viewSwitch(page);
+  page.viewSeg = viewSwitch(page);
+  page.linkSwitch = linksSwitch(page);
   // hidden until there is a chip: an empty row would take height from the map until the notes came
   page.chipRow = h('div', 'mem-active', { 'aria-label': 'Active filters', hidden: true });
   const stage = h('div', 'mem-stage', null, page.map.root, page.table.root);
@@ -592,7 +624,9 @@ function assemble(page) {
   page.panels = createPanels(page, { center, also: [page.table.root, page.chipRow] });
   // The count and the view switch stand in the one bar (its own line would cost the map a row of height).
   ctx.header.root.classList.add('mem-hscope');
-  ctx.header.set({ controls: [seg] });
+  const narrow = window.matchMedia(NARROW_BAR);
+  placeSwitches(page, narrow.matches);
+  narrow.addEventListener('change', (e) => placeSwitches(page, e.matches));
   root.append(page.panels.main);
 }
 
@@ -605,6 +639,7 @@ function newPage(/** @type {SectionContext} */ ctx) {
     S,
     root: h('div', 'mem'),
     viewBtns: {},
+    linkBtns: {},
     listed: false, // the lists were drawn once
     listsDue: false, // and wait for a frame, or for the page to be shown again
     noteOf: (id) => S.byId.get(id) || null,
