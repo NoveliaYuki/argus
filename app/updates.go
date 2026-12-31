@@ -50,10 +50,10 @@ func updateMark() updating.Mark {
 	return updating.Mark(filepath.Join(dir, "update-begun"))
 }
 
-// newest asks MyGo for a version newer than this one. A build with nowhere
-// to read releases from has none to install.
+// newest asks MyGo for a version newer than this one. A build with no check
+// function has updates disabled.
 func (a *app) newest(ctx context.Context) (*updating.Release, error) {
-	if a.build.releases == nil {
+	if a.build.check == nil {
 		return nil, mygo.ErrUpdatesDisabled
 	}
 	up, err := a.build.check(ctx)

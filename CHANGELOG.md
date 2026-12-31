@@ -3,6 +3,18 @@
 What changed in Argus, newest first, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.8] - 2026-12-31
+
+### Changed
+
+- Switched production auto-updates to MyGo's native GitHub Releases updater
+  (`NoveliaYuki/argus`) with Ed25519 signature verification so every Mac uses
+  the same signed one-click update mechanism, while test builds stay offline.
+- Updated `app/scripts/release.sh` to build signed `darwin-arm64` release
+  artifacts (`.tar.gz`, `.dmg`, `update-darwin-arm64.json`, `install.sh`,
+  `SHA256SUMS`) with optional `--local-dir`/`--out`, `--port`, `--skip-dmg`,
+  and `--publish`.
+
 ## [0.1.7] - 2026-12-31
 
 ### Added

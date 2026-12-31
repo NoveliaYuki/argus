@@ -15,9 +15,10 @@
 # the words after the commit say so. VERSION (environment) replaces the
 # version.
 # --port sets the server port the app asks by default. Without it, a build that
-# carries the updates key (mygo.json) asks the port of updates.url, as every
-# release does, and a build without the key 7842. No variable of the
-# environment sets it, so a PORT set for something else is not built in.
+# carries the updates key (mygo.json) asks 7850 for updates.github or the port
+# of updates.url, as every release does, and a build without the key 7842. No
+# variable of the environment sets it, so a PORT set for something else is not
+# built in.
 #
 # --test builds "Argus test.app" beside it, as drive/mygo.json says, which
 # drives itself from a scenario file (app/drive): no Dock icon, a window no
