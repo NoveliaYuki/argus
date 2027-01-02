@@ -343,7 +343,7 @@ func serviceRestart(h *host, stdout, stderr io.Writer) int {
 			fmt.Fprintf(stderr, "agent-monitor service restart: launchctl bootstrap failed: %s\n", launchctlReason(out, err))
 			return 1
 		}
-		fmt.Fprintf(stdout, "Started. Open %s\n", monitorURL())
+		fmt.Fprintf(stdout, "Started. %s\n", openMonitor())
 		return 0
 	}
 	fmt.Fprintf(stdout, "Restarting: launchctl kickstart -k %s\n", serviceTarget())
@@ -351,8 +351,17 @@ func serviceRestart(h *host, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "agent-monitor service restart: launchctl kickstart failed: %s\n", launchctlReason(out, err))
 		return 1
 	}
-	fmt.Fprintf(stdout, "Restarted. Open %s\n", monitorURL())
+	fmt.Fprintf(stdout, "Restarted. %s\n", openMonitor())
 	return 0
+}
+
+// openMonitor says where to open the monitor, or why that is not known.
+func openMonitor() string {
+	url, err := monitorURL()
+	if err != nil {
+		return "The address is not known: " + err.Error()
+	}
+	return "Open " + url
 }
 
 var pidLine = regexp.MustCompile(`(?m)^\s*pid = (\d+)\s*$`)
@@ -383,7 +392,11 @@ func serviceStatus(h *host, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stdout, "Running:   no (loaded, waiting to start)")
 	}
 	fmt.Fprintf(stdout, "Log:       %s\n", logPath)
-	fmt.Fprintf(stdout, "Address:   %s\n", monitorURL())
+	address, err := monitorURL()
+	if err != nil {
+		address = "not known: " + err.Error()
+	}
+	fmt.Fprintf(stdout, "Address:   %s\n", address)
 	switch {
 	case installed && loaded:
 		return 0

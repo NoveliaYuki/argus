@@ -21,7 +21,8 @@ named in brackets.
   container runtime's unix socket (containers section), a probe of this
   computer's own ports (Add from repository), the one probe of the
   monitor's port on 127.0.0.1 that `agent-monitor doctor` makes (with the
-  login service installed, the port that service starts with; one plain
+  login service installed, the port that service starts with, and when its
+  file does not tell it, only the port of a configuration you name; one plain
   GET of the front page, nothing else) and the two optional outbound
   connections below. [`TestNoOutboundCode` (only those places may dial),
   and

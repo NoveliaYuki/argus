@@ -2,9 +2,11 @@ package main
 
 import (
 	"encoding/xml"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -100,6 +102,31 @@ func checkServiceOptions(h *host, o serviceOptions, loaded func() bool, stderr i
 	return true
 }
 
+// errOtherStarter tells that a service file starts something else than
+// "serve", a wrapper script say: "service install" did not write it.
+var errOtherStarter = errors.New("does not start the monitor with serve")
+
+// installedService reads the options the installed login service starts the
+// monitor with. installed is false when there is no service file. With a file
+// that does not tell the options, the error says so in words for the user:
+// nothing is then known about the service's port.
+func installedService() (o serviceOptions, installed bool, err error) {
+	plist, err := servicePlistPath()
+	if err != nil {
+		return o, false, nil // without a home folder there is no service file
+	}
+	_, o, err = readServicePlist(plist)
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		return o, false, nil
+	case errors.Is(err, errOtherStarter):
+		return o, true, errors.New("the login service starts the monitor through another program, so its port is not known from the service file")
+	case err != nil:
+		return o, true, fmt.Errorf("the login service's file cannot be read, so its port is not known (%w)", err)
+	}
+	return o, true, nil
+}
+
 // readServicePlist returns the program and the options an installed service
 // file starts it with.
 func readServicePlist(path string) (exe string, o serviceOptions, err error) {
@@ -113,7 +140,7 @@ func readServicePlist(path string) (exe string, o serviceOptions, err error) {
 		return "", o, fmt.Errorf("%s is not a service file: %w", path, err)
 	}
 	if len(strs) < 2 || strs[1] != "serve" {
-		return "", o, fmt.Errorf("%s does not start the monitor with serve", path)
+		return "", o, fmt.Errorf("%s %w", path, errOtherStarter)
 	}
 	o = optionsFromArgs(strs[2:])
 	return strs[0], o, nil
