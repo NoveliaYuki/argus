@@ -20,10 +20,11 @@ named in brackets.
 - The program opens no connection except its own listener, the local
   container runtime's unix socket (containers section), a probe of this
   computer's own ports (Add from repository), the one probe of the
-  configured port on 127.0.0.1 that `agent-monitor doctor` makes (one
-  plain GET of the front page, nothing else) and the two optional
-  outbound connections below. [`TestNoOutboundCode` (only those places may
-  dial), and
+  monitor's port on 127.0.0.1 that `agent-monitor doctor` makes (with the
+  login service installed, the port that service starts with; one plain
+  GET of the front page, nothing else) and the two optional outbound
+  connections below. [`TestNoOutboundCode` (only those places may dial),
+  and
   `scripts/acceptance-check.sh`, which lists the sockets of a running
   binary while pages watch every stream]
 - The first of the two is the **optional weather mood**, off by default:
