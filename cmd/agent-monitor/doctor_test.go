@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -359,8 +360,9 @@ func TestDoctorDoesNotGuessThePortOfAServiceWithUnusableSettings(t *testing.T) {
 	if len(probed) != 0 {
 		t.Errorf("probed %v", probed)
 	}
-	if !strings.Contains(out, "problem  Port: the port of the installed service is unknown") || !strings.Contains(out, service) {
-		t.Errorf("output:\n%s", out)
+	want := "problem  Port: the port of the installed service is unknown, its settings are not usable: there is no file at " + service + ", the settings file the service starts with."
+	if line := portLine(t, out); !strings.HasPrefix(line, want) || strings.Contains(line, "-config flag") {
+		t.Errorf("line = %q\nwant   %q", line, want)
 	}
 }
 
@@ -456,6 +458,119 @@ func TestProbeTellsFreeFromOursFromAnotherProgram(t *testing.T) {
 		if got := probeLoopbackPort(c.port); got != c.want {
 			t.Errorf("%s: got %d, want %d", c.name, got, c.want)
 		}
+	}
+}
+
+// The probe of the real program, with its pages and without them.
+func TestProbeKnowsTheRunningMonitor(t *testing.T) {
+	isolate(t)
+	for _, args := range [][]string{nil, {"-no-web"}} {
+		url, stop := serveFor(t, append([]string{"-example", "solo"}, args...)...)
+		var port int
+		_, err := fmt.Sscanf(url, "http://127.0.0.1:%d/", &port)
+		must(t, err)
+		if got := probeLoopbackPort(port); got != portOurs {
+			t.Errorf("serve %v: got %d, want %d (the monitor)", args, got, portOurs)
+		}
+		stop()
+	}
+}
+
+// answering is a program on 127.0.0.1 whose front page and health page are
+// the given ones; asked holds the paths it was asked for.
+func answering(t *testing.T, front, health http.HandlerFunc) (port int, asked func() []string) {
+	t.Helper()
+	var mu sync.Mutex
+	var paths []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		paths = append(paths, r.Method+" "+r.URL.Path)
+		mu.Unlock()
+		if r.URL.Path == "/api/health" {
+			health(w, r)
+			return
+		}
+		front(w, r)
+	}))
+	t.Cleanup(srv.Close)
+	return portOf(t, srv), func() []string {
+		mu.Lock()
+		defer mu.Unlock()
+		return append([]string(nil), paths...)
+	}
+}
+
+func says(status int, contentType, body string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if contentType != "" {
+			w.Header().Set("Content-Type", contentType)
+		}
+		w.WriteHeader(status)
+		fmt.Fprint(w, body)
+	}
+}
+
+// Another program with a health page is not the monitor, and the health page
+// is asked for only behind a bare 404.
+func TestProbeDoesNotTakeAnotherHealthPageForTheMonitor(t *testing.T) {
+	const jsonType = "application/json; charset=utf-8"
+	const real = `{"dropped_subscribers":0,"ok":true,"version":"1.2.3"}`
+	bare := says(404, "", "")
+	health := func(body string) http.HandlerFunc { return says(200, jsonType, body) }
+	both := []string{"GET /", "GET /api/health"}
+	front := []string{"GET /"}
+	cases := []struct {
+		name          string
+		front, health http.HandlerFunc
+		want          portState
+		asked         []string
+	}{
+		{"a monitor without pages", bare, health(real), portOurs, both},
+		{"its page", says(200, "text/html", "<title>Argus</title>"), health(real), portOurs, front},
+		{"another page", says(200, "text/html", "<title>Other</title>"), health(real), portBusy, front},
+		{"a 404 with words", http.NotFound, health(real), portBusy, front},
+		{"no health page", bare, bare, portBusy, both},
+		{"ok only", bare, health(`{"ok":true}`), portBusy, both},
+		{"no version", bare, health(`{"dropped_subscribers":0,"ok":true}`), portBusy, both},
+		{"no count", bare, health(`{"ok":true,"version":"1"}`), portBusy, both},
+		{"one key more", bare, health(`{"dropped_subscribers":0,"ok":true,"version":"1","name":"x"}`), portBusy, both},
+		{"not ok", bare, health(`{"dropped_subscribers":0,"ok":false,"version":"1"}`), portBusy, both},
+		{"ok as a word", bare, health(`{"dropped_subscribers":0,"ok":"true","version":"1"}`), portBusy, both},
+		{"a version that is a number", bare, health(`{"dropped_subscribers":0,"ok":true,"version":1}`), portBusy, both},
+		{"a count that is null", bare, health(`{"dropped_subscribers":null,"ok":true,"version":"1"}`), portBusy, both},
+		{"a count below zero", bare, health(`{"dropped_subscribers":-1,"ok":true,"version":"1"}`), portBusy, both},
+		{"a count that is not whole", bare, health(`{"dropped_subscribers":0.5,"ok":true,"version":"1"}`), portBusy, both},
+		{"more after the object", bare, health(real + `{}`), portBusy, both},
+		{"a list", bare, health(`[` + real + `]`), portBusy, both},
+		{"a page", bare, says(200, "text/html", "<title>Argus</title>"), portBusy, both},
+		{"not said to be JSON", bare, says(200, "text/plain", real), portBusy, both},
+		{"a failing health page", bare, says(503, jsonType, real), portBusy, both},
+	}
+	for _, c := range cases {
+		port, asked := answering(t, c.front, c.health)
+		if got := probeLoopbackPort(port); got != c.want {
+			t.Errorf("%s: got %d, want %d", c.name, got, c.want)
+		}
+		if got := asked(); strings.Join(got, ", ") != strings.Join(c.asked, ", ") {
+			t.Errorf("%s: asked %q, want %q", c.name, got, c.asked)
+		}
+	}
+}
+
+// A redirect could lead anywhere: the probe stays with the port it looks at.
+func TestProbeFollowsNoRedirect(t *testing.T) {
+	elsewhere, reached := answering(t, says(200, "text/html", "<title>Argus</title>"), says(404, "", ""))
+	away := func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, fmt.Sprintf("http://127.0.0.1:%d/", elsewhere), http.StatusFound)
+	}
+	for name, front := range map[string]http.HandlerFunc{"front page": away, "health page": says(404, "", "")} {
+		port, _ := answering(t, front, away)
+		if got := probeLoopbackPort(port); got != portBusy {
+			t.Errorf("%s redirects: got %d, want %d", name, got, portBusy)
+		}
+	}
+	if got := reached(); len(got) != 0 {
+		t.Errorf("the redirect was followed: %q", got)
 	}
 }
 

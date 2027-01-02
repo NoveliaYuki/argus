@@ -277,10 +277,14 @@ func TestServiceInstallReportsAFileItCannotWrite(t *testing.T) {
 func TestServiceInstallReportsAFileItCannotReplace(t *testing.T) {
 	home := isolate(t)
 	h, _ := testHost()
-	// A folder where the file should be.
-	if err := os.MkdirAll(filepath.Join(plistIn(home), "inside"), 0o755); err != nil {
-		t.Fatal(err)
+	// A folder for the file that takes no new file.
+	if os.Geteuid() == 0 {
+		t.Skip("root can write anywhere")
 	}
+	dir := filepath.Dir(plistIn(home))
+	must(t, os.MkdirAll(dir, 0o755))
+	must(t, os.Chmod(dir, 0o500))
+	t.Cleanup(func() { must(t, os.Chmod(dir, 0o755)) })
 	code, _, errb := setup(t, h, "service", "install")
 	if code != 1 || !strings.Contains(errb, "cannot write "+plistIn(home)) {
 		t.Errorf("code %d, stderr %q", code, errb)

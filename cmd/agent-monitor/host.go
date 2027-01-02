@@ -27,7 +27,7 @@ type portState int
 
 const (
 	portFree portState = iota // nothing listens there
-	portOurs                  // this program's page is served there
+	portOurs                  // this program serves there
 	portBusy                  // something else listens there
 )
 
@@ -123,12 +123,12 @@ func withTilde(p string) string {
 
 // monitorURL is the address the monitor shows its page at: the one the
 // installed service starts it with, else the default configuration file's
-// (the default port without one).
-func monitorURL() string {
-	if p, err := servicePlistPath(); err == nil {
-		if _, o, err := readServicePlist(p); err == nil {
-			return o.urlFor()
-		}
+// (the default port without one). The error tells that a service is installed
+// whose file does not say it.
+func monitorURL() (string, error) {
+	o, _, err := installedService()
+	if err != nil {
+		return "", err
 	}
-	return serviceOptions{}.urlFor()
+	return o.urlFor(), nil
 }

@@ -73,10 +73,22 @@ The exit status is 0 when every check is `ok` and 1 otherwise. It looks at
 the file `-config`, `AGENT_MONITOR_CONFIG` or the standard place names, and
 changes nothing. With the login service installed, the port check looks at the
 port the service starts with (its `-port`, else the file of its `-config`, else
-the standard one), whatever doctor's own `-config` and environment say. The port
-check tries to listen on the port, and when it is taken asks for its front page
-once to tell the monitor from another program; it never looks at any other
-address.
+the standard one), whatever doctor's own `-config` and environment say.
+
+A service file is `service install`'s own only when it is exactly what that
+command writes for the options in it (the program's path may differ). Anything
+else, such as an edited file, a script of your own or a symbolic link, does not
+tell the port: `doctor` says so, which is not a problem of the setup, and
+`service status` and `service restart` give no address. When you name a
+configuration (`-config`, `AGENT_MONITOR_CONFIG` or `AGENT_MONITOR_PORT`),
+`doctor` checks the port of that one and says so. `service install` does not
+replace such a file: it changes nothing until you move the file away. `service
+restart` loads it as it is.
+
+The port check tries to listen on the port, and when it is taken asks for its
+front page once to tell the monitor from another program. A monitor started with
+`-no-web` answers that with an empty 404; only then `doctor` also asks
+`/api/health` once. It follows no redirect and never looks at any other address.
 
 The format is strict: unknown settings are errors, and every problem is
 explained in plain words with its place in the file, for example

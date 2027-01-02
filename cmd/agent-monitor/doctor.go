@@ -1,11 +1,14 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
+	"mime"
 	"net"
 	"net/http"
 	"os"
@@ -39,7 +42,10 @@ const doctorUsage = `Usage: agent-monitor doctor [-config <file>]
 Checks Orca, the configuration, the port and the login service, and prints
 one line for each: ok, or the problem followed by its fix. The exit status
 is 0 when everything is fine and 1 otherwise. With the login service
-installed, the port is the one the service starts with.
+installed, the port is the one the service starts with. A service file that
+"service install" did not write does not tell the port; then only the port of a
+configuration you name (-config, AGENT_MONITOR_CONFIG or AGENT_MONITOR_PORT)
+is checked.
 `
 
 func doctorCommand(h *host, args []string, stdout, stderr io.Writer) int {
@@ -55,7 +61,7 @@ func doctorCommand(h *host, args []string, stdout, stderr io.Writer) int {
 	findings := []finding{
 		checkOrca(h, cfg),
 		configFinding,
-		checkPort(h, cfg),
+		checkPort(h, *file, cfg),
 		checkService(h),
 	}
 	bad := 0
@@ -168,38 +174,103 @@ func firstProblem(err error) string {
 }
 
 // probeLoopbackPort looks at one port on 127.0.0.1 only: it tries to listen
-// there, and when that fails it asks for the front page to tell this
-// program's own page from another program.
+// there, and when that fails it asks what is served, to tell this program from
+// another one. One GET of the front page knows the page. A monitor without
+// pages (-no-web) answers it with a bare 404, and only then a second GET asks
+// /api/health. No redirect is followed, so no other address is ever asked.
 func probeLoopbackPort(port int) portState {
 	addr := net.JoinHostPort("127.0.0.1", strconv.Itoa(port))
 	if ln, err := net.Listen("tcp", addr); err == nil {
 		_ = ln.Close() // it was opened only to see whether it opens
 		return portFree
 	}
-	client := &http.Client{Timeout: 2 * time.Second}
-	resp, err := client.Get("http://" + addr + "/")
+	client := &http.Client{
+		Timeout:       2 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	front, err := client.Get("http://" + addr + "/")
 	if err != nil {
 		return portBusy
 	}
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	defer func() { _ = front.Body.Close() }() // only read
+	body, _ := io.ReadAll(io.LimitReader(front.Body, 64<<10))
 	// A server built before the page was renamed may be the one running.
 	page := string(body)
 	if strings.Contains(page, "<title>Argus</title>") || strings.Contains(page, "<title>agent-monitor</title>") {
 		return portOurs
 	}
+	if front.StatusCode == http.StatusNotFound && page == "" && servesMonitorHealth(client, "http://"+addr+"/api/health") {
+		return portOurs
+	}
 	return portBusy
+}
+
+// servesMonitorHealth tells whether url answers as the monitor's GET
+// /api/health does: JSON with exactly ok (true), version and
+// dropped_subscribers. Anything less or more is another program's.
+func servesMonitorHealth(client *http.Client, url string) bool {
+	resp, err := client.Get(url)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = resp.Body.Close() }() // only read
+	kind, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
+	if err != nil || kind != "application/json" || resp.StatusCode != http.StatusOK {
+		return false
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	if err != nil {
+		return false
+	}
+	var health map[string]any
+	if err := json.Unmarshal(body, &health); err != nil || len(health) != 3 {
+		return false
+	}
+	_, hasVersion := health["version"].(string)
+	dropped, hasDropped := health["dropped_subscribers"].(float64)
+	return health["ok"] == true && hasVersion && hasDropped && dropped >= 0 && dropped == math.Trunc(dropped)
 }
 
 // checkPort tells whether the monitor's port, on 127.0.0.1 only, is free or
 // already served by this program. With the login service installed that is
 // the port the service starts with; otherwise it is the one of doctor's own
-// configuration and environment.
-func checkPort(h *host, cfg *config.Config) finding {
-	f := finding{Name: "Port"}
-	if o, ok := installedService(h); ok {
-		return checkServicePort(h, o)
+// configuration (the -config file, if any) and environment.
+func checkPort(h *host, file string, cfg *config.Config) finding {
+	if h.goos == "darwin" {
+		o, installed, err := installedService()
+		if err != nil {
+			return checkUnknownServicePort(h, file, cfg, err)
+		}
+		if installed {
+			return checkServicePort(h, o)
+		}
 	}
+	return checkOwnPort(h, cfg, "")
+}
+
+// checkUnknownServicePort is for an installed service whose file "service
+// install" did not write, which is no fault of the setup. Nothing is claimed
+// about that port; the one of a configuration the user named is checked, when
+// there is one.
+func checkUnknownServicePort(h *host, file string, cfg *config.Config, why error) finding {
+	notChecked := finding{Name: "Port", OK: "not checked: " + why.Error()}
+	source := "the port of the configuration you named"
+	switch {
+	case strings.TrimSpace(os.Getenv(config.EnvPort)) != "":
+		source = "the port " + config.EnvPort + " names"
+	case file == "" && os.Getenv(config.EnvConfig) == "":
+		notChecked.OK += " (-config <file> checks the port of that configuration)"
+		return notChecked
+	case cfg == nil: // the Configuration check tells what is wrong with it
+		return notChecked
+	}
+	return checkOwnPort(h, cfg, " ("+source+"; the service's own port is not known)")
+}
+
+// checkOwnPort looks at the port of doctor's own configuration and
+// environment; note says in the line whose port that is.
+func checkOwnPort(h *host, cfg *config.Config, note string) finding {
+	f := finding{Name: "Port"}
 	if cfg == nil {
 		cfg = &config.Config{}
 	}
@@ -210,50 +281,41 @@ func checkPort(h *host, cfg *config.Config) finding {
 		return f
 	}
 	if port == 0 {
-		f.OK = "any free port is used"
+		f.OK = "any free port is used" + note
 		return f
 	}
-	return probedPort(h, port, fmt.Sprintf("stop that program, or set \"port\" in the configuration (or %s) to a free port.", config.EnvPort))
-}
-
-// installedService reads the options the installed login service starts the
-// monitor with; ok is false when there is no service file to read.
-func installedService(h *host) (o serviceOptions, ok bool) {
-	if h.goos != "darwin" {
-		return o, false
-	}
-	plist, err := servicePlistPath()
-	if err != nil {
-		return o, false
-	}
-	_, o, err = readServicePlist(plist)
-	return o, err == nil
+	return probedPort(h, port, note, fmt.Sprintf("stop that program, or set \"port\" in the configuration (or %s) to a free port.", config.EnvPort))
 }
 
 // checkServicePort looks at the port the installed service starts with.
 func checkServicePort(h *host, o serviceOptions) finding {
 	port, err := o.mainPort()
 	if err != nil {
+		why := firstProblem(err)
+		// A missing file is told as the service's: doctor has a -config of its own.
+		if _, statErr := os.Stat(o.Config); o.Config != "" && errors.Is(statErr, fs.ErrNotExist) {
+			why = "there is no file at " + o.Config + ", the settings file the service starts with"
+		}
 		return finding{
 			Name:    "Port",
-			Problem: fmt.Sprintf("the port of the installed service is unknown, its settings are not usable: %s.", firstProblem(err)),
+			Problem: fmt.Sprintf("the port of the installed service is unknown, its settings are not usable: %s.", why),
 			Fix:     "correct the settings file, or run 'agent-monitor service install' again with -config naming a usable one.",
 		}
 	}
-	return probedPort(h, port, "stop that program, or run 'agent-monitor service install' again with -port set to a free port (and the other options you want to keep).")
+	return probedPort(h, port, "", "stop that program, or run 'agent-monitor service install' again with -port set to a free port (and the other options you want to keep).")
 }
 
-// probedPort is what a probe of the port says; fix is the way out when another
-// program holds it.
-func probedPort(h *host, port int, fix string) finding {
+// probedPort is what a probe of the port says; note follows what was seen and
+// fix is the way out when another program holds the port.
+func probedPort(h *host, port int, note, fix string) finding {
 	f := finding{Name: "Port"}
 	switch h.probe(port) {
 	case portFree:
-		f.OK = fmt.Sprintf("%d on 127.0.0.1 is free", port)
+		f.OK = fmt.Sprintf("%d on 127.0.0.1 is free%s", port, note)
 	case portOurs:
-		f.OK = fmt.Sprintf("%d on 127.0.0.1 is already served by the monitor", port)
+		f.OK = fmt.Sprintf("%d on 127.0.0.1 is already served by the monitor%s", port, note)
 	default:
-		f.Problem = fmt.Sprintf("%d on 127.0.0.1 is used by another program.", port)
+		f.Problem = fmt.Sprintf("%d on 127.0.0.1 is used by another program%s.", port, note)
 		f.Fix = fix
 	}
 	return f
@@ -272,14 +334,14 @@ func checkService(h *host) finding {
 		f.Fix = "set the HOME environment variable."
 		return f
 	}
-	if _, err := os.Stat(plist); err != nil {
+	if _, _, err := readServiceFile(plist); errors.Is(err, fs.ErrNotExist) {
 		f.Problem = "the login service is not installed."
 		f.Fix = "run 'agent-monitor service install'."
 		return f
 	}
 	if _, err := h.ctl.Run("print", serviceTarget()); err != nil {
 		f.Problem = fmt.Sprintf("the login service is installed (%s) but not loaded.", plist)
-		f.Fix = "run 'agent-monitor service install' to load it."
+		f.Fix = loadAdvice(plist)
 		return f
 	}
 	f.OK = fmt.Sprintf("installed and loaded (%s)", serviceLabel)

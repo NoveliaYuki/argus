@@ -154,12 +154,8 @@ func TestServiceShowProblems(t *testing.T) {
 		t.Errorf("not installed: code %d, stderr %q", code, errb)
 	}
 	writeFile(t, plistIn(home), "not a plist <")
-	if code, _, errb := setup(t, h, "service", "show"); code != 1 || !strings.Contains(errb, "not a service file") {
+	if code, _, errb := setup(t, h, "service", "show"); code != 1 || !strings.Contains(errb, notOursWords) {
 		t.Errorf("garbage file: code %d, stderr %q", code, errb)
-	}
-	writeFile(t, plistIn(home), `<plist><dict><key>ProgramArguments</key><array><string>/opt/x</string><string>run</string></array></dict></plist>`)
-	if code, _, errb := setup(t, h, "service", "show"); code != 1 || !strings.Contains(errb, "does not start the monitor with serve") {
-		t.Errorf("other command: code %d, stderr %q", code, errb)
 	}
 	if code, _, _ := setup(t, h, "service", "show", "more"); code != 2 {
 		t.Errorf("show with an argument: %d", code)

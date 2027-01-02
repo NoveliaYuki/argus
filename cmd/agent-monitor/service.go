@@ -254,7 +254,8 @@ func serviceInstall(h *host, opts serviceOptions, stdout, stderr io.Writer) int 
 // servicePaths are the files an installed service is made of.
 type servicePaths struct{ plist, log, exe string }
 
-// installPaths finds them, and refuses while the older service is installed.
+// installPaths finds them, and refuses while the older service is installed or
+// when the service's file is not one "service install" wrote.
 func installPaths(h *host) (at servicePaths, err error) {
 	if at.plist, err = servicePlistPath(); err != nil {
 		return at, err
@@ -264,6 +265,9 @@ func installPaths(h *host) (at servicePaths, err error) {
 	}
 	if old := filepath.Join(filepath.Dir(at.plist), legacyLabel+".plist"); fileExists(old) {
 		return at, fmt.Errorf("the older service %s is installed and would fight for the same port.\nFix: remove it first with packaging/macos/remove.sh, then run this again.", old)
+	}
+	if _, _, err := readServiceFile(at.plist); errors.Is(err, errNotOurs) {
+		return at, fmt.Errorf("%w (%s).\nIt is not replaced, and nothing was changed. Fix: to have it replaced, move the file away first, then run this again.", err, at.plist)
 	}
 	at.exe, err = h.exe()
 	if err == nil {
@@ -334,6 +338,10 @@ func serviceRestart(h *host, stdout, stderr io.Writer) int {
 		return 1
 	}
 	if !fileExists(plist) {
+		if _, _, err := readServiceFile(plist); errors.Is(err, errNotOurs) { // a link to nothing
+			fmt.Fprintf(stderr, "agent-monitor service restart: %v.\nFix: %s\n", err, loadAdvice(plist))
+			return 1
+		}
 		fmt.Fprintln(stderr, "agent-monitor service restart: the service is not installed.\nFix: run 'agent-monitor service install'.")
 		return 1
 	}
@@ -343,7 +351,7 @@ func serviceRestart(h *host, stdout, stderr io.Writer) int {
 			fmt.Fprintf(stderr, "agent-monitor service restart: launchctl bootstrap failed: %s\n", launchctlReason(out, err))
 			return 1
 		}
-		fmt.Fprintf(stdout, "Started. Open %s\n", monitorURL())
+		fmt.Fprintf(stdout, "Started. %s\n", openMonitor())
 		return 0
 	}
 	fmt.Fprintf(stdout, "Restarting: launchctl kickstart -k %s\n", serviceTarget())
@@ -351,8 +359,17 @@ func serviceRestart(h *host, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "agent-monitor service restart: launchctl kickstart failed: %s\n", launchctlReason(out, err))
 		return 1
 	}
-	fmt.Fprintf(stdout, "Restarted. Open %s\n", monitorURL())
+	fmt.Fprintf(stdout, "Restarted. %s\n", openMonitor())
 	return 0
+}
+
+// openMonitor says where to open the monitor, or why that is not known.
+func openMonitor() string {
+	url, err := monitorURL()
+	if err != nil {
+		return "The address is not known: " + err.Error()
+	}
+	return "Open " + url
 }
 
 var pidLine = regexp.MustCompile(`(?m)^\s*pid = (\d+)\s*$`)
@@ -364,7 +381,8 @@ func serviceStatus(h *host, stdout, stderr io.Writer) int {
 		return 1
 	}
 	logPath, _ := serviceLogPath()
-	installed := fileExists(plist)
+	_, _, fileErr := readServiceFile(plist)
+	installed := !errors.Is(fileErr, fs.ErrNotExist)
 	out, err := h.ctl.Run("print", serviceTarget())
 	loaded := err == nil
 
@@ -383,12 +401,16 @@ func serviceStatus(h *host, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stdout, "Running:   no (loaded, waiting to start)")
 	}
 	fmt.Fprintf(stdout, "Log:       %s\n", logPath)
-	fmt.Fprintf(stdout, "Address:   %s\n", monitorURL())
+	address, err := monitorURL()
+	if err != nil {
+		address = "not known: " + err.Error()
+	}
+	fmt.Fprintf(stdout, "Address:   %s\n", address)
 	switch {
 	case installed && loaded:
 		return 0
 	case installed:
-		fmt.Fprintln(stdout, "Fix: run 'agent-monitor service install' to load it.")
+		fmt.Fprintf(stdout, "Fix: %s\n", loadAdvice(plist))
 	default:
 		fmt.Fprintln(stdout, "Fix: run 'agent-monitor service install'.")
 	}
