@@ -186,22 +186,29 @@ func optionsFromArgs(a []string) (o serviceOptions) {
 	return o
 }
 
-// urlFor is the address the monitor answers at when started with these
+// mainPort is the port the monitor listens on when started with these
 // options: the given port, else the one in the settings file it is started
-// with, else the default settings file, else the default port.
-func (o serviceOptions) urlFor() string {
+// with, else the default settings file, else the default port. The service has
+// no environment variables, so none count. The error tells that the settings
+// file is not usable.
+func (o serviceOptions) mainPort() (int, error) {
 	if o.Port > 0 {
-		return fmt.Sprintf("http://127.0.0.1:%d/", o.Port)
+		return o.Port, nil
 	}
-	path := o.Config
-	if path == "" {
-		path, _ = config.DefaultPath()
+	noEnv := func(string) string { return "" }
+	cfg, _, err := config.Resolve(config.ResolveOptions{ConfigFlag: o.Config, Getenv: noEnv})
+	if err != nil {
+		return 0, err
 	}
-	port := config.DefaultPort
-	if path != "" {
-		if cfg, err := config.Load(path); err == nil {
-			port = cfg.EffectivePort()
-		}
+	return cfg.EffectivePort(), nil
+}
+
+// urlFor is the address the monitor answers at when started with these
+// options; with an unusable settings file, that of the default port.
+func (o serviceOptions) urlFor() string {
+	port, err := o.mainPort()
+	if err != nil {
+		port = config.DefaultPort
 	}
 	return fmt.Sprintf("http://127.0.0.1:%d/", port)
 }
