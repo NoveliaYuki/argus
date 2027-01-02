@@ -266,8 +266,8 @@ func installPaths(h *host) (at servicePaths, err error) {
 	if old := filepath.Join(filepath.Dir(at.plist), legacyLabel+".plist"); fileExists(old) {
 		return at, fmt.Errorf("the older service %s is installed and would fight for the same port.\nFix: remove it first with packaging/macos/remove.sh, then run this again.", old)
 	}
-	if why := foreignService(at.plist); why != "" {
-		return at, fmt.Errorf("%s %s, so 'service install' did not write it and does not replace it.\nNothing was changed. Fix: to have it replaced, move the file away first, then run this again.", at.plist, why)
+	if _, _, err := readServiceFile(at.plist); errors.Is(err, errNotOurs) {
+		return at, fmt.Errorf("%w (%s).\nIt is not replaced, and nothing was changed. Fix: to have it replaced, move the file away first, then run this again.", err, at.plist)
 	}
 	at.exe, err = h.exe()
 	if err == nil {
@@ -338,6 +338,10 @@ func serviceRestart(h *host, stdout, stderr io.Writer) int {
 		return 1
 	}
 	if !fileExists(plist) {
+		if _, _, err := readServiceFile(plist); errors.Is(err, errNotOurs) { // a link to nothing
+			fmt.Fprintf(stderr, "agent-monitor service restart: %v.\nFix: %s\n", err, loadAdvice(plist))
+			return 1
+		}
 		fmt.Fprintln(stderr, "agent-monitor service restart: the service is not installed.\nFix: run 'agent-monitor service install'.")
 		return 1
 	}
@@ -377,7 +381,8 @@ func serviceStatus(h *host, stdout, stderr io.Writer) int {
 		return 1
 	}
 	logPath, _ := serviceLogPath()
-	installed := fileExists(plist)
+	_, _, fileErr := readServiceFile(plist)
+	installed := !errors.Is(fileErr, fs.ErrNotExist)
 	out, err := h.ctl.Run("print", serviceTarget())
 	loaded := err == nil
 

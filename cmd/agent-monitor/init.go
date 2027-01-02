@@ -102,7 +102,7 @@ func initCommand(h *host, args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "agent-monitor init: %v\n", err)
 		return 1
 	}
-	tellWritten(stdout, path, found)
+	tellWritten(h, stdout, path, found)
 	return orcaExit(found, stderr)
 }
 
@@ -127,14 +127,19 @@ func tellDryRun(stdout io.Writer, path string, exists bool, data []byte) {
 }
 
 // tellWritten says what the new file does and what to run next.
-func tellWritten(stdout io.Writer, path string, found orcaInfo) {
+func tellWritten(h *host, stdout io.Writer, path string, found orcaInfo) {
 	fmt.Fprintf(stdout, "Wrote %s.\n", path)
 	if found.Path == "" {
 		fmt.Fprintln(stdout, "It uses the demo source (an invented team) until Orca is found.")
 	} else {
 		fmt.Fprintln(stdout, "It uses the live source. Describe your own bots in the file (docs/TEAM.md); the one in it is an invented placeholder.")
 	}
-	fmt.Fprintln(stdout, "Next: 'agent-monitor doctor' checks the setup, 'agent-monitor service install' starts it at login.")
+	next := "Next: 'agent-monitor doctor' checks the setup, 'agent-monitor service install' starts it at login."
+	// A service file of the user's own is not to be replaced.
+	if _, _, err := installedService(); err != nil && h.goos == "darwin" {
+		next = "Next: 'agent-monitor doctor' checks the setup."
+	}
+	fmt.Fprintln(stdout, next)
 }
 
 // writeStarter writes the file at path, keeping the one that is there.

@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"syscall"
 
 	"agentmonitor/internal/config"
 )
@@ -102,141 +103,89 @@ func checkServiceOptions(h *host, o serviceOptions, loaded func() bool, stderr i
 	return true
 }
 
-// errOtherStarter tells that a service file starts something else than
-// "serve", a wrapper script say: "service install" did not write it.
-var errOtherStarter = errors.New("does not start the monitor with serve")
+// errNotOurs is all that is said of a service file "service install" did not
+// write: anything else there than what it writes, whatever its shape.
+var errNotOurs = errors.New("the login service uses a file that service install did not write, so its port is not known from it")
 
-// foreignService says of the service file at path why "service install" did not
-// write it, in words that follow the path. It is empty for a file it wrote, and
-// when there is no file there.
-func foreignService(path string) string {
-	if st, err := os.Stat(path); err != nil || !st.Mode().IsRegular() {
-		return "" // writing or removing it tells what is wrong there
+// readServiceFile returns the program and the options the installed service
+// file starts it with. The error wraps fs.ErrNotExist when nothing is there,
+// and is errNotOurs unless the file is, byte for byte, what "service install"
+// writes for that program and those options. The first version wrote the same
+// text with serve alone, so its files are among them.
+func readServiceFile(path string) (exe string, o serviceOptions, err error) {
+	st, err := os.Lstat(path) // a link is not a file it wrote, wherever it leads
+	if errors.Is(err, fs.ErrNotExist) || errors.Is(err, syscall.ENOTDIR) {
+		return "", o, &fs.PathError{Op: "open", Path: path, Err: syscall.ENOENT}
 	}
-	_, _, err := readServicePlist(path)
-	switch {
-	case err == nil:
-		return ""
-	case errors.Is(err, errOtherStarter):
-		return "starts the monitor through another program"
+	if err != nil || !st.Mode().IsRegular() {
+		return "", o, errNotOurs
 	}
-	return "cannot be read as a service file"
+	data, readErr := os.ReadFile(path)
+	logPath, homeErr := serviceLogPath()
+	exe, o = programAndOptions(data)
+	if readErr != nil || homeErr != nil || !installable(exe, o) || servicePlist(exe, logPath, o) != string(data) {
+		return "", serviceOptions{}, errNotOurs
+	}
+	return exe, o, nil
+}
+
+// programAndOptions takes the program and the options from the arguments in a
+// service file. Whether the file holds these and nothing else is for the
+// caller to compare.
+func programAndOptions(data []byte) (exe string, o serviceOptions) {
+	var file struct {
+		Args []string `xml:"dict>array>string"` // ProgramArguments
+	}
+	if xml.Unmarshal(data, &file) != nil || len(file.Args) == 0 {
+		return "", o
+	}
+	for i := 2; i+1 < len(file.Args); i += 2 { // after the program and "serve"
+		switch value := file.Args[i+1]; file.Args[i] {
+		case "-config":
+			o.Config = value
+		case "-port":
+			o.Port, _ = strconv.Atoi(value)
+		case "-tailnet-port":
+			o.TailnetPort, _ = strconv.Atoi(value)
+		}
+	}
+	return file.Args[0], o
+}
+
+// installable tells whether "service install" can write these values: clean
+// absolute paths, and ports in range that differ.
+func installable(exe string, o serviceOptions) bool {
+	absolute := func(p string) bool { return filepath.IsAbs(p) && filepath.Clean(p) == p }
+	return absolute(exe) && (o.Config == "" || absolute(o.Config)) &&
+		o.Port <= 65535 && o.TailnetPort <= 65535 && (o.Port == 0 || o.Port != o.TailnetPort)
 }
 
 // loadAdvice is the way to load the installed service. A file "service install"
 // did not write is loaded as it is, never replaced.
 func loadAdvice(plist string) string {
-	if foreignService(plist) != "" {
-		return "run 'agent-monitor service restart' to load it."
+	if _, _, err := readServiceFile(plist); !errors.Is(err, errNotOurs) {
+		return "run 'agent-monitor service install' to load it."
 	}
-	return "run 'agent-monitor service install' to load it."
+	if st, err := os.Stat(plist); err != nil || !st.Mode().IsRegular() {
+		return "look at " + plist + ", which leads to no file that can be loaded."
+	}
+	return "run 'agent-monitor service restart' to load it."
 }
 
 // installedService reads the options the installed login service starts the
 // monitor with. installed is false when there is no service file. With a file
-// that does not tell the options, the error says so in words for the user:
-// nothing is then known about the service's port.
+// "service install" did not write the error is errNotOurs: nothing is then
+// known about the service's port.
 func installedService() (o serviceOptions, installed bool, err error) {
 	plist, err := servicePlistPath()
 	if err != nil {
 		return o, false, nil // without a home folder there is no service file
 	}
-	_, o, err = readServicePlist(plist)
-	switch {
-	case errors.Is(err, fs.ErrNotExist):
+	_, o, err = readServiceFile(plist)
+	if errors.Is(err, fs.ErrNotExist) {
 		return o, false, nil
-	case errors.Is(err, errOtherStarter):
-		return o, true, errors.New("the login service starts the monitor through another program, so its port is not known from the service file")
-	case err != nil:
-		return o, true, fmt.Errorf("the login service's file cannot be read, so its port is not known (%w)", err)
 	}
-	return o, true, nil
-}
-
-// readServicePlist returns the program and the options an installed service
-// file starts it with.
-func readServicePlist(path string) (exe string, o serviceOptions, err error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return "", o, err
-	}
-	defer func() { _ = f.Close() }() // only read
-	strs, err := programArguments(xml.NewDecoder(f))
-	if err != nil {
-		return "", o, fmt.Errorf("%s is not a service file: %w", path, err)
-	}
-	if len(strs) < 2 || strs[1] != "serve" {
-		return "", o, fmt.Errorf("%s %w", path, errOtherStarter)
-	}
-	o = optionsFromArgs(strs[2:])
-	return strs[0], o, nil
-}
-
-// plistReader is where the reading of a service file stands.
-type plistReader struct {
-	dec             *xml.Decoder
-	strs            []string // the strings of ProgramArguments
-	inArgs, wantKey bool
-	key             string // the last <key> read
-}
-
-// programArguments reads the program and its arguments from a property list.
-func programArguments(dec *xml.Decoder) ([]string, error) {
-	p := &plistReader{dec: dec}
-	for {
-		tok, err := dec.Token()
-		if err == io.EOF {
-			return p.strs, nil
-		}
-		if err != nil {
-			return nil, err
-		}
-		p.take(tok)
-	}
-}
-
-func (p *plistReader) take(tok xml.Token) {
-	switch t := tok.(type) {
-	case xml.StartElement:
-		p.open(t)
-	case xml.CharData:
-		if p.wantKey {
-			p.key = strings.TrimSpace(string(t))
-			p.wantKey = false
-		}
-	case xml.EndElement:
-		if t.Name.Local == "array" {
-			p.inArgs = false
-		}
-	}
-}
-
-func (p *plistReader) open(t xml.StartElement) {
-	p.wantKey = t.Name.Local == "key"
-	if t.Name.Local == "array" && p.key == "ProgramArguments" {
-		p.inArgs = true
-	}
-	if t.Name.Local == "string" && p.inArgs {
-		var s string
-		// A broken one is left empty; the decoder tells of it at its next token.
-		_ = p.dec.DecodeElement(&s, &t)
-		p.strs = append(p.strs, s)
-	}
-}
-
-// optionsFromArgs reads back what serviceOptions.args wrote.
-func optionsFromArgs(a []string) (o serviceOptions) {
-	for i := 0; i+1 < len(a); i += 2 {
-		switch a[i] {
-		case "-config":
-			o.Config = a[i+1]
-		case "-port":
-			o.Port, _ = strconv.Atoi(a[i+1])
-		case "-tailnet-port":
-			o.TailnetPort, _ = strconv.Atoi(a[i+1])
-		}
-	}
-	return o
+	return o, true, err
 }
 
 // mainPort is the port the monitor listens on when started with these
@@ -272,13 +221,14 @@ func serviceShow(h *host, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "agent-monitor service show: %v\n", err)
 		return 1
 	}
-	exe, o, err := readServicePlist(plist)
-	if err != nil {
-		fmt.Fprintf(stderr, "agent-monitor service show: %v\n", err)
-		switch {
-		case foreignService(plist) == "":
-			fmt.Fprintln(stderr, "Fix: run 'agent-monitor service install'.")
-		case !isLoaded(h):
+	exe, o, err := readServiceFile(plist)
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		fmt.Fprintf(stderr, "agent-monitor service show: %v\nFix: run 'agent-monitor service install'.\n", err)
+		return 1
+	case err != nil:
+		fmt.Fprintf(stderr, "agent-monitor service show: %v (%s)\n", err, plist)
+		if !isLoaded(h) {
 			fmt.Fprintf(stderr, "Fix: %s\n", loadAdvice(plist))
 		}
 		return 1

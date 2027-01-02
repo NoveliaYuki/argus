@@ -360,8 +360,9 @@ func TestDoctorDoesNotGuessThePortOfAServiceWithUnusableSettings(t *testing.T) {
 	if len(probed) != 0 {
 		t.Errorf("probed %v", probed)
 	}
-	if !strings.Contains(out, "problem  Port: the port of the installed service is unknown") || !strings.Contains(out, service) {
-		t.Errorf("output:\n%s", out)
+	want := "problem  Port: the port of the installed service is unknown, its settings are not usable: there is no file at " + service + ", the settings file the service starts with."
+	if line := portLine(t, out); !strings.HasPrefix(line, want) || strings.Contains(line, "-config flag") {
+		t.Errorf("line = %q\nwant   %q", line, want)
 	}
 }
 

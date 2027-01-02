@@ -25,7 +25,9 @@ const wrapperPlist = `<?xml version="1.0" encoding="UTF-8"?>
 </plist>
 `
 
-const otherStarterWords = "starts the monitor through another program, so its port is not known from the service file"
+// notOursWords is all that is said of a service file "service install" did not
+// write, whatever its shape.
+const notOursWords = "the login service uses a file that service install did not write, so its port is not known from it"
 
 // wrapped is a healthy computer whose service file is the wrapper's, with the
 // port settings of portComputer.
@@ -56,7 +58,7 @@ func TestDoctorClaimsNoPortForAServiceStartedByAnotherProgram(t *testing.T) {
 		t.Errorf("probed %v", probed)
 	}
 	line := portLine(t, out)
-	if !strings.HasPrefix(line, "ok       Port: ") || !strings.Contains(line, otherStarterWords) {
+	if !strings.HasPrefix(line, "ok       Port: ") || !strings.Contains(line, notOursWords) {
 		t.Errorf("line = %q", line)
 	}
 	if regexp.MustCompile(`\b(7842|7901|7906)\b`).MatchString(line) {
@@ -138,27 +140,13 @@ func TestDoctorDoesNotGuessAPortForAnUnusableNamedConfiguration(t *testing.T) {
 	}
 }
 
-// A file that cannot be read as a property list (a binary one, say) is not
-// "no service" either.
-func TestDoctorClaimsNoPortForAServiceFileItCannotRead(t *testing.T) {
-	h, _, _ := wrapped(t)
-	writeFile(t, plistIn(os.Getenv("HOME")), "not a plist <")
-	probed, out := probedBy(t, h, portBusy)
-	if len(probed) != 0 {
-		t.Errorf("probed %v", probed)
-	}
-	if line := portLine(t, out); !strings.HasPrefix(line, "ok       Port: not checked: the login service's file cannot be read, so its port is not known") {
-		t.Errorf("line = %q", line)
-	}
-}
-
 func TestServiceStatusClaimsNoAddressForAServiceStartedByAnotherProgram(t *testing.T) {
 	h, _, _ := wrapped(t)
 	code, out, _ := setup(t, h, "service", "status")
 	if code != 0 {
 		t.Errorf("code %d", code)
 	}
-	want := "Address:   not known: the login service " + otherStarterWords + "\n"
+	want := "Address:   not known: " + notOursWords + "\n"
 	if !strings.Contains(out, want) {
 		t.Errorf("output lacks %q:\n%s", want, out)
 	}
@@ -175,60 +163,309 @@ func TestServiceRestartClaimsNoAddressForAServiceStartedByAnotherProgram(t *test
 		if code != 0 {
 			t.Fatalf("loaded %v: code %d, stderr %q", loaded, code, errb)
 		}
-		if strings.Contains(out, "http://") || !strings.Contains(out, "The address is not known: the login service "+otherStarterWords) {
+		if strings.Contains(out, "http://") || !strings.Contains(out, "The address is not known: "+notOursWords) {
 			t.Errorf("loaded %v:\n%s", loaded, out)
 		}
 	}
 }
 
-// notInstalls are service files "service install" did not write, each with
-// what the refusal says of it.
-var notInstalls = []struct{ name, text, why string }{
-	{"started by a script", wrapperPlist, "starts the monitor through another program"},
-	{"not a property list", "bplist00 <", "cannot be read as a service file"},
+// writersFile is the file "service install" writes for the test computer with
+// a -config and a -port.
+func writersFile(home string) string {
+	return servicePlist("/opt/test/bin/agent-monitor", serviceLogIn(home), serviceOptions{Config: "/opt/test/folder/live.json", Port: 7906})
 }
 
-// onlyFile checks that the service's file still holds text, with nothing
-// beside it and no log folder made.
-func onlyFile(t *testing.T, home, text string) {
+func serviceLogIn(home string) string {
+	return filepath.Join(home, "Library", "Logs", "agent-monitor", "agent-monitor.log")
+}
+
+// argLines are arguments as the writer lays them out.
+func argLines(args ...string) string {
+	return "<string>" + strings.Join(args, "</string>\n\t\t<string>") + "</string>"
+}
+
+// shape puts at path something "service install" did not write; ours is what
+// it does write, so that each shape differs from it in one thing.
+type shape struct {
+	name string
+	make func(t *testing.T, path, ours string)
+}
+
+func holding(text string) func(*testing.T, string, string) {
+	return func(t *testing.T, path, _ string) { writeFile(t, path, text) }
+}
+
+func edited(old, new string) func(*testing.T, string, string) {
+	return func(t *testing.T, path, ours string) {
+		t.Helper()
+		if !strings.Contains(ours, old) {
+			t.Fatalf("the writer's file has no %q:\n%s", old, ours)
+		}
+		writeFile(t, path, strings.Replace(ours, old, new, 1))
+	}
+}
+
+// linked makes the service file a symbolic link; without a target text the
+// link leads nowhere.
+func linked(withTarget bool) func(*testing.T, string, string) {
+	return func(t *testing.T, path, ours string) {
+		t.Helper()
+		target := filepath.Join(os.Getenv("HOME"), "elsewhere.plist")
+		if withTarget {
+			writeFile(t, target, ours)
+		}
+		must(t, os.MkdirAll(filepath.Dir(path), 0o755))
+		if err := os.Symlink(target, path); err != nil {
+			t.Skipf("no symbolic links here: %v", err)
+		}
+	}
+}
+
+func unreadable(t *testing.T, path, ours string) {
 	t.Helper()
-	if data, err := os.ReadFile(plistIn(home)); err != nil || string(data) != text {
-		t.Errorf("the file changed (%v):\n%s", err, data)
+	if os.Geteuid() == 0 {
+		t.Skip("root can read anything")
 	}
-	if entries, err := os.ReadDir(filepath.Dir(plistIn(home))); err != nil || len(entries) != 1 {
-		t.Errorf("the folder holds %v (%v)", entries, err)
+	writeFile(t, path, ours)
+	must(t, os.Chmod(path, 0))
+	t.Cleanup(func() { must(t, os.Chmod(path, 0o644)) })
+}
+
+var notOurs = []shape{
+	{"started by a script", holding(wrapperPlist)},
+	{"another command", edited(argLines("serve"), argLines("run"))},
+	{"-no-web", edited(argLines("serve"), argLines("serve", "-no-web"))},
+	{"an unknown argument", edited(argLines("7906"), argLines("7906", "-host", "x"))},
+	{"a repeated argument", edited(argLines("7906"), argLines("7906", "-port", "7907"))},
+	{"an argument without a value", edited(argLines("7906"), argLines("7906", "-tailnet-port"))},
+	{"-flag=value", edited(argLines("-port", "7906"), argLines("-port=7906"))},
+	{"--flag", edited(argLines("-port"), argLines("--port"))},
+	{"a port that is not a number", edited(argLines("7906"), argLines("seventy"))},
+	{"a port out of range", edited(argLines("7906"), argLines("70000"))},
+	{"port 0", edited(argLines("7906"), argLines("0"))},
+	{"a port written another way", edited(argLines("7906"), argLines("07906"))},
+	{"two equal ports", edited(argLines("7906"), argLines("7906", "-tailnet-port", "7906"))},
+	{"a relative settings file", edited(argLines("/opt/test/folder/live.json"), argLines("live.json"))},
+	{"a relative program", edited(argLines("/opt/test/bin/agent-monitor"), argLines("agent-monitor"))},
+	{"another variable", edited("<key>PATH</key>", "<key>AGENT_MONITOR_PORT</key>\n\t\t<string>7907</string>\n\t\t<key>PATH</key>")},
+	{"another PATH", edited(servicePath, "/opt/test/folder:"+servicePath)},
+	{"another launchd key", edited("\t<key>RunAtLoad</key>", "\t<key>WorkingDirectory</key>\n\t<string>/opt/test/folder</string>\n\t<key>RunAtLoad</key>")},
+	{"another log path", edited("agent-monitor.log</string>", "other.log</string>")},
+	{"another label", edited("<string>"+serviceLabel+"</string>", "<string>app.other</string>")},
+	{"a binary property list", holding("bplist00\xd1\x01\x02_\x10\x10ProgramArguments")},
+	{"an empty file", holding("")},
+	{"no ProgramArguments", holding(`<plist version="1.0"><dict><key>Label</key><string>app.agent-monitor</string></dict></plist>`)},
+	{"a symbolic link", linked(true)},
+	{"a dangling symbolic link", linked(false)},
+	{"a folder", func(t *testing.T, path, _ string) { must(t, os.MkdirAll(filepath.Join(path, "inside"), 0o755)) }},
+	{"a file that cannot be read", unreadable},
+}
+
+// stateOf is what is at path: a link's target, or the bytes of a file.
+func stateOf(t *testing.T, path string) string {
+	t.Helper()
+	st, err := os.Lstat(path)
+	must(t, err)
+	if st.Mode()&os.ModeSymlink != 0 {
+		target, err := os.Readlink(path)
+		must(t, err)
+		return "link to " + target
 	}
-	if fileExists(filepath.Join(home, "Library", "Logs")) {
-		t.Error("the log folder was made")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Sprintf("%v, %d bytes", st.Mode(), st.Size())
+	}
+	return string(data)
+}
+
+// shaped is a computer whose service file has the shape.
+func shaped(t *testing.T, s shape, loaded bool) (*host, *fakeLaunchctl) {
+	t.Helper()
+	h, _, _ := portComputer(t)
+	home := os.Getenv("HOME")
+	must(t, os.Remove(plistIn(home)))
+	must(t, os.RemoveAll(filepath.Join(home, "Library", "Logs")))
+	s.make(t, plistIn(home), writersFile(home))
+	ctl := h.ctl.(*fakeLaunchctl)
+	ctl.loaded, ctl.calls = loaded, nil
+	return h, ctl
+}
+
+// noInstallAdvice checks that the output neither advises installing nor claims
+// an address.
+func noInstallAdvice(t *testing.T, out string) {
+	t.Helper()
+	if strings.Contains(out, "agent-monitor service install") || strings.Contains(out, "http://") {
+		t.Errorf("install is advised or an address claimed:\n%s", out)
 	}
 }
 
-func TestServiceInstallKeepsAServiceFileItDidNotWrite(t *testing.T) {
-	for _, f := range notInstalls {
-		for _, loaded := range []bool{true, false} {
-			for _, args := range [][]string{nil, {"-port", "7906"}} {
-				t.Run(fmt.Sprintf("%s, loaded %v, %v", f.name, loaded, args), func(t *testing.T) {
-					home := isolate(t)
-					h, ctl := testHost()
-					writeFile(t, plistIn(home), f.text)
-					ctl.loaded = loaded
-
-					code, out, errb := setup(t, h, append([]string{"service", "install"}, args...)...)
-					if code != 1 || out != "" {
-						t.Errorf("code %d, stdout %q", code, out)
-					}
-					for _, want := range []string{plistIn(home) + " " + f.why, "does not replace it", "Nothing was changed", "move the file away first"} {
-						if !strings.Contains(errb, want) {
-							t.Errorf("stderr lacks %q:\n%s", want, errb)
-						}
-					}
-					if calls := ctl.Calls(); len(calls) != 0 {
-						t.Errorf("launchctl was called: %q", calls)
-					}
-					onlyFile(t, home, f.text)
-				})
+func keptByInstall(t *testing.T, s shape) {
+	for _, loaded := range []bool{true, false} {
+		for _, args := range [][]string{nil, {"-port", "7908"}} {
+			h, ctl := shaped(t, s, loaded)
+			home := os.Getenv("HOME")
+			before := stateOf(t, plistIn(home))
+			code, out, errb := setup(t, h, append([]string{"service", "install"}, args...)...)
+			if code != 1 || out != "" {
+				t.Errorf("loaded %v %v: code %d, stdout %q", loaded, args, code, out)
+			}
+			for _, want := range []string{notOursWords, plistIn(home), "nothing was changed", "move the file away first"} {
+				if !strings.Contains(errb, want) {
+					t.Errorf("stderr lacks %q:\n%s", want, errb)
+				}
+			}
+			if after := stateOf(t, plistIn(home)); after != before {
+				t.Errorf("the file changed:\n%s", after)
+			}
+			if entries, err := os.ReadDir(filepath.Dir(plistIn(home))); err != nil || len(entries) != 1 {
+				t.Errorf("the folder holds %v (%v)", entries, err)
+			}
+			if calls := ctl.Calls(); len(calls) != 0 {
+				t.Errorf("launchctl was called: %q", calls)
+			}
+			if fileExists(filepath.Join(home, "Library", "Logs")) {
+				t.Error("the log folder was made")
 			}
 		}
+	}
+}
+
+func toldByOthers(t *testing.T, s shape) {
+	for _, loaded := range []bool{true, false} {
+		h, _ := shaped(t, s, loaded)
+
+		code, out, errb := setup(t, h, "service", "show")
+		if code != 1 || out != "" || !strings.Contains(errb, notOursWords) || strings.Contains(errb, "Fix:") == loaded {
+			t.Errorf("show, loaded %v: code %d, %q, %q", loaded, code, out, errb)
+		}
+		noInstallAdvice(t, errb)
+
+		_, out, _ = setup(t, h, "service", "status")
+		if !strings.Contains(out, "Installed: yes") || !strings.Contains(out, "Address:   not known: "+notOursWords+"\n") {
+			t.Errorf("status, loaded %v:\n%s", loaded, out)
+		}
+		noInstallAdvice(t, out)
+
+		probed, out := probedBy(t, h, portBusy)
+		want := "ok       Port: not checked: " + notOursWords + " (-config <file> checks the port of that configuration)"
+		if line := portLine(t, out); line != want || len(probed) != 0 {
+			t.Errorf("doctor, loaded %v: probed %v, line %q", loaded, probed, line)
+		}
+		if strings.Contains(out, "is not installed") {
+			t.Errorf("doctor, loaded %v:\n%s", loaded, out)
+		}
+		noInstallAdvice(t, out)
+
+		_, out, errb = setup(t, h, "service", "restart")
+		noInstallAdvice(t, out+errb)
+
+		code, out, errb = setup(t, h, "init", "--force")
+		if code != 0 || !strings.Contains(out, "Next: 'agent-monitor doctor' checks the setup") {
+			t.Errorf("init: code %d, %q:\n%s", code, errb, out)
+		}
+		noInstallAdvice(t, out+errb)
+	}
+}
+
+func TestAServiceFileInstallDidNotWrite(t *testing.T) {
+	for _, s := range notOurs {
+		t.Run(s.name, func(t *testing.T) {
+			keptByInstall(t, s)
+			toldByOthers(t, s)
+		})
+	}
+}
+
+// olderFile is a service file as the writer has laid it out since its first
+// version, spelled out here so that a change of the template shows: such files
+// must stay replaceable. args are the lines after the program's.
+func olderFile(home, args string) string {
+	log := serviceLogIn(home)
+	return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>app.agent-monitor</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/older/agent-monitor</string>
+		` + args + `
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>` + log + `</string>
+	<key>StandardErrorPath</key>
+	<string>` + log + `</string>
+</dict>
+</plist>
+`
+}
+
+func TestServiceInstallReplacesTheFilesTheWriterProduced(t *testing.T) {
+	forms := map[string]string{
+		"the first version, serve alone": argLines("serve"),
+		"with every option":              argLines("serve", "-config", "/opt/test/folder/live.json", "-port", "7906", "-tailnet-port", "7907"),
+	}
+	for name, args := range forms {
+		t.Run(name, func(t *testing.T) {
+			home := isolate(t)
+			h, _ := testHost()
+			writeFile(t, plistIn(home), olderFile(home, args))
+			if code, out, errb := setup(t, h, "service", "show"); code != 0 || !strings.Contains(out, "Program:     /opt/older/agent-monitor\n") {
+				t.Fatalf("show: code %d, stderr %q:\n%s", code, errb, out)
+			}
+			code, out, errb := setup(t, h, "service", "install")
+			if code != 0 || !strings.Contains(out, "Wrote "+plistIn(home)) {
+				t.Fatalf("code %d, stderr %q:\n%s", code, errb, out)
+			}
+			if data, _ := os.ReadFile(plistIn(home)); !strings.Contains(string(data), "<string>/opt/test/bin/agent-monitor</string>") {
+				t.Errorf("the file was not replaced:\n%s", data)
+			}
+		})
+	}
+}
+
+// Characters the file escapes do not make the writer's own file foreign.
+func TestTheWritersFileIsItsOwnWithEscapedCharacters(t *testing.T) {
+	home := isolate(t)
+	h, _ := testHost()
+	h.exe = func() (string, error) { return `/opt/test/a & 'b' "c" <d>/agent-monitor`, nil }
+	cfg := filepath.Join(home, `x & 'y' <z>`, "live.json")
+	writeFile(t, cfg, demoConfig)
+	for range 2 {
+		if code, _, errb := setup(t, h, "service", "install", "-config", cfg); code != 0 {
+			t.Fatalf("code %d, stderr %q", code, errb)
+		}
+	}
+	if code, out, errb := setup(t, h, "service", "show"); code != 0 || !strings.Contains(out, "Settings:    "+cfg+"\n") {
+		t.Errorf("show: code %d, stderr %q:\n%s", code, errb, out)
+	}
+}
+
+func TestInitAdvisesInstallingWithoutAServiceFile(t *testing.T) {
+	home := isolate(t)
+	h, _ := testHost()
+	writeFile(t, filepath.Join(home, ".orca", "bots", "a"), "")
+	_, out, _ := setup(t, h, "init")
+	if !strings.Contains(out, "'agent-monitor service install' starts it at login.") {
+		t.Errorf("init:\n%s", out)
 	}
 }
 
@@ -245,62 +482,29 @@ func TestServiceInstallWritesItsFileOnceTheOtherIsMovedAway(t *testing.T) {
 	}
 }
 
-// The first "service install" wrote serve and no options; such a file, for a
-// program that has since moved, is still replaced.
-func TestServiceInstallStillReplacesAFileAnOlderInstallWrote(t *testing.T) {
-	home := isolate(t)
-	h, _ := testHost()
-	writeFile(t, plistIn(home), `<plist version="1.0"><dict><key>ProgramArguments</key><array><string>/opt/older/agent-monitor</string><string>serve</string></array></dict></plist>`)
-	code, out, errb := setup(t, h, "service", "install")
-	if code != 0 || !strings.Contains(out, "Wrote "+plistIn(home)) {
-		t.Fatalf("code %d, stderr %q:\n%s", code, errb, out)
-	}
-	if data, _ := os.ReadFile(plistIn(home)); !strings.Contains(string(data), "<string>/opt/test/bin/agent-monitor</string>") {
-		t.Errorf("the file was not replaced:\n%s", data)
-	}
-}
-
-const loadAdviceWords = "run 'agent-monitor service restart' to load it."
-
-// unloaded is a healthy computer whose service file holds text and is not
-// loaded.
-func unloaded(t *testing.T, text string) (*host, *fakeLaunchctl) {
-	t.Helper()
-	h, ctl, _ := wrapped(t)
-	writeFile(t, plistIn(os.Getenv("HOME")), text)
-	ctl.loaded = false
-	return h, ctl
-}
-
-func TestAnUnloadedServiceFileInstallDidNotWriteIsToBeLoaded(t *testing.T) {
-	for _, f := range notInstalls {
-		for command, want := range map[string]string{
-			"service status": "Fix: " + loadAdviceWords + "\n",
-			"service show":   "Fix: " + loadAdviceWords + "\n",
-			"doctor":         "but not loaded. Fix: " + loadAdviceWords + "\n",
+// An unloaded file that install did not write is to be loaded as it is; one
+// that leads to nothing that can be loaded is to be looked at.
+func TestAnUnloadedServiceFileInstallDidNotWriteIsNotToBeReplaced(t *testing.T) {
+	for _, s := range []struct {
+		shape
+		fix string
+	}{
+		{shape{"started by a script", holding(wrapperPlist)}, "run 'agent-monitor service restart' to load it."},
+		{shape{"a symbolic link", linked(true)}, "run 'agent-monitor service restart' to load it."},
+		{shape{"a dangling symbolic link", linked(false)}, "look at "},
+	} {
+		for command, before := range map[string]string{
+			"service status": "Fix: ",
+			"service show":   "Fix: ",
+			"doctor":         "but not loaded. Fix: ",
 		} {
-			t.Run(f.name+", "+command, func(t *testing.T) {
-				h, _ := unloaded(t, f.text)
+			t.Run(s.name+", "+command, func(t *testing.T) {
+				h, _ := shaped(t, s.shape, false)
 				code, out, errb := setup(t, h, strings.Fields(command)...)
-				all := out + errb
-				if code != 1 || !strings.Contains(all, want) {
-					t.Errorf("code %d, output lacks %q:\n%s", code, want, all)
-				}
-				if strings.Contains(all, "service install") {
-					t.Errorf("install is advised:\n%s", all)
+				if all := out + errb; code != 1 || !strings.Contains(all, before+s.fix) {
+					t.Errorf("code %d, output lacks %q:\n%s", code, before+s.fix, all)
 				}
 			})
-		}
-	}
-}
-
-func TestServiceShowAdvisesNothingForALoadedServiceFileInstallDidNotWrite(t *testing.T) {
-	for _, f := range notInstalls {
-		h, ctl := unloaded(t, f.text)
-		ctl.loaded = true
-		code, _, errb := setup(t, h, "service", "show")
-		if code != 1 || strings.Contains(errb, "Fix:") {
-			t.Errorf("%s: code %d, stderr %q", f.name, code, errb)
 		}
 	}
 }

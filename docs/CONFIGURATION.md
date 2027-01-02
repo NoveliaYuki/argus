@@ -75,15 +75,15 @@ changes nothing. With the login service installed, the port check looks at the
 port the service starts with (its `-port`, else the file of its `-config`, else
 the standard one), whatever doctor's own `-config` and environment say.
 
-A service file that `service install` did not write, one that starts the monitor
-through another program such as a script of your own, does not tell the port.
-`doctor` then says that the port is not known, which is not a problem of the
-setup, and `service status` and `service restart` give no address. When you name
-a configuration (`-config`, `AGENT_MONITOR_CONFIG` or `AGENT_MONITOR_PORT`),
-`doctor` checks the port of that one and says so. The same holds for a service
-file that cannot be read. `service install` does not replace such a file: it
-changes nothing until you move the file away, and `service restart` loads it as
-it is.
+A service file is `service install`'s own only when it is exactly what that
+command writes for the options in it (the program's path may differ). Anything
+else, such as an edited file, a script of your own or a symbolic link, does not
+tell the port: `doctor` says so, which is not a problem of the setup, and
+`service status` and `service restart` give no address. When you name a
+configuration (`-config`, `AGENT_MONITOR_CONFIG` or `AGENT_MONITOR_PORT`),
+`doctor` checks the port of that one and says so. `service install` does not
+replace such a file: it changes nothing until you move the file away. `service
+restart` loads it as it is.
 
 The port check tries to listen on the port, and when it is taken asks for its
 front page once to tell the monitor from another program. A monitor started with

@@ -42,10 +42,10 @@ const doctorUsage = `Usage: agent-monitor doctor [-config <file>]
 Checks Orca, the configuration, the port and the login service, and prints
 one line for each: ok, or the problem followed by its fix. The exit status
 is 0 when everything is fine and 1 otherwise. With the login service
-installed, the port is the one the service starts with. A service that starts
-the monitor through another program does not tell its port; then only the port
-of a configuration you name (-config, AGENT_MONITOR_CONFIG or
-AGENT_MONITOR_PORT) is checked.
+installed, the port is the one the service starts with. A service file that
+"service install" did not write does not tell the port; then only the port of a
+configuration you name (-config, AGENT_MONITOR_CONFIG or AGENT_MONITOR_PORT)
+is checked.
 `
 
 func doctorCommand(h *host, args []string, stdout, stderr io.Writer) int {
@@ -248,10 +248,10 @@ func checkPort(h *host, file string, cfg *config.Config) finding {
 	return checkOwnPort(h, cfg, "")
 }
 
-// checkUnknownServicePort is for an installed service whose file does not tell
-// its port, which is no fault of the setup. Nothing is claimed about that
-// port; the one of a configuration the user named is checked, when there is
-// one.
+// checkUnknownServicePort is for an installed service whose file "service
+// install" did not write, which is no fault of the setup. Nothing is claimed
+// about that port; the one of a configuration the user named is checked, when
+// there is one.
 func checkUnknownServicePort(h *host, file string, cfg *config.Config, why error) finding {
 	notChecked := finding{Name: "Port", OK: "not checked: " + why.Error()}
 	source := "the port of the configuration you named"
@@ -291,9 +291,14 @@ func checkOwnPort(h *host, cfg *config.Config, note string) finding {
 func checkServicePort(h *host, o serviceOptions) finding {
 	port, err := o.mainPort()
 	if err != nil {
+		why := firstProblem(err)
+		// A missing file is told as the service's: doctor has a -config of its own.
+		if _, statErr := os.Stat(o.Config); o.Config != "" && errors.Is(statErr, fs.ErrNotExist) {
+			why = "there is no file at " + o.Config + ", the settings file the service starts with"
+		}
 		return finding{
 			Name:    "Port",
-			Problem: fmt.Sprintf("the port of the installed service is unknown, its settings are not usable: %s.", firstProblem(err)),
+			Problem: fmt.Sprintf("the port of the installed service is unknown, its settings are not usable: %s.", why),
 			Fix:     "correct the settings file, or run 'agent-monitor service install' again with -config naming a usable one.",
 		}
 	}
@@ -329,7 +334,7 @@ func checkService(h *host) finding {
 		f.Fix = "set the HOME environment variable."
 		return f
 	}
-	if _, err := os.Stat(plist); err != nil {
+	if _, _, err := readServiceFile(plist); errors.Is(err, fs.ErrNotExist) {
 		f.Problem = "the login service is not installed."
 		f.Fix = "run 'agent-monitor service install'."
 		return f
