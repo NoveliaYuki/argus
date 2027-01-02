@@ -81,13 +81,14 @@ through another program such as a script of your own, does not tell the port.
 setup, and `service status` and `service restart` give no address. When you name
 a configuration (`-config`, `AGENT_MONITOR_CONFIG` or `AGENT_MONITOR_PORT`),
 `doctor` checks the port of that one and says so. The same holds for a service
-file that cannot be read.
+file that cannot be read. `service install` does not replace such a file: it
+changes nothing until you move the file away, and `service restart` loads it as
+it is.
 
-The port
-check tries to listen on the port, and when it is taken asks for its front page
-once to tell the monitor from another program. A monitor started with `-no-web`
-answers that with an empty 404; only then `doctor` also asks `/api/health` once.
-It follows no redirect and never looks at any other address.
+The port check tries to listen on the port, and when it is taken asks for its
+front page once to tell the monitor from another program. A monitor started with
+`-no-web` answers that with an empty 404; only then `doctor` also asks
+`/api/health` once. It follows no redirect and never looks at any other address.
 
 The format is strict: unknown settings are errors, and every problem is
 explained in plain words with its place in the file, for example
