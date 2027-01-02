@@ -66,14 +66,17 @@ followed by `Fix:` and what to do:
 | --- | --- |
 | Orca | the command is not found; the bots folder does not exist or cannot be read (not looked at with the `demo` source) |
 | Configuration | no file; the file is not valid by the program's own checks (the first problem and how many more; `check` lists them all); the file holds the path of your home folder instead of `~/...` |
-| Port | the configured port on 127.0.0.1 is used by another program (a port already served by the monitor itself is fine); `AGENT_MONITOR_PORT` is not a port |
+| Port | the monitor's port on 127.0.0.1 is used by another program (a port already served by the monitor itself is fine); the installed service's settings file is not usable, so its port is unknown; without a service, `AGENT_MONITOR_PORT` is not a port |
 | Service | the login service is not installed, or installed but not loaded (macOS only; elsewhere it is not checked) |
 
 The exit status is 0 when every check is `ok` and 1 otherwise. It looks at
 the file `-config`, `AGENT_MONITOR_CONFIG` or the standard place names, and
-changes nothing. The port check tries to listen on the port, and when it is
-taken asks for its front page once to tell the monitor from another program;
-it never looks at any other address.
+changes nothing. With the login service installed, the port check looks at the
+port the service starts with (its `-port`, else the file of its `-config`, else
+the standard one), whatever doctor's own `-config` and environment say. The port
+check tries to listen on the port, and when it is taken asks for its front page
+once to tell the monitor from another program; it never looks at any other
+address.
 
 The format is strict: unknown settings are errors, and every problem is
 explained in plain words with its place in the file, for example

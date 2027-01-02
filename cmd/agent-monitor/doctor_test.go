@@ -152,11 +152,12 @@ func TestDoctorSaysEachProblemWithItsFix(t *testing.T) {
 				h.probe = func(int) portState { return portBusy }
 			},
 			problem: "problem  Port: 7842 on 127.0.0.1 is used by another program.",
-			fix:     `Fix: stop that program, or set "port" in the configuration (or AGENT_MONITOR_PORT) to a free port.`,
+			fix:     "Fix: stop that program, or run 'agent-monitor service install' again with -port set to a free port",
 		},
 		{
 			name: "port setting wrong",
 			prepare: func(t *testing.T, h *host, ctl *fakeLaunchctl, home string) {
+				must(t, os.Remove(plistIn(home))) // a service has its own settings
 				t.Setenv("AGENT_MONITOR_PORT", "seventy")
 			},
 			problem: "problem  Port: AGENT_MONITOR_PORT is ",
@@ -250,11 +251,116 @@ func TestDoctorLooksAtTheConfiguredPort(t *testing.T) {
 		t.Errorf("output:\n%s", out)
 	}
 
+	must(t, os.Remove(plistIn(os.Getenv("HOME")))) // a service has its own settings
 	t.Setenv("AGENT_MONITOR_PORT", "0")
 	probed = nil
 	_, out, _ = setup(t, h, "doctor")
 	if len(probed) != 0 || !strings.Contains(out, "ok       Port: any free port is used") {
 		t.Errorf("port 0: probed %v:\n%s", probed, out)
+	}
+}
+
+// portConfig is a settings file that names the port.
+func portConfig(port int) string {
+	return fmt.Sprintf(`{"version":1,"port":%d,"source":{"kind":"demo"},"bots":[{"id":"a"}]}`, port)
+}
+
+// portComputer is a computer whose default settings file, whose service.json
+// and whose other.json in the home folder each name their own port.
+func portComputer(t *testing.T) (h *host, service, other string) {
+	t.Helper()
+	h, _, home := healthy(t)
+	service, other = filepath.Join(home, "service.json"), filepath.Join(home, "other.json")
+	writeFile(t, configPath(t), portConfig(7901))
+	writeFile(t, service, portConfig(7902))
+	writeFile(t, other, portConfig(7903))
+	return h, service, other
+}
+
+// probedBy runs doctor and returns the ports it probed, which all turn out
+// to be in the given state.
+func probedBy(t *testing.T, h *host, state portState, args ...string) (probed []int, out string) {
+	t.Helper()
+	h.probe = func(p int) portState { probed = append(probed, p); return state }
+	_, out, _ = setup(t, h, append([]string{"doctor"}, args...)...)
+	return probed, out
+}
+
+func TestDoctorLooksAtThePortTheInstalledServiceUses(t *testing.T) {
+	cases := []struct {
+		name    string
+		install func(service string) []string
+		env     string // AGENT_MONITOR_PORT of the shell that runs doctor
+		other   bool   // doctor is given -config other.json
+		want    int
+	}{
+		{name: "-config and -port", install: func(s string) []string { return []string{"-config", s, "-port", "7904"} }, want: 7904},
+		{name: "-config", install: func(s string) []string { return []string{"-config", s} }, want: 7902},
+		{name: "-port", install: func(string) []string { return []string{"-port", "7904"} }, want: 7904},
+		{name: "no options", install: func(string) []string { return nil }, want: 7901},
+		{name: "doctor's own -config does not count", install: func(s string) []string { return []string{"-config", s} }, other: true, want: 7902},
+		{name: "the shell's variable does not reach the service", install: func(s string) []string { return []string{"-config", s} }, env: "7905", want: 7902},
+		{name: "a wrong variable does not either", install: func(string) []string { return nil }, env: "seventy", want: 7901},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			h, service, other := portComputer(t)
+			if code, _, errb := setup(t, h, append([]string{"service", "install"}, c.install(service)...)...); code != 0 {
+				t.Fatalf("service install: %s", errb)
+			}
+			t.Setenv("AGENT_MONITOR_PORT", c.env)
+			var args []string
+			if c.other {
+				args = []string{"-config", other}
+			}
+			probed, out := probedBy(t, h, portOurs, args...)
+			if len(probed) != 1 || probed[0] != c.want {
+				t.Errorf("probed %v, want %d", probed, c.want)
+			}
+			if want := fmt.Sprintf("ok       Port: %d on 127.0.0.1 is already served by the monitor", c.want); !strings.Contains(out, want) {
+				t.Errorf("output lacks %q:\n%s", want, out)
+			}
+		})
+	}
+}
+
+func TestDoctorLooksAtItsOwnPortWithoutAnInstalledService(t *testing.T) {
+	h, _, other := portComputer(t)
+	must(t, os.Remove(plistIn(os.Getenv("HOME"))))
+
+	if probed, out := probedBy(t, h, portFree, "-config", other); len(probed) != 1 || probed[0] != 7903 {
+		t.Errorf("-config: probed %v:\n%s", probed, out)
+	}
+	if probed, out := probedBy(t, h, portFree); len(probed) != 1 || probed[0] != 7901 {
+		t.Errorf("default: probed %v:\n%s", probed, out)
+	}
+}
+
+// A service file left in a home folder means nothing outside macOS.
+func TestDoctorIgnoresAServiceFileOutsideMacOS(t *testing.T) {
+	h, service, _ := portComputer(t)
+	if code, _, errb := setup(t, h, "service", "install", "-config", service); code != 0 {
+		t.Fatalf("service install: %s", errb)
+	}
+	h.goos = "linux"
+	if probed, out := probedBy(t, h, portFree); len(probed) != 1 || probed[0] != 7901 {
+		t.Errorf("probed %v:\n%s", probed, out)
+	}
+}
+
+func TestDoctorDoesNotGuessThePortOfAServiceWithUnusableSettings(t *testing.T) {
+	h, service, _ := portComputer(t)
+	if code, _, errb := setup(t, h, "service", "install", "-config", service); code != 0 {
+		t.Fatalf("service install: %s", errb)
+	}
+	must(t, os.Remove(service))
+
+	probed, out := probedBy(t, h, portFree)
+	if len(probed) != 0 {
+		t.Errorf("probed %v", probed)
+	}
+	if !strings.Contains(out, "problem  Port: the port of the installed service is unknown") || !strings.Contains(out, service) {
+		t.Errorf("output:\n%s", out)
 	}
 }
 
@@ -350,6 +456,16 @@ func TestProbeTellsFreeFromOursFromAnotherProgram(t *testing.T) {
 		if got := probeLoopbackPort(c.port); got != c.want {
 			t.Errorf("%s: got %d, want %d", c.name, got, c.want)
 		}
+	}
+}
+
+func TestDoctorNamesTheConfigurationFixForAPortWithoutAService(t *testing.T) {
+	h, _, home := healthy(t)
+	must(t, os.Remove(plistIn(home)))
+	_, out := probedBy(t, h, portBusy)
+	want := `Fix: stop that program, or set "port" in the configuration (or AGENT_MONITOR_PORT) to a free port.`
+	if !strings.Contains(out, want) {
+		t.Errorf("output lacks %q:\n%s", want, out)
 	}
 }
 

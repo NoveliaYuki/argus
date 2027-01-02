@@ -38,7 +38,8 @@ const doctorUsage = `Usage: agent-monitor doctor [-config <file>]
 
 Checks Orca, the configuration, the port and the login service, and prints
 one line for each: ok, or the problem followed by its fix. The exit status
-is 0 when everything is fine and 1 otherwise.
+is 0 when everything is fine and 1 otherwise. With the login service
+installed, the port is the one the service starts with.
 `
 
 func doctorCommand(h *host, args []string, stdout, stderr io.Writer) int {
@@ -190,10 +191,15 @@ func probeLoopbackPort(port int) portState {
 	return portBusy
 }
 
-// checkPort tells whether the configured port, on 127.0.0.1 only, is free
-// or already served by this program.
+// checkPort tells whether the monitor's port, on 127.0.0.1 only, is free or
+// already served by this program. With the login service installed that is
+// the port the service starts with; otherwise it is the one of doctor's own
+// configuration and environment.
 func checkPort(h *host, cfg *config.Config) finding {
 	f := finding{Name: "Port"}
+	if o, ok := installedService(h); ok {
+		return checkServicePort(h, o)
+	}
 	if cfg == nil {
 		cfg = &config.Config{}
 	}
@@ -207,6 +213,40 @@ func checkPort(h *host, cfg *config.Config) finding {
 		f.OK = "any free port is used"
 		return f
 	}
+	return probedPort(h, port, fmt.Sprintf("stop that program, or set \"port\" in the configuration (or %s) to a free port.", config.EnvPort))
+}
+
+// installedService reads the options the installed login service starts the
+// monitor with; ok is false when there is no service file to read.
+func installedService(h *host) (o serviceOptions, ok bool) {
+	if h.goos != "darwin" {
+		return o, false
+	}
+	plist, err := servicePlistPath()
+	if err != nil {
+		return o, false
+	}
+	_, o, err = readServicePlist(plist)
+	return o, err == nil
+}
+
+// checkServicePort looks at the port the installed service starts with.
+func checkServicePort(h *host, o serviceOptions) finding {
+	port, err := o.mainPort()
+	if err != nil {
+		return finding{
+			Name:    "Port",
+			Problem: fmt.Sprintf("the port of the installed service is unknown, its settings are not usable: %s.", firstProblem(err)),
+			Fix:     "correct the settings file, or run 'agent-monitor service install' again with -config naming a usable one.",
+		}
+	}
+	return probedPort(h, port, "stop that program, or run 'agent-monitor service install' again with -port set to a free port (and the other options you want to keep).")
+}
+
+// probedPort is what a probe of the port says; fix is the way out when another
+// program holds it.
+func probedPort(h *host, port int, fix string) finding {
+	f := finding{Name: "Port"}
 	switch h.probe(port) {
 	case portFree:
 		f.OK = fmt.Sprintf("%d on 127.0.0.1 is free", port)
@@ -214,7 +254,7 @@ func checkPort(h *host, cfg *config.Config) finding {
 		f.OK = fmt.Sprintf("%d on 127.0.0.1 is already served by the monitor", port)
 	default:
 		f.Problem = fmt.Sprintf("%d on 127.0.0.1 is used by another program.", port)
-		f.Fix = fmt.Sprintf("stop that program, or set \"port\" in the configuration (or %s) to a free port.", config.EnvPort)
+		f.Fix = fix
 	}
 	return f
 }
