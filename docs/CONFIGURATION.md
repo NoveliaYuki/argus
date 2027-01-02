@@ -85,8 +85,9 @@ file that cannot be read.
 
 The port
 check tries to listen on the port, and when it is taken asks for its front page
-once to tell the monitor from another program; it never looks at any other
-address.
+once to tell the monitor from another program. A monitor started with `-no-web`
+answers that with an empty 404; only then `doctor` also asks `/api/health` once.
+It follows no redirect and never looks at any other address.
 
 The format is strict: unknown settings are errors, and every problem is
 explained in plain words with its place in the file, for example

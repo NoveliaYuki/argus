@@ -1,11 +1,14 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
+	"mime"
 	"net"
 	"net/http"
 	"os"
@@ -171,27 +174,61 @@ func firstProblem(err error) string {
 }
 
 // probeLoopbackPort looks at one port on 127.0.0.1 only: it tries to listen
-// there, and when that fails it asks for the front page to tell this
-// program's own page from another program.
+// there, and when that fails it asks what is served, to tell this program from
+// another one. One GET of the front page knows the page. A monitor without
+// pages (-no-web) answers it with a bare 404, and only then a second GET asks
+// /api/health. No redirect is followed, so no other address is ever asked.
 func probeLoopbackPort(port int) portState {
 	addr := net.JoinHostPort("127.0.0.1", strconv.Itoa(port))
 	if ln, err := net.Listen("tcp", addr); err == nil {
 		_ = ln.Close() // it was opened only to see whether it opens
 		return portFree
 	}
-	client := &http.Client{Timeout: 2 * time.Second}
-	resp, err := client.Get("http://" + addr + "/")
+	client := &http.Client{
+		Timeout:       2 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	front, err := client.Get("http://" + addr + "/")
 	if err != nil {
 		return portBusy
 	}
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	defer func() { _ = front.Body.Close() }() // only read
+	body, _ := io.ReadAll(io.LimitReader(front.Body, 64<<10))
 	// A server built before the page was renamed may be the one running.
 	page := string(body)
 	if strings.Contains(page, "<title>Argus</title>") || strings.Contains(page, "<title>agent-monitor</title>") {
 		return portOurs
 	}
+	if front.StatusCode == http.StatusNotFound && page == "" && servesMonitorHealth(client, "http://"+addr+"/api/health") {
+		return portOurs
+	}
 	return portBusy
+}
+
+// servesMonitorHealth tells whether url answers as the monitor's GET
+// /api/health does: JSON with exactly ok (true), version and
+// dropped_subscribers. Anything less or more is another program's.
+func servesMonitorHealth(client *http.Client, url string) bool {
+	resp, err := client.Get(url)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = resp.Body.Close() }() // only read
+	kind, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
+	if err != nil || kind != "application/json" || resp.StatusCode != http.StatusOK {
+		return false
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	if err != nil {
+		return false
+	}
+	var health map[string]any
+	if err := json.Unmarshal(body, &health); err != nil || len(health) != 3 {
+		return false
+	}
+	_, hasVersion := health["version"].(string)
+	dropped, hasDropped := health["dropped_subscribers"].(float64)
+	return health["ok"] == true && hasVersion && hasDropped && dropped >= 0 && dropped == math.Trunc(dropped)
 }
 
 // checkPort tells whether the monitor's port, on 127.0.0.1 only, is free or

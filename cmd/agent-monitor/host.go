@@ -27,7 +27,7 @@ type portState int
 
 const (
 	portFree portState = iota // nothing listens there
-	portOurs                  // this program's page is served there
+	portOurs                  // this program serves there
 	portBusy                  // something else listens there
 )
 
