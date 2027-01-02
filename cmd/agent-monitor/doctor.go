@@ -336,7 +336,7 @@ func checkService(h *host) finding {
 	}
 	if _, err := h.ctl.Run("print", serviceTarget()); err != nil {
 		f.Problem = fmt.Sprintf("the login service is installed (%s) but not loaded.", plist)
-		f.Fix = "run 'agent-monitor service install' to load it."
+		f.Fix = loadAdvice(plist)
 		return f
 	}
 	f.OK = fmt.Sprintf("installed and loaded (%s)", serviceLabel)

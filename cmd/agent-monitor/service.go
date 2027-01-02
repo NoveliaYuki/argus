@@ -254,7 +254,8 @@ func serviceInstall(h *host, opts serviceOptions, stdout, stderr io.Writer) int 
 // servicePaths are the files an installed service is made of.
 type servicePaths struct{ plist, log, exe string }
 
-// installPaths finds them, and refuses while the older service is installed.
+// installPaths finds them, and refuses while the older service is installed or
+// when the service's file is not one "service install" wrote.
 func installPaths(h *host) (at servicePaths, err error) {
 	if at.plist, err = servicePlistPath(); err != nil {
 		return at, err
@@ -264,6 +265,9 @@ func installPaths(h *host) (at servicePaths, err error) {
 	}
 	if old := filepath.Join(filepath.Dir(at.plist), legacyLabel+".plist"); fileExists(old) {
 		return at, fmt.Errorf("the older service %s is installed and would fight for the same port.\nFix: remove it first with packaging/macos/remove.sh, then run this again.", old)
+	}
+	if why := foreignService(at.plist); why != "" {
+		return at, fmt.Errorf("%s %s, so 'service install' did not write it and does not replace it.\nNothing was changed. Fix: to have it replaced, move the file away first, then run this again.", at.plist, why)
 	}
 	at.exe, err = h.exe()
 	if err == nil {
@@ -401,7 +405,7 @@ func serviceStatus(h *host, stdout, stderr io.Writer) int {
 	case installed && loaded:
 		return 0
 	case installed:
-		fmt.Fprintln(stdout, "Fix: run 'agent-monitor service install' to load it.")
+		fmt.Fprintf(stdout, "Fix: %s\n", loadAdvice(plist))
 	default:
 		fmt.Fprintln(stdout, "Fix: run 'agent-monitor service install'.")
 	}

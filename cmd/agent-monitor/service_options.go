@@ -106,6 +106,32 @@ func checkServiceOptions(h *host, o serviceOptions, loaded func() bool, stderr i
 // "serve", a wrapper script say: "service install" did not write it.
 var errOtherStarter = errors.New("does not start the monitor with serve")
 
+// foreignService says of the service file at path why "service install" did not
+// write it, in words that follow the path. It is empty for a file it wrote, and
+// when there is no file there.
+func foreignService(path string) string {
+	if st, err := os.Stat(path); err != nil || !st.Mode().IsRegular() {
+		return "" // writing or removing it tells what is wrong there
+	}
+	_, _, err := readServicePlist(path)
+	switch {
+	case err == nil:
+		return ""
+	case errors.Is(err, errOtherStarter):
+		return "starts the monitor through another program"
+	}
+	return "cannot be read as a service file"
+}
+
+// loadAdvice is the way to load the installed service. A file "service install"
+// did not write is loaded as it is, never replaced.
+func loadAdvice(plist string) string {
+	if foreignService(plist) != "" {
+		return "run 'agent-monitor service restart' to load it."
+	}
+	return "run 'agent-monitor service install' to load it."
+}
+
 // installedService reads the options the installed login service starts the
 // monitor with. installed is false when there is no service file. With a file
 // that does not tell the options, the error says so in words for the user:
@@ -248,7 +274,13 @@ func serviceShow(h *host, stdout, stderr io.Writer) int {
 	}
 	exe, o, err := readServicePlist(plist)
 	if err != nil {
-		fmt.Fprintf(stderr, "agent-monitor service show: %v\nFix: run 'agent-monitor service install'.\n", err)
+		fmt.Fprintf(stderr, "agent-monitor service show: %v\n", err)
+		switch {
+		case foreignService(plist) == "":
+			fmt.Fprintln(stderr, "Fix: run 'agent-monitor service install'.")
+		case !isLoaded(h):
+			fmt.Fprintf(stderr, "Fix: %s\n", loadAdvice(plist))
+		}
 		return 1
 	}
 	or := func(s, none string) string {
